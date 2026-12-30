@@ -124,7 +124,7 @@ id = "clutch"
 name = "Clutch"
 kind = "axis"
 view = "pedals"
-at = [180, 70]
+at = [334, 130]
 side = "left"
 
 [[control]]
@@ -132,7 +132,7 @@ id = "brake"
 name = "Brake"
 kind = "axis"
 view = "pedals"
-at = [280, 95]
+at = [519, 176]
 side = "left"
 
 [[control]]
@@ -140,5 +140,5 @@ id = "accelerator"
 name = "Accelerator"
 kind = "axis"
 view = "pedals"
-at = [440, 145]
+at = [815, 269]
 side = "right"

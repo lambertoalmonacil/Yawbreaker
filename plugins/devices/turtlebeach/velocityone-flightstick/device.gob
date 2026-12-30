@@ -109,7 +109,7 @@ id = "tms"
 name = "TMS"
 kind = "hat"
 view = "top"
-at = [490, 247]
+at = [748, 377]
 side = "left"
 
 [[control]]
@@ -118,7 +118,7 @@ name = "Mini stick"
 kind = "stick"
 parts = ["x", "y", "push"]
 view = "top"
-at = [602, 167]
+at = [919, 255]
 side = "right"
 
 [[control]]
@@ -126,7 +126,7 @@ id = "b16"
 name = "B16"
 kind = "button"
 view = "top"
-at = [575, 422]
+at = [878, 644]
 side = "left"
 
 [[control]]
@@ -134,5 +134,5 @@ id = "b17"
 name = "B17"
 kind = "button"
 view = "top"
-at = [672, 329]
+at = [1026, 502]
 side = "right"

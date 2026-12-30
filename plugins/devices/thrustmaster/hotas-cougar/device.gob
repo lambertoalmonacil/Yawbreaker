@@ -22,82 +22,82 @@ image = "views/main.png"
 id = "hat_trim"
 name = "Trim hat"
 kind = "hat"
-at = [394, 32]
+at = [571, 46]
 side = "right"
 
 [[control]]
 id = "weapon_release"
 name = "WEAPON RELEASE"
 kind = "button"
-at = [348, 32]
+at = [505, 46]
 side = "right"
 
 [[control]]
 id = "tms"
 name = "TMS"
 kind = "hat"
-at = [353, 68]
+at = [512, 99]
 side = "right"
 
 [[control]]
 id = "dms"
 name = "DMS"
 kind = "hat"
-at = [397, 85]
+at = [576, 123]
 side = "right"
 
 [[control]]
 id = "cms"
 name = "CMS"
 kind = "hat"
-at = [335, 163]
+at = [486, 236]
 side = "right"
 
 [[control]]
 id = "uncage"
 name = "UNCAGE"
 kind = "button"
-at = [228, 31]
+at = [331, 45]
 side = "left"
 
 [[control]]
 id = "pinkie_lever"
 name = "Pinkie lever"
 kind = "button"
-at = [332, 237]
+at = [481, 344]
 side = "left"
 
 [[control]]
 id = "enable"
 name = "ENABLE"
 kind = "button"
-at = [188, 140]
+at = [273, 203]
 side = "left"
 
 [[control]]
 id = "throttle"
 name = "Throttle"
 kind = "axis"
-at = [106, 102]
+at = [154, 148]
 side = "left"
 
 [[control]]
 id = "stick"
 name = "Stick"
 kind = "stick"
-at = [372, 354]
+at = [539, 513]
 side = "right"
 
 [[control]]
 id = "ant_elev"
 name = "ANT ELEV"
 kind = "axis"
-at = [236, 118]
+at = [342, 171]
 side = "left"
 
 [[control]]
 id = "man_rng"
 name = "MAN RNG"
 kind = "axis"
-at = [223, 37]
+at = [323, 54]
 side = "left"

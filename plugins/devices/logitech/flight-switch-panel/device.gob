@@ -31,103 +31,103 @@ id = "magneto"
 name = "MAGNETO"
 kind = "switch"
 parts = ["OFF", "R", "L", "BOTH", "START"]
-at = [75, 123]
+at = [150, 246]
 side = "left"
 
 [[control]]
 id = "master_bat"
 name = "MASTER BAT"
 kind = "button"
-at = [173, 86]
+at = [346, 172]
 side = "left"
 
 [[control]]
 id = "master_alt"
 name = "MASTER ALT"
 kind = "button"
-at = [200, 86]
+at = [400, 172]
 side = "left"
 
 [[control]]
 id = "avionics"
 name = "AVIONICS"
 kind = "button"
-at = [239, 86]
+at = [478, 172]
 side = "left"
 
 [[control]]
 id = "fuel_pump"
 name = "FUEL PUMP"
 kind = "button"
-at = [270, 86]
+at = [540, 172]
 side = "left"
 
 [[control]]
 id = "de_ice"
 name = "DE-ICE"
 kind = "button"
-at = [301, 86]
+at = [602, 172]
 side = "left"
 
 [[control]]
 id = "pitot_heat"
 name = "PITOT HEAT"
 kind = "button"
-at = [332, 86]
+at = [664, 172]
 side = "left"
 
 [[control]]
 id = "cowl"
 name = "COWL"
 kind = "button"
-at = [128, 159]
+at = [256, 318]
 side = "left"
 
 [[control]]
 id = "panel"
 name = "PANEL"
 kind = "button"
-at = [176, 159]
+at = [352, 318]
 side = "left"
 
 [[control]]
 id = "beacon"
 name = "BEACON"
 kind = "button"
-at = [208, 159]
+at = [416, 318]
 side = "left"
 
 [[control]]
 id = "nav"
 name = "NAV"
 kind = "button"
-at = [238, 159]
+at = [476, 318]
 side = "left"
 
 [[control]]
 id = "strobe"
 name = "STROBE"
 kind = "button"
-at = [270, 159]
+at = [540, 318]
 side = "left"
 
 [[control]]
 id = "taxi"
 name = "TAXI"
 kind = "button"
-at = [301, 159]
+at = [602, 318]
 side = "left"
 
 [[control]]
 id = "landing"
 name = "LANDING"
 kind = "button"
-at = [332, 159]
+at = [664, 318]
 side = "left"
 
 [[control]]
 id = "gear"
 name = "Landing gear"
 kind = "switch"
-at = [450, 146]
+at = [900, 292]
 side = "right"

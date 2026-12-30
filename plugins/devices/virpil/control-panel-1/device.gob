@@ -18,98 +18,98 @@ image = "views/main.png"
 id = "b1"
 name = "B1"
 kind = "button"
-at = [335, 260]
+at = [490, 380]
 side = "left"
 
 [[control]]
 id = "b2"
 name = "B2"
 kind = "button"
-at = [392, 224]
+at = [573, 327]
 side = "left"
 
 [[control]]
 id = "b3"
 name = "B3"
 kind = "button"
-at = [389, 293]
+at = [569, 428]
 side = "left"
 
 [[control]]
 id = "b4"
 name = "B4"
 kind = "button"
-at = [445, 260]
+at = [651, 380]
 side = "left"
 
 [[control]]
 id = "b5"
 name = "B5"
 kind = "button"
-at = [445, 327]
+at = [651, 478]
 side = "left"
 
 [[control]]
 id = "b6"
 name = "B6"
 kind = "button"
-at = [501, 292]
+at = [732, 427]
 side = "left"
 
 [[control]]
 id = "b7"
 name = "B7"
 kind = "button"
-at = [275, 87]
+at = [402, 127]
 side = "left"
 
 [[control]]
 id = "b8"
 name = "B8"
 kind = "button"
-at = [325, 60]
+at = [475, 88]
 side = "left"
 
 [[control]]
 id = "b9"
 name = "B9"
 kind = "button"
-at = [375, 35]
+at = [548, 51]
 side = "left"
 
 [[control]]
 id = "b10"
 name = "B10"
 kind = "button"
-at = [325, 113]
+at = [475, 165]
 side = "left"
 
 [[control]]
 id = "b11"
 name = "B11"
 kind = "button"
-at = [375, 87]
+at = [548, 127]
 side = "left"
 
 [[control]]
 id = "b12"
 name = "B12"
 kind = "button"
-at = [424, 62]
+at = [620, 91]
 side = "left"
 
 [[control]]
 id = "t1"
 name = "T1"
 kind = "switch"
-at = [187, 165]
+at = [273, 241]
 side = "right"
 
 [[control]]
 id = "t2"
 name = "T2"
 kind = "switch"
-at = [253, 125]
+at = [370, 183]
 side = "right"
 
 [[control]]
@@ -117,7 +117,7 @@ id = "t3"
 name = "T3"
 kind = "switch"
 parts = ["left", "right"]
-at = [270, 222]
+at = [395, 325]
 side = "right"
 
 [[control]]
@@ -125,49 +125,49 @@ id = "t4"
 name = "T4"
 kind = "switch"
 parts = ["left", "right"]
-at = [340, 182]
+at = [497, 266]
 side = "right"
 
 [[control]]
 id = "t5"
 name = "T5"
 kind = "switch"
-at = [453, 190]
+at = [662, 278]
 side = "right"
 
 [[control]]
 id = "t6"
 name = "T6"
 kind = "switch"
-at = [510, 155]
+at = [746, 227]
 side = "right"
 
 [[control]]
 id = "t7"
 name = "T7"
 kind = "switch"
-at = [561, 125]
+at = [820, 183]
 side = "right"
 
 [[control]]
 id = "t8"
 name = "T8"
 kind = "switch"
-at = [517, 220]
+at = [756, 322]
 side = "right"
 
 [[control]]
 id = "t9"
 name = "T9"
 kind = "switch"
-at = [573, 180]
+at = [838, 263]
 side = "right"
 
 [[control]]
 id = "t10"
 name = "T10"
 kind = "switch"
-at = [627, 150]
+at = [917, 219]
 side = "right"
 
 [[control]]
@@ -175,7 +175,7 @@ id = "e1"
 name = "E1"
 kind = "encoder"
 parts = ["cw", "ccw", "push"]
-at = [585, 250]
+at = [855, 365]
 side = "right"
 
 [[control]]
@@ -183,7 +183,7 @@ id = "e2"
 name = "E2"
 kind = "encoder"
 parts = ["cw", "ccw", "push"]
-at = [640, 217]
+at = [936, 317]
 side = "right"
 
 [[control]]
@@ -191,19 +191,19 @@ id = "e3"
 name = "E3"
 kind = "encoder"
 parts = ["cw", "ccw", "push"]
-at = [697, 180]
+at = [1019, 263]
 side = "right"
 
 [[control]]
 id = "a1"
 name = "A1"
 kind = "axis"
-at = [397, 130]
+at = [580, 190]
 side = "left"
 
 [[control]]
 id = "a2"
 name = "A2"
 kind = "axis"
-at = [477, 80]
+at = [697, 117]
 side = "right"

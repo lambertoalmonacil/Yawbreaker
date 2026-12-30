@@ -30,61 +30,61 @@ image = "views/main.png"
 id = "lever_1"
 name = "Lever 1"
 kind = "axis"
-at = [240, 75]
+at = [379, 119]
 side = "left"
 
 [[control]]
 id = "lever_2"
 name = "Lever 2"
 kind = "axis"
-at = [310, 65]
+at = [490, 103]
 side = "left"
 
 [[control]]
 id = "lever_3"
 name = "Lever 3"
 kind = "axis"
-at = [365, 50]
+at = [577, 79]
 side = "right"
 
 [[control]]
 id = "detent_1"
 name = "Lever 1, end"
 kind = "button"
-at = [370, 415]
+at = [585, 656]
 side = "left"
 
 [[control]]
 id = "detent_2"
 name = "Lever 2, end"
 kind = "button"
-at = [430, 393]
+at = [680, 621]
 side = "right"
 
 [[control]]
 id = "detent_3"
 name = "Lever 3, end"
 kind = "button"
-at = [488, 373]
+at = [771, 590]
 side = "right"
 
 [[control]]
 id = "t1_t2"
 name = "T1 / T2"
 kind = "switch"
-at = [383, 470]
+at = [605, 743]
 side = "left"
 
 [[control]]
 id = "t3_t4"
 name = "T3 / T4"
 kind = "switch"
-at = [437, 445]
+at = [691, 703]
 side = "right"
 
 [[control]]
 id = "t5_t6"
 name = "T5 / T6"
 kind = "switch"
-at = [492, 425]
+at = [778, 672]
 side = "right"

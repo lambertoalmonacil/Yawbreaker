@@ -54,7 +54,7 @@ id = "throttle_button"
 name = "Throttle button"
 kind = "button"
 view = "rear"
-at = [465, 131]
+at = [930, 262]
 side = "right"
 
 [[control]]
@@ -76,7 +76,7 @@ id = "hat_view"
 name = "View hat"
 kind = "hat"
 view = "rear"
-at = [220, 130]
+at = [440, 260]
 side = "left"
 
 [[control]]

@@ -131,7 +131,7 @@ id = "trigger_back_left"
 name = "Back trigger, left"
 kind = "button"
 view = "behind"
-at = [119, 141]
+at = [232, 274]
 side = "left"
 
 [[control]]
@@ -139,7 +139,7 @@ id = "trigger_back_right"
 name = "Back trigger, right"
 kind = "button"
 view = "behind"
-at = [167, 113]
+at = [325, 220]
 side = "right"
 
 [[control]]
@@ -147,7 +147,7 @@ id = "atem_switch"
 name = "ATEM SW"
 kind = "switch"
 view = "behind"
-at = [294, 326]
+at = [572, 634]
 side = "right"
 
 [[control]]
@@ -155,7 +155,7 @@ id = "atem_dial"
 name = "ATEM"
 kind = "encoder"
 view = "behind"
-at = [210, 315]
+at = [409, 613]
 side = "right"
 
 [[control]]
@@ -163,7 +163,7 @@ id = "atem_1"
 name = "ATEM 1"
 kind = "button"
 view = "behind"
-at = [102, 319]
+at = [198, 621]
 side = "left"
 
 [[control]]
@@ -171,7 +171,7 @@ id = "atem_2"
 name = "ATEM 2"
 kind = "button"
 view = "behind"
-at = [145, 319]
+at = [282, 621]
 side = "right"
 
 [[control]]
@@ -179,7 +179,7 @@ id = "atem_3"
 name = "ATEM 3"
 kind = "button"
 view = "behind"
-at = [101, 345]
+at = [197, 671]
 side = "left"
 
 [[control]]
@@ -187,5 +187,5 @@ id = "atem_4"
 name = "ATEM 4"
 kind = "button"
 view = "behind"
-at = [145, 345]
+at = [282, 671]
 side = "right"

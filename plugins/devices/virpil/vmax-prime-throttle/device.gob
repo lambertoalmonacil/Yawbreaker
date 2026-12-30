@@ -166,7 +166,7 @@ name = "Upper hat"
 kind = "hat"
 parts = ["up", "right", "down", "left", "push"]
 view = "throttle"
-at = [371, 157]
+at = [742, 314]
 side = "right"
 
 [[control]]
@@ -175,7 +175,7 @@ name = "Mini stick"
 kind = "stick"
 parts = ["x", "y", "push"]
 view = "throttle"
-at = [441, 186]
+at = [882, 372]
 side = "right"
 
 [[control]]
@@ -183,7 +183,7 @@ id = "button_16"
 name = "Button 16"
 kind = "button"
 view = "throttle"
-at = [335, 207]
+at = [670, 414]
 side = "left"
 
 [[control]]
@@ -192,7 +192,7 @@ name = "Lower hat"
 kind = "hat"
 parts = ["up", "right", "down", "left", "push"]
 view = "throttle"
-at = [390, 234]
+at = [780, 468]
 side = "right"
 
 [[control]]
@@ -200,7 +200,7 @@ id = "button_17"
 name = "Button 17"
 kind = "button"
 view = "throttle"
-at = [290, 236]
+at = [580, 472]
 side = "left"
 
 [[control]]

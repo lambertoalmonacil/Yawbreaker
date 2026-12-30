@@ -19,42 +19,42 @@ id = "hat_trim"
 name = "Trim hat"
 kind = "hat"
 parts = ["up", "right", "down", "left", "push"]
-at = [173, 24]
+at = [275, 38]
 side = "left"
 
 [[control]]
 id = "button_3"
 name = "Button 3"
 kind = "button"
-at = [198, 32]
+at = [315, 51]
 side = "right"
 
 [[control]]
 id = "trigger"
 name = "Trigger"
 kind = "trigger"
-at = [110, 123]
+at = [175, 196]
 side = "left"
 
 [[control]]
 id = "button_6"
 name = "Button 6"
 kind = "button"
-at = [108, 230]
+at = [172, 366]
 side = "left"
 
 [[control]]
 id = "stick"
 name = "Stick"
 kind = "stick"
-at = [185, 357]
+at = [294, 568]
 side = "right"
 
 [[control]]
 id = "button_5"
 name = "Button 5"
 kind = "button"
-at = [150, 190]
+at = [239, 302]
 side = "left"
 
 [[control]]
@@ -62,14 +62,14 @@ id = "wpn_select"
 name = "WPN SELECT"
 kind = "switch"
 parts = ["up", "mid", "down", "push"]
-at = [125, 35]
+at = [199, 56]
 side = "left"
 
 [[control]]
 id = "sw1"
 name = "SW1"
 kind = "switch"
-at = [285, 450]
+at = [454, 716]
 side = "right"
 
 [[control]]
@@ -77,7 +77,7 @@ id = "f1"
 name = "F1"
 kind = "switch"
 parts = ["1", "2"]
-at = [279, 379]
+at = [444, 603]
 side = "right"
 
 [[control]]
@@ -85,7 +85,7 @@ id = "f2"
 name = "F2"
 kind = "switch"
 parts = ["1", "2"]
-at = [254, 393]
+at = [404, 626]
 side = "right"
 
 [[control]]
@@ -93,12 +93,12 @@ id = "f3"
 name = "F3"
 kind = "switch"
 parts = ["1", "2"]
-at = [306, 366]
+at = [487, 583]
 side = "right"
 
 [[control]]
 id = "en1"
 name = "EN1"
 kind = "switch"
-at = [341, 418]
+at = [543, 665]
 side = "right"

@@ -22,138 +22,138 @@ image = "views/main.png"
 id = "pov_1"
 name = "POV 1"
 kind = "hat"
-at = [105, 72]
+at = [162, 111]
 side = "left"
 
 [[control]]
 id = "pov_2"
 name = "POV 2"
 kind = "hat"
-at = [390, 171]
+at = [601, 263]
 side = "left"
 
 [[control]]
 id = "b1"
 name = "B1"
 kind = "button"
-at = [69, 62]
+at = [106, 95]
 side = "left"
 
 [[control]]
 id = "b2"
 name = "B2"
 kind = "button"
-at = [421, 186]
+at = [648, 286]
 side = "left"
 
 [[control]]
 id = "a"
 name = "A"
 kind = "button"
-at = [261, 334]
+at = [402, 514]
 side = "left"
 
 [[control]]
 id = "hat1"
 name = "HAT 1"
 kind = "hat"
-at = [70, 103]
+at = [108, 159]
 side = "left"
 
 [[control]]
 id = "hat2"
 name = "HAT 2"
 kind = "hat"
-at = [380, 214]
+at = [585, 330]
 side = "left"
 
 [[control]]
 id = "b"
 name = "B"
 kind = "button"
-at = [259, 358]
+at = [399, 551]
 side = "left"
 
 [[control]]
 id = "x"
 name = "X"
 kind = "button"
-at = [256, 383]
+at = [394, 590]
 side = "left"
 
 [[control]]
 id = "y"
 name = "Y"
 kind = "button"
-at = [256, 404]
+at = [394, 622]
 side = "left"
 
 [[control]]
 id = "b5"
 name = "B5"
 kind = "button"
-at = [733, 366]
+at = [1129, 564]
 side = "right"
 
 [[control]]
 id = "b6"
 name = "B6"
 kind = "button"
-at = [722, 383]
+at = [1112, 590]
 side = "right"
 
 [[control]]
 id = "b7"
 name = "B7"
 kind = "button"
-at = [764, 376]
+at = [1177, 579]
 side = "right"
 
 [[control]]
 id = "b8"
 name = "B8"
 kind = "button"
-at = [753, 395]
+at = [1160, 608]
 side = "right"
 
 [[control]]
 id = "b9"
 name = "B9"
 kind = "button"
-at = [795, 388]
+at = [1224, 598]
 side = "right"
 
 [[control]]
 id = "b10"
 name = "B10"
 kind = "button"
-at = [783, 404]
+at = [1206, 622]
 side = "right"
 
 [[control]]
 id = "b11"
 name = "B11"
 kind = "button"
-at = [831, 399]
+at = [1280, 614]
 side = "right"
 
 [[control]]
 id = "b12"
 name = "B12"
 kind = "button"
-at = [819, 419]
+at = [1261, 645]
 side = "right"
 
 [[control]]
 id = "b13"
 name = "B13"
 kind = "button"
-at = [862, 412]
+at = [1327, 634]
 side = "right"
 
 [[control]]
 id = "b14"
 name = "B14"
 kind = "button"
-at = [850, 429]
+at = [1309, 661]
 side = "right"

@@ -30,166 +30,166 @@ image = "views/main.png"
 id = "button_1"
 name = "Button 1"
 kind = "button"
-at = [145, 29]
+at = [290, 58]
 side = "left"
 
 [[control]]
 id = "button_2"
 name = "Button 2"
 kind = "button"
-at = [181, 28]
+at = [362, 56]
 side = "left"
 
 [[control]]
 id = "button_3"
 name = "Button 3"
 kind = "button"
-at = [217, 26]
+at = [434, 52]
 side = "right"
 
 [[control]]
 id = "button_4"
 name = "Button 4"
 kind = "button"
-at = [253, 25]
+at = [506, 50]
 side = "right"
 
 [[control]]
 id = "button_5"
 name = "Button 5"
 kind = "button"
-at = [290, 23]
+at = [580, 46]
 side = "right"
 
 [[control]]
 id = "button_6"
 name = "Button 6"
 kind = "button"
-at = [344, 99]
+at = [688, 198]
 side = "right"
 
 [[control]]
 id = "button_7"
 name = "Button 7"
 kind = "button"
-at = [336, 137]
+at = [672, 274]
 side = "right"
 
 [[control]]
 id = "button_8"
 name = "Button 8"
 kind = "button"
-at = [329, 177]
+at = [658, 354]
 side = "right"
 
 [[control]]
 id = "button_9"
 name = "Button 9"
 kind = "button"
-at = [322, 217]
+at = [644, 434]
 side = "right"
 
 [[control]]
 id = "button_10"
 name = "Button 10"
 kind = "button"
-at = [315, 256]
+at = [630, 512]
 side = "right"
 
 [[control]]
 id = "button_11"
 name = "Button 11"
 kind = "button"
-at = [231, 338]
+at = [462, 676]
 side = "right"
 
 [[control]]
 id = "button_12"
 name = "Button 12"
 kind = "button"
-at = [192, 337]
+at = [384, 674]
 side = "right"
 
 [[control]]
 id = "button_13"
 name = "Button 13"
 kind = "button"
-at = [154, 336]
+at = [308, 672]
 side = "left"
 
 [[control]]
 id = "button_14"
 name = "Button 14"
 kind = "button"
-at = [116, 334]
+at = [232, 668]
 side = "left"
 
 [[control]]
 id = "button_15"
 name = "Button 15"
 kind = "button"
-at = [79, 333]
+at = [158, 666]
 side = "left"
 
 [[control]]
 id = "button_16"
 name = "Button 16"
 kind = "button"
-at = [36, 252]
+at = [72, 504]
 side = "left"
 
 [[control]]
 id = "button_17"
 name = "Button 17"
 kind = "button"
-at = [43, 215]
+at = [86, 430]
 side = "left"
 
 [[control]]
 id = "button_18"
 name = "Button 18"
 kind = "button"
-at = [51, 178]
+at = [102, 356]
 side = "left"
 
 [[control]]
 id = "button_19"
 name = "Button 19"
 kind = "button"
-at = [60, 141]
+at = [120, 282]
 side = "left"
 
 [[control]]
 id = "button_20"
 name = "Button 20"
 kind = "button"
-at = [67, 105]
+at = [134, 210]
 side = "left"
 
 [[control]]
 id = "gain"
 name = "GAIN"
 kind = "switch"
-at = [77, 60]
+at = [154, 120]
 side = "left"
 
 [[control]]
 id = "sym"
 name = "SYM"
 kind = "switch"
-at = [352, 50]
+at = [704, 100]
 side = "right"
 
 [[control]]
 id = "brt"
 name = "BRT"
 kind = "switch"
-at = [25, 292]
+at = [50, 584]
 side = "left"
 
 [[control]]
 id = "con"
 name = "CON"
 kind = "switch"
-at = [306, 300]
+at = [612, 600]
 side = "right"

@@ -225,7 +225,7 @@ name = "Mini stick"
 kind = "stick"
 parts = ["x", "y", "push"]
 view = "behind"
-at = [142, 264]
+at = [230, 428]
 side = "left"
 
 [[control]]
@@ -234,7 +234,7 @@ name = "Side hat"
 kind = "hat"
 parts = ["up", "right", "down", "left", "push"]
 view = "behind"
-at = [276, 273]
+at = [447, 443]
 side = "left"
 
 [[control]]
@@ -242,7 +242,7 @@ id = "wheel"
 name = "Wheel"
 kind = "axis"
 view = "behind"
-at = [418, 294]
+at = [678, 477]
 side = "left"
 
 [[control]]
@@ -251,7 +251,7 @@ name = "Side switch"
 kind = "switch"
 parts = ["up", "mid", "down"]
 view = "behind"
-at = [552, 320]
+at = [895, 519]
 side = "right"
 
 [[control]]
@@ -259,7 +259,7 @@ id = "button_4"
 name = "Button 4"
 kind = "button"
 view = "behind"
-at = [649, 350]
+at = [1052, 567]
 side = "right"
 
 [[control]]
@@ -268,5 +268,5 @@ name = "Side dial"
 kind = "encoder"
 parts = ["cw", "ccw", "push"]
 view = "behind"
-at = [873, 268]
+at = [1415, 434]
 side = "right"

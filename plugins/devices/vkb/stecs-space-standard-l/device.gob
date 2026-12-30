@@ -19,7 +19,7 @@ id = "hat_1"
 name = "Hat 1"
 kind = "lever"
 parts = ["up", "down", "fwd", "back", "push"]
-at = [447, 39]
+at = [627, 55]
 side = "right"
 
 [[control]]
@@ -27,7 +27,7 @@ id = "speed_limiter"
 name = "Speed limiter"
 kind = "switch"
 parts = ["up", "down", "push"]
-at = [417, 128]
+at = [585, 179]
 side = "right"
 
 [[control]]
@@ -35,7 +35,7 @@ id = "hat_index"
 name = "Index hat"
 kind = "hat"
 parts = ["up", "right", "down", "left", "push"]
-at = [488, 16]
+at = [684, 22]
 side = "right"
 
 [[control]]
@@ -43,7 +43,7 @@ id = "hat_3"
 name = "Hat 3"
 kind = "switch"
 parts = ["up", "down", "push"]
-at = [407, 45]
+at = [571, 63]
 side = "right"
 
 [[control]]
@@ -51,21 +51,21 @@ id = "hat_4"
 name = "Hat 4"
 kind = "switch"
 parts = ["up", "down", "push"]
-at = [388, 166]
+at = [544, 233]
 side = "right"
 
 [[control]]
 id = "b1"
 name = "B1"
 kind = "button"
-at = [426, 88]
+at = [597, 123]
 side = "right"
 
 [[control]]
 id = "b2"
 name = "B2"
 kind = "button"
-at = [377, 111]
+at = [529, 156]
 side = "right"
 
 [[control]]
@@ -73,7 +73,7 @@ id = "sw1"
 name = "SW1"
 kind = "switch"
 parts = ["up", "down", "mid"]
-at = [222, 382]
+at = [311, 536]
 side = "left"
 
 [[control]]
@@ -81,21 +81,21 @@ id = "sw2"
 name = "SW2"
 kind = "switch"
 parts = ["up", "down", "mid"]
-at = [256, 401]
+at = [359, 562]
 side = "left"
 
 [[control]]
 id = "tgl"
 name = "TGL"
 kind = "switch"
-at = [153, 306]
+at = [215, 429]
 side = "left"
 
 [[control]]
 id = "stem_lever"
 name = "STEM"
 kind = "switch"
-at = [80, 342]
+at = [112, 480]
 side = "left"
 
 [[control]]
@@ -103,7 +103,7 @@ id = "en1"
 name = "EN1"
 kind = "encoder"
 parts = ["cw", "ccw", "push"]
-at = [175, 346]
+at = [245, 485]
 side = "left"
 
 [[control]]
@@ -111,21 +111,21 @@ id = "en2"
 name = "EN2"
 kind = "encoder"
 parts = ["cw", "ccw", "push"]
-at = [109, 391]
+at = [153, 548]
 side = "left"
 
 [[control]]
 id = "sys"
 name = "SYS"
 kind = "button"
-at = [388, 323]
+at = [544, 453]
 side = "right"
 
 [[control]]
 id = "start"
 name = "START"
 kind = "button"
-at = [439, 268]
+at = [616, 376]
 side = "right"
 
 [[control]]
@@ -133,61 +133,61 @@ id = "mode"
 name = "MODE"
 kind = "switch"
 parts = ["1", "2", "3", "4", "5"]
-at = [417, 289]
+at = [585, 405]
 side = "right"
 
 [[control]]
 id = "a1"
 name = "A1"
 kind = "button"
-at = [170, 420]
+at = [238, 589]
 side = "left"
 
 [[control]]
 id = "a2"
 name = "A2"
 kind = "button"
-at = [207, 440]
+at = [290, 617]
 side = "left"
 
 [[control]]
 id = "c1"
 name = "C1"
 kind = "button"
-at = [150, 450]
+at = [210, 631]
 side = "left"
 
 [[control]]
 id = "b1_2"
 name = "B1"
 kind = "button"
-at = [322, 399]
+at = [452, 559]
 side = "right"
 
 [[control]]
 id = "b2_2"
 name = "B2"
 kind = "button"
-at = [299, 420]
+at = [419, 589]
 side = "right"
 
 [[control]]
 id = "b3"
 name = "B3"
 kind = "button"
-at = [271, 444]
+at = [380, 623]
 side = "left"
 
 [[control]]
 id = "b4"
 name = "B4"
 kind = "button"
-at = [245, 469]
+at = [344, 658]
 side = "left"
 
 [[control]]
 id = "b5"
 name = "B5"
 kind = "button"
-at = [216, 492]
+at = [303, 690]
 side = "left"

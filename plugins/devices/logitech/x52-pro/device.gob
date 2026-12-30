@@ -48,7 +48,7 @@ image = "views/rear.png"
 id = "throttle"
 name = "Throttle"
 kind = "axis"
-at = [130, 240]
+at = [201, 370]
 side = "left"
 
 [[control]]
@@ -56,14 +56,14 @@ id = "button_e"
 name = "E"
 kind = "stick"
 parts = ["twist", "push"]
-at = [291, 151]
+at = [449, 233]
 side = "left"
 
 [[control]]
 id = "button_d"
 name = "D"
 kind = "button"
-at = [291, 193]
+at = [449, 298]
 side = "left"
 
 [[control]]
@@ -71,14 +71,14 @@ id = "button_i"
 name = "i"
 kind = "stick"
 parts = ["twist", "push"]
-at = [290, 246]
+at = [448, 380]
 side = "left"
 
 [[control]]
 id = "slider"
 name = "Slider"
 kind = "axis"
-at = [245, 205]
+at = [378, 316]
 side = "left"
 
 [[control]]
@@ -86,14 +86,14 @@ id = "hat_throttle"
 name = "Throttle hat"
 kind = "hat"
 view = "rear"
-at = [192, 102]
+at = [314, 167]
 side = "left"
 
 [[control]]
 id = "mouse_button"
 name = "Mouse button"
 kind = "button"
-at = [248, 252]
+at = [383, 389]
 side = "left"
 
 [[control]]
@@ -102,91 +102,91 @@ name = "Scroll wheel"
 kind = "switch"
 parts = ["up", "down", "push"]
 view = "rear"
-at = [246, 114]
+at = [402, 186]
 side = "right"
 
 [[control]]
 id = "function"
 name = "Function"
 kind = "button"
-at = [152, 440]
+at = [235, 679]
 side = "left"
 
 [[control]]
 id = "hat_thumb"
 name = "Thumb hat"
 kind = "hat"
-at = [485, 72]
+at = [749, 111]
 side = "left"
 
 [[control]]
 id = "button_c"
 name = "C"
 kind = "button"
-at = [500, 108]
+at = [772, 167]
 side = "left"
 
 [[control]]
 id = "fire"
 name = "Fire button"
 kind = "button"
-at = [527, 68]
+at = [813, 105]
 side = "right"
 
 [[control]]
 id = "button_a"
 name = "A"
 kind = "button"
-at = [555, 79]
+at = [857, 122]
 side = "right"
 
 [[control]]
 id = "button_b"
 name = "B"
 kind = "button"
-at = [547, 111]
+at = [844, 171]
 side = "right"
 
 [[control]]
 id = "hat_view"
 name = "View hat"
 kind = "hat"
-at = [517, 126]
+at = [798, 194]
 side = "right"
 
 [[control]]
 id = "trigger"
 name = "Trigger"
 kind = "trigger"
-at = [560, 150]
+at = [864, 232]
 side = "right"
 
 [[control]]
 id = "pinkie"
 name = "Pinkie button"
 kind = "button"
-at = [555, 215]
+at = [857, 332]
 side = "right"
 
 [[control]]
 id = "mode_m1"
 name = "M1"
 kind = "button"
-at = [585, 62]
+at = [903, 96]
 side = "right"
 
 [[control]]
 id = "mode_m2"
 name = "M2"
 kind = "button"
-at = [589, 75]
+at = [909, 116]
 side = "right"
 
 [[control]]
 id = "mode_m3"
 name = "M3"
 kind = "button"
-at = [586, 88]
+at = [904, 136]
 side = "right"
 
 [[control]]
@@ -194,26 +194,26 @@ id = "stick"
 name = "Stick"
 kind = "stick"
 parts = ["x", "y", "twist"]
-at = [500, 250]
+at = [772, 386]
 side = "right"
 
 [[control]]
 id = "t1_t2"
 name = "T1 / T2"
 kind = "switch"
-at = [377, 448]
+at = [582, 691]
 side = "left"
 
 [[control]]
 id = "t3_t4"
 name = "T3 / T4"
 kind = "switch"
-at = [417, 460]
+at = [644, 710]
 side = "right"
 
 [[control]]
 id = "t5_t6"
 name = "T5 / T6"
 kind = "switch"
-at = [455, 470]
+at = [702, 725]
 side = "right"

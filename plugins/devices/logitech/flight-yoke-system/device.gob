@@ -35,49 +35,49 @@ image = "views/quadrant.png"
 id = "hat_view"
 name = "View hat"
 kind = "hat"
-at = [65, 30]
+at = [130, 60]
 side = "left"
 
 [[control]]
 id = "button_1_behind"
 name = "Button 1 (behind)"
 kind = "button"
-at = [100, 60]
+at = [200, 120]
 side = "left"
 
 [[control]]
 id = "t1_t2"
 name = "T1 / T2"
 kind = "switch"
-at = [37, 62]
+at = [74, 124]
 side = "left"
 
 [[control]]
 id = "yoke"
 name = "Yoke"
 kind = "stick"
-at = [300, 290]
+at = [600, 580]
 side = "left"
 
 [[control]]
 id = "button_2"
 name = "Button 2"
 kind = "button"
-at = [557, 33]
+at = [1114, 66]
 side = "right"
 
 [[control]]
 id = "t3_t4"
 name = "T3 / T4"
 kind = "switch"
-at = [527, 50]
+at = [1054, 100]
 side = "right"
 
 [[control]]
 id = "t5_t6"
 name = "T5 / T6"
 kind = "switch"
-at = [555, 65]
+at = [1110, 130]
 side = "right"
 
 [[control]]
@@ -85,7 +85,7 @@ id = "lever_1"
 name = "Lever 1"
 kind = "axis"
 view = "quadrant"
-at = [240, 75]
+at = [379, 119]
 side = "left"
 
 [[control]]
@@ -93,7 +93,7 @@ id = "lever_2"
 name = "Lever 2"
 kind = "axis"
 view = "quadrant"
-at = [310, 65]
+at = [490, 103]
 side = "left"
 
 [[control]]
@@ -101,7 +101,7 @@ id = "lever_3"
 name = "Lever 3"
 kind = "axis"
 view = "quadrant"
-at = [365, 50]
+at = [577, 79]
 side = "right"
 
 [[control]]
@@ -109,7 +109,7 @@ id = "detent_1"
 name = "Lever 1, end"
 kind = "button"
 view = "quadrant"
-at = [370, 415]
+at = [585, 656]
 side = "left"
 
 [[control]]
@@ -117,7 +117,7 @@ id = "detent_2"
 name = "Lever 2, end"
 kind = "button"
 view = "quadrant"
-at = [430, 393]
+at = [680, 621]
 side = "right"
 
 [[control]]
@@ -125,7 +125,7 @@ id = "detent_3"
 name = "Lever 3, end"
 kind = "button"
 view = "quadrant"
-at = [488, 373]
+at = [771, 590]
 side = "right"
 
 [[control]]
@@ -133,7 +133,7 @@ id = "q1_q2"
 name = "T1 / T2"
 kind = "switch"
 view = "quadrant"
-at = [383, 470]
+at = [605, 743]
 side = "left"
 
 [[control]]
@@ -141,7 +141,7 @@ id = "q3_q4"
 name = "T3 / T4"
 kind = "switch"
 view = "quadrant"
-at = [437, 445]
+at = [691, 703]
 side = "right"
 
 [[control]]
@@ -149,5 +149,5 @@ id = "q5_q6"
 name = "T5 / T6"
 kind = "switch"
 view = "quadrant"
-at = [492, 425]
+at = [778, 672]
 side = "right"

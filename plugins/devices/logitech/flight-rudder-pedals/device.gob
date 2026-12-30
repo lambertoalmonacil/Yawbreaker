@@ -30,19 +30,19 @@ image = "views/main.png"
 id = "toe_left"
 name = "Left toe brake"
 kind = "axis"
-at = [93, 60]
+at = [162, 104]
 side = "left"
 
 [[control]]
 id = "rudder"
 name = "Rudder"
 kind = "axis"
-at = [283, 270]
+at = [492, 470]
 side = "right"
 
 [[control]]
 id = "toe_right"
 name = "Right toe brake"
 kind = "axis"
-at = [473, 60]
+at = [823, 104]
 side = "right"

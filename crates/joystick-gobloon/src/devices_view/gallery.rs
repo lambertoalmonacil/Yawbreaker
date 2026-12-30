@@ -16,6 +16,11 @@ fn version(name: &str) -> (&str, &str) {
         .unwrap_or((name, ""))
 }
 
+/// Whether two controllers share a tile.
+fn same_tile(a: &[String; 4], b: &[String; 4]) -> bool {
+    version(&a[1]).0 == version(&b[1]).0
+}
+
 impl DevicesView {
     pub fn gallery(&mut self, ui: &mut egui::Ui, i18n: &I18n, devices: &[DeviceState]) {
         let pictures = self.pictures.get_or_insert_with(Default::default);
@@ -55,16 +60,20 @@ impl DevicesView {
             return;
         }
 
+        // The brand with the most controllers first, by name when they have as many.
+        let mut brands: Vec<_> = all.chunk_by(|a, b| a[0] == b[0]).collect();
+        brands.sort_by_key(|b| std::cmp::Reverse(b.chunk_by(same_tile).count()));
+
         ui.label(RichText::new(i18n.tr("gallery-hint")).weak());
         ui.add_space(style::SPACE_S);
         egui::ScrollArea::vertical()
             .auto_shrink(false)
             .show(ui, |ui| {
-                for brand in all.chunk_by(|a, b| a[0] == b[0]) {
+                for brand in brands {
                     ui.heading(&brand[0][0]);
                     ui.horizontal_wrapped(|ui| {
                         ui.spacing_mut().item_spacing = Vec2::splat(style::SPACE_S);
-                        for same in brand.chunk_by(|a, b| version(&a[1]).0 == version(&b[1]).0) {
+                        for same in brand.chunk_by(same_tile) {
                             let plugged = same.iter().find(|p| connected.contains_key(&p[2]));
                             let [_, name, id, view] = plugged.unwrap_or(&same[0]);
                             let name = version(name).0;
@@ -205,20 +214,26 @@ mod tests {
             );
         h.run_steps(3);
         h.get_by_label("X56 Stick");
-        h.get_by_label("G29 Driving Force").click();
+        let top = |brand: &str| h.get_by_label(brand).rect().top();
+        assert!(
+            top("Thrustmaster") < top("Logitech"),
+            "most controllers first"
+        );
+        assert!(top("Logitech") < top("Honeycomb"));
+        h.get_by_label("G29 Driving Force").click_accesskit();
         h.run_steps(3);
         h.get_by_label("Connected");
         h.get_by_label("Steering wheel");
         h.get_by_label_contains("All controllers").click();
         h.run_steps(3);
-        h.get_by_label("Extreme 3D Pro").click();
+        h.get_by_label("Extreme 3D Pro").click_accesskit();
         h.run_steps(3);
         h.get_by_label("Not connected");
         h.get_by_label("POV");
         h.get_by_label_contains("All controllers").click();
         h.run_steps(3);
         // One tile for both versions, chosen inside it.
-        h.get_by_label("G923").click();
+        h.get_by_label("G923").click_accesskit();
         h.run_steps(3);
         h.get_by_label("Triangle");
         h.get_by_label("Xbox").click();

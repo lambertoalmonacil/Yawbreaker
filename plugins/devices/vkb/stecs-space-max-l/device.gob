@@ -24,7 +24,7 @@ id = "hat_1"
 name = "Hat 1"
 kind = "lever"
 parts = ["up", "down", "fwd", "back", "push"]
-at = [271, 197]
+at = [390, 284]
 side = "left"
 
 [[control]]
@@ -32,7 +32,7 @@ id = "speed_limiter"
 name = "Speed limiter"
 kind = "switch"
 parts = ["up", "down", "push"]
-at = [234, 269]
+at = [337, 387]
 side = "left"
 
 [[control]]
@@ -40,7 +40,7 @@ id = "hat_index"
 name = "Index hat"
 kind = "hat"
 parts = ["up", "right", "down", "left", "push"]
-at = [326, 153]
+at = [469, 220]
 side = "right"
 
 [[control]]
@@ -48,7 +48,7 @@ id = "hat_3"
 name = "Hat 3"
 kind = "switch"
 parts = ["up", "down", "push"]
-at = [224, 203]
+at = [322, 292]
 side = "left"
 
 [[control]]
@@ -56,7 +56,7 @@ id = "hat_4"
 name = "Hat 4"
 kind = "switch"
 parts = ["up", "down", "push"]
-at = [219, 292]
+at = [315, 420]
 side = "left"
 
 [[control]]
@@ -64,42 +64,42 @@ id = "atem_dial"
 name = "ATEM"
 kind = "hat"
 parts = ["up", "right", "down", "left", "push", "cw", "ccw"]
-at = [97, 464]
+at = [140, 668]
 side = "left"
 
 [[control]]
 id = "b1"
 name = "B1"
 kind = "button"
-at = [250, 232]
+at = [360, 334]
 side = "left"
 
 [[control]]
 id = "b2"
 name = "B2"
 kind = "button"
-at = [197, 257]
+at = [284, 370]
 side = "left"
 
 [[control]]
 id = "atem_switch"
 name = "ATEM SW"
 kind = "switch"
-at = [134, 514]
+at = [193, 740]
 side = "left"
 
 [[control]]
 id = "sys"
 name = "SYS"
 kind = "button"
-at = [215, 436]
+at = [310, 628]
 side = "left"
 
 [[control]]
 id = "start"
 name = "START"
 kind = "button"
-at = [288, 380]
+at = [415, 547]
 side = "right"
 
 [[control]]
@@ -107,35 +107,35 @@ id = "mode"
 name = "MODE"
 kind = "switch"
 parts = ["1", "2", "3", "4", "5"]
-at = [252, 402]
+at = [363, 579]
 side = "left"
 
 [[control]]
 id = "atem_1"
 name = "ATEM 1"
 kind = "button"
-at = [68, 420]
+at = [98, 605]
 side = "left"
 
 [[control]]
 id = "atem_2"
 name = "ATEM 2"
 kind = "button"
-at = [84, 437]
+at = [121, 629]
 side = "left"
 
 [[control]]
 id = "atem_3"
 name = "ATEM 3"
 kind = "button"
-at = [42, 448]
+at = [60, 645]
 side = "left"
 
 [[control]]
 id = "atem_4"
 name = "ATEM 4"
 kind = "button"
-at = [59, 465]
+at = [85, 669]
 side = "left"
 
 [[control]]
@@ -144,7 +144,7 @@ name = "SW1"
 kind = "switch"
 parts = ["up", "down", "mid"]
 view = "panel"
-at = [471, 104]
+at = [678, 150]
 side = "right"
 
 [[control]]
@@ -153,7 +153,7 @@ name = "SW2"
 kind = "switch"
 parts = ["up", "down", "mid"]
 view = "panel"
-at = [499, 117]
+at = [718, 168]
 side = "right"
 
 [[control]]
@@ -161,7 +161,7 @@ id = "tgl"
 name = "TGL"
 kind = "switch"
 view = "panel"
-at = [396, 47]
+at = [570, 68]
 side = "right"
 
 [[control]]
@@ -169,7 +169,7 @@ id = "stem_lever"
 name = "STEM"
 kind = "switch"
 view = "panel"
-at = [372, 110]
+at = [536, 158]
 side = "right"
 
 [[control]]
@@ -178,7 +178,7 @@ name = "EN1"
 kind = "encoder"
 parts = ["cw", "ccw", "push"]
 view = "panel"
-at = [426, 85]
+at = [613, 122]
 side = "right"
 
 [[control]]
@@ -187,7 +187,7 @@ name = "EN2"
 kind = "encoder"
 parts = ["cw", "ccw", "push"]
 view = "panel"
-at = [407, 150]
+at = [586, 216]
 side = "right"
 
 [[control]]
@@ -195,7 +195,7 @@ id = "a1"
 name = "A1"
 kind = "button"
 view = "panel"
-at = [453, 158]
+at = [652, 227]
 side = "right"
 
 [[control]]
@@ -203,7 +203,7 @@ id = "a2"
 name = "A2"
 kind = "button"
 view = "panel"
-at = [480, 169]
+at = [691, 243]
 side = "right"
 
 [[control]]
@@ -211,7 +211,7 @@ id = "c1"
 name = "C1"
 kind = "button"
 view = "panel"
-at = [451, 188]
+at = [649, 271]
 side = "right"
 
 [[control]]
@@ -219,7 +219,7 @@ id = "b1_2"
 name = "B1"
 kind = "button"
 view = "panel"
-at = [543, 102]
+at = [782, 147]
 side = "right"
 
 [[control]]
@@ -227,7 +227,7 @@ id = "b2_2"
 name = "B2"
 kind = "button"
 view = "panel"
-at = [533, 129]
+at = [767, 186]
 side = "right"
 
 [[control]]
@@ -235,7 +235,7 @@ id = "b3"
 name = "B3"
 kind = "button"
 view = "panel"
-at = [523, 159]
+at = [753, 229]
 side = "right"
 
 [[control]]
@@ -243,7 +243,7 @@ id = "b4"
 name = "B4"
 kind = "button"
 view = "panel"
-at = [512, 189]
+at = [737, 272]
 side = "right"
 
 [[control]]
@@ -251,5 +251,5 @@ id = "b5"
 name = "B5"
 kind = "button"
 view = "panel"
-at = [502, 213]
+at = [723, 307]
 side = "right"

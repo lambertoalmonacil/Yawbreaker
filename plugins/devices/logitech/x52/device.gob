@@ -52,7 +52,7 @@ image = "views/rear.png"
 id = "throttle"
 name = "Throttle"
 kind = "axis"
-at = [110, 290]
+at = [174, 460]
 side = "left"
 
 [[control]]
@@ -60,14 +60,14 @@ id = "button_e"
 name = "E"
 kind = "stick"
 parts = ["twist", "push"]
-at = [163, 210]
+at = [258, 333]
 side = "left"
 
 [[control]]
 id = "button_d"
 name = "D"
 kind = "button"
-at = [191, 230]
+at = [303, 365]
 side = "left"
 
 [[control]]
@@ -75,14 +75,14 @@ id = "button_i"
 name = "i"
 kind = "stick"
 parts = ["twist", "push"]
-at = [204, 271]
+at = [323, 430]
 side = "left"
 
 [[control]]
 id = "slider"
 name = "Slider"
 kind = "axis"
-at = [171, 248]
+at = [271, 393]
 side = "left"
 
 [[control]]
@@ -90,14 +90,14 @@ id = "hat_throttle"
 name = "Throttle hat"
 kind = "hat"
 view = "rear"
-at = [192, 102]
+at = [314, 167]
 side = "left"
 
 [[control]]
 id = "mouse_button"
 name = "Mouse button"
 kind = "button"
-at = [191, 291]
+at = [303, 461]
 side = "left"
 
 [[control]]
@@ -105,105 +105,105 @@ id = "scroll_wheel"
 name = "Scroll wheel"
 kind = "button"
 view = "rear"
-at = [246, 114]
+at = [402, 186]
 side = "right"
 
 [[control]]
 id = "function"
 name = "Function"
 kind = "button"
-at = [220, 441]
+at = [349, 699]
 side = "left"
 
 [[control]]
 id = "start_stop"
 name = "Start/Stop"
 kind = "button"
-at = [247, 433]
+at = [392, 687]
 side = "left"
 
 [[control]]
 id = "reset"
 name = "Reset"
 kind = "button"
-at = [273, 427]
+at = [433, 677]
 side = "left"
 
 [[control]]
 id = "hat_thumb"
 name = "Thumb hat"
 kind = "hat"
-at = [342, 70]
+at = [542, 111]
 side = "left"
 
 [[control]]
 id = "trigger"
 name = "Trigger"
 kind = "trigger"
-at = [340, 140]
+at = [539, 222]
 side = "left"
 
 [[control]]
 id = "pinkie"
 name = "Pinkie button"
 kind = "button"
-at = [352, 210]
+at = [558, 333]
 side = "left"
 
 [[control]]
 id = "button_c"
 name = "C"
 kind = "button"
-at = [355, 95]
+at = [563, 151]
 side = "left"
 
 [[control]]
 id = "fire"
 name = "Fire button"
 kind = "button"
-at = [367, 57]
+at = [582, 90]
 side = "right"
 
 [[control]]
 id = "button_a"
 name = "A"
 kind = "button"
-at = [387, 56]
+at = [614, 89]
 side = "right"
 
 [[control]]
 id = "button_b"
 name = "B"
 kind = "button"
-at = [388, 83]
+at = [615, 132]
 side = "right"
 
 [[control]]
 id = "hat_view"
 name = "View hat"
 kind = "hat"
-at = [378, 100]
+at = [599, 159]
 side = "right"
 
 [[control]]
 id = "mode_m1"
 name = "M1"
 kind = "button"
-at = [400, 40]
+at = [634, 63]
 side = "right"
 
 [[control]]
 id = "mode_m2"
 name = "M2"
 kind = "button"
-at = [404, 50]
+at = [641, 79]
 side = "right"
 
 [[control]]
 id = "mode_m3"
 name = "M3"
 kind = "button"
-at = [402, 62]
+at = [637, 98]
 side = "right"
 
 [[control]]
@@ -211,26 +211,26 @@ id = "stick"
 name = "Stick"
 kind = "stick"
 parts = ["x", "y", "twist"]
-at = [395, 230]
+at = [626, 365]
 side = "right"
 
 [[control]]
 id = "t1_t2"
 name = "T1 / T2"
 kind = "switch"
-at = [398, 405]
+at = [631, 642]
 side = "right"
 
 [[control]]
 id = "t3_t4"
 name = "T3 / T4"
 kind = "switch"
-at = [428, 392]
+at = [679, 622]
 side = "right"
 
 [[control]]
 id = "t5_t6"
 name = "T5 / T6"
 kind = "switch"
-at = [457, 382]
+at = [725, 606]
 side = "right"

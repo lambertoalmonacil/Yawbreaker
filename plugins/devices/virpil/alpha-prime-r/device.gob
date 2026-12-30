@@ -39,14 +39,14 @@ id = "ministick"
 name = "Mini stick"
 kind = "stick"
 parts = ["x", "y", "push"]
-at = [48, 50]
+at = [82, 85]
 side = "left"
 
 [[control]]
 id = "button_7"
 name = "Button 7"
 kind = "button"
-at = [118, 40]
+at = [202, 68]
 side = "right"
 
 [[control]]
@@ -54,7 +54,7 @@ id = "hat_1"
 name = "Hat 1"
 kind = "hat"
 parts = ["up", "right", "down", "left", "push"]
-at = [160, 65]
+at = [273, 111]
 side = "right"
 
 [[control]]
@@ -62,14 +62,14 @@ id = "hat_2"
 name = "Hat 2"
 kind = "hat"
 parts = ["up", "right", "down", "left", "push"]
-at = [100, 90]
+at = [171, 154]
 side = "left"
 
 [[control]]
 id = "button_13"
 name = "Button 13"
 kind = "button"
-at = [144, 112]
+at = [246, 191]
 side = "right"
 
 [[control]]
@@ -77,7 +77,7 @@ id = "scroll_wheel"
 name = "Scroll wheel"
 kind = "hat"
 parts = ["up", "down", "push", "push2"]
-at = [108, 143]
+at = [184, 244]
 side = "left"
 
 [[control]]
@@ -85,7 +85,7 @@ id = "rocker_side"
 name = "Side rocker"
 kind = "switch"
 parts = ["up", "down", "push"]
-at = [260, 106]
+at = [444, 181]
 side = "right"
 
 [[control]]
@@ -93,14 +93,14 @@ id = "flip_trigger"
 name = "Flip trigger"
 kind = "switch"
 parts = ["1", "2", "3"]
-at = [192, 173]
+at = [328, 295]
 side = "right"
 
 [[control]]
 id = "trigger"
 name = "Trigger"
 kind = "trigger"
-at = [170, 192]
+at = [290, 328]
 side = "right"
 
 [[control]]
@@ -108,28 +108,28 @@ id = "hat_thumb"
 name = "Thumb hat"
 kind = "hat"
 parts = ["up", "right", "down", "left", "push"]
-at = [28, 175]
+at = [48, 299]
 side = "left"
 
 [[control]]
 id = "button_31"
 name = "Button 31"
 kind = "button"
-at = [6, 315]
+at = [10, 538]
 side = "left"
 
 [[control]]
 id = "lever_brake"
 name = "Brake lever"
 kind = "axis"
-at = [166, 278]
+at = [284, 475]
 side = "right"
 
 [[control]]
 id = "button_32"
 name = "Button 32"
 kind = "button"
-at = [158, 318]
+at = [270, 543]
 side = "right"
 
 [[control]]
@@ -137,5 +137,5 @@ id = "stick"
 name = "Stick"
 kind = "stick"
 parts = ["x", "y", "twist"]
-at = [63, 447]
+at = [108, 763]
 side = "left"
