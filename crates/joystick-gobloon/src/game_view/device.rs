@@ -56,7 +56,7 @@ fn direction(d: Direction) -> HatDirection {
 }
 
 /// A part's short name before its actions: arrows for directions, words for the rest.
-fn part_label(i18n: &I18n, part: &str) -> String {
+pub(crate) fn part_label(i18n: &I18n, part: &str) -> String {
     match part {
         "" => String::new(),
         "up" => icon::ARROW_UP.into(),

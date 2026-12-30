@@ -46,10 +46,12 @@ fn set_fonts(ctx: &egui::Context, cjk: bool) {
 static CJK_LOADED: AtomicBool = AtomicBool::new(false);
 static CJK_WANTED: AtomicBool = AtomicBool::new(false);
 
-/// Whether `text` has Chinese, Japanese or Korean characters.
+/// Whether `text` has characters egui's own fonts lack and the system's have: Chinese, Japanese,
+/// Korean, emojis.
 pub fn has_cjk(text: &str) -> bool {
     text.chars().any(|c| {
-        matches!(c as u32, 0x2E80..=0x9FFF | 0xAC00..=0xD7AF | 0xF900..=0xFAFF | 0xFF00..=0xFFEF)
+        matches!(c as u32, 0x2E80..=0x9FFF | 0xAC00..=0xD7AF | 0xF900..=0xFAFF | 0xFF00..=0xFFEF
+            | 0x2600..=0x27BF | 0x1F300..=0x1FAFF)
     })
 }
 
@@ -57,6 +59,59 @@ pub fn has_cjk(text: &str) -> bool {
 /// names): the fonts load before the next frame.
 pub fn want_cjk() {
     CJK_WANTED.store(true, Ordering::Relaxed);
+}
+
+/// A button's name out of its tooltip: the whole of a short one, else its first phrase or word.
+/// `None` when nothing short is in it (a long text in a language without spaces).
+pub fn short_name(tooltip: &str) -> Option<&str> {
+    const LONGEST: usize = 24;
+    let fits = |s: &&str| !s.is_empty() && s.chars().count() <= LONGEST;
+    let phrase = tooltip
+        .split(['(', ':', ';', ',', '.', '…', '\n', '（', '：', '，', '。'])
+        .next()
+        .map(str::trim);
+    phrase
+        .filter(fits)
+        .or_else(|| tooltip.split_whitespace().next().filter(fits))
+}
+
+/// gob-ui's icon button, with its short name beside the icon while names are shown (Settings).
+/// Arrows and carets say what they do by themselves.
+pub fn icon_button(ui: &mut egui::Ui, enabled: bool, glyph: &str, tooltip: &str) -> egui::Response {
+    let arrow = [icon::CARET_UP, icon::CARET_DOWN, icon::CARET_RIGHT].contains(&glyph);
+    let name = short_name(tooltip).filter(|_| !arrow && toolbar_labels(ui.ctx()));
+    let Some(name) = name else {
+        return gob_ui::icon_button(ui, enabled, glyph, tooltip);
+    };
+    let text = RichText::new(format!("{glyph} {name}"));
+    ui.add_enabled(enabled, egui::Button::new(text).frame(false))
+        .on_hover_text(tooltip)
+        .on_disabled_hover_text(tooltip)
+}
+
+/// gob-ui's icon toggle, with its short name like [`icon_button`]. Directions stay arrows.
+pub fn icon_toggle(
+    ui: &mut egui::Ui,
+    selected: bool,
+    glyph: &str,
+    tooltip: &str,
+) -> egui::Response {
+    let arrow = (0..8).any(|i| crate::devices_view::hat_glyph(Some(i * 4500)) == glyph);
+    let name = short_name(tooltip).filter(|_| !arrow && toolbar_labels(ui.ctx()));
+    let Some(name) = name else {
+        return gob_ui::icon_toggle(ui, selected, glyph, tooltip);
+    };
+    let mut text = RichText::new(format!("{glyph} {name}"));
+    if selected {
+        text = text.color(accent(ui));
+    }
+    ui.add(
+        egui::Button::new(text)
+            .selected(selected)
+            .corner_radius(RADIUS)
+            .frame(selected),
+    )
+    .on_hover_text(tooltip)
 }
 
 /// Notes text that may need the Chinese and Korean fonts.
@@ -286,6 +341,18 @@ fn game_icon(painter: &egui::Painter, center: egui::Pos2, size: f32, color: Colo
 #[cfg(test)]
 mod accent_tests {
     use super::*;
+
+    #[test]
+    fn a_buttons_name_is_the_start_of_its_tooltip() {
+        assert_eq!(short_name("Subir"), Some("Subir"));
+        assert_eq!(short_name("Copiar (pégalo con el botón)"), Some("Copiar"));
+        assert_eq!(
+            short_name("Quitar todas las acciones de esta entrada"),
+            Some("Quitar")
+        );
+        assert_eq!(short_name(&"删".repeat(30)), None);
+        assert_eq!(short_name(""), None);
+    }
 
     #[test]
     fn default_accent_keeps_the_green() {

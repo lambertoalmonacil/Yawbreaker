@@ -1128,6 +1128,7 @@ mod tests {
                         gamepads: &[],
                         max_gamepads: 0,
                         inputs: &[],
+                        recording: None,
                         input: Some((DEV, 1)),
                         place: None,
                         roots: vec![s.root.as_str()],

@@ -123,6 +123,7 @@ fn sample_typed_views() {
                 MacroStep::Pause(0.1)
             ],
             repeat: MacroRepeat::Single,
+            standard_delay: None,
             exclusive: false,
             preemptive: false
         }

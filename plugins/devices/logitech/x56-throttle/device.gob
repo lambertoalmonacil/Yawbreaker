@@ -1,10 +1,9 @@
 # Logitech G (formerly Saitek) X56 throttle (the stick is a device of its own).
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "logitech-x56-throttle"
 name = "X56 Throttle"
 brand = "Logitech"
 credit = "Product images (c) Logitech"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x0738
@@ -48,5 +47,192 @@ name = "X56 Throttle"
 
 [[view]]
 id = "main"
-name = "Throttle"
+name = "Front"
 image = "views/main.png"
+
+[[view]]
+id = "rear"
+name = "Behind"
+image = "views/rear.png"
+
+[[control]]
+id = "scroll"
+name = "Side wheel"
+kind = "switch"
+view = "rear"
+at = [546, 150]
+side = "right"
+
+[[control]]
+id = "throttle_left"
+name = "Left throttle"
+kind = "axis"
+at = [305, 140]
+side = "left"
+
+[[control]]
+id = "throttle_right"
+name = "Right throttle"
+kind = "axis"
+at = [420, 130]
+side = "left"
+
+[[control]]
+id = "k1"
+name = "K1"
+kind = "switch"
+view = "rear"
+at = [440, 200]
+side = "right"
+
+[[control]]
+id = "button_e"
+name = "E"
+kind = "button"
+at = [498, 227]
+side = "left"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [479, 272]
+side = "left"
+
+[[control]]
+id = "mode_m1"
+name = "M1"
+kind = "button"
+at = [110, 328]
+side = "left"
+
+[[control]]
+id = "mode_m2"
+name = "M2"
+kind = "button"
+at = [96, 340]
+side = "left"
+
+[[control]]
+id = "mode_s1"
+name = "S1"
+kind = "button"
+at = [82, 352]
+side = "left"
+
+[[control]]
+id = "sw_1"
+name = "SW1 / SW2"
+kind = "switch"
+at = [205, 364]
+side = "left"
+
+[[control]]
+id = "sw_3"
+name = "SW3 / SW4"
+kind = "switch"
+at = [275, 388]
+side = "left"
+
+[[control]]
+id = "sw_5"
+name = "SW5 / SW6"
+kind = "switch"
+at = [350, 414]
+side = "left"
+
+[[control]]
+id = "rotary_f"
+name = "F"
+kind = "stick"
+parts = ["twist", "push"]
+at = [612, 45]
+side = "right"
+
+[[control]]
+id = "button_h"
+name = "H"
+kind = "button"
+view = "rear"
+at = [253, 208]
+side = "left"
+
+[[control]]
+id = "button_i"
+name = "I"
+kind = "button"
+view = "rear"
+at = [315, 206]
+side = "left"
+
+[[control]]
+id = "slider"
+name = "SLD"
+kind = "button"
+at = [546, 154]
+side = "right"
+
+[[control]]
+id = "rotary_g"
+name = "G"
+kind = "stick"
+parts = ["twist", "push"]
+at = [616, 192]
+side = "right"
+
+[[control]]
+id = "h3"
+name = "H3"
+kind = "hat"
+at = [566, 237]
+side = "right"
+
+[[control]]
+id = "h4"
+name = "H4"
+kind = "hat"
+at = [548, 284]
+side = "right"
+
+[[control]]
+id = "tgl_4"
+name = "TGL4"
+kind = "switch"
+at = [713, 306]
+side = "right"
+
+[[control]]
+id = "tgl_3"
+name = "TGL3"
+kind = "switch"
+at = [639, 310]
+side = "right"
+
+[[control]]
+id = "tgl_2"
+name = "TGL2"
+kind = "switch"
+at = [632, 342]
+side = "right"
+
+[[control]]
+id = "tgl_1"
+name = "TGL1"
+kind = "switch"
+at = [552, 346]
+side = "right"
+
+[[control]]
+id = "rty_3"
+name = "RTY3"
+kind = "axis"
+at = [543, 396]
+side = "right"
+
+[[control]]
+id = "rty_4"
+name = "RTY4"
+kind = "axis"
+at = [460, 400]
+side = "right"

@@ -127,6 +127,9 @@ Source: "..\target\release\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\lang\*.ftl"; DestDir: "{app}\lang"; Flags: ignoreversion
 ; Game export plugins (release.yml copies plugins\export there, without the dev folders).
 Source: "..\target\export\*"; DestDir: "{app}\export"; Flags: ignoreversion recursesubdirs createallsubdirs
+; The X-56 pictures with their controls placed: the ones to download are upstream's, without controls.
+Source: "..\plugins\devices\logitech\x56-stick\*"; DestDir: "{app}\devices\logitech\x56-stick"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
+Source: "..\plugins\devices\logitech\x56-throttle\*"; DestDir: "{app}\devices\logitech\x56-throttle"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\assets\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 ; Extracted to {tmp} only when needed (InstallHidHide / InstallVJoy); not installed or

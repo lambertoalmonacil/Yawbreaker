@@ -253,6 +253,8 @@ pub enum ActionKind<'a> {
     Macro {
         steps: Vec<MacroStep>,
         repeat: MacroRepeat,
+        /// Seconds between all steps instead of the pauses among them (Joystick Gobloon only).
+        standard_delay: Option<f64>,
         exclusive: bool,
         preemptive: bool,
     },
@@ -603,8 +605,39 @@ pub enum MacroStep {
         id: u32,
         direction: Option<u16>,
     },
+    /// Joystick Gobloon's own step: types the text as it is, whatever the keyboard layout.
+    Text(String),
+    /// Joystick Gobloon's own step: starts a program, like the run-command action.
+    Launch {
+        executable: String,
+        arguments: String,
+    },
+    /// Where the next part of a [`MacroRepeat::Sequence`] starts (see [`macro_parts`]).
+    Part(MacroPart),
     /// `joystick` steps, not executed.
     Other,
+}
+
+/// The parts of a sequence macro after the first one, which runs on the press.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MacroPart {
+    /// Repeats while the input stays pressed.
+    Held,
+    /// Runs once the input is let go.
+    Released,
+}
+
+/// The steps of a macro that run on the press, while held and on the release. Only a sequence
+/// runs the last two; every other macro runs the first.
+pub fn macro_parts(steps: &[MacroStep]) -> [std::ops::Range<usize>; 3] {
+    let find = |steps: &[MacroStep], part| steps.iter().position(|s| *s == MacroStep::Part(part));
+    let released = find(steps, MacroPart::Released).unwrap_or(steps.len());
+    let held = find(&steps[..released], MacroPart::Held).unwrap_or(released);
+    [
+        0..held,
+        (held + 1).min(released)..released,
+        (released + 1).min(steps.len())..steps.len(),
+    ]
 }
 
 /// How often a macro runs; delays are seconds between repetitions.
@@ -621,6 +654,11 @@ pub enum MacroRepeat {
     },
     /// Starts on one activation, stops on the next.
     Toggle {
+        delay: f64,
+    },
+    /// Joystick Gobloon's own: one part on the press, one repeated while held, one on the
+    /// release ([`macro_parts`]).
+    Sequence {
         delay: f64,
     },
 }
@@ -1136,6 +1174,7 @@ impl Action {
                     },
                     Some(m) if m == "hold" => MacroRepeat::Hold { delay },
                     Some(m) if m == "toggle" => MacroRepeat::Toggle { delay },
+                    Some(m) if m == "sequence" => MacroRepeat::Sequence { delay },
                     _ => MacroRepeat::Single,
                 };
                 let steps = self
@@ -1152,6 +1191,9 @@ impl Action {
                 ActionKind::Macro {
                     steps,
                     repeat,
+                    standard_delay: self
+                        .bool("use-standard-delay")
+                        .then(|| self.macro_standard_delay()),
                     exclusive: self.bool("is-exclusive"),
                     preemptive: self.bool("is-preemptive"),
                 }
@@ -1164,6 +1206,14 @@ impl Action {
             }
             _ => ActionKind::Other,
         }
+    }
+
+    /// A macro's standard delay in seconds, also while it is not used.
+    pub fn macro_standard_delay(&self) -> f64 {
+        self.parse("standard-delay")
+            .filter(|d: &f64| d.is_finite())
+            .unwrap_or(0.05)
+            .clamp(0.0, 600.0)
     }
 
     fn parse<T: std::str::FromStr>(&self, name: &str) -> Option<T> {
@@ -1307,6 +1357,19 @@ fn macro_step(ty: &str, items: &[Item]) -> MacroStep {
         }
         "action" => MacroStep::RunAction {
             action: str("action-id").unwrap_or_default().to_string(),
+        },
+        // Not trimmed: spaces around the text are typed too.
+        "text" => MacroStep::Text(
+            find_property(items, "text").map_or_else(String::new, |p| p.value.clone()),
+        ),
+        "launch" => MacroStep::Launch {
+            executable: str("executable").unwrap_or_default().to_string(),
+            arguments: str("arguments").unwrap_or_default().to_string(),
+        },
+        "part" => match str("part") {
+            Some("held") => MacroStep::Part(MacroPart::Held),
+            Some("released") => MacroStep::Part(MacroPart::Released),
+            _ => MacroStep::Other,
         },
         _ => MacroStep::Other,
     }

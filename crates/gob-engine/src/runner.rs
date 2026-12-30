@@ -528,6 +528,11 @@ impl Output for SystemOutput {
         self.publish();
     }
 
+    fn text(&mut self, text: &str) {
+        self.flush();
+        crate::platform::injector().text(text);
+    }
+
     fn run_command(&mut self, executable: &str, arguments: &[String]) {
         // Detached: the program keeps running after Joystick Gobloon stops.
         let _ = std::process::Command::new(executable)

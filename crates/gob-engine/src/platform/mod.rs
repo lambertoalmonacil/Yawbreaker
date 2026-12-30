@@ -35,6 +35,11 @@ pub(crate) trait Injector {
     fn mouse_wheel(&self, notches: i32);
     /// Keyboard key by set 1 scan code; `extended` adds the E0 prefix.
     fn key(&self, scan_code: u16, extended: bool, pressed: bool);
+    /// Types text, whatever the keyboard layout.
+    // shortcut: Windows only, other systems need a layout-aware way once someone types text there.
+    fn text(&self, _text: &str) {
+        log::warn!("typing text is not supported on this system");
+    }
     /// Whether a keyboard key is held right now, for conditions.
     fn key_pressed(&self, scan_code: u16, extended: bool) -> bool;
 }

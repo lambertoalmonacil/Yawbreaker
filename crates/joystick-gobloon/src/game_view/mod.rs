@@ -33,6 +33,8 @@ mod table;
 mod wiring;
 mod worker;
 
+pub(crate) use device::part_label;
+
 use export_dialog::ExportDialog;
 use graph::{Graph, Live};
 use state::{InGame, State};
@@ -694,64 +696,68 @@ impl GameView {
                     }
                 }
             }
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let glyph = if detached {
-                    icon::ARROW_SQUARE_IN
-                } else {
-                    icon::ARROW_SQUARE_OUT
-                };
-                let tip = if detached {
-                    "viewer-attach"
-                } else {
-                    "game-window"
-                };
-                if style::icon_button(ui, true, glyph, &i18n.tr(tip)).clicked() {
-                    toggle = true;
-                }
-                let has_target = !targets.is_empty();
-                if style::icon_button(
-                    ui,
-                    has_target && self.export.is_none(),
-                    icon::EXPORT,
-                    &i18n.tr("game-export"),
-                )
-                .clicked()
-                {
-                    self.open_export(ctx);
-                }
-                if self.importing {
-                    ui.spinner();
-                } else if style::icon_button(
-                    ui,
-                    has_target,
-                    icon::DOWNLOAD_SIMPLE,
-                    &i18n.tr("game-import"),
-                )
-                .clicked()
-                {
-                    self.read_game(ctx, true);
-                }
-                if style::icon_button(
-                    ui,
-                    !self.scanning,
-                    icon::ARROWS_CLOCKWISE,
-                    &i18n.tr("game-rescan"),
-                )
-                .clicked()
-                {
-                    self.scan(ctx);
-                }
-                if style::icon_button(
-                    ui,
-                    !self.scanning,
-                    icon::FOLDER_OPEN,
-                    &i18n.tr("game-folder"),
-                )
-                .clicked()
-                {
-                    self.choose_folder(ctx);
-                }
-            });
+        });
+        // Their own row: with their names they do not fit beside the game and its version.
+        ui.horizontal_wrapped(|ui| {
+            let glyph = if detached {
+                icon::ARROW_SQUARE_IN
+            } else {
+                icon::ARROW_SQUARE_OUT
+            };
+            let tip = if detached {
+                "viewer-attach"
+            } else {
+                "game-window"
+            };
+            if style::icon_button(ui, true, glyph, &i18n.tr(tip)).clicked() {
+                toggle = true;
+            }
+            let has_target = self
+                .targets
+                .get(self.selected)
+                .is_some_and(|t| !t.is_empty());
+            if style::icon_button(
+                ui,
+                has_target && self.export.is_none(),
+                icon::EXPORT,
+                &i18n.tr("game-export"),
+            )
+            .clicked()
+            {
+                self.open_export(ctx);
+            }
+            if self.importing {
+                ui.spinner();
+            } else if style::icon_button(
+                ui,
+                has_target,
+                icon::DOWNLOAD_SIMPLE,
+                &i18n.tr("game-import"),
+            )
+            .clicked()
+            {
+                self.read_game(ctx, true);
+            }
+            if style::icon_button(
+                ui,
+                !self.scanning,
+                icon::ARROWS_CLOCKWISE,
+                &i18n.tr("game-rescan"),
+            )
+            .clicked()
+            {
+                self.scan(ctx);
+            }
+            if style::icon_button(
+                ui,
+                !self.scanning,
+                icon::FOLDER_OPEN,
+                &i18n.tr("game-folder"),
+            )
+            .clicked()
+            {
+                self.choose_folder(ctx);
+            }
         });
         toggle
     }

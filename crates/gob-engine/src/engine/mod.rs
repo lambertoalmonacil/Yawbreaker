@@ -270,6 +270,8 @@ enum Node {
         act: ActivationMode,
         /// The actions its run-action steps may run, by id (see [`Engine::action_nodes`]).
         targets: Vec<String>,
+        /// Where a sequence's held and released parts start in `steps`.
+        parts: [usize; 2],
     },
     /// button-axis: `up` for the input it is bound to, not for its decrease input.
     ButtonAxis {
@@ -448,6 +450,11 @@ struct MacroRun {
     stop: bool,
     /// Activations received while running, started one after another.
     queued: u32,
+    /// A sequence waits for its input to be let go: between rounds of its held part, or for
+    /// good without one.
+    waiting: bool,
+    /// A sequence runs its last part.
+    releasing: bool,
 }
 
 #[derive(Debug)]
@@ -3242,6 +3249,12 @@ impl Engine {
                     if let Some(run) = self.macros.get_mut(&node) {
                         run.stop = true;
                         run.queued = 0;
+                        if std::mem::take(&mut run.waiting) {
+                            self.timers.retain(
+                                |t| !matches!(t.kind, TimerKind::MacroStep(n) if n == node),
+                            );
+                            self.macro_advance(node, now, out);
+                        }
                     }
                 }
                 ReleaseAction::DelayRelease(node) => self.delay_release(node, now, out),
@@ -3334,6 +3347,39 @@ fn with_default_delay(steps: &[MacroStep], delay: f64) -> Vec<MacroStep> {
         out.push(step.clone());
     }
     out
+}
+
+/// The steps a macro runs, with the delays between them, and where a sequence's held and
+/// released parts start.
+fn macro_steps(
+    steps: &[MacroStep],
+    repeat: MacroRepeat,
+    standard: Option<f64>,
+    default: f64,
+) -> (Vec<MacroStep>, [usize; 2]) {
+    let [pressed, held, released] = gob_core::macro_parts(steps);
+    let part = |range: std::ops::Range<usize>| match standard {
+        Some(delay) => {
+            let mut steps = steps[range].to_vec();
+            steps.retain(|s| !matches!(s, MacroStep::Pause(_)));
+            with_default_delay(&steps, delay)
+        }
+        None => with_default_delay(&steps[range], default),
+    };
+    let mut out = part(pressed);
+    if !matches!(repeat, MacroRepeat::Sequence { .. }) {
+        let end = out.len();
+        return (out, [end, end]);
+    }
+    // A delay also between the last step of the press and what follows it.
+    if !out.is_empty() && !matches!(out.last(), Some(MacroStep::Pause(_))) {
+        out.push(MacroStep::Pause(standard.unwrap_or(default)));
+    }
+    let start = out.len();
+    out.extend(part(held));
+    let end = out.len();
+    out.extend(part(released));
+    (out, [start, end])
 }
 
 /// Velocity: 1 up, -1 down, 0 for none or both of its buttons held.

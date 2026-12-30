@@ -30,13 +30,14 @@ impl super::Desktop for Desktop {
         known_folder(&windows::Win32::UI::Shell::FOLDERID_LocalAppData)
     }
 
-    /// Fonts every Windows 10/11 has: Microsoft YaHei, Malgun Gothic.
+    /// Fonts every Windows 10/11 has: Microsoft YaHei, Malgun Gothic, Segoe UI Emoji.
     fn cjk_fonts() -> Vec<(&'static str, PathBuf)> {
         let windows = std::env::var_os("WINDIR").unwrap_or_else(|| r"C:\Windows".into());
         let dir = Path::new(&windows).join("Fonts");
         vec![
             ("cjk-zh", dir.join("msyh.ttc")),
             ("cjk-ko", dir.join("malgun.ttf")),
+            ("emoji", dir.join("seguiemj.ttf")),
         ]
     }
 

@@ -4,7 +4,12 @@
 names, code comments and the profile format marker (`APP` in gob-gremlin, "Joystick Gobloon" sources) stay as upstream so
 its changes merge and profiles stay exchangeable. Added here: shortest press and phantom press count
 (gob-input filter.rs), device ids by USB serial number (gob-input identity.rs, kept in `Settings::device_ids`), recentering
-(calibration_view.rs). `update::enabled()` is off until Yawbreaker has releases of its own.
+(calibration_view.rs), the controller's picture beside the list (`DeviceLayout`), with notes and an editor, on the Devices page (devices_view/picture.rs;
+the X-56 plugins have their controls placed and ship in `devices/` next to the exe), names beside icons (`style::icon_button`), hiding the
+profile's controllers while it runs (`auto_hide`, off by default, auto_hide.rs run by activation.rs).
+macros like G HUB (macro_editor.rs = kinds as tiles, steps as chips; macro_recorder.rs = recording with real times; own steps
+`text`/`launch`, `Sequence` = press/held/released parts split by `part` steps, `use-standard-delay`).
+`update::enabled()` is off until Yawbreaker has releases of its own.
 
 Rust replacement for HidHide UI + vJoy UI + Joystick Gremlin. Uses existing HidHide/vJoy drivers.
 License: GPL-3.0-or-later (tinyasr is GPL; versions before the switch were MIT).

@@ -113,6 +113,8 @@ pub enum Op {
         layer: Layer,
         add: Option<AddKind>,
     },
+    /// Takes a device out of the profile with all its bindings.
+    RemoveDevice(String),
     /// Removes one layer of an input's binding (the binding when it was the last one).
     Unbind {
         device: String,
@@ -285,6 +287,12 @@ pub enum Op {
         action: String,
         index: usize,
         step: gob_core::MacroStep,
+    },
+    /// Inserts macro steps before step `index` (at the end index: after the last).
+    InsertMacroSteps {
+        action: String,
+        index: usize,
+        steps: Vec<gob_core::MacroStep>,
     },
     RemoveMacroStep {
         action: String,
@@ -566,6 +574,7 @@ pub fn apply(p: &mut Profile, op: Op) {
         add @ Op::AddButtonSequence { .. } => {
             add_sequence(p, add);
         }
+        Op::RemoveDevice(device) => p.remove_device(&device),
         Op::RemoveSequence(root) => p.remove_sequence(&root),
         Op::Add {
             parent,
@@ -849,6 +858,11 @@ pub fn apply(p: &mut Profile, op: Op) {
             index,
             step,
         } => p.set_macro_step(&action, index, &step),
+        Op::InsertMacroSteps {
+            action,
+            index,
+            steps,
+        } => p.insert_macro_steps(&action, index, &steps),
         Op::RemoveMacroStep { action, index } => p.remove_macro_step(&action, index),
         Op::SwapMacroSteps { action, index } => p.swap_macro_steps(&action, index),
         Op::RemoveChainStep { action, index } => p.remove_chain_step(&action, index),

@@ -25,7 +25,10 @@ impl Engine {
                 self.macro_advance(node, now, out);
             }
         }
-        if matches!(repeat, MacroRepeat::Hold { .. }) {
+        if matches!(
+            repeat,
+            MacroRepeat::Hold { .. } | MacroRepeat::Sequence { .. }
+        ) {
             self.register(
                 &src.key,
                 ReleaseEntry {
@@ -45,6 +48,7 @@ impl Engine {
             ref steps,
             repeat,
             ref targets,
+            parts: [held, released],
             ..
         } = *shared
         else {
@@ -57,7 +61,7 @@ impl Engine {
             if run.between_rounds {
                 run.between_rounds = false;
                 let more = match repeat {
-                    MacroRepeat::Single => false,
+                    MacroRepeat::Single | MacroRepeat::Sequence { .. } => false,
                     MacroRepeat::Count { count, .. } => run.rounds < count,
                     MacroRepeat::Hold { .. } | MacroRepeat::Toggle { .. } => true,
                 };
@@ -66,9 +70,34 @@ impl Engine {
                     return;
                 }
             }
+            if let MacroRepeat::Sequence { delay } = repeat
+                && !run.releasing
+                && (run.pos == held || run.pos == released)
+            {
+                run.waiting = false;
+                if run.pos == released && held < released {
+                    // A round of the held part is done: the next one, or the last part.
+                    run.pos = held;
+                    let wait = if run.stop {
+                        MACRO_MIN_REPEAT
+                    } else {
+                        run.waiting = true;
+                        Duration::from_secs_f64(delay.max(0.0)).max(MACRO_MIN_REPEAT)
+                    };
+                    self.add_timer(now + wait, TimerKind::MacroStep(node));
+                    return;
+                }
+                if run.stop {
+                    run.releasing = true;
+                    run.pos = released;
+                } else if held == released {
+                    run.waiting = true;
+                    return;
+                }
+            }
             let Some(step) = steps.get(run.pos).cloned() else {
                 let delay = match repeat {
-                    MacroRepeat::Single => {
+                    MacroRepeat::Single | MacroRepeat::Sequence { .. } => {
                         self.macro_finish(node, now, out);
                         return;
                     }
@@ -238,7 +267,15 @@ impl Engine {
                 self.feed_logical(&key, Value::Hat(direction), now, out);
             }
             // Run-action steps run in `macro_advance`, which knows the macro's targets.
-            MacroStep::Pause(_) | MacroStep::RunAction { .. } | MacroStep::Other => {}
+            MacroStep::Text(text) => out.text(&text),
+            MacroStep::Launch {
+                executable,
+                arguments,
+            } => out.run_command(&executable, &split_command(&arguments)),
+            MacroStep::Pause(_)
+            | MacroStep::RunAction { .. }
+            | MacroStep::Part(_)
+            | MacroStep::Other => {}
         }
     }
 

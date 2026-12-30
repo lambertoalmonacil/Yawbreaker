@@ -401,6 +401,12 @@ fn general(
         ))
         .on_hover_text(i18n.tr("settings-see-hidden-tip"))
     });
+    let auto_hide = ui
+        .add(style::switch(
+            &mut settings.auto_hide,
+            i18n.tr("settings-auto-hide"),
+        ))
+        .on_hover_text(i18n.tr("settings-auto-hide-tip"));
 
     ui.add_space(18.0);
     section_title(ui, icon::PENCIL_SIMPLE, &i18n.tr("settings-group-editor"));
@@ -575,6 +581,7 @@ fn general(
     .iter()
     .any(|r| r.changed())
         || see_hidden.is_some_and(|r| r.changed())
+        || auto_hide.changed()
         || updates.is_some_and(|r| r.changed())
         || keep_alive_front.is_some_and(|r| r.changed())
         || log_level

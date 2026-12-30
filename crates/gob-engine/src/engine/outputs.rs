@@ -88,6 +88,9 @@ macro_rules! forward_output {
         fn key(&mut self, scan_code: u16, extended: bool, pressed: bool) {
             self.out.key(scan_code, extended, pressed)
         }
+        fn text(&mut self, text: &str) {
+            self.out.text(text)
+        }
         fn run_command(&mut self, executable: &str, arguments: &[String]) {
             self.out.run_command(executable, arguments)
         }

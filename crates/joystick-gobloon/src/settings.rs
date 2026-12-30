@@ -18,6 +18,17 @@ pub enum Theme {
     System,
 }
 
+/// How the Devices page shows a controller that has a picture.
+#[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default, Debug)]
+#[serde(rename_all = "lowercase")]
+pub enum DeviceLayout {
+    /// The list of inputs beside the picture.
+    #[default]
+    Both,
+    Picture,
+    List,
+}
+
 /// What goes into the log file (`logfile`).
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
@@ -53,6 +64,8 @@ pub struct Settings {
     pub reopen_last: bool,
     /// Add Joystick Gobloon to the HidHide whitelist on startup so it can read hidden devices.
     pub hidhide_whitelist_self: bool,
+    /// The running profile's controllers are hidden from other programs, and shown when it stops.
+    pub auto_hide: bool,
     /// Device hiding window: leave out disconnected devices.
     pub hidhide_hide_disconnected: bool,
     /// Device hiding window: only game controllers.
@@ -152,9 +165,14 @@ pub struct Settings {
     /// The main window was maximized when last seen.
     pub window_maximized: bool,
     /// The left rail shows its pages' names beside their icons.
+    /// Its key is not upstream's `nav_labels`: files written while names were off by default get
+    /// them too.
+    #[serde(rename = "nav_names")]
     pub nav_labels: bool,
-    /// The top toolbar's buttons show a one-word name under their icons.
+    /// Icon buttons show a short name with their icons (key: see `nav_labels`).
+    #[serde(rename = "icon_names")]
     pub toolbar_labels: bool,
+    pub device_layout: DeviceLayout,
     /// The Devices page edits buttons' actions in lanes (When / What) instead of the classic
     /// list. Off by default.
     pub lane_editor: bool,
@@ -416,6 +434,7 @@ impl Default for Settings {
             reopen_last: true,
             // Opt-in: it changes HidHide's own configuration.
             hidhide_whitelist_self: false,
+            auto_hide: false,
             hidhide_hide_disconnected: true,
             hidhide_gaming_only: true,
             last_profile: None,
@@ -464,8 +483,9 @@ impl Default for Settings {
             log_level: LogLevel::default(),
             window_size: DEFAULT_WINDOW_SIZE,
             window_maximized: false,
-            nav_labels: false,
-            toolbar_labels: false,
+            nav_labels: true,
+            toolbar_labels: true,
+            device_layout: DeviceLayout::Both,
             lane_editor: false,
             calibration: BTreeMap::new(),
             debounce: BTreeMap::new(),

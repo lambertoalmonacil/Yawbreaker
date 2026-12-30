@@ -13,14 +13,19 @@ use gob_input::{DeviceState, InputEvent};
 
 use crate::action_editor::{Editor, Op};
 use crate::profile_view::{LoadedProfile, action_tree};
+use crate::settings::DeviceLayout;
 use crate::style::{self, icon};
 use gob_core::lanes::Shape;
+
+mod picture;
 
 const LIVE_WIDTH: f32 = 110.0;
 /// Axis change (of -1..1) that counts as using the axis, like pressing a button.
 const AXIS_MOVE: f32 = 0.25;
 /// Width of the input name in the list.
 const NAME_WIDTH: f32 = 104.0;
+/// Room the list, the picture and the editor need side by side.
+const THREE_COLUMNS: f32 = 1750.0;
 
 /// The order inputs are listed in: axes, hats, then buttons.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -100,6 +105,8 @@ pub struct DevicesView {
     axis_ref: HashMap<(std::sync::Arc<str>, u8), f32>,
     /// Device whose info window is open.
     info: Option<String>,
+    /// Disconnected device with bindings: asking whether to take it out of the profile.
+    confirm_remove: Option<String>,
     /// JOYSTICK_GOBLOON_INFO was handled (debug builds).
     info_shown: bool,
     /// Selected input per device tab (the one the right panel edits).
@@ -123,6 +130,8 @@ pub struct DevicesView {
     pub voice_on: bool,
     /// Panels (OSC) are on (Settings), filled by the app: off, the OSC tab is gone.
     pub osc_on: bool,
+    /// Where a macro's recording reads keys and clicks, filled by the app.
+    pub recording: Option<gob_input::InputHandle>,
     /// Layer shown per (device tab, input).
     layer_sel: HashMap<(String, Key), Layer>,
     /// The modifiers button was clicked: the app opens the modifiers window.
@@ -157,6 +166,16 @@ pub struct DevicesView {
     pub osc: crate::osc_view::OscTab,
     /// The lane editor is chosen (Settings), filled by the app.
     pub lane_editor: bool,
+    /// List, picture or both for controllers with a picture (kept in the settings by the app).
+    pub layout: DeviceLayout,
+    /// The picture's view shown (front, behind), of any controller that has it.
+    picture_side: String,
+    /// The editor beside the picture is open.
+    picture_editor: bool,
+    /// Where each axis last came to rest and when it left there: its card is lit while it moves.
+    axis_moves: HashMap<(String, u32), (f32, f64)>,
+    /// The device plugins with their pictures, loaded when first needed.
+    pictures: Option<crate::mapping::Mapper>,
     /// The lane editor's state: made when it is switched on, dropped when off.
     lanes: Option<Box<crate::lanes_view::LanesState>>,
 }
@@ -612,6 +631,7 @@ impl DevicesView {
                         // inside their tab; connected ones known to HidHide also an eye.
                         let mut r = if !is_builtin(t) {
                             let info_tip = i18n.tr("device-info");
+                            let remove_tip = i18n.tr("device-remove-tip");
                             let hidden = self.hidden.get(t.guid).copied();
                             let eye_tip = crate::hidhide_view::eye_tip(
                                 i18n,
@@ -652,6 +672,14 @@ impl DevicesView {
                                 color: Some(style::accent(ui)),
                                 tip: &info_tip,
                             });
+                            // Only the profile lists it: it can go from there.
+                            if t.live.is_none() {
+                                icons.push(style::TabIcon {
+                                    glyph: icon::X,
+                                    color: None,
+                                    tip: &remove_tip,
+                                });
+                            }
                             let (r, clicked) =
                                 style::tab_with_icons(ui, selected, glyph, t.name, &icons);
                             match (clicked, hidden) {
@@ -660,6 +688,13 @@ impl DevicesView {
                                 }
                                 (Some(i), _) if i == info_index => {
                                     self.info = Some(t.guid.to_string());
+                                }
+                                (Some(_), _) if t.live.is_none() => {
+                                    if profile.is_some_and(|p| bindings(&p.profile, t) > 0) {
+                                        self.confirm_remove = Some(t.guid.to_string());
+                                    } else {
+                                        ops.push(Op::RemoveDevice(t.guid.to_string()));
+                                    }
                                 }
                                 _ => {}
                             }
@@ -689,6 +724,7 @@ impl DevicesView {
                     .map(|t| t.guid.to_string());
             }
             self.info_window(ui.ctx(), i18n, &tabs);
+            self.remove_dialog(ui.ctx(), i18n, profile, &tabs, ops);
         });
         ui.separator();
 
@@ -813,98 +849,194 @@ impl DevicesView {
 
         // An input to show instead: the owner of a down input (its card's chip or the editor).
         let mut jump: Option<(String, Key)> = None;
-        // Left: the inputs as cards. Right: the selected input's actions.
-        egui::Panel::left(egui::Id::unique(("inputs", tab.guid)))
-            .resizable(true)
-            .default_size(420.0)
-            .min_size(280.0)
-            .show(ui, |ui| {
-                self.list_tools(ui, i18n, profile, ops, tab, rows.is_empty());
-                egui::ScrollArea::vertical()
-                    .auto_shrink(false)
+        let mut pictured = self.pictured(tab);
+        if pictured.is_some() {
+            ui.horizontal(|ui| {
+                for (on, glyph, name) in [
+                    (DeviceLayout::Both, icon::COLUMNS, "devices-as-both"),
+                    (DeviceLayout::Picture, icon::IMAGE, "devices-as-picture"),
+                    (DeviceLayout::List, icon::LIST, "devices-as-list"),
+                ] {
+                    if style::tab(ui, self.layout == on, glyph, &i18n.tr(name)).clicked() {
+                        self.layout = on;
+                    }
+                }
+                if self.layout != DeviceLayout::List {
+                    ui.label(RichText::new(i18n.tr("picture-hint")).weak());
+                }
+            });
+            if self.layout == DeviceLayout::List {
+                pictured = None;
+            }
+        }
+        // The selected input's actions, beside the picture or the list.
+        let editor = |this: &mut Self,
+                      ui: &mut egui::Ui,
+                      ops: &mut Vec<Op>,
+                      jump: &mut Option<(String, Key)>| {
+            let Some(key) = selected else {
+                return;
+            };
+            let bound = rows.get(&key).copied().unwrap_or(Bound::None);
+            let label = labels.get(&key).map(String::as_str);
+            egui::ScrollArea::vertical()
+                .auto_shrink(false)
+                .show(ui, |ui| {
+                    let down = downs.get(&key).map_or(&[][..], Vec::as_slice);
+                    this.detail(
+                        ui, i18n, profile, ops, vjoy, devices, tab, key, bound, &index, label,
+                        down, jump,
+                    );
+                });
+        };
+        let mut picked = None;
+        // Beside a picture the list makes way for the editor when there is no room for all three.
+        let list = pictured.is_none()
+            || self.layout == DeviceLayout::Both
+                && !(self.picture_editor && ui.available_width() < THREE_COLUMNS);
+        if let Some(shown) = &pictured {
+            // The picture turns to the side of a pressed input. The list's cards select it when
+            // drawn; without them nothing else would.
+            let used = self.scroll_to.as_ref().filter(|(g, _)| g == tab.guid);
+            if let Some(key) = used.map(|(_, key)| *key)
+                && rows.contains_key(&key)
+            {
+                if let Some(view) = shown.view_of(key) {
+                    self.picture_side = view.to_string();
+                }
+                if !list {
+                    self.scroll_to = None;
+                    self.selected_input.insert(tab.guid.to_string(), key);
+                    ui.ctx().request_repaint();
+                }
+            }
+            if self.picture_editor {
+                egui::Panel::right(egui::Id::unique(("picture-editor", tab.guid)))
+                    .resizable(true)
+                    .default_size(400.0)
+                    .min_size(300.0)
                     .show(ui, |ui| {
-                        let order: Vec<(Key, usize)> = match (is_voice(tab), profile) {
-                            (true, Some(p)) => {
-                                if let Some((_, (Kind::Voice, id))) = &self.scroll_to {
-                                    reveal_voice(&p.profile, &mut self.voice_folded, *id);
-                                }
-                                voice_order(&p.profile, &self.voice_folded, rows.keys().copied())
-                            }
-                            _ => rows.keys().map(|k| (*k, 0)).collect(),
-                        };
-                        self.voice_groups = profile
-                            .map(|p| {
-                                p.profile
-                                    .voice_commands
-                                    .iter()
-                                    .filter(|c| c.group)
-                                    .map(|c| c.id)
-                                    .collect()
-                            })
-                            .unwrap_or_default();
-                        // Picked ones that are gone or folded away are no longer picked.
-                        if is_voice(tab) {
-                            self.voice_picked
-                                .retain(|id| order.iter().any(|(k, _)| *k == (Kind::Voice, *id)));
-                        }
-                        let visible: Vec<Key> = order.iter().map(|(k, _)| *k).collect();
-                        for (key, depth) in order {
-                            let Some(&bound) = rows.get(&key) else {
-                                continue;
-                            };
-                            let label = labels.get(&key).map(String::as_str);
-                            let is_sel = selected == Some(key)
-                                || (key.0 == Kind::Voice
-                                    && is_voice(tab)
-                                    && self.voice_picked.contains(&key.1));
-                            let marker = profile
-                                .and_then(|p| card_marker(i18n, &p.profile, tab, key, bound));
-                            let down = downs.get(&key).map_or(&[][..], Vec::as_slice);
-                            let indent = Margin {
-                                left: (depth as f32 * VOICE_INDENT) as i8,
-                                ..Margin::ZERO
-                            };
-                            let clicked = egui::Frame::new()
-                                .inner_margin(indent)
-                                .show(ui, |ui| {
-                                    self.card(
-                                        ui, i18n, tab, key, bound, &index, label, is_sel, marker,
-                                        down,
-                                    )
-                                })
-                                .inner;
-                            match clicked {
-                                Some(CardClick::Select) => {
-                                    if key.0 == Kind::Voice && is_voice(tab) {
-                                        let held = ui.input(|i| i.modifiers);
-                                        self.pick_voice(key.1, held, &visible, selected);
+                        picked = self.picture_editor_head(ui, i18n, shown, selected);
+                        editor(self, ui, ops, &mut jump);
+                    });
+            }
+        }
+        if list {
+            // The inputs as cards.
+            let (id, width) = match pictured {
+                Some(_) => ("inputs-beside-picture", 340.0),
+                None => ("inputs", 420.0),
+            };
+            egui::Panel::left(egui::Id::unique((id, tab.guid)))
+                .resizable(true)
+                .default_size(width)
+                .min_size(280.0)
+                .show(ui, |ui| {
+                    self.list_tools(ui, i18n, profile, ops, tab, rows.is_empty());
+                    egui::ScrollArea::vertical()
+                        .auto_shrink(false)
+                        .show(ui, |ui| {
+                            let order: Vec<(Key, usize)> = match (is_voice(tab), profile) {
+                                (true, Some(p)) => {
+                                    if let Some((_, (Kind::Voice, id))) = &self.scroll_to {
+                                        reveal_voice(&p.profile, &mut self.voice_folded, *id);
                                     }
-                                    self.selected_input.insert(tab.guid.to_string(), key);
+                                    voice_order(
+                                        &p.profile,
+                                        &self.voice_folded,
+                                        rows.keys().copied(),
+                                    )
                                 }
-                                Some(CardClick::Owner(device, key)) => jump = Some((device, key)),
-                                None => {}
+                                _ => rows.keys().map(|k| (*k, 0)).collect(),
+                            };
+                            self.voice_groups = profile
+                                .map(|p| {
+                                    p.profile
+                                        .voice_commands
+                                        .iter()
+                                        .filter(|c| c.group)
+                                        .map(|c| c.id)
+                                        .collect()
+                                })
+                                .unwrap_or_default();
+                            // Picked ones that are gone or folded away are no longer picked.
+                            if is_voice(tab) {
+                                self.voice_picked.retain(|id| {
+                                    order.iter().any(|(k, _)| *k == (Kind::Voice, *id))
+                                });
                             }
-                        }
-                    });
-            });
-        egui::CentralPanel::default()
-            .frame(egui::Frame::new().inner_margin(Margin::symmetric(10, 4)))
-            .show(ui, |ui| {
-                let Some(key) = selected else {
-                    return;
-                };
-                let bound = rows.get(&key).copied().unwrap_or(Bound::None);
-                let label = labels.get(&key).map(String::as_str);
-                egui::ScrollArea::vertical()
-                    .auto_shrink(false)
-                    .show(ui, |ui| {
-                        let down = downs.get(&key).map_or(&[][..], Vec::as_slice);
-                        self.detail(
-                            ui, i18n, profile, ops, vjoy, devices, tab, key, bound, &index, label,
-                            down, &mut jump,
-                        );
-                    });
-            });
+                            let visible: Vec<Key> = order.iter().map(|(k, _)| *k).collect();
+                            for (key, depth) in order {
+                                let Some(&bound) = rows.get(&key) else {
+                                    continue;
+                                };
+                                let label = labels.get(&key).map(String::as_str);
+                                let is_sel = selected == Some(key)
+                                    || (key.0 == Kind::Voice
+                                        && is_voice(tab)
+                                        && self.voice_picked.contains(&key.1));
+                                let marker = profile
+                                    .and_then(|p| card_marker(i18n, &p.profile, tab, key, bound));
+                                let down = downs.get(&key).map_or(&[][..], Vec::as_slice);
+                                let indent = Margin {
+                                    left: (depth as f32 * VOICE_INDENT) as i8,
+                                    ..Margin::ZERO
+                                };
+                                let clicked = egui::Frame::new()
+                                    .inner_margin(indent)
+                                    .show(ui, |ui| {
+                                        self.card(
+                                            ui, i18n, tab, key, bound, &index, label, is_sel,
+                                            marker, down,
+                                        )
+                                    })
+                                    .inner;
+                                match clicked {
+                                    Some(CardClick::Select) => {
+                                        if key.0 == Kind::Voice && is_voice(tab) {
+                                            let held = ui.input(|i| i.modifiers);
+                                            self.pick_voice(key.1, held, &visible, selected);
+                                        }
+                                        picked = Some(key);
+                                    }
+                                    Some(CardClick::Owner(device, key)) => {
+                                        jump = Some((device, key))
+                                    }
+                                    None => {}
+                                }
+                            }
+                        });
+                });
+        }
+        if let (Some(shown), Some(live)) = (&pictured, tab.live) {
+            egui::CentralPanel::default()
+                .frame(egui::Frame::new().inner_margin(Margin::symmetric(4, 4)))
+                .show(ui, |ui| {
+                    if !list {
+                        self.list_tools(ui, i18n, profile, ops, tab, false);
+                    }
+                    let room = ui.available_height();
+                    egui::ScrollArea::vertical()
+                        .auto_shrink(false)
+                        .show(ui, |ui| {
+                            let clicked =
+                                self.picture(ui, i18n, live, shown, &rows, &index, selected, room);
+                            picked = clicked.or(picked);
+                        });
+                });
+            // A click on either opens the editor; the editor's own part buttons find it open.
+            self.picture_editor |= picked.is_some();
+        } else {
+            egui::CentralPanel::default()
+                .frame(egui::Frame::new().inner_margin(Margin::symmetric(10, 4)))
+                .show(ui, |ui| editor(self, ui, ops, &mut jump));
+        }
+        if let Some(key) = picked {
+            self.selected_input.insert(tab.guid.to_string(), key);
+            if let Some(view) = pictured.as_ref().and_then(|p| p.view_of(key)) {
+                self.picture_side = view.to_string();
+            }
+        }
         if let Some((device, input_type, id)) = crate::button_axis_editor::take_jump(ui.ctx()) {
             jump = Some((device, (type_kind(&input_type), id)));
         }
@@ -920,6 +1052,53 @@ impl DevicesView {
     }
 
     /// Name, inputs, VID/PID, Windows joystick id and GUID of a device (copyable GUID).
+    /// Asks before a disconnected device goes with its bindings.
+    fn remove_dialog(
+        &mut self,
+        ctx: &egui::Context,
+        i18n: &I18n,
+        profile: Option<&LoadedProfile>,
+        tabs: &[Tab],
+        ops: &mut Vec<Op>,
+    ) {
+        let Some(guid) = self.confirm_remove.as_deref() else {
+            return;
+        };
+        // Plugged in again meanwhile, or another profile: nothing to ask.
+        let (Some(p), Some(tab)) = (
+            profile,
+            tabs.iter().find(|t| t.guid == guid && t.live.is_none()),
+        ) else {
+            self.confirm_remove = None;
+            return;
+        };
+        let mut choice = None;
+        style::modal(ctx, "device-remove").show(ctx, |ui| {
+            ui.set_width(420.0);
+            style::dialog_title(
+                ui,
+                Some((icon::TRASH, None)),
+                &i18n.tr("device-remove-title"),
+            );
+            ui.label(RichText::new(tab.name).strong());
+            ui.add_space(style::SPACE_XS);
+            let count = bindings(&p.profile, tab) as u32;
+            ui.label(i18n.trf("device-remove-text", &[("count", count.into())]));
+            let remove = format!("{}  {}", icon::TRASH, i18n.tr("device-remove"));
+            let buttons = [
+                style::DialogButton::primary(remove),
+                style::DialogButton::secondary(i18n.tr("cancel")),
+            ];
+            choice = style::dialog_buttons(ui, &buttons);
+        });
+        if choice == Some(0) {
+            ops.push(Op::RemoveDevice(guid.to_string()));
+        }
+        if choice.is_some() {
+            self.confirm_remove = None;
+        }
+    }
+
     fn info_window(&mut self, ctx: &egui::Context, i18n: &I18n, tabs: &[Tab]) {
         let Some(guid) = self.info.clone() else {
             return;
@@ -1055,7 +1234,10 @@ impl DevicesView {
         // Ctrl+G: a new group holding the selected ones, else what Ctrl+C or Ctrl+X took (copied
         // or moved into it), else an empty one.
         let ctrl_g = egui::KeyboardShortcut::new(egui::Modifiers::COMMAND, egui::Key::G);
-        if !ui.ctx().text_edit_focused() && ui.input_mut(|i| i.consume_shortcut(&ctrl_g)) {
+        if !ui.ctx().text_edit_focused()
+            && !crate::key_capture::recording(ui.ctx())
+            && ui.input_mut(|i| i.consume_shortcut(&ctrl_g))
+        {
             if picked {
                 ops.push(Op::GroupVoiceNodes(self.voice_picked.clone()));
             } else {
@@ -1411,14 +1593,7 @@ impl DevicesView {
             Bound::Own(b) | Bound::Inherited(b) => Some(b),
             Bound::None => None,
         };
-        let root = binding
-            .and_then(|b| {
-                b.configs
-                    .iter()
-                    .find(|c| c.layer.is_base())
-                    .or(b.configs.first())
-            })
-            .and_then(|c| index.get(c.root_action.as_str()).copied());
+        let root = bound.root(index);
         let inherited = matches!(bound, Bound::Inherited(_));
         // Where each down chip is: a click there shows the input the action belongs to.
         let mut down_chips: Vec<(Rect, usize)> = Vec::new();
@@ -1843,11 +2018,7 @@ impl DevicesView {
                     if let Some(root_id) = &root
                         && let Some(a) = p.profile.action(root_id)
                     {
-                        let mut text = a
-                            .label()
-                            .filter(|l| *l != "None")
-                            .unwrap_or_default()
-                            .to_string();
+                        let mut text = description(a).unwrap_or_default();
                         let edit = style::EditableText::new(&mut text, ("binding-label", root_id))
                             .hint(i18n.tr("edit-binding-description"))
                             .panel();
@@ -1924,6 +2095,7 @@ impl DevicesView {
                     gamepads: &self.gamepads,
                     max_gamepads: self.max_gamepads,
                     inputs,
+                    recording: self.recording.as_ref(),
                     input: Some((&b.device_id, key.1)),
                     place: Some((&b.mode, &layer)),
                     roots: configs.iter().map(|c| c.root_action.as_str()).collect(),
@@ -2102,6 +2274,7 @@ impl DevicesView {
                                 gamepads: &self.gamepads,
                                 max_gamepads: self.max_gamepads,
                                 inputs,
+                                recording: self.recording.as_ref(),
                                 input: Some((&device, key.1)),
                                 place: Some((&mode, &layer)),
                                 roots: vec![root.as_str()],
@@ -2132,7 +2305,14 @@ impl DevicesView {
                 }
             }
             _ => {
-                ui.label(RichText::new(i18n.tr("edit-unbound")).weak());
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(RichText::new(i18n.tr("edit-unbound")).weak());
+                    // The note is the binding's description: it needs a binding to be on.
+                    let note = format!("{}  {}", icon::NOTE_PENCIL, i18n.tr("edit-add-note"));
+                    if ui.button(note).clicked() {
+                        ops.push(bind(None, &layer));
+                    }
+                });
                 let mut editor = Editor {
                     profile: &p.profile,
                     i18n,
@@ -2142,6 +2322,7 @@ impl DevicesView {
                     gamepads: &self.gamepads,
                     max_gamepads: self.max_gamepads,
                     inputs,
+                    recording: self.recording.as_ref(),
                     input: Some((&device, key.1)),
                     place: Some((&mode, &layer)),
                     roots: Vec::new(),
@@ -2245,9 +2426,13 @@ impl DevicesView {
 /// "Add actions that run as a button" under an axis's or hat's actions, looking like the add
 /// action button.
 fn add_sequence_clicked(ui: &mut egui::Ui, i18n: &I18n) -> bool {
-    ui.button(RichText::new(icon::RADIO_BUTTON).size(style::ICON_SIZE))
-        .on_hover_text(i18n.tr("vb-add"))
-        .clicked()
+    let tip = i18n.tr("vb-add");
+    let text = if style::toolbar_labels(ui.ctx()) {
+        RichText::new(format!("{}  {tip}", icon::RADIO_BUTTON))
+    } else {
+        RichText::new(icon::RADIO_BUTTON).size(style::ICON_SIZE)
+    };
+    ui.button(text).on_hover_text(tip).clicked()
 }
 
 /// A modifier's name, filled with the accent while its button is held on the controller.
@@ -2392,11 +2577,12 @@ pub fn axis_name(i18n: &I18n, slot: u32) -> String {
     }
 }
 
-/// The binding's description: the root action's label (Gremlin shows it there too).
+/// The binding's description: the root action's label (Gremlin shows it there too, and names
+/// every root "Root" until it gets one).
 fn description(root: &Action) -> Option<String> {
     root.label()
         .map(str::trim)
-        .filter(|l| !l.is_empty() && *l != "None")
+        .filter(|l| !l.is_empty() && !matches!(*l, "None" | "Root"))
         .map(String::from)
 }
 
@@ -2542,6 +2728,11 @@ pub(crate) fn chip_text(i18n: &I18n, a: &Action, vjoy_names: &HashMap<u32, Strin
     name
 }
 
+/// A chip's text without the kind before it: where a mapping goes, what a description says.
+fn short_chip(text: &str) -> &str {
+    text.split_once(": ").map_or(text, |(_, rest)| rest)
+}
+
 /// What a click on an input's card asks for.
 enum CardClick {
     Select,
@@ -2549,7 +2740,8 @@ enum CardClick {
     Owner(String, Key),
 }
 
-/// An action of a binding: its icon in a small frame, the name as tooltip.
+/// An action of a binding: its icon in a small frame, the name as tooltip and, while names are
+/// shown, in short beside the icon.
 fn chip(
     ui: &mut egui::Ui,
     glyph: &str,
@@ -2557,7 +2749,18 @@ fn chip(
     weak: bool,
 ) -> egui::InnerResponse<egui::Response> {
     let visuals = ui.visuals();
-    let text = RichText::new(glyph).size(style::ICON_SIZE - 2.0);
+    let text = if style::toolbar_labels(ui.ctx()) {
+        let name: String = short_chip(tooltip)
+            .lines()
+            .next()
+            .unwrap_or_default()
+            .chars()
+            .take(28)
+            .collect();
+        RichText::new(format!("{glyph} {name}"))
+    } else {
+        RichText::new(glyph).size(style::ICON_SIZE - 2.0)
+    };
     let text = if weak { text.weak() } else { text };
     egui::Frame::new()
         .stroke(visuals.widgets.noninteractive.bg_stroke)
@@ -2573,6 +2776,21 @@ enum Bound<'a> {
     Own(&'a InputBinding),
     /// Bound in an ancestor mode and used through inheritance.
     Inherited(&'a InputBinding),
+}
+
+impl<'a> Bound<'a> {
+    /// The root action of the binding's base layer (or its first one).
+    fn root(self, index: &HashMap<&str, &'a Action>) -> Option<&'a Action> {
+        let (Self::Own(b) | Self::Inherited(b)) = self else {
+            return None;
+        };
+        let config = b
+            .configs
+            .iter()
+            .find(|c| c.layer.is_base())
+            .or(b.configs.first())?;
+        index.get(config.root_action.as_str()).copied()
+    }
 }
 
 /// A row's icon: its kind's, each profile event its own.
@@ -2600,32 +2818,33 @@ fn kind_glyph(kind: Kind) -> &'static str {
     }
 }
 
+/// Where an axis is, from its middle; `left` = the middle of the bar's left end.
+fn axis_bar(ui: &egui::Ui, painter: &egui::Painter, left: egui::Pos2, width: f32, value: f32) {
+    let bar = Rect::from_min_size(left - Vec2::new(0.0, 4.0), Vec2::new(width, 8.0));
+    painter.rect_filled(bar, 4.0, ui.visuals().faint_bg_color);
+    let center = bar.center().x;
+    let end = center + value * bar.width() / 2.0;
+    let fill = Rect::from_x_y_ranges(center.min(end)..=center.max(end), bar.y_range());
+    painter.rect_filled(fill, 2.0, style::accent(ui));
+    painter.line_segment(
+        [bar.center_top(), bar.center_bottom()],
+        Stroke::new(1.0_f32, ui.visuals().weak_text_color()),
+    );
+}
+
 /// Fixed-width live indicator so the binding summaries line up.
 fn live_widget(ui: &mut egui::Ui, live: Option<&DeviceState>, (kind, id): Key) {
     let (rect, _) = ui.allocate_exact_size(Vec2::new(LIVE_WIDTH, 16.0), Sense::hover());
     let Some(d) = live else { return };
     let i = id.saturating_sub(1) as usize;
     let accent = style::accent(ui);
-    let faint = ui.visuals().faint_bg_color;
     let weak = ui.visuals().weak_text_color();
     let painter = ui.painter();
     let anchor = rect.left_center() + Vec2::new(8.0, 0.0);
     match kind {
         Kind::Axis => {
             let value = d.axis(id as u8).unwrap_or(0.0);
-            let bar = Rect::from_min_size(
-                rect.left_center() - Vec2::new(0.0, 4.0),
-                Vec2::new(LIVE_WIDTH - 10.0, 8.0),
-            );
-            painter.rect_filled(bar, 4.0, faint);
-            let center = bar.center().x;
-            let end = center + value * bar.width() / 2.0;
-            let fill = Rect::from_x_y_ranges(center.min(end)..=center.max(end), bar.y_range());
-            painter.rect_filled(fill, 2.0, accent);
-            painter.line_segment(
-                [bar.center_top(), bar.center_bottom()],
-                Stroke::new(1.0_f32, weak),
-            );
+            axis_bar(ui, painter, rect.left_center(), LIVE_WIDTH - 10.0, value);
         }
         Kind::Button => {
             let pressed = d.buttons.get(i).copied().unwrap_or(false);
@@ -2691,6 +2910,12 @@ fn debug_expanded((kind, id): Key) -> bool {
         Kind::Other => "other",
     };
     std::env::var("JOYSTICK_GOBLOON_EXPAND").is_ok_and(|v| v == format!("{name}{id}"))
+}
+
+/// How many inputs of the tab's device do something in the profile.
+fn bindings(profile: &Profile, tab: &Tab) -> usize {
+    let own = |b: &&InputBinding| tab.owns(&b.device_id);
+    profile.inputs.iter().filter(own).count()
 }
 
 fn is_keyboard(tab: &Tab) -> bool {

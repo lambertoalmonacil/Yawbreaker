@@ -57,6 +57,23 @@ pub fn picture_scale(size: egui::Vec2) -> f32 {
 /// How long an axis' tag stays lit after the axis moved.
 pub const AXIS_LIT: Duration = Duration::from_millis(700);
 
+/// Where a picture's visible part starts and ends in each of 64 bands from its top, as shares of
+/// its width; an empty band is `[1, 0]`.
+fn outline(image: &egui::ColorImage) -> Vec<[f32; 2]> {
+    const BANDS: usize = 64;
+    let [w, h] = image.size;
+    let mut bands = vec![[1.0f32, 0.0f32]; BANDS];
+    for (y, row) in image.pixels.chunks_exact(w.max(1)).enumerate() {
+        let visible = |p: &egui::Color32| p.a() > 100;
+        if let (Some(a), Some(b)) = (row.iter().position(visible), row.iter().rposition(visible)) {
+            let band = &mut bands[y * BANDS / h];
+            band[0] = band[0].min(a as f32 / w as f32);
+            band[1] = band[1].max((b + 1) as f32 / w as f32);
+        }
+    }
+    bands
+}
+
 pub struct Mapper {
     pub store: Store,
     /// Mapping now (else only the pictures are shown).
@@ -87,6 +104,8 @@ pub struct Mapper {
     pub name_edit: Option<(String, String)>,
     /// (plugin id, view id, dark) -> texture and the picture's size in control units.
     textures: HashMap<(String, String, bool), (egui::TextureHandle, egui::Vec2)>,
+    /// The pictures' [`outline`]s, by the same keys.
+    outlines: HashMap<(String, String, bool), Vec<[f32; 2]>>,
     pub new_device: Option<NewDevice>,
     pub copy: Option<CopyControls>,
     /// A shared file unpacked that replaces the user's own mapping: asked first.
@@ -161,6 +180,7 @@ impl Mapper {
             menu: None,
             name_edit: None,
             textures: HashMap::new(),
+            outlines: HashMap::new(),
             new_device: None,
             copy: None,
             import: None,
@@ -353,6 +373,7 @@ impl Mapper {
         let [pw, ph] = rgba.size;
         let image =
             egui::ColorImage::from_rgba_premultiplied([pw as usize, ph as usize], &rgba.pixels);
+        self.outlines.insert(key.clone(), outline(&image));
         let texture = ctx.load_texture(
             format!("device-{id}-{view}-{dark}"),
             image,
@@ -361,6 +382,14 @@ impl Mapper {
         let entry = (texture, egui::vec2(w, h));
         self.textures.insert(key, entry.clone());
         Some(entry)
+    }
+
+    /// The [`outline`] of a view's picture drawn before.
+    pub fn outline(&self, ctx: &egui::Context, id: &str, view: &str) -> &[[f32; 2]] {
+        let dark = ctx.global_style().visuals.dark_mode;
+        self.outlines
+            .get(&(id.to_string(), view.to_string(), dark))
+            .map_or(&[], Vec::as_slice)
     }
 
     /// Shows what failed.

@@ -459,15 +459,23 @@ fn axis_block(
             let reset =
                 egui::Button::new(i18n.tr("calibration-reset")).corner_radius(style::RADIUS);
             // Save keeps its natural width (icon + padding); Reset takes the rest of the column.
-            let save_w = 34.0_f32.max(h);
+            let tip = i18n.tr("calibration-save");
+            let name = style::short_name(&tip).filter(|_| style::toolbar_labels(ui.ctx()));
+            let save_w = if name.is_some() {
+                84.0
+            } else {
+                34.0_f32.max(h)
+            };
             if ui.add_sized([BUTTONS - save_w - gap, h], reset).clicked() {
                 *action = Some(Action::Reset);
             }
-            let save = egui::Button::new(icon::FLOPPY_DISK).corner_radius(style::RADIUS);
+            let save = egui::Button::new(name.unwrap_or(icon::FLOPPY_DISK))
+                .truncate()
+                .corner_radius(style::RADIUS);
             if ui
                 .add_enabled_ui(unsaved, |ui| ui.add_sized([save_w, h], save))
                 .inner
-                .on_hover_text(i18n.tr("calibration-save"))
+                .on_hover_text(&tip)
                 .clicked()
             {
                 *action = Some(Action::Save);

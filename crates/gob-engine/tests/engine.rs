@@ -1074,6 +1074,79 @@ fn macro_hold_repeats_until_release() {
     );
 }
 
+/// A sequence: A on the press, B repeated while held, C on the release; also tapped, and
+/// without a held part.
+#[test]
+fn macro_sequence_runs_its_parts() {
+    use gob_core::{MacroPart, MacroStep, NewAction};
+    let keys = |code| {
+        [true, false].map(|pressed| MacroStep::Key {
+            scan_code: code,
+            extended: false,
+            pressed,
+        })
+    };
+    let run = |held: bool, events: &[(bool, u64)], until: u64| {
+        let mut p = gob_core::Profile::default();
+        let root = p.bind(DEV, "button", "1", "Default");
+        let m = p
+            .add_child(&root, "actions", gob_core::Action::new(&NewAction::Macro))
+            .unwrap();
+        p.action_mut(&m)
+            .unwrap()
+            .set("repeat-mode", "string", "Sequence");
+        p.action_mut(&m)
+            .unwrap()
+            .set("repeat-delay", "float", "0.1");
+        p.action_mut(&m)
+            .unwrap()
+            .set("use-standard-delay", "bool", "True");
+        p.action_mut(&m)
+            .unwrap()
+            .set("standard-delay", "float", "0.01");
+        let mut steps = keys(30).to_vec();
+        // Not used: the standard delay is.
+        steps.insert(1, MacroStep::Pause(5.0));
+        steps.push(MacroStep::Part(MacroPart::Held));
+        if held {
+            steps.extend(keys(48));
+        }
+        steps.push(MacroStep::Part(MacroPart::Released));
+        steps.extend(keys(46));
+        p.insert_macro_steps(&m, 0, &steps);
+        assert!(p.needs_own_format());
+        let mut engine = Engine::new(&p, &HashMap::new());
+        let start = Instant::now();
+        let at = |ms| start + Duration::from_millis(ms);
+        let mut out = Recorder::default();
+        for ms in 0..until {
+            for (pressed, _) in events.iter().filter(|e| e.1 == ms) {
+                let key = InputKey::new(DEV, InputKind::Button, 1);
+                engine.process(&key, Value::Button(*pressed), at(ms), &mut out);
+            }
+            engine.tick(at(ms), &mut out);
+        }
+        out.0
+            .iter()
+            .filter_map(|o| match o {
+                Out::Key(30, true) => Some('A'),
+                Out::Key(48, true) => Some('B'),
+                Out::Key(46, true) => Some('C'),
+                Out::Key(_, false) => Some('.'),
+                _ => None,
+            })
+            .collect::<String>()
+    };
+    assert_eq!(run(true, &[(true, 0), (false, 200)], 2000), "A.B.B.C.");
+    assert_eq!(run(true, &[(true, 0), (false, 2)], 2000), "A.C.", "a tap");
+    assert_eq!(run(true, &[(true, 0)], 400), "A.B.B.B.B.", "still held");
+    assert_eq!(run(false, &[(true, 0), (false, 200)], 199), "A.");
+    assert_eq!(run(false, &[(true, 0), (false, 200)], 2000), "A.C.");
+    // Again once it ended.
+    let twice = [(true, 0), (false, 50), (true, 500), (false, 550)];
+    assert_eq!(run(false, &twice, 2000), "A.C.A.C.");
+}
+
 #[test]
 fn macro_toggle_stops_on_second_activation() {
     let mut r = Rig::new();

@@ -290,6 +290,24 @@ fn macro_step_xml(step: &crate::MacroStep) -> Option<(&'static str, Vec<Item>)> 
         S::RunAction { ref action } => {
             ("action", vec![prop("string", "action-id", action.as_str())])
         }
+        S::Text(ref text) => ("text", vec![prop("string", "text", text.as_str())]),
+        S::Launch {
+            ref executable,
+            ref arguments,
+        } => (
+            "launch",
+            vec![
+                prop("string", "executable", executable.as_str()),
+                prop("string", "arguments", arguments.as_str()),
+            ],
+        ),
+        S::Part(part) => {
+            let name = match part {
+                crate::MacroPart::Held => "held",
+                crate::MacroPart::Released => "released",
+            };
+            ("part", vec![prop("string", "part", name)])
+        }
         S::Other => return None,
     })
 }
@@ -960,6 +978,14 @@ impl Profile {
         self.collect_garbage();
     }
 
+    /// Removes a device: its bindings, every action only they used, and its entry in the list.
+    pub fn remove_device(&mut self, device_id: &str) {
+        let other = |id: &str| !id.trim().eq_ignore_ascii_case(device_id.trim());
+        self.inputs.retain(|b| other(&b.device_id));
+        self.devices.retain(|d| other(&d.id));
+        self.collect_garbage();
+    }
+
     /// Adds `action` to the library and to `parent`'s child list `group`; returns its id.
     pub fn add_child(&mut self, parent: &str, group: &str, action: Action) -> Option<String> {
         let id = action.id.clone();
@@ -986,6 +1012,22 @@ impl Profile {
     /// Replaces the `index`-th step of a macro (`index` = step count appends). Steps Joystick Gobloon
     /// cannot represent ([`MacroStep::Other`]) are never written.
     pub fn set_macro_step(&mut self, id: &str, index: usize, step: &crate::MacroStep) {
+        self.put_macro_step(id, index, step, true);
+    }
+
+    /// Inserts steps before the `index`-th one of a macro (`index` = step count appends).
+    pub fn insert_macro_steps(&mut self, id: &str, index: usize, steps: &[crate::MacroStep]) {
+        // Last first: each pushes the ones after it along.
+        let count = self
+            .action(id)
+            .map_or(0, |a| macro_positions(&a.items).len());
+        let index = index.min(count);
+        for step in steps.iter().rev() {
+            self.put_macro_step(id, index, step, false);
+        }
+    }
+
+    fn put_macro_step(&mut self, id: &str, index: usize, step: &crate::MacroStep, replace: bool) {
         let Some((ty, items)) = macro_step_xml(step) else {
             return;
         };
@@ -999,7 +1041,8 @@ impl Profile {
             items,
         };
         match steps.get(index) {
-            Some(&pos) => a.items[pos] = node,
+            Some(&pos) if replace => a.items[pos] = node,
+            Some(&pos) => a.items.insert(pos, node),
             None => {
                 // After the last step, else after the repeat settings (Gremlin's order).
                 let at = steps.last().map(|p| p + 1).unwrap_or_else(|| {

@@ -662,6 +662,12 @@ fn macro_steps_round_trip_and_keep_unknown_ones() {
         MacroStep::RunAction {
             action: root.clone(),
         },
+        MacroStep::Text("  Hola <b>\n👍 ".into()),
+        MacroStep::Launch {
+            executable: r"C:\Games\a b.exe".into(),
+            arguments: "-x \"1 2\"".into(),
+        },
+        MacroStep::Part(gob_core::MacroPart::Released),
     ];
     for (i, s) in steps.iter().enumerate() {
         p.set_macro_step(&m, i, s);
@@ -672,6 +678,14 @@ fn macro_steps_round_trip_and_keep_unknown_ones() {
         attrs: vec![("type".into(), "joystick".into())],
         items: Vec::new(),
     });
+    p.insert_macro_steps(
+        &m,
+        13,
+        &[
+            MacroStep::Part(gob_core::MacroPart::Held),
+            MacroStep::Pause(1.5),
+        ],
+    );
     p.swap_macro_steps(&m, 0);
     p.remove_macro_step(&m, 2);
     let p = reload(&p);
@@ -679,6 +693,8 @@ fn macro_steps_round_trip_and_keep_unknown_ones() {
         panic!("not a macro");
     };
     let mut want = steps.to_vec();
+    want.insert(13, MacroStep::Pause(1.5));
+    want.insert(13, MacroStep::Part(gob_core::MacroPart::Held));
     want.swap(0, 1);
     want.remove(2);
     want.push(MacroStep::Other);

@@ -145,6 +145,8 @@ pub trait Output {
     fn mouse_wheel(&mut self, _notches: i32) {}
     /// Keyboard key by set 1 scan code; `extended` adds the E0 prefix.
     fn key(&mut self, _scan_code: u16, _extended: bool, _pressed: bool) {}
+    /// Types text, whatever the keyboard layout (macro text step).
+    fn text(&mut self, _text: &str) {}
     /// Starts a program (run-command action).
     fn run_command(&mut self, _executable: &str, _arguments: &[String]) {}
     /// Plays a sound file, `volume` 0..=100 (play-sound action).

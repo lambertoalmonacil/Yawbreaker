@@ -209,13 +209,15 @@ impl HidHideView {
     }
 
     /// The connected input devices (ids); when they change the list is read again when next
-    /// needed, so newly plugged devices get their state.
-    pub fn track_inputs(&mut self, ids: Vec<String>) {
+    /// needed, so newly plugged devices get their state. Returns whether one was plugged in.
+    pub fn track_inputs(&mut self, ids: Vec<String>) -> bool {
+        let plugged = ids.iter().any(|id| !self.inputs.contains(id));
         if ids != self.inputs {
             self.inputs = ids;
             self.loaded = false;
         }
         self.poll_changed();
+        plugged
     }
 
     /// Reads the state again when next needed if the backend changed it in the background.

@@ -1,0 +1,72 @@
+throttle_left = "axis:x"
+throttle_right = "axis:y"
+button_e = "button:1"
+mode_m1 = "button:34"
+mode_m2 = "button:35"
+mode_s1 = "button:36"
+button_h = "button:5"
+button_i = "button:4"
+slider = "button:33"
+rty_3 = "axis:slider"
+rty_4 = "axis:dial"
+
+[scroll]
+up = "button:30"
+down = "button:31"
+
+[k1]
+up = "button:28"
+down = "button:29"
+
+[ministick]
+x = "axis:rx"
+y = "axis:ry"
+push = "button:32"
+
+[sw_1]
+up = "button:6"
+down = "button:7"
+
+[sw_3]
+up = "button:8"
+down = "button:9"
+
+[sw_5]
+up = "button:10"
+down = "button:11"
+
+[rotary_f]
+twist = "axis:z"
+push = "button:2"
+
+[rotary_g]
+twist = "axis:rz"
+push = "button:3"
+
+[h3]
+up = "button:20"
+right = "button:21"
+down = "button:22"
+left = "button:23"
+
+[h4]
+up = "button:24"
+right = "button:25"
+down = "button:26"
+left = "button:27"
+
+[tgl_1]
+up = "button:12"
+down = "button:13"
+
+[tgl_2]
+up = "button:14"
+down = "button:15"
+
+[tgl_3]
+up = "button:16"
+down = "button:17"
+
+[tgl_4]
+up = "button:18"
+down = "button:19"

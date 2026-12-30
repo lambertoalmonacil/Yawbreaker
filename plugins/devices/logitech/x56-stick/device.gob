@@ -1,10 +1,10 @@
 # Logitech G (formerly Saitek) X56 stick (the throttle is a device of its own).
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
+# Buttons 15 to 17 follow the throttle's mode knob and are no control of the stick.
 id = "logitech-x56-stick"
 name = "X56 Stick"
 brand = "Logitech"
 credit = "Product images (c) Logitech"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x0738
@@ -48,5 +48,84 @@ name = "X56 Stick"
 
 [[view]]
 id = "main"
-name = "Stick"
+name = "Front"
 image = "views/main.png"
+
+[[view]]
+id = "rear"
+name = "Behind"
+image = "views/rear.png"
+
+[[control]]
+id = "button_a"
+name = "A"
+kind = "button"
+at = [243, 32]
+side = "left"
+
+[[control]]
+id = "pov"
+name = "POV"
+kind = "hat"
+at = [230, 70]
+side = "left"
+
+[[control]]
+id = "button_b"
+name = "B"
+kind = "button"
+view = "rear"
+at = [195, 129]
+side = "left"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "button"
+at = [226, 176]
+side = "left"
+
+[[control]]
+id = "ministick"
+name = "C"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [201, 214]
+side = "left"
+
+[[control]]
+id = "pinkie_button"
+name = "D"
+kind = "button"
+view = "rear"
+at = [273, 380]
+side = "right"
+
+[[control]]
+id = "pinkie_lever"
+name = "Pinkie lever"
+kind = "button"
+at = [197, 306]
+side = "left"
+
+[[control]]
+id = "h1"
+name = "H1"
+kind = "hat"
+at = [283, 28]
+side = "right"
+
+[[control]]
+id = "h2"
+name = "H2"
+kind = "hat"
+at = [306, 78]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [290, 250]
+side = "right"

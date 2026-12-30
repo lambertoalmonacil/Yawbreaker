@@ -317,6 +317,13 @@ impl JoystickGobloonApp {
         let live_input = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(true));
         let main_window = crate::platform::main_window(cc);
         gob_input::identity::set_known(settings.device_ids.clone());
+        // Before the first look for controllers, which leaves out ones it may not open.
+        if settings.auto_hide
+            && let Ok(hh) = gob_hide::load()
+            && let Err(e) = crate::auto_hide::see_hidden(hh.as_ref())
+        {
+            log::error!("{e}");
+        }
         let input = {
             let (ctx, live) = (cc.egui_ctx.clone(), live_input.clone());
             gob_input::InputService::start(move || {
@@ -664,6 +671,9 @@ impl JoystickGobloonApp {
                     .iter()
                     .any(|d| style::has_cjk(&d.info.name));
             style::release_cjk(ctx, keep);
+        }
+        if away(Page::Devices, false) {
+            self.devices_view.release_pictures();
         }
         if away(Page::Game, self.game_window) {
             self.game_view.release_pictures();
@@ -2365,6 +2375,11 @@ impl JoystickGobloonApp {
         self.activation
             .set_profile(self.profile.as_ref().map(|p| (&p.profile, p.file_name())));
         self.activation.set_profile_folder(self.profile_folder());
+        self.activation.set_auto_hide(self.settings.auto_hide);
+        if let Some(e) = self.activation.take_hide_error() {
+            let text = self.i18n.trf("auto-hide-error", &[("error", e.into())]);
+            self.error(text);
+        }
     }
 
     /// The profile's folder: relative script file paths start there.
@@ -2668,8 +2683,15 @@ impl JoystickGobloonApp {
         for d in &devices {
             style::note_text(&d.info.name);
         }
-        self.hidhide_view
-            .track_inputs(devices.iter().map(|d| d.info.guid.clone()).collect());
+        if self
+            .hidhide_view
+            .track_inputs(devices.iter().map(|d| d.info.guid.clone()).collect())
+        {
+            self.activation.update_hiding();
+        }
+        if self.activation.take_hiding_changed() {
+            self.hidhide_view.reload();
+        }
         self.devices_view.hiding_on = self.hidhide_view.cloak(gaming_only) == Some(true);
         self.devices_view.hidden = devices
             .iter()
@@ -2686,9 +2708,13 @@ impl JoystickGobloonApp {
             .collect();
         self.devices_view.experimental = self.settings.experimental;
         self.devices_view.voice_on = self.settings.voice_on;
+        if self.devices_view.recording.is_none() {
+            self.devices_view.recording = Some(self.input.handle());
+        }
         self.devices_view.osc_on = self.settings.osc_on;
         self.devices_view.monotonic_curves = self.settings.monotonic_curves;
         self.devices_view.lane_editor = self.settings.lane_editor;
+        self.devices_view.layout = self.settings.device_layout;
         self.devices_view.curve_right_click_invert = self.settings.curve_right_click_invert;
         if self.devices_view.curve_presets != self.settings.curve_presets {
             self.devices_view
@@ -2710,6 +2736,10 @@ impl JoystickGobloonApp {
             &mut ops,
             &vjoy,
         );
+        if self.devices_view.layout != self.settings.device_layout {
+            self.settings.device_layout = self.devices_view.layout;
+            self.settings.save();
+        }
         if let Some((guid, hide)) = self.devices_view.hide_request.take()
             && let Some(d) = devices.iter().find(|d| d.info.guid == guid)
         {
@@ -2898,7 +2928,7 @@ impl eframe::App for JoystickGobloonApp {
     /// alive past the window, and `main` waits for the stop actions only of runners already
     /// stopped ([`gob_engine::wait_stopped`]).
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
-        self.activation.stop();
+        self.activation.quit();
         if self.settings_save_at.take().is_some() {
             self.settings.save();
         }
@@ -3135,11 +3165,14 @@ impl eframe::App for JoystickGobloonApp {
             self.pending = Some(Pending::Close);
         }
         let save_key = egui::KeyboardShortcut::new(egui::Modifiers::COMMAND, egui::Key::S);
-        if self.profile.is_some() && ctx.input_mut(|i| i.consume_shortcut(&save_key)) {
+        // Keys recorded for a macro or a binding are not shortcuts.
+        let recording = crate::key_capture::recording(ctx);
+        if self.profile.is_some() && !recording && ctx.input_mut(|i| i.consume_shortcut(&save_key))
+        {
             self.save();
         }
         // Text fields keep their own Ctrl+Z while focused.
-        if !ctx.egui_wants_keyboard_input() {
+        if !ctx.egui_wants_keyboard_input() && !recording {
             let undo = egui::KeyboardShortcut::new(egui::Modifiers::COMMAND, egui::Key::Z);
             let redo = egui::KeyboardShortcut::new(
                 egui::Modifiers::COMMAND | egui::Modifiers::SHIFT,

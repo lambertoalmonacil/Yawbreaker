@@ -47,6 +47,8 @@ enum Request {
     Start(Job),
     /// `fresh`: another profile takes over (stop and start events run), not an edit.
     Reload(Job, bool),
+    /// Hide or show the controllers for what runs now.
+    Hiding,
 }
 
 struct Inner {
@@ -76,6 +78,12 @@ struct Inner {
     file_errors: Vec<String>,
     /// The running profile's script files as they were read.
     script_files: ScriptFiles,
+    /// Controllers are hidden while a profile runs; `None`: not told yet.
+    auto_hide: Option<bool>,
+    /// Controllers were hidden or shown since the window last asked.
+    hiding_changed: bool,
+    /// Hiding failed: for the window.
+    hide_error: Option<String>,
 }
 
 impl Activation {
@@ -94,6 +102,9 @@ impl Activation {
             folder: None,
             file_errors: Vec::new(),
             script_files: Vec::new(),
+            auto_hide: None,
+            hiding_changed: false,
+            hide_error: None,
         }));
         let (worker, requests) = std::sync::mpsc::channel();
         {
@@ -127,6 +138,36 @@ impl Activation {
 
     pub fn start_mode(&self) -> Option<String> {
         self.lock().start_mode.clone()
+    }
+
+    /// Hides the running profile's controllers from other programs, or no longer does. The first
+    /// call also shows the ones a crash left hidden.
+    pub fn set_auto_hide(&self, on: bool) {
+        let before = self.lock().auto_hide.replace(on);
+        if before != Some(on) {
+            self.update_hiding();
+        }
+    }
+
+    /// Hides or shows the controllers for what runs now, on the worker (driver calls).
+    pub fn update_hiding(&self) {
+        let _ = self.worker.send(Request::Hiding);
+    }
+
+    /// The program ends: the profile stops and its controllers are shown before this returns.
+    pub fn quit(&self) {
+        self.stop();
+        hide_now(&self.inner);
+    }
+
+    /// Whether controllers were hidden or shown since the last call.
+    pub fn take_hiding_changed(&self) -> bool {
+        std::mem::take(&mut self.lock().hiding_changed)
+    }
+
+    /// Why the controllers could not be hidden or shown, once.
+    pub fn take_hide_error(&self) -> Option<String> {
+        self.lock().hide_error.take()
     }
 
     fn lock(&self) -> MutexGuard<'_, Inner> {
@@ -195,6 +236,7 @@ impl Activation {
         let stopped = runner.is_some() || starting;
         if stopped {
             log::info!("profile stopped");
+            self.update_hiding();
         }
         stopped
     }
@@ -221,6 +263,7 @@ impl Activation {
     fn send(&self, request: Request) {
         let job = match &request {
             Request::Start(job) | Request::Reload(job, _) => *job,
+            Request::Hiding => return,
         };
         if self.worker.send(request).is_err() {
             finish(
@@ -272,9 +315,49 @@ fn work(inner: &Arc<Mutex<Inner>>, requests: &Receiver<Request>) {
         let (job, result) = match request {
             Request::Start(job) => (job, start_now(inner)),
             Request::Reload(job, fresh) => (job, reload_now(inner, fresh)),
+            Request::Hiding => {
+                hide_now(inner);
+                continue;
+            }
         };
+        hide_now(inner);
         finish(inner, job, result);
     }
+}
+
+/// One change of the hiding at a time: the worker's, and the one as the program ends.
+static HIDING: Mutex<()> = Mutex::new(());
+
+/// Hides the running profile's controllers when that is on, else shows what was hidden so.
+fn hide_now(shared: &Mutex<Inner>) {
+    let _one = HIDING.lock().unwrap_or_else(|e| e.into_inner());
+    let wanted = {
+        let inner = lock(shared);
+        match &inner.profile {
+            Some((profile, _)) if inner.auto_hide == Some(true) && inner.runner.is_some() => {
+                let devices = inner.input.devices();
+                let aliases = crate::substitute_view::auto_aliases(profile, &devices);
+                Some(crate::auto_hide::used(profile, &aliases, &devices))
+            }
+            _ => None,
+        }
+    };
+    let Some(file) = crate::auto_hide::file() else {
+        return;
+    };
+    if wanted.is_none() && !file.exists() {
+        return;
+    }
+    let result = gob_hide::load()
+        .map_err(|e| e.to_string())
+        .and_then(|hh| crate::auto_hide::apply(hh.as_ref(), &file, wanted.as_deref()));
+    let mut inner = lock(shared);
+    inner.hiding_changed = true;
+    if let Err(e) = result {
+        log::error!("hiding the profile's controllers: {e}");
+        inner.hide_error = Some(e);
+    }
+    inner.ctx.request_repaint();
 }
 
 /// Hands a result to the window; `None` (stopped meanwhile, nothing running) is no result.

@@ -371,6 +371,8 @@ pub struct Editor<'a> {
     pub max_gamepads: u32,
     /// Attached controllers, for actions that name physical inputs.
     pub inputs: &'a [gob_input::DeviceState],
+    /// Where a macro's recording reads keys and clicks; `None` when nothing can be recorded.
+    pub recording: Option<&'a gob_input::InputHandle>,
     /// Input being edited (profile device id, input id), for templates that refer to it.
     pub input: Option<(&'a str, u32)>,
     /// Mode and layer of the edited binding, where two-axis actions get bound.
@@ -594,33 +596,36 @@ impl Editor<'_> {
         make: &impl Fn(AddKind) -> Op,
     ) {
         let mode = self.profile.modes.first().map_or("", |m| m.name.as_str());
-        ui.menu_button(
-            RichText::new(icon::PLUS_CIRCLE).size(style::ICON_SIZE),
-            |ui| {
-                let lane = self.lane.map(|c| c.lane);
-                let offered = self.offered(mode).into_iter().filter(|(_, _, k)| {
-                    lane.is_none_or(|l| {
-                        gob_core::lanes::allowed_kind(l, &gob_core::Action::new(k).kind).is_ok()
-                    })
-                });
-                for (glyph, key, mut kind) in offered {
-                    if ui
-                        .button(format!("{glyph}  {}", self.i18n.tr(key)))
-                        .clicked()
-                    {
-                        self.fill_new(ui.ctx(), &mut kind);
-                        self.ops.push(make(AddKind::New(kind)));
-                        ui.close();
-                    }
+        let add = self.i18n.tr("edit-add");
+        let text = if style::toolbar_labels(ui.ctx()) {
+            RichText::new(format!("{}  {add}", icon::PLUS_CIRCLE))
+        } else {
+            RichText::new(icon::PLUS_CIRCLE).size(style::ICON_SIZE)
+        };
+        ui.menu_button(text, |ui| {
+            let lane = self.lane.map(|c| c.lane);
+            let offered = self.offered(mode).into_iter().filter(|(_, _, k)| {
+                lane.is_none_or(|l| {
+                    gob_core::lanes::allowed_kind(l, &gob_core::Action::new(k).kind).is_ok()
+                })
+            });
+            for (glyph, key, mut kind) in offered {
+                if ui
+                    .button(format!("{glyph}  {}", self.i18n.tr(key)))
+                    .clicked()
+                {
+                    self.fill_new(ui.ctx(), &mut kind);
+                    self.ops.push(make(AddKind::New(kind)));
+                    ui.close();
                 }
-                if self.behavior == InputType::Axis {
-                    self.merge_menu(ui, make);
-                }
-                self.existing_menu(ui, parent, make);
-            },
-        )
+            }
+            if self.behavior == InputType::Axis {
+                self.merge_menu(ui, make);
+            }
+            self.existing_menu(ui, parent, make);
+        })
         .response
-        .on_hover_text(self.i18n.tr("edit-add"));
+        .on_hover_text(add);
     }
 
     /// The actions the add menus offer for this input (settings and the input allowing).
@@ -1457,9 +1462,17 @@ impl Editor<'_> {
                     self.send_mode(ui, action);
                 });
             }
-            ActionKind::Macro { steps, repeat, .. } => {
-                self.macro_editor(ui, action, &steps, repeat);
-                ui.horizontal(|ui| self.activation(ui, action));
+            ActionKind::Macro {
+                steps,
+                repeat,
+                standard_delay,
+                ..
+            } => {
+                self.macro_editor(ui, action, &steps, repeat, standard_delay);
+                // A sequence has a part of its own for the press and the release.
+                if !matches!(repeat, gob_core::MacroRepeat::Sequence { .. }) {
+                    ui.horizontal(|ui| self.activation(ui, action));
+                }
             }
             ActionKind::VoiceInput { microphone } => self.voice_input(ui, action, microphone),
             ActionKind::ButtonAxis(axis) => self.button_axis(ui, action, &axis),

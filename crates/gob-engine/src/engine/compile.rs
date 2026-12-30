@@ -479,12 +479,26 @@ impl Engine {
                     arguments: split_command(arguments),
                     act: action.activation_mode(),
                 },
-                ActionKind::Macro { steps, repeat, .. } => Node::Macro {
-                    steps: with_default_delay(&steps, self.macro_delay),
+                ActionKind::Macro {
+                    steps,
                     repeat,
-                    act: action.activation_mode(),
-                    targets: self.run_targets.get(id).cloned().unwrap_or_default(),
-                },
+                    standard_delay,
+                    ..
+                } => {
+                    let (steps, parts) =
+                        macro_steps(&steps, repeat, standard_delay, self.macro_delay);
+                    Node::Macro {
+                        steps,
+                        repeat,
+                        // A sequence has its own part for the release.
+                        act: match repeat {
+                            MacroRepeat::Sequence { .. } => ActivationMode::Press,
+                            _ => action.activation_mode(),
+                        },
+                        targets: self.run_targets.get(id).cloned().unwrap_or_default(),
+                        parts,
+                    }
+                }
                 ActionKind::VoiceInput { microphone } => Node::Voice {
                     microphone: microphone.to_string(),
                     act: action.activation_mode(),

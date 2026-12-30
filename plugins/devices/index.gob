@@ -556,7 +556,7 @@ sha256 = "a04be1059041483bc4a409bee1ac508e04d5aad3f4a38ff1172be42316920856"
 id = "logitech-x56-stick"
 name = "X56 Stick"
 brand = "Logitech"
-version = "1"
+version = "2"
 path = "logitech/x56-stick"
 
 [[device.match]]
@@ -601,19 +601,29 @@ name = "X56 Stick"
 
 [[device.file]]
 path = "device.gob"
-size = 815
-sha256 = "d1ca0b632d1ddd74404bcf803ef4903f41b8d1936da7f7e429dc53a21c14d575"
+size = 1830
+sha256 = "b97011dadfeb53688edfa160275522ea61ce5249ab76178b898af34ccd5de6da"
+
+[[device.file]]
+path = "inputs.gob"
+size = 403
+sha256 = "d34c19f77a154c107977953b9b19de9f8c415d6e34149878f249ef786903eb25"
 
 [[device.file]]
 path = "views/main.png"
 size = 197738
 sha256 = "ae6f6b885a2b78bde81f679a98e8771c97da15e54e91926fd6ec5890315231ef"
 
+[[device.file]]
+path = "views/rear.png"
+size = 192745
+sha256 = "4436705f0a01be0f2cab1014a98e01a428d0a1e540290915334dd5d117ee9f06"
+
 [[device]]
 id = "logitech-x56-throttle"
 name = "X56 Throttle"
 brand = "Logitech"
-version = "1"
+version = "2"
 path = "logitech/x56-throttle"
 
 [[device.match]]
@@ -658,13 +668,23 @@ name = "X56 Throttle"
 
 [[device.file]]
 path = "device.gob"
-size = 851
-sha256 = "18c22f66ca894c793104ef1174886931814a2d6203f8c3435af14b2194601310"
+size = 3161
+sha256 = "e4714863dd3d1f6e7fae42b938648d4eb1103d6eed01c087f05d2d5403879475"
+
+[[device.file]]
+path = "inputs.gob"
+size = 959
+sha256 = "39593fa4c400fae47bdfe62b7102ed0149a7e55113d6e5c2182c69220d6ae65d"
 
 [[device.file]]
 path = "views/main.png"
 size = 292129
 sha256 = "71078b720d3580e07a2644bc98377c4928c487519ea49720a929c82f2d934f65"
+
+[[device.file]]
+path = "views/rear.png"
+size = 266882
+sha256 = "b6b5556ac87c00ba7fa9871e25307b1e29da7152aa003f08130caa552881ee09"
 
 [[device]]
 id = "moza-ab6"

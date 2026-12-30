@@ -1,0 +1,28 @@
+button_a = "button:2"
+pov = "hat:1"
+button_b = "button:3"
+trigger = "button:1"
+pinkie_button = "button:5"
+pinkie_lever = "button:6"
+
+[ministick]
+x = "axis:rx"
+y = "axis:ry"
+push = "button:4"
+
+[h1]
+up = "button:7"
+right = "button:8"
+down = "button:9"
+left = "button:10"
+
+[h2]
+up = "button:11"
+right = "button:12"
+down = "button:13"
+left = "button:14"
+
+[stick]
+x = "axis:x"
+y = "axis:y"
+twist = "axis:rz"

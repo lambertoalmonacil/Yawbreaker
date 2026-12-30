@@ -54,6 +54,8 @@ cp "$SRC"/lang/*.ftl "$APPDIR/usr/bin/lang/"
 # Game export plugins load from <exe>/export/; their dev folders (tools that build the action
 # lists) stay out.
 cp -r "$SRC/plugins/export" "$APPDIR/usr/bin/export"
+mkdir -p "$APPDIR/usr/bin/devices/logitech"
+cp -r "$SRC"/plugins/devices/logitech/x56-* "$APPDIR/usr/bin/devices/logitech/"
 find "$APPDIR/usr/bin/export" -type d -name dev -prune -exec rm -rf {} +
 cp "$SRC/LICENSE" "$APPDIR/usr/bin/"
 cp "$SRC/assets/THIRD-PARTY-NOTICES.txt" "$APPDIR/usr/bin/"
