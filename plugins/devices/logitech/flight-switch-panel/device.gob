@@ -1,10 +1,9 @@
 # Logitech G (formerly Saitek) Flight Switch Panel.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "logitech-flight-switch-panel"
 name = "Flight Switch Panel"
 brand = "Logitech"
 credit = "Product images (c) Logitech"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x06A3
@@ -26,3 +25,109 @@ name = "Switch Panel"
 id = "main"
 name = "Panel"
 image = "views/main.png"
+
+[[control]]
+id = "magneto"
+name = "MAGNETO"
+kind = "switch"
+parts = ["OFF", "R", "L", "BOTH", "START"]
+at = [75, 123]
+side = "left"
+
+[[control]]
+id = "master_bat"
+name = "MASTER BAT"
+kind = "button"
+at = [173, 86]
+side = "left"
+
+[[control]]
+id = "master_alt"
+name = "MASTER ALT"
+kind = "button"
+at = [200, 86]
+side = "left"
+
+[[control]]
+id = "avionics"
+name = "AVIONICS"
+kind = "button"
+at = [239, 86]
+side = "left"
+
+[[control]]
+id = "fuel_pump"
+name = "FUEL PUMP"
+kind = "button"
+at = [270, 86]
+side = "left"
+
+[[control]]
+id = "de_ice"
+name = "DE-ICE"
+kind = "button"
+at = [301, 86]
+side = "left"
+
+[[control]]
+id = "pitot_heat"
+name = "PITOT HEAT"
+kind = "button"
+at = [332, 86]
+side = "left"
+
+[[control]]
+id = "cowl"
+name = "COWL"
+kind = "button"
+at = [128, 159]
+side = "left"
+
+[[control]]
+id = "panel"
+name = "PANEL"
+kind = "button"
+at = [176, 159]
+side = "left"
+
+[[control]]
+id = "beacon"
+name = "BEACON"
+kind = "button"
+at = [208, 159]
+side = "left"
+
+[[control]]
+id = "nav"
+name = "NAV"
+kind = "button"
+at = [238, 159]
+side = "left"
+
+[[control]]
+id = "strobe"
+name = "STROBE"
+kind = "button"
+at = [270, 159]
+side = "left"
+
+[[control]]
+id = "taxi"
+name = "TAXI"
+kind = "button"
+at = [301, 159]
+side = "left"
+
+[[control]]
+id = "landing"
+name = "LANDING"
+kind = "button"
+at = [332, 159]
+side = "left"
+
+[[control]]
+id = "gear"
+name = "Landing gear"
+kind = "switch"
+at = [450, 146]
+side = "right"

@@ -3,7 +3,7 @@ id = "thrustmaster-t-flight-hotas-x"
 name = "T.Flight Hotas X"
 brand = "Thrustmaster"
 credit = "Product images (c) Thrustmaster"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x044F
@@ -18,6 +18,11 @@ id = "main"
 name = "HOTAS"
 image = "views/main.png"
 
+[[view]]
+id = "rear"
+name = "Behind"
+image = "views/rear.png"
+
 [[control]]
 id = "throttle"
 name = "Throttle"
@@ -29,8 +34,9 @@ side = "left"
 id = "rocker"
 name = "Rocker"
 kind = "axis"
-at = [60, 300]
-side = "left"
+view = "rear"
+at = [778, 400]
+side = "right"
 
 [[control]]
 id = "button_5"
@@ -64,14 +70,16 @@ side = "left"
 id = "button_9"
 name = "Button 9"
 kind = "button"
-at = [85, 212]
-side = "left"
+view = "rear"
+at = [652, 299]
+side = "right"
 
 [[control]]
 id = "button_10"
 name = "Button 10"
 kind = "button"
-at = [78, 235]
+view = "rear"
+at = [637, 347]
 side = "left"
 
 [[control]]
@@ -85,14 +93,15 @@ side = "left"
 id = "trigger"
 name = "Trigger"
 kind = "button"
-at = [206, 93]
+view = "rear"
+at = [280, 167]
 side = "left"
 
 [[control]]
 id = "button_2"
 name = "Button 2"
 kind = "button"
-at = [245, 25]
+at = [262, 53]
 side = "right"
 
 [[control]]
@@ -106,8 +115,9 @@ side = "right"
 id = "button_3"
 name = "Button 3"
 kind = "button"
-at = [284, 45]
-side = "right"
+view = "rear"
+at = [211, 99]
+side = "left"
 
 [[control]]
 id = "stick"

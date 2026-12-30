@@ -1,0 +1,93 @@
+b1 = "button:21"
+b2 = "button:23"
+sys = "button:1"
+start = "button:2"
+atem_1 = "button:11"
+atem_2 = "button:12"
+atem_3 = "button:13"
+atem_4 = "button:14"
+a1 = "button:43"
+a2 = "button:44"
+c1 = "button:45"
+b1_2 = "button:46"
+b2_2 = "button:47"
+b3 = "button:48"
+b4 = "button:49"
+b5 = "button:50"
+
+[hat_1]
+up = "button:36"
+down = "button:35"
+fwd = "button:34"
+back = "button:33"
+push = "button:28"
+
+[speed_limiter]
+up = "button:25"
+down = "button:26"
+push = "button:24"
+
+[hat_index]
+up = "button:29"
+right = "button:32"
+down = "button:30"
+left = "button:31"
+push = "button:27"
+
+[hat_3]
+up = "button:38"
+down = "button:37"
+push = "button:39"
+
+[hat_4]
+up = "button:41"
+down = "button:40"
+push = "button:42"
+
+[atem_dial]
+up = "button:16"
+right = "button:18"
+down = "button:17"
+left = "button:19"
+push = "button:20"
+cw = "button:9"
+ccw = "button:8"
+
+[atem_switch]
+up = "button:10"
+down = "button:15"
+
+[mode]
+1 = "button:3"
+2 = "button:4"
+3 = "button:5"
+4 = "button:6"
+5 = "button:7"
+
+[sw1]
+up = "button:51"
+down = "button:53"
+mid = "button:52"
+
+[sw2]
+up = "button:54"
+down = "button:56"
+mid = "button:55"
+
+[tgl]
+up = "button:57"
+down = "button:58"
+
+[stem_lever]
+up = "button:65"
+down = "button:66"
+
+[en1]
+cw = "button:60"
+ccw = "button:59"
+push = "button:63"
+
+[en2]
+cw = "button:62"
+ccw = "button:61"
+push = "button:64"

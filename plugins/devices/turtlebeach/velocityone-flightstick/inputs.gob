@@ -1,0 +1,30 @@
+trigger = "button:18"
+b1 = "button:1"
+b2 = "button:2"
+b3 = "button:3"
+b4 = "button:4"
+b5 = "button:5"
+b6 = "button:6"
+b7 = "button:7"
+b8 = "button:8"
+tms = "hat:1"
+b16 = "button:16"
+b17 = "button:17"
+
+[stick]
+x = "axis:x"
+y = "axis:y"
+twist = "axis:z"
+
+[left_lever]
+fwd = "button:10"
+back = "button:9"
+
+[right_lever]
+fwd = "button:12"
+back = "button:11"
+
+[ministick]
+x = "axis:rx"
+y = "axis:ry"
+push = "button:19"

@@ -1,0 +1,144 @@
+# Sony DualShock 4 on its own driver.
+id = "sony-dualshock-4"
+name = "DualShock 4"
+brand = "Sony"
+credit = "Product images (c) Sony"
+version = "1"
+
+[[match]]
+vid = 0x054C
+pid = 0x05C4
+
+[[match]]
+vid = 0x054C
+pid = 0x09CC
+
+[[match]]
+vid = 0x054C
+pid = 0x0BA0
+
+[[view]]
+id = "main"
+name = "Front"
+image = "views/main.png"
+
+[[control]]
+id = "l2"
+name = "L2"
+kind = "axis"
+at = [122, 7]
+side = "left"
+
+[[control]]
+id = "l1"
+name = "L1"
+kind = "button"
+at = [195, 30]
+side = "left"
+
+[[control]]
+id = "share"
+name = "SHARE"
+kind = "button"
+at = [264, 75]
+side = "left"
+
+[[control]]
+id = "dpad"
+name = "D-pad"
+kind = "hat"
+at = [167, 167]
+side = "left"
+
+[[control]]
+id = "stick_left"
+name = "Left stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [304, 291]
+side = "left"
+
+[[control]]
+id = "l2_button"
+name = "L2, end"
+kind = "button"
+at = [150, 18]
+side = "left"
+
+[[control]]
+id = "touchpad"
+name = "Touchpad"
+kind = "button"
+at = [450, 115]
+side = "left"
+
+[[control]]
+id = "ps"
+name = "PS"
+kind = "button"
+at = [449, 296]
+side = "left"
+
+[[control]]
+id = "r2"
+name = "R2"
+kind = "axis"
+at = [777, 7]
+side = "right"
+
+[[control]]
+id = "r2_button"
+name = "R2, end"
+kind = "button"
+at = [749, 18]
+side = "right"
+
+[[control]]
+id = "r1"
+name = "R1"
+kind = "button"
+at = [704, 30]
+side = "right"
+
+[[control]]
+id = "options"
+name = "OPTIONS"
+kind = "button"
+at = [633, 75]
+side = "right"
+
+[[control]]
+id = "triangle"
+name = "Triangle"
+kind = "button"
+at = [732, 101]
+side = "right"
+
+[[control]]
+id = "square"
+name = "Square"
+kind = "button"
+at = [665, 167]
+side = "right"
+
+[[control]]
+id = "circle"
+name = "Circle"
+kind = "button"
+at = [798, 167]
+side = "right"
+
+[[control]]
+id = "cross"
+name = "Cross"
+kind = "button"
+at = [732, 236]
+side = "right"
+
+[[control]]
+id = "stick_right"
+name = "Right stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [593, 291]
+side = "right"

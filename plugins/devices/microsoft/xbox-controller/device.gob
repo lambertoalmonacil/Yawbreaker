@@ -1,0 +1,139 @@
+# Xbox One and Xbox Series controllers, read through XInput.
+id = "microsoft-xbox-controller"
+name = "Xbox Controller"
+brand = "Microsoft"
+credit = "Photo: Evan-Amos (public domain)"
+version = "1"
+
+[[match]]
+vid = 0x045E
+pid = 0x02FF
+
+[[match]]
+vid = 0x045E
+pid = 0x028E
+
+[[match]]
+vid = 0x045E
+pid = 0x02EA
+
+[[match]]
+vid = 0x045E
+pid = 0x02E0
+
+[[match]]
+vid = 0x045E
+pid = 0x0B12
+
+[[match]]
+vid = 0x045E
+pid = 0x0B13
+
+[[match]]
+vid = 0x045E
+pid = 0x0B20
+
+[[view]]
+id = "main"
+name = "Front"
+image = "views/main.png"
+
+[[control]]
+id = "lt"
+name = "LT"
+kind = "axis"
+at = [15, 262]
+side = "left"
+
+[[control]]
+id = "lb"
+name = "LB"
+kind = "button"
+at = [167, 128]
+side = "left"
+
+[[control]]
+id = "view_button"
+name = "VIEW"
+kind = "button"
+at = [383, 247]
+side = "left"
+
+[[control]]
+id = "stick_left"
+name = "Left stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [235, 265]
+side = "left"
+
+[[control]]
+id = "dpad"
+name = "D-pad"
+kind = "hat"
+at = [408, 419]
+side = "left"
+
+[[control]]
+id = "guide"
+name = "XBOX"
+kind = "button"
+at = [397, 126]
+side = "left"
+
+[[control]]
+id = "rb"
+name = "RB"
+kind = "button"
+at = [564, 25]
+side = "right"
+
+[[control]]
+id = "rt"
+name = "RT"
+kind = "axis"
+at = [640, 16]
+side = "right"
+
+[[control]]
+id = "menu"
+name = "MENU"
+kind = "button"
+at = [515, 206]
+side = "right"
+
+[[control]]
+id = "y"
+name = "Y"
+kind = "button"
+at = [647, 94]
+side = "right"
+
+[[control]]
+id = "b"
+name = "B"
+kind = "button"
+at = [736, 144]
+side = "right"
+
+[[control]]
+id = "x"
+name = "X"
+kind = "button"
+at = [619, 177]
+side = "right"
+
+[[control]]
+id = "a"
+name = "A"
+kind = "button"
+at = [711, 222]
+side = "right"
+
+[[control]]
+id = "stick_right"
+name = "Right stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [654, 292]
+side = "right"

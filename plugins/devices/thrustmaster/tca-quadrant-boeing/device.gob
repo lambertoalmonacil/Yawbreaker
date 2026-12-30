@@ -1,0 +1,105 @@
+# Thrustmaster TCA Quadrant Boeing Edition.
+id = "thrustmaster-tca-quadrant-boeing"
+name = "TCA Quadrant Boeing"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0x040A
+
+[[match]]
+vid = 0x044F
+pid = 0x040B
+
+[[view]]
+id = "main"
+name = "Throttle"
+image = "views/main.png"
+
+[[control]]
+id = "lever_1"
+name = "Lever 1"
+kind = "axis"
+at = [70, 106]
+side = "left"
+
+[[control]]
+id = "lever_2"
+name = "Lever 2"
+kind = "axis"
+at = [158, 36]
+side = "left"
+
+[[control]]
+id = "lever_3"
+name = "Lever 3"
+kind = "axis"
+at = [218, 24]
+side = "left"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+at = [158, 36]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [218, 24]
+side = "left"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [214, 286]
+side = "left"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [278, 254]
+side = "left"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [333, 226]
+side = "right"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [255, 337]
+side = "left"
+
+[[control]]
+id = "button_11"
+name = "Button 11"
+kind = "button"
+at = [371, 268]
+side = "right"
+
+[[control]]
+id = "selector"
+name = "Selector"
+kind = "switch"
+parts = ["IAS", "HDG", "ALT"]
+at = [312, 302]
+side = "right"
+
+[[control]]
+id = "sel"
+name = "SEL"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [340, 272]
+side = "right"

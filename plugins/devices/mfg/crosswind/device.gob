@@ -1,0 +1,40 @@
+# MFG Crosswind pedals (V2 and V3).
+id = "mfg-crosswind"
+name = "Crosswind"
+brand = "MFG"
+credit = "Product images (c) MFG"
+version = "1"
+
+[[match]]
+vid = 0x16D0
+pid = 0x0A38
+
+[[match]]
+vid = 0x16D0
+name = "MFG Crosswind"
+
+[[view]]
+id = "main"
+name = "Pedals"
+image = "views/main.png"
+
+[[control]]
+id = "rudder"
+name = "Rudder"
+kind = "axis"
+at = [450, 215]
+side = "right"
+
+[[control]]
+id = "toe_left"
+name = "Left toe brake"
+kind = "axis"
+at = [112, 95]
+side = "left"
+
+[[control]]
+id = "toe_right"
+name = "Right toe brake"
+kind = "axis"
+at = [775, 95]
+side = "right"

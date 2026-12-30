@@ -1,0 +1,62 @@
+b2 = "button:2"
+b3 = "button:3"
+b4 = "button:4"
+hat_1 = "hat:1"
+wheel = "axis:rz"
+alt_dial = "axis:z"
+fire = "button:18"
+flaps = "axis:slider"
+left_throttle = "axis:x"
+right_throttle = "axis:y"
+wheel_2 = "axis:dial"
+b11 = "button:11"
+
+[b5_6]
+fwd = "button:6"
+back = "button:5"
+
+[ministick]
+x = "axis:rx"
+y = "axis:ry"
+push = "button:1"
+
+[spd]
+cw = "button:33"
+ccw = "button:32"
+push = "button:31"
+
+[hdg]
+cw = "button:30"
+ccw = "button:29"
+push = "button:28"
+
+[alt_inner]
+cw = "button:27"
+ccw = "button:26"
+
+[alt_outer]
+cw = "button:25"
+ccw = "button:24"
+push = "button:23"
+
+[flaps_end]
+up = "button:16"
+down = "button:17"
+
+[b7_10]
+up = "button:7"
+right = "button:8"
+down = "button:9"
+left = "button:10"
+
+[wheel_3]
+up = "button:40"
+down = "button:41"
+
+[b12_13]
+up = "button:12"
+down = "button:13"
+
+[b14_15]
+up = "button:14"
+down = "button:15"

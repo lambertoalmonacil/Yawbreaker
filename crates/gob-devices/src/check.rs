@@ -6,7 +6,7 @@ use std::fmt;
 
 use crate::input::Input;
 use crate::inputs::Entry;
-use crate::plugin::{DevicePlugin, PARTS};
+use crate::plugin::{DevicePlugin, Kind, PARTS};
 
 /// Hotspots closer than this (in SVG units) are hard to tell apart.
 const MIN_GAP: f32 = 14.0;
@@ -71,7 +71,12 @@ pub fn check(plugin: &DevicePlugin) -> Vec<Issue> {
         }
         let parts = control.parts();
         for part in &parts {
-            if !PARTS.contains(part) {
+            let printed = control.kind == Kind::Switch
+                && part.len() <= 6
+                && part
+                    .bytes()
+                    .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit());
+            if !PARTS.contains(part) && !printed {
                 error(format!("control `{id}`: unknown part `{part}`"));
             }
         }

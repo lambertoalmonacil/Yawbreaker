@@ -6,7 +6,7 @@ its changes merge and profiles stay exchangeable. Added here: shortest press and
 (gob-input filter.rs), device ids by USB serial number (gob-input identity.rs, kept in `Settings::device_ids`), recentering
 (calibration_view.rs), the controller's picture beside the list (`DeviceLayout`), with notes and an editor, on the Devices page (devices_view/picture.rs;
 cards and lines placed so that no lines cross: `arrange`;
-every Logitech and Thrustmaster plugin with controls, Honeycomb and the VKB Gladiators ship in `devices/` next to the exe), the
+every plugin of plugins/devices ships in `devices/` next to the exe), the
 Controllers page (devices_view/gallery.rs) with all of those, connected or not, names beside icons (`style::icon_button`), hiding the
 profile's controllers while it runs (`auto_hide`, off by default, auto_hide.rs run by activation.rs).
 macros like G HUB (macro_editor.rs = kinds as tiles, steps as chips; macro_recorder.rs = recording with real times; own steps

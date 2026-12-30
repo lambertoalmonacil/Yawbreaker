@@ -1,10 +1,9 @@
 # VIRPIL CDT-VMAX throttle.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "virpil-cdt-vmax-throttle"
 name = "CDT-VMAX Throttle"
 brand = "VIRPIL"
 credit = "Product images (c) VIRPIL Controls"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x3344
@@ -14,3 +13,134 @@ name = "VMAX"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[view]]
+id = "throttle"
+name = "Handle"
+image = "views/throttle.png"
+
+[[view]]
+id = "behind"
+name = "Behind"
+image = "views/behind.png"
+
+[[control]]
+id = "throttle_left"
+name = "Left throttle"
+kind = "axis"
+at = [272, 150]
+side = "left"
+
+[[control]]
+id = "throttle_right"
+name = "Right throttle"
+kind = "axis"
+at = [328, 150]
+side = "right"
+
+[[control]]
+id = "lever_side"
+name = "Side lever"
+kind = "axis"
+at = [482, 222]
+side = "right"
+
+[[control]]
+id = "hat_upper"
+name = "Upper hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+view = "throttle"
+at = [768, 249]
+side = "right"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+view = "throttle"
+at = [915, 312]
+side = "right"
+
+[[control]]
+id = "button_21"
+name = "Button 21"
+kind = "button"
+view = "throttle"
+at = [690, 361]
+side = "left"
+
+[[control]]
+id = "hat_lower"
+name = "Lower hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+view = "throttle"
+at = [804, 424]
+side = "right"
+
+[[control]]
+id = "button_22"
+name = "Button 22"
+kind = "button"
+view = "throttle"
+at = [573, 452]
+side = "left"
+
+[[control]]
+id = "dial_top"
+name = "Top dial"
+kind = "axis"
+view = "behind"
+at = [112, 45]
+side = "left"
+
+[[control]]
+id = "dial_top_push"
+name = "Top dial, push"
+kind = "button"
+view = "behind"
+at = [130, 75]
+side = "left"
+
+[[control]]
+id = "hat_index"
+name = "Index hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+view = "behind"
+at = [203, 265]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+view = "behind"
+at = [373, 367]
+side = "left"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+view = "behind"
+at = [668, 242]
+side = "right"
+
+[[control]]
+id = "dial_side"
+name = "Side dial"
+kind = "axis"
+view = "behind"
+at = [890, 281]
+side = "right"
+
+[[control]]
+id = "dial_side_push"
+name = "Side dial, push"
+kind = "button"
+view = "behind"
+at = [955, 281]
+side = "right"

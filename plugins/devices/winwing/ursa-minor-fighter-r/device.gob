@@ -1,0 +1,196 @@
+# WINWING URSA MINOR Fighter, right hand.
+id = "winwing-ursa-minor-fighter-r"
+name = "URSA MINOR Fighter (right)"
+brand = "WINWING"
+credit = "Product images (c) WINWING"
+version = "1"
+
+[[match]]
+vid = 0x4098
+pid = 0xBC2A
+
+[[view]]
+id = "main"
+name = "Stick"
+image = "views/main.png"
+
+[[control]]
+id = "hat_trim"
+name = "Trim hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [388, 67]
+side = "left"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["up", "right", "down", "left", "x", "y", "push"]
+at = [306, 135]
+side = "left"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "trigger"
+at = [479, 251]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [353, 619]
+side = "left"
+
+[[control]]
+id = "slider"
+name = "Slider"
+kind = "axis"
+at = [107, 829]
+side = "left"
+
+[[control]]
+id = "hat_1"
+name = "Hat 1"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [598, 146]
+side = "right"
+
+[[control]]
+id = "hat_2"
+name = "Hat 2"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [382, 149]
+side = "left"
+
+[[control]]
+id = "hat_3"
+name = "Hat 3"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [271, 308]
+side = "left"
+
+[[control]]
+id = "button_20"
+name = "Button 20"
+kind = "button"
+at = [328, 56]
+side = "left"
+
+[[control]]
+id = "button_22"
+name = "Button 22"
+kind = "button"
+at = [462, 89]
+side = "right"
+
+[[control]]
+id = "button_28"
+name = "Button 28"
+kind = "button"
+at = [450, 167]
+side = "right"
+
+[[control]]
+id = "button_35"
+name = "Button 35"
+kind = "button"
+at = [517, 194]
+side = "right"
+
+[[control]]
+id = "button_36"
+name = "Button 36"
+kind = "button"
+at = [517, 194]
+side = "right"
+
+[[control]]
+id = "button_1"
+name = "Button 1"
+kind = "button"
+at = [171, 588]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [146, 603]
+side = "left"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [95, 647]
+side = "left"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [140, 654]
+side = "left"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [128, 681]
+side = "left"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [587, 786]
+side = "right"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [549, 736]
+side = "right"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [570, 806]
+side = "right"
+
+[[control]]
+id = "button_11"
+name = "Button 11"
+kind = "button"
+at = [526, 759]
+side = "right"
+
+[[control]]
+id = "button_12"
+name = "Button 12"
+kind = "button"
+at = [489, 846]
+side = "right"
+
+[[control]]
+id = "button_13"
+name = "Button 13"
+kind = "button"
+at = [445, 799]
+side = "right"
+
+[[control]]
+id = "button_14"
+name = "Button 14"
+kind = "button"
+at = [411, 823]
+side = "right"

@@ -1,10 +1,9 @@
 # VIRPIL Universal Control Panel #1.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "virpil-control-panel-1"
 name = "Control Panel #1"
 brand = "VIRPIL"
 credit = "Product images (c) VIRPIL Controls"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x3344
@@ -14,3 +13,197 @@ name = "Panel #1"
 id = "main"
 name = "Panel"
 image = "views/main.png"
+
+[[control]]
+id = "b1"
+name = "B1"
+kind = "button"
+at = [335, 260]
+side = "left"
+
+[[control]]
+id = "b2"
+name = "B2"
+kind = "button"
+at = [392, 224]
+side = "left"
+
+[[control]]
+id = "b3"
+name = "B3"
+kind = "button"
+at = [389, 293]
+side = "left"
+
+[[control]]
+id = "b4"
+name = "B4"
+kind = "button"
+at = [445, 260]
+side = "left"
+
+[[control]]
+id = "b5"
+name = "B5"
+kind = "button"
+at = [445, 327]
+side = "left"
+
+[[control]]
+id = "b6"
+name = "B6"
+kind = "button"
+at = [501, 292]
+side = "left"
+
+[[control]]
+id = "b7"
+name = "B7"
+kind = "button"
+at = [275, 87]
+side = "left"
+
+[[control]]
+id = "b8"
+name = "B8"
+kind = "button"
+at = [325, 60]
+side = "left"
+
+[[control]]
+id = "b9"
+name = "B9"
+kind = "button"
+at = [375, 35]
+side = "left"
+
+[[control]]
+id = "b10"
+name = "B10"
+kind = "button"
+at = [325, 113]
+side = "left"
+
+[[control]]
+id = "b11"
+name = "B11"
+kind = "button"
+at = [375, 87]
+side = "left"
+
+[[control]]
+id = "b12"
+name = "B12"
+kind = "button"
+at = [424, 62]
+side = "left"
+
+[[control]]
+id = "t1"
+name = "T1"
+kind = "switch"
+at = [187, 165]
+side = "right"
+
+[[control]]
+id = "t2"
+name = "T2"
+kind = "switch"
+at = [253, 125]
+side = "right"
+
+[[control]]
+id = "t3"
+name = "T3"
+kind = "switch"
+parts = ["left", "right"]
+at = [270, 222]
+side = "right"
+
+[[control]]
+id = "t4"
+name = "T4"
+kind = "switch"
+parts = ["left", "right"]
+at = [340, 182]
+side = "right"
+
+[[control]]
+id = "t5"
+name = "T5"
+kind = "switch"
+at = [453, 190]
+side = "right"
+
+[[control]]
+id = "t6"
+name = "T6"
+kind = "switch"
+at = [510, 155]
+side = "right"
+
+[[control]]
+id = "t7"
+name = "T7"
+kind = "switch"
+at = [561, 125]
+side = "right"
+
+[[control]]
+id = "t8"
+name = "T8"
+kind = "switch"
+at = [517, 220]
+side = "right"
+
+[[control]]
+id = "t9"
+name = "T9"
+kind = "switch"
+at = [573, 180]
+side = "right"
+
+[[control]]
+id = "t10"
+name = "T10"
+kind = "switch"
+at = [627, 150]
+side = "right"
+
+[[control]]
+id = "e1"
+name = "E1"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [585, 250]
+side = "right"
+
+[[control]]
+id = "e2"
+name = "E2"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [640, 217]
+side = "right"
+
+[[control]]
+id = "e3"
+name = "E3"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [697, 180]
+side = "right"
+
+[[control]]
+id = "a1"
+name = "A1"
+kind = "axis"
+at = [397, 130]
+side = "left"
+
+[[control]]
+id = "a2"
+name = "A2"
+kind = "axis"
+at = [477, 80]
+side = "right"

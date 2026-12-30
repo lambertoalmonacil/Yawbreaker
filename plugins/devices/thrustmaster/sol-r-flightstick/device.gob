@@ -1,0 +1,186 @@
+# Thrustmaster SOL-R 1 flightstick, as reported on PC.
+id = "thrustmaster-sol-r-flightstick"
+name = "SOL-R 1 Flightstick"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0x0422
+
+[[match]]
+vid = 0x044F
+pid = 0x042A
+
+[[match]]
+vid = 0x044F
+name = "Sol-R [R] Flightstick"
+
+[[match]]
+vid = 0x044F
+name = "Sol-R [L] Flightstick"
+
+[[view]]
+id = "main"
+name = "Stick"
+image = "views/main.png"
+
+[[control]]
+id = "hat_trim"
+name = "Trim hat"
+kind = "hat"
+at = [340, 59]
+side = "right"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "button"
+at = [270, 50]
+side = "left"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [274, 560]
+side = "left"
+
+[[control]]
+id = "hat_2"
+name = "Hat 2"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [204, 61]
+side = "left"
+
+[[control]]
+id = "button_35"
+name = "Button 35"
+kind = "button"
+at = [224, 109]
+side = "left"
+
+[[control]]
+id = "button_39"
+name = "Button 39"
+kind = "button"
+at = [319, 108]
+side = "right"
+
+[[control]]
+id = "scroll_wheel"
+name = "Scroll wheel"
+kind = "switch"
+parts = ["up", "push", "down"]
+at = [272, 153]
+side = "left"
+
+[[control]]
+id = "encoder_left"
+name = "Left encoder"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [83, 616]
+side = "left"
+
+[[control]]
+id = "slider"
+name = "Slider"
+kind = "axis"
+at = [275, 623]
+side = "right"
+
+[[control]]
+id = "1_2"
+name = "1-2"
+kind = "switch"
+at = [66, 518]
+side = "left"
+
+[[control]]
+id = "3_4"
+name = "3-4"
+kind = "switch"
+at = [128, 518]
+side = "left"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [61, 567]
+side = "left"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [124, 567]
+side = "left"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [52, 594]
+side = "left"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [124, 594]
+side = "left"
+
+[[control]]
+id = "12_13"
+name = "12-13"
+kind = "switch"
+at = [484, 518]
+side = "right"
+
+[[control]]
+id = "14_15"
+name = "14-15"
+kind = "switch"
+at = [424, 518]
+side = "right"
+
+[[control]]
+id = "button_16"
+name = "Button 16"
+kind = "button"
+at = [488, 567]
+side = "right"
+
+[[control]]
+id = "button_17"
+name = "Button 17"
+kind = "button"
+at = [426, 567]
+side = "right"
+
+[[control]]
+id = "button_18"
+name = "Button 18"
+kind = "button"
+at = [490, 597]
+side = "right"
+
+[[control]]
+id = "button_19"
+name = "Button 19"
+kind = "button"
+at = [424, 594]
+side = "right"
+
+[[control]]
+id = "selector"
+name = "Selector"
+kind = "switch"
+parts = ["1", "2", "3", "4"]
+at = [458, 629]
+side = "right"

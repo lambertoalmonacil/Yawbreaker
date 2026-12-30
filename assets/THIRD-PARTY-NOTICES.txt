@@ -19,6 +19,20 @@ Silero VAD (finds the speech in a recording; the model silero_vad.onnx)
   https://github.com/snakers4/silero-vad
 
 ==============================================================================
+Controller pictures (the devices folder)
+==============================================================================
+
+Product images belong to their makers, named in each device.gob.
+
+JoyPro 2 (button numbers and places of many controllers)
+  Copyright Holdi601 and contributors. GNU General Public License 3.0 or later.
+  https://github.com/Holdi601/JoystickProfiler2
+
+Xbox controller picture
+  Evan-Amos, Vanamo Media; released into the public domain.
+  https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-controller.jpg
+
+==============================================================================
 Downloaded only when you ask for it in Settings, Voice
 ==============================================================================
 

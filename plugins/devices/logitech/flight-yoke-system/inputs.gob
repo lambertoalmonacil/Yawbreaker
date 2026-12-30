@@ -1,5 +1,5 @@
 hat_view = "hat:1"
-button_1 = "button:1"
+button_1_behind = "button:1"
 button_2 = "button:2"
 lever_1 = "axis:z"
 lever_2 = "axis:rx"

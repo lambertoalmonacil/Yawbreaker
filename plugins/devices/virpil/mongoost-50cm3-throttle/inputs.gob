@@ -1,0 +1,87 @@
+throttle_left = "axis:rx"
+throttle_right = "axis:ry"
+lever_side = "axis:rz"
+button_32 = "button:32"
+button_21 = "button:21"
+button_33 = "button:33"
+t1 = "button:34"
+t2 = "button:35"
+t3 = "button:36"
+t4 = "button:37"
+b1 = "button:38"
+b2 = "button:39"
+b3 = "button:40"
+b4 = "button:41"
+b5 = "button:42"
+b6 = "button:43"
+wheel = "axis:z"
+button_4 = "button:4"
+
+[dial_top]
+cw = "button:14"
+ccw = "button:15"
+
+[hat_1]
+up = "button:20"
+right = "button:17"
+down = "button:18"
+left = "button:19"
+push = "button:16"
+
+[hat_upper]
+up = "button:25"
+right = "button:26"
+down = "button:23"
+left = "button:24"
+push = "button:22"
+
+[hat_lower]
+up = "button:30"
+right = "button:31"
+down = "button:28"
+left = "button:29"
+push = "button:27"
+
+[t5]
+up = "button:44"
+down = "button:45"
+
+[t6]
+up = "button:46"
+down = "button:47"
+
+[t7]
+up = "button:48"
+down = "button:49"
+
+[e1]
+cw = "button:52"
+ccw = "button:51"
+push = "button:50"
+
+[e2]
+cw = "button:55"
+ccw = "button:54"
+push = "button:53"
+
+[ministick]
+x = "axis:x"
+y = "axis:y"
+push = "button:13"
+
+[hat_side]
+up = "button:9"
+right = "button:10"
+down = "button:11"
+left = "button:12"
+push = "button:8"
+
+[switch_side]
+up = "button:7"
+mid = "button:6"
+down = "button:5"
+
+[dial_side]
+cw = "button:2"
+ccw = "button:3"
+push = "button:1"

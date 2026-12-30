@@ -1,0 +1,249 @@
+# WINWING Orion 2 throttle base with the F/A-18 handles.
+id = "winwing-orion2-throttle-f18"
+name = "Orion 2 Throttle (F/A-18)"
+brand = "WINWING"
+credit = "Product images (c) WINWING"
+version = "1"
+
+[[match]]
+vid = 0x4098
+pid = 0xBE62
+
+[[view]]
+id = "main"
+name = "Panel"
+image = "views/main.png"
+
+[[view]]
+id = "throttle"
+name = "Throttle"
+image = "views/throttle.png"
+
+[[control]]
+id = "launch_bar"
+name = "LAUNCH BAR"
+kind = "switch"
+at = [435, 441]
+side = "right"
+
+[[control]]
+id = "hook"
+name = "HOOK"
+kind = "switch"
+at = [375, 411]
+side = "left"
+
+[[control]]
+id = "wing_fold"
+name = "WING FOLD"
+kind = "switch"
+parts = ["up", "down", "mid"]
+at = [305, 387]
+side = "left"
+
+[[control]]
+id = "ldg_gear"
+name = "LDG GEAR"
+kind = "switch"
+at = [215, 342]
+side = "left"
+
+[[control]]
+id = "park_brk"
+name = "PARK BRK"
+kind = "switch"
+at = [160, 312]
+side = "left"
+
+[[control]]
+id = "flap"
+name = "FLAP"
+kind = "switch"
+parts = ["up", "down", "mid"]
+at = [86, 291]
+side = "left"
+
+[[control]]
+id = "roll"
+name = "ROLL"
+kind = "switch"
+parts = ["up", "down", "mid"]
+at = [867, 155]
+side = "right"
+
+[[control]]
+id = "a_p"
+name = "A/P"
+kind = "switch"
+parts = ["up", "down", "mid"]
+at = [771, 121]
+side = "right"
+
+[[control]]
+id = "master"
+name = "MASTER"
+kind = "switch"
+parts = ["up", "down", "mid"]
+at = [533, 76]
+side = "right"
+
+[[control]]
+id = "sw_slider"
+name = "SLIDER"
+kind = "switch"
+parts = ["up", "down", "mid"]
+at = [240, 232]
+side = "left"
+
+[[control]]
+id = "sw_dial"
+name = "DIAL"
+kind = "switch"
+parts = ["up", "down", "mid"]
+at = [418, 112]
+side = "right"
+
+[[control]]
+id = "hmd"
+name = "HMD"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [301, 163]
+side = "left"
+
+[[control]]
+id = "hdg"
+name = "HDG"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [706, 64]
+side = "right"
+
+[[control]]
+id = "crs"
+name = "CRS"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [640, 50]
+side = "right"
+
+[[control]]
+id = "panel_lts"
+name = "PANEL LTS"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [557, 27]
+side = "right"
+
+[[control]]
+id = "dial"
+name = "Dial"
+kind = "axis"
+at = [423, 78]
+side = "right"
+
+[[control]]
+id = "slider"
+name = "Slider"
+kind = "axis"
+at = [235, 199]
+side = "left"
+
+[[control]]
+id = "left_throttle"
+name = "Left throttle"
+kind = "axis"
+at = [590, 219]
+side = "right"
+
+[[control]]
+id = "right_throttle"
+name = "Right throttle"
+kind = "axis"
+at = [670, 219]
+side = "right"
+
+[[control]]
+id = "wing_fold_push"
+name = "WING FOLD PUSH"
+kind = "button"
+at = [313, 407]
+side = "left"
+
+[[control]]
+id = "front_red_button"
+name = "FRONT RED BUTTON"
+kind = "button"
+at = [357, 246]
+side = "left"
+
+[[control]]
+id = "a_g"
+name = "A/G"
+kind = "button"
+at = [410, 229]
+side = "left"
+
+[[control]]
+id = "a_a"
+name = "A/A"
+kind = "button"
+at = [370, 216]
+side = "left"
+
+[[control]]
+id = "jett"
+name = "JETT"
+kind = "button"
+at = [484, 59]
+side = "right"
+
+[[control]]
+id = "hat_1"
+name = "Hat 1"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+view = "throttle"
+at = [911, 167]
+side = "right"
+
+[[control]]
+id = "hat_2"
+name = "Hat 2"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+view = "throttle"
+at = [777, 307]
+side = "right"
+
+[[control]]
+id = "button_18"
+name = "Button 18"
+kind = "button"
+view = "throttle"
+at = [715, 488]
+side = "left"
+
+[[control]]
+id = "button_19"
+name = "Button 19"
+kind = "button"
+view = "throttle"
+at = [720, 500]
+side = "left"
+
+[[control]]
+id = "button_20"
+name = "Button 20"
+kind = "button"
+view = "throttle"
+at = [726, 512]
+side = "right"
+
+[[control]]
+id = "button_21"
+name = "Button 21"
+kind = "button"
+view = "throttle"
+at = [628, 656]
+side = "left"

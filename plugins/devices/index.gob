@@ -388,7 +388,7 @@ sha256 = "9b1617c7f646387c563d9c72ece141fc14b5043d5b26f4f7e04a5bec943f9b25"
 id = "logitech-flight-switch-panel"
 name = "Flight Switch Panel"
 brand = "Logitech"
-version = "1"
+version = "2"
 path = "logitech/flight-switch-panel"
 
 [[device.match]]
@@ -409,8 +409,13 @@ name = "Switch Panel"
 
 [[device.file]]
 path = "device.gob"
-size = 504
-sha256 = "82659e7acd559467bb0e37349079383b3bc51edba5230b30efd082a91c2e28dc"
+size = 1824
+sha256 = "d11a8b328713cacfdf702d0081448e53fcbbd365a2e12dfa0043df25a30b934a"
+
+[[device.file]]
+path = "inputs.gob"
+size = 418
+sha256 = "76b459c6b8177d2fbfc8ff2906f15859d5b047f2671c698011bc9d8e51735766"
 
 [[device.file]]
 path = "views/main.png"
@@ -459,7 +464,7 @@ sha256 = "924995a9608432a1aab54464bfe027dab517da54b4008dc026919a7db19f03cb"
 id = "logitech-flight-yoke-system"
 name = "Flight Yoke System"
 brand = "Logitech"
-version = "2"
+version = "3"
 path = "logitech/flight-yoke-system"
 
 [[device.match]]
@@ -480,13 +485,13 @@ name = "Flight Yoke"
 
 [[device.file]]
 path = "device.gob"
-size = 2137
-sha256 = "1f3ee2bd8490c3306cff1f58d48cfc3afc9013c4e98d72ee09d48780dbb7a92c"
+size = 2153
+sha256 = "ea8e5d7c2845c635c1cd196488b007ab992af2f6c01f35260fcb6cb53327d91c"
 
 [[device.file]]
 path = "inputs.gob"
-size = 489
-sha256 = "896c4283a185cc7a4f7f70251dc54ed34670afa61b0acc817d0a4da4fd51238f"
+size = 496
+sha256 = "ad51d3392ef6807d22a2f8d0534d1cccf5395decaf44ab646aa61d9189b06c3e"
 
 [[device.file]]
 path = "views/main.png"
@@ -650,7 +655,7 @@ sha256 = "197d6e0ae1ec0f721ff80554d38d32d91b00924599fbb0a263810c6b6fa78b10"
 id = "logitech-x52"
 name = "X52 H.O.T.A.S."
 brand = "Logitech"
-version = "2"
+version = "3"
 path = "logitech/x52"
 
 [[device.match]]
@@ -687,8 +692,8 @@ name = "X52 Flight Control"
 
 [[device.file]]
 path = "device.gob"
-size = 3044
-sha256 = "c259f628b8363384ca6ab17814b9dc33841172575f3c641dfdd03ae1ec44dfb2"
+size = 3231
+sha256 = "7c27107e3d99d3b71845b99e28ecdaef4b217f0eac9c80fd28ff7f57c18703d0"
 
 [[device.file]]
 path = "inputs.gob"
@@ -700,11 +705,16 @@ path = "views/main.png"
 size = 183662
 sha256 = "c939c192a552c4b900301c0b7c0df49b054897a832bf48fbe0ad9fd5f5d522ea"
 
+[[device.file]]
+path = "views/rear.png"
+size = 199612
+sha256 = "6c5109f6c57fb406a2182ee328f2944610e202987884024b7275211d48cdbd41"
+
 [[device]]
 id = "logitech-x52-pro"
 name = "X52 Professional H.O.T.A.S."
 brand = "Logitech"
-version = "2"
+version = "3"
 path = "logitech/x52-pro"
 
 [[device.match]]
@@ -737,8 +747,8 @@ name = "X52 Pro"
 
 [[device.file]]
 path = "device.gob"
-size = 2861
-sha256 = "25c2b7c66ef0f32c5fe06c6fb6e4230162c393cdadc870a6e592de14a06971e8"
+size = 3047
+sha256 = "6b2626f47ff1c67d04b2b0d106278077690d3e67e5da52314654af77b8b19763"
 
 [[device.file]]
 path = "inputs.gob"
@@ -749,6 +759,11 @@ sha256 = "4dde9031211b732a6900756abd2fa790502be08a7b36a53dfb038a6a7b60926a"
 path = "views/main.png"
 size = 255360
 sha256 = "a04be1059041483bc4a409bee1ac508e04d5aad3f4a38ff1172be42316920856"
+
+[[device.file]]
+path = "views/rear.png"
+size = 199612
+sha256 = "6c5109f6c57fb406a2182ee328f2944610e202987884024b7275211d48cdbd41"
 
 [[device]]
 id = "logitech-x56-stick"
@@ -885,6 +900,86 @@ size = 266882
 sha256 = "b6b5556ac87c00ba7fa9871e25307b1e29da7152aa003f08130caa552881ee09"
 
 [[device]]
+id = "mfg-crosswind"
+name = "Crosswind"
+brand = "MFG"
+version = "1"
+path = "mfg/crosswind"
+
+[[device.match]]
+vid = 5840
+pid = 2616
+
+[[device.match]]
+vid = 5840
+name = "MFG Crosswind"
+
+[[device.file]]
+path = "device.gob"
+size = 568
+sha256 = "9803daec85eab51de1e4e7e770ca41939ba123373fe223305c582cf44a78d6d9"
+
+[[device.file]]
+path = "inputs.gob"
+size = 60
+sha256 = "60564ae8375f86086caa0417409aa9cf5cb6c9a46ed53b2159a049ae1f2c0a6f"
+
+[[device.file]]
+path = "views/main.png"
+size = 381996
+sha256 = "27641884d72fc4f9b5de81659048945a57187247fbca6d4a5e2aa4bb4af0e2c8"
+
+[[device]]
+id = "microsoft-xbox-controller"
+name = "Xbox Controller"
+brand = "Microsoft"
+version = "1"
+path = "microsoft/xbox-controller"
+
+[[device.match]]
+vid = 1118
+pid = 767
+
+[[device.match]]
+vid = 1118
+pid = 654
+
+[[device.match]]
+vid = 1118
+pid = 746
+
+[[device.match]]
+vid = 1118
+pid = 736
+
+[[device.match]]
+vid = 1118
+pid = 2834
+
+[[device.match]]
+vid = 1118
+pid = 2835
+
+[[device.match]]
+vid = 1118
+pid = 2848
+
+[[device.file]]
+path = "device.gob"
+size = 1752
+sha256 = "0f0c205e9e8d0b6341e3f535d497d4a70ff7846153091f2881fbc1e61436a9c8"
+
+[[device.file]]
+path = "inputs.gob"
+size = 319
+sha256 = "316d9120d90982cf8e9aec786e8a3906b33038e231c7038a15cd4f72809169e2"
+
+[[device.file]]
+path = "views/main.png"
+size = 880190
+sha256 = "553cee7b5b68ba33e4ac587b4c48134febd34eb2dc6d883e4363abb499e7b083"
+
+[[device]]
 id = "moza-ab6"
 name = "AB6 Flight Simulator"
 brand = "MOZA"
@@ -1014,7 +1109,7 @@ sha256 = "b84f4a17fdf6b82e0736f319feb8924a5079f8381803ab905c58944fd49f771a"
 id = "moza-mtp-throttle"
 name = "MTP Throttle"
 brand = "MOZA"
-version = "1"
+version = "2"
 path = "moza/mtp-throttle"
 
 [[device.match]]
@@ -1023,13 +1118,23 @@ name = "MTP"
 
 [[device.file]]
 path = "device.gob"
-size = 319
-sha256 = "27850d44f8ee643f1b2b7470d95164be48466d25587b016d452f8dfe43d28f18"
+size = 2435
+sha256 = "66dabbe5bfcc2d973f95f56875d45bd3320c2aec6b6113e64abec6fc5304a182"
+
+[[device.file]]
+path = "inputs.gob"
+size = 1193
+sha256 = "d1e3693429a3a96755b5d85666948d618cb53faffac3953efc7083193ab7c010"
 
 [[device.file]]
 path = "views/main.png"
-size = 274638
-sha256 = "3740e844d5a78b5c5890405ba5db9cfbee7203107c2c2e81a4c189b141b24db3"
+size = 296598
+sha256 = "11d9a7775ddd2f82f95436ef1b8c660365aa339bd4ba0ae1f6ab9594453d0774"
+
+[[device.file]]
+path = "views/side.png"
+size = 121566
+sha256 = "930ab229b8bce375c0740edc3c736c21cfca0bf10193a7f37e2dd6490aae8ad4"
 
 [[device]]
 id = "moza-mtq-throttle"
@@ -1051,6 +1156,96 @@ sha256 = "28c4fa3898f3594b645abad44ff3867593caba44d10586ba38b75557a1daeb7f"
 path = "views/main.png"
 size = 310678
 sha256 = "e6bd64ddc12a45c8b5ac4d51160afde97fd9fcc6f3c645e50a16c44b9d8192cf"
+
+[[device]]
+id = "sony-dualsense"
+name = "DualSense"
+brand = "Sony"
+version = "1"
+path = "sony/dualsense"
+
+[[device.match]]
+vid = 1356
+pid = 3302
+
+[[device.file]]
+path = "device.gob"
+size = 1873
+sha256 = "251da74e3e7da1a8a9f9e9a4b872259b3f353b386a4b5a8e6639d1257c13f001"
+
+[[device.file]]
+path = "inputs.gob"
+size = 425
+sha256 = "7d45e8b401fda4890b507b0cda88e2d58520903bdffe9c759ff58d5c9c211658"
+
+[[device.file]]
+path = "views/main.png"
+size = 352384
+sha256 = "019091c91eeee31df58f5186c08135502af35474a48a8e52eb38c5518f18f753"
+
+[[device]]
+id = "sony-dualshock-4"
+name = "DualShock 4"
+brand = "Sony"
+version = "1"
+path = "sony/dualshock-4"
+
+[[device.match]]
+vid = 1356
+pid = 1476
+
+[[device.match]]
+vid = 1356
+pid = 2508
+
+[[device.match]]
+vid = 1356
+pid = 2976
+
+[[device.file]]
+path = "device.gob"
+size = 1866
+sha256 = "95d4b86ab17447a21c9e909bc519538c57f90793f83d0e60c5d79073175ed386"
+
+[[device.file]]
+path = "inputs.gob"
+size = 405
+sha256 = "026afbe93efc66b941760e6541bda1f0e8c79bad29b00913e81b21bac7c3e441"
+
+[[device.file]]
+path = "views/main.png"
+size = 422985
+sha256 = "301d7fdd6548e14d2df5f054fc57a7e62879e3acbc09ef675620cc8f98cbd080"
+
+[[device]]
+id = "thrustmaster-hotas-cougar"
+name = "HOTAS Cougar"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/hotas-cougar"
+
+[[device.match]]
+vid = 1103
+pid = 1024
+
+[[device.match]]
+vid = 1103
+name = "HOTAS Cougar"
+
+[[device.file]]
+path = "device.gob"
+size = 1400
+sha256 = "7f734c3fb6e0d822406341ce0754d9f087388f97d621e61562723d186e7f13ac"
+
+[[device.file]]
+path = "inputs.gob"
+size = 458
+sha256 = "58e7f8580d06610b7a9945b56bbbec0d914219c832d003f135746a253a81cde0"
+
+[[device.file]]
+path = "views/main.png"
+size = 334508
+sha256 = "d5148d18282c9fcaff3b432ec46c4f294a99d46eb151381564ceff45b9c1fbdd"
 
 [[device]]
 id = "thrustmaster-hotas-warthog-stick"
@@ -1091,7 +1286,7 @@ sha256 = "a23ed9013729308c136e8dc218ed173ee7d564996122d5da93740c7e7d37f9cf"
 id = "thrustmaster-hotas-warthog-throttle"
 name = "HOTAS Warthog Throttle"
 brand = "Thrustmaster"
-version = "1"
+version = "2"
 path = "thrustmaster/hotas-warthog-throttle"
 
 [[device.match]]
@@ -1104,8 +1299,8 @@ name = "Throttle - HOTAS Warthog"
 
 [[device.file]]
 path = "device.gob"
-size = 2930
-sha256 = "3f831b74a74468ca3c455b89776b1c6b57d84263b0819039c726a28799d6c646"
+size = 3023
+sha256 = "5b7cd3bc1192852db995e0a17384d7dbd053df035ceaacc4ecba1605d60a2119"
 
 [[device.file]]
 path = "inputs.gob"
@@ -1116,6 +1311,117 @@ sha256 = "8c6279a9007f308177e5292eac7b1556bea8048e60ab77c7cce9c6c024deb528"
 path = "views/main.png"
 size = 833045
 sha256 = "210a304aea2c07778374a160fa77b52c8cfc61a66b2fb54f11d1c6fc2eb171cb"
+
+[[device.file]]
+path = "views/rear.png"
+size = 94760
+sha256 = "826323dd3f9afb476488b0eb7878b1692894c66419d7f78fe7f575e10b737a6c"
+
+[[device]]
+id = "thrustmaster-mfd-cougar"
+name = "MFD Cougar"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/mfd-cougar"
+
+[[device.match]]
+vid = 1103
+pid = 45905
+
+[[device.match]]
+vid = 1103
+pid = 45906
+
+[[device.match]]
+vid = 1103
+name = "F16 MFD"
+
+[[device.match]]
+vid = 1103
+name = "MFD Cougar"
+
+[[device.file]]
+path = "device.gob"
+size = 2632
+sha256 = "7a66f996ba309fdd9a395b5e04e07c70a67185bea52c27254faebcfb71955230"
+
+[[device.file]]
+path = "inputs.gob"
+size = 635
+sha256 = "2e9bfa97cde4071810594de40998b2176ad7071c1a0352697b00d3af56734e7e"
+
+[[device.file]]
+path = "views/main.png"
+size = 183834
+sha256 = "ef87e948eb2299c22a2d873c74d1b5aa17e5927c3e0bb54d14830676406ef25c"
+
+[[device]]
+id = "thrustmaster-sol-r-flightstick"
+name = "SOL-R 1 Flightstick"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/sol-r-flightstick"
+
+[[device.match]]
+vid = 1103
+pid = 1058
+
+[[device.match]]
+vid = 1103
+pid = 1066
+
+[[device.match]]
+vid = 1103
+name = "Sol-R [R] Flightstick"
+
+[[device.match]]
+vid = 1103
+name = "Sol-R [L] Flightstick"
+
+[[device.file]]
+path = "device.gob"
+size = 2638
+sha256 = "ee84c952a0f100e72583b8d637c60babc2536ca1360788d772c8a2239f044679"
+
+[[device.file]]
+path = "inputs.gob"
+size = 842
+sha256 = "ccf3a8b168e2b53aff6f82dcdd86eacaa49ac0cc9dc2b5e155aef7fc5c3f59cd"
+
+[[device.file]]
+path = "views/main.png"
+size = 309177
+sha256 = "b4ef5fae84db12fce7cc4a7365e37d9b4175dd8735afa229e3dc315dd03db7f4"
+
+[[device]]
+id = "thrustmaster-sol-r-throttle"
+name = "SOL-R 6 Throttle"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/sol-r-throttle"
+
+[[device.match]]
+vid = 1103
+name = "Sol-R Throttle"
+
+[[device.match]]
+vid = 1103
+name = "SOL-R 6 Throttle"
+
+[[device.file]]
+path = "device.gob"
+size = 968
+sha256 = "faeaa48732a64a9fc41ec533c82d8aa902077f07dfc2ae1430040bdde921835f"
+
+[[device.file]]
+path = "inputs.gob"
+size = 278
+sha256 = "953e732a433ccfe989f5b745bc6388fe3664173cbb8f4f392b97c3bb61c3153a"
+
+[[device.file]]
+path = "views/main.png"
+size = 381573
+sha256 = "40e6c9ac57eaee1840358f07be1303260ba956613175316b738feff36588c905"
 
 [[device]]
 id = "thrustmaster-t-16000m"
@@ -1151,7 +1457,7 @@ sha256 = "0b6fa8ffe12e6c1d85b260a74cff66d97635206ee87466a37f1be3d8f1f260ed"
 id = "thrustmaster-t-flight-hotas-4"
 name = "T.Flight Hotas 4"
 brand = "Thrustmaster"
-version = "1"
+version = "2"
 path = "thrustmaster/t-flight-hotas-4"
 
 [[device.match]]
@@ -1164,8 +1470,8 @@ name = "T.Flight Hotas 4"
 
 [[device.file]]
 path = "device.gob"
-size = 1759
-sha256 = "0ed4841127ffe64389de9f1d5d534bfcca9eec2ed7839bafbca42e0c4b02aec4"
+size = 1895
+sha256 = "d955368c5d66edaa819393f0929a55fd0c24ad7b57ec31b0234eb33da0aec6ff"
 
 [[device.file]]
 path = "inputs.gob"
@@ -1177,11 +1483,16 @@ path = "views/main.png"
 size = 482873
 sha256 = "578966894e30f471ec0bf63b9c5810a4adcc2a3412b77d0c30c672d0c282f07c"
 
+[[device.file]]
+path = "views/rear.png"
+size = 806409
+sha256 = "743a3ed084d375383c861206c485ac38442ea6cdb061b2d311fbbc46eb7086ac"
+
 [[device]]
 id = "thrustmaster-t-flight-hotas-one"
 name = "T.Flight Hotas One"
 brand = "Thrustmaster"
-version = "1"
+version = "2"
 path = "thrustmaster/t-flight-hotas-one"
 
 [[device.match]]
@@ -1194,8 +1505,8 @@ name = "T.Flight Hotas One"
 
 [[device.file]]
 path = "device.gob"
-size = 2147
-sha256 = "38c3359557c7ef941497fcf67004c122559df5c37987a504d414c88be16151d9"
+size = 2268
+sha256 = "85afc795a4e7c5dcc523d61ec7da2eeb75fa47e1978fd41955e1b2ef9547ef90"
 
 [[device.file]]
 path = "inputs.gob"
@@ -1207,11 +1518,16 @@ path = "views/main.png"
 size = 307842
 sha256 = "3dc94195fe298b5cff856e6a3a7c62cf713240d8f5758afef06811f8c8898b6a"
 
+[[device.file]]
+path = "views/rear.png"
+size = 576452
+sha256 = "b4349c954f02b901965c3e6ae2cbf81b05ca5c3e11f4f4baa4d849254f141eb4"
+
 [[device]]
 id = "thrustmaster-t-flight-hotas-x"
 name = "T.Flight Hotas X"
 brand = "Thrustmaster"
-version = "1"
+version = "2"
 path = "thrustmaster/t-flight-hotas-x"
 
 [[device.match]]
@@ -1224,8 +1540,8 @@ name = "T.Flight Hotas X"
 
 [[device.file]]
 path = "device.gob"
-size = 1819
-sha256 = "d90b6e7d4127b9de4ca099bd5966e43091bae14b439072c13dcde1e4f69888ca"
+size = 1957
+sha256 = "114692d521192bf50f58fd13263af90d4307e27b6b238c45645df5b0bd1433d6"
 
 [[device.file]]
 path = "inputs.gob"
@@ -1236,6 +1552,45 @@ sha256 = "952172a0ab1c313a82a658bc3662a6d67b5d446f916bfe53b4dd30264c324580"
 path = "views/main.png"
 size = 208662
 sha256 = "704bf9d375fdef3918d29770e0c5c0c4bbb94049b928d85f4ebc752e6c7fcbbc"
+
+[[device.file]]
+path = "views/rear.png"
+size = 803705
+sha256 = "df9b2f7cdbe006d5bd6542a4b4b1c10423a7695baab35b1ff0d65484bbb763a8"
+
+[[device]]
+id = "thrustmaster-t-flight-stick-x"
+name = "T.Flight Stick X"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/t-flight-stick-x"
+
+[[device.match]]
+vid = 1103
+pid = 45319
+
+[[device.match]]
+vid = 1103
+pid = 45318
+
+[[device.match]]
+vid = 1103
+name = "T.Flight Stick X"
+
+[[device.file]]
+path = "device.gob"
+size = 1770
+sha256 = "0c4837758566a5355759c191aa742d05a09a89bf5c045538db9090510204085a"
+
+[[device.file]]
+path = "inputs.gob"
+size = 364
+sha256 = "df33f19d5f37511623247b94395af90c385c8f992874b47c0be236cff494ffd1"
+
+[[device.file]]
+path = "views/main.png"
+size = 236838
+sha256 = "6dc6cbe85430398dfd25669f91ca88af87daceba1251e6e97e4f049a909ea413"
 
 [[device]]
 id = "thrustmaster-t150"
@@ -1350,6 +1705,36 @@ size = 564196
 sha256 = "64fa98909400ba5c57733019d27ce0b095bc509f1a8395da3ffbd09e6a7593d5"
 
 [[device]]
+id = "thrustmaster-tca-quadrant-boeing"
+name = "TCA Quadrant Boeing"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/tca-quadrant-boeing"
+
+[[device.match]]
+vid = 1103
+pid = 1034
+
+[[device.match]]
+vid = 1103
+pid = 1035
+
+[[device.file]]
+path = "device.gob"
+size = 1490
+sha256 = "d28d2618f279f9bf8939af343803470243d2f4d659541aa9b73be9e1fb437bed"
+
+[[device.file]]
+path = "inputs.gob"
+size = 345
+sha256 = "b57c2282eda551aadbcd16cbf4c42517cffdd39ddb77705f21dd125d9fb9a94d"
+
+[[device.file]]
+path = "views/main.png"
+size = 177545
+sha256 = "44421afb2c1ad9dd31c7b361704da2545b10d423c84278af5e04aa3d09082ac9"
+
+[[device]]
 id = "thrustmaster-tca-sidestick-airbus"
 name = "TCA Sidestick Airbus"
 brand = "Thrustmaster"
@@ -1386,6 +1771,62 @@ sha256 = "1626d89b82e458d272ee0858fb2842c40df18503bbb7c1c3a8270cc30fcb061b"
 path = "views/main.png"
 size = 1144966
 sha256 = "e6a5ec77fb0e786e45b571db8ce8050caab42a6f3faa12ff30ec2c290ee80707"
+
+[[device]]
+id = "thrustmaster-tca-sidestick-x"
+name = "TCA Sidestick X Airbus"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/tca-sidestick-x"
+
+[[device.match]]
+vid = 1103
+pid = 1038
+
+[[device.match]]
+vid = 1103
+pid = 1039
+
+[[device.file]]
+path = "device.gob"
+size = 1838
+sha256 = "9cb604beb4704b20534be2143dc487dce99f553b3058d700b33b704b5782f01b"
+
+[[device.file]]
+path = "inputs.gob"
+size = 388
+sha256 = "1a6871ca46ae8a69dadc72033f7c8514ba1b66c05ddf6ee70d0ca3bfa1e82582"
+
+[[device.file]]
+path = "views/main.png"
+size = 287014
+sha256 = "0f5c2aa74441da2c0271ed6d851fb028410db6131e917c293dccefdde3dc6532"
+
+[[device]]
+id = "thrustmaster-tca-yoke-boeing"
+name = "TCA Yoke Boeing"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/tca-yoke-boeing"
+
+[[device.match]]
+vid = 1103
+pid = 1033
+
+[[device.file]]
+path = "device.gob"
+size = 2129
+sha256 = "fba8ee6135ba9f6edf569c5a168efb8d247f07816b1955c80a4ec45c110461b9"
+
+[[device.file]]
+path = "inputs.gob"
+size = 478
+sha256 = "66ac20ded04512f9392eec8e396cd2427266462388d2473a7ece6eaa82daff13"
+
+[[device.file]]
+path = "views/main.png"
+size = 290874
+sha256 = "c612b35db656ca96d805d1514a28750e9e3571850945cedb29cf8772a34283fc"
 
 [[device]]
 id = "thrustmaster-tfrp"
@@ -1448,10 +1889,258 @@ size = 441226
 sha256 = "6b956b6273a258a7afd74c5cae60130c3cb9494bf4dfc1f9677981e22728a178"
 
 [[device]]
+id = "turtlebeach-velocityone-flight"
+name = "VelocityOne Flight"
+brand = "Turtle Beach"
+version = "1"
+path = "turtlebeach/velocityone-flight"
+
+[[device.match]]
+vid = 4341
+pid = 28676
+
+[[device.match]]
+vid = 4341
+pid = 28673
+
+[[device.file]]
+path = "device.gob"
+size = 1981
+sha256 = "0ab542858cfcce42790378bd39c78b71a81c789cd69fe869ab53e3f72864e75a"
+
+[[device.file]]
+path = "inputs.gob"
+size = 466
+sha256 = "f3d503dd971f14a5d0b99dc70be3cbb29f90fa462629b88dc4f87fe039590743"
+
+[[device.file]]
+path = "views/main.png"
+size = 512250
+sha256 = "9b922fafaae0c6c19abc6e1e48dcdddeb834f7171b102ff6a5efcff2c004dd17"
+
+[[device]]
+id = "turtlebeach-velocityone-flightdeck-throttle"
+name = "VelocityOne Flightdeck Throttle"
+brand = "Turtle Beach"
+version = "1"
+path = "turtlebeach/velocityone-flightdeck-throttle"
+
+[[device.match]]
+vid = 4341
+pid = 28805
+
+[[device.file]]
+path = "device.gob"
+size = 2619
+sha256 = "07ed0ebd2d761224dbc170f1d2893e2ecfc89cc0c6abd8269a0fdbac76a87ee1"
+
+[[device.file]]
+path = "inputs.gob"
+size = 842
+sha256 = "e390b7669eeb7fc571934fd2c67dabdcd96633fe1387c2dff942e13ca419179f"
+
+[[device.file]]
+path = "views/front.png"
+size = 405692
+sha256 = "61d3bb61e44f21def2368bcc5eac687688843bea88a81110dd49f254db864248"
+
+[[device.file]]
+path = "views/main.png"
+size = 370237
+sha256 = "0eb367d27c2ea47bb97bae19785a2496bdeb77662c2b65703c0dc992d6485526"
+
+[[device]]
+id = "turtlebeach-velocityone-flightstick"
+name = "VelocityOne Flightstick"
+brand = "Turtle Beach"
+version = "1"
+path = "turtlebeach/velocityone-flightstick"
+
+[[device.match]]
+vid = 4341
+pid = 28757
+
+[[device.file]]
+path = "device.gob"
+size = 1828
+sha256 = "d1fca57a15763a380e56611ff0cd65d16fd68ede9710daff2dc178b041d17003"
+
+[[device.file]]
+path = "inputs.gob"
+size = 414
+sha256 = "4550c24bf7f927978eb01079918b9a17bd237ee9c7460514f34323f8afb1579f"
+
+[[device.file]]
+path = "views/main.png"
+size = 609928
+sha256 = "4dccdf8e98c14350326b9ca252b7178d9043ece9dac4104da4304725a0e133f0"
+
+[[device.file]]
+path = "views/top.png"
+size = 408853
+sha256 = "4e2e3685232485869a94c559972a4699ed96f7249c806b99d33f83ed1429097c"
+
+[[device]]
+id = "virpil-alpha-l"
+name = "Constellation ALPHA (left)"
+brand = "VIRPIL"
+version = "1"
+path = "virpil/alpha-l"
+
+[[device.match]]
+vid = 13124
+pid = 32971
+
+[[device.match]]
+vid = 13124
+pid = 49355
+
+[[device.match]]
+vid = 13124
+pid = 33771
+
+[[device.file]]
+path = "device.gob"
+size = 1985
+sha256 = "c4e0035edef08e7b43078e18c19c40ba43001da232476f6b10aea5f4bdf60ba4"
+
+[[device.file]]
+path = "inputs.gob"
+size = 805
+sha256 = "0c9a7b5dec304c18be9fefd105ffa27802b1581a36dc93ef6286be3e3be558bf"
+
+[[device.file]]
+path = "views/main.png"
+size = 201485
+sha256 = "fe2a16629ba3979f643581d1ae7ede10a965a63d012bc6b6230194bc304141c6"
+
+[[device]]
+id = "virpil-alpha-prime-l"
+name = "Constellation ALPHA Prime (left)"
+brand = "VIRPIL"
+version = "1"
+path = "virpil/alpha-prime-l"
+
+[[device.match]]
+vid = 13124
+pid = 33780
+
+[[device.match]]
+vid = 13124
+pid = 33779
+
+[[device.match]]
+vid = 13124
+pid = 33679
+
+[[device.match]]
+vid = 13124
+pid = 1011
+
+[[device.match]]
+vid = 13124
+pid = 911
+
+[[device.file]]
+path = "device.gob"
+size = 2032
+sha256 = "4255a5576005e3223d70dc1f8af2f527e6338be723b3e0f290e96601334351cc"
+
+[[device.file]]
+path = "inputs.gob"
+size = 816
+sha256 = "19b3cb642334603a713e638c10ca9ea220b30c63adc25d7afcdef6c7b48a8ab2"
+
+[[device.file]]
+path = "views/main.png"
+size = 114121
+sha256 = "2b4bf975209e67688765ea6e18a81c38f66e3aecb82237ac4f822c3a8f2bd4bd"
+
+[[device]]
+id = "virpil-alpha-prime-r"
+name = "Constellation ALPHA Prime (right)"
+brand = "VIRPIL"
+version = "1"
+path = "virpil/alpha-prime-r"
+
+[[device.match]]
+vid = 13124
+pid = 17397
+
+[[device.match]]
+vid = 13124
+pid = 17396
+
+[[device.match]]
+vid = 13124
+pid = 17296
+
+[[device.match]]
+vid = 13124
+pid = 16596
+
+[[device.match]]
+vid = 13124
+pid = 912
+
+[[device.match]]
+vid = 13124
+pid = 212
+
+[[device.file]]
+path = "device.gob"
+size = 2070
+sha256 = "f3d6af569e9a6c1e6f8fbf9a91b020dd6e1667cbc6e7bdda8cd82d1bb0fc28cf"
+
+[[device.file]]
+path = "inputs.gob"
+size = 816
+sha256 = "22976aac7316e3bf6f70715a8aedb5b99c5ce28932baffff2e58bf858d020532"
+
+[[device.file]]
+path = "views/main.png"
+size = 113880
+sha256 = "2c04d3477a63955e92c1a62af70f333c52f638a3b69df764b56518daaf3acabb"
+
+[[device]]
+id = "virpil-alpha-r"
+name = "Constellation ALPHA (right)"
+brand = "VIRPIL"
+version = "1"
+path = "virpil/alpha-r"
+
+[[device.match]]
+vid = 13124
+pid = 16587
+
+[[device.match]]
+vid = 13124
+pid = 203
+
+[[device.match]]
+vid = 13124
+pid = 16687
+
+[[device.file]]
+path = "device.gob"
+size = 1984
+sha256 = "9323eb620db777b81d78b9beb69b52f129af30b9df9561ab01cc43bfacb4df9f"
+
+[[device.file]]
+path = "inputs.gob"
+size = 804
+sha256 = "5caa8f8fd69b727841ad3355c9347b1a0f927bbcd12e2949a5c671cd60a920f8"
+
+[[device.file]]
+path = "views/main.png"
+size = 201195
+sha256 = "f24afeacff0c2c38fc7bd3c5a518d207ae456abda92feb78e37b2334ec756b17"
+
+[[device]]
 id = "virpil-cdt-aeromax-l"
 name = "CDT-AEROMAX (left)"
 brand = "VIRPIL"
-version = "1"
+version = "2"
 path = "virpil/cdt-aeromax-l"
 
 [[device.match]]
@@ -1464,8 +2153,13 @@ name = "CDT-AEROMAX L"
 
 [[device.file]]
 path = "device.gob"
-size = 459
-sha256 = "193ed4ba2f6508e80f142a3b6e4aa25feed261356e54f3cdffa9f5430df7c764"
+size = 1792
+sha256 = "2ba6342700a8d031e65431ef927cf5bd7d405f6969eb4d4d7dea8f93e8cac970"
+
+[[device.file]]
+path = "inputs.gob"
+size = 691
+sha256 = "43f748e5d5afc5f5a4ab13ab8ade2efb98562b15cf48a41806035e625c41a0d8"
 
 [[device.file]]
 path = "views/main.png"
@@ -1476,7 +2170,7 @@ sha256 = "2acc54afc9015ce762467341a7baadffa683c66e7c69c917e8701277cf1de11f"
 id = "virpil-cdt-aeromax-r"
 name = "CDT-AEROMAX (right)"
 brand = "VIRPIL"
-version = "1"
+version = "2"
 path = "virpil/cdt-aeromax-r"
 
 [[device.match]]
@@ -1489,8 +2183,13 @@ name = "R-VPC Stick CDT-AEROMAX"
 
 [[device.file]]
 path = "device.gob"
-size = 459
-sha256 = "83408cec4addb4a1a3fb74824b309e874855ad1b8af9789d3f9a9c50db978cb9"
+size = 1614
+sha256 = "ef2c9a1d32371a6d7f2fb55cc8526180aaf67143f10fbf0b723ab220b31a699e"
+
+[[device.file]]
+path = "inputs.gob"
+size = 625
+sha256 = "dddc4674d761d54fa9e5e9cb5ed9cd8c88257bd8dce5d1399e9cf8c7a0117723"
 
 [[device.file]]
 path = "views/main.png"
@@ -1501,7 +2200,7 @@ sha256 = "c8429cf59b8018922d793404cce77505de969b0835843ddc15a535b57c100f59"
 id = "virpil-cdt-vmax-throttle"
 name = "CDT-VMAX Throttle"
 brand = "VIRPIL"
-version = "1"
+version = "2"
 path = "virpil/cdt-vmax-throttle"
 
 [[device.match]]
@@ -1510,19 +2209,34 @@ name = "VMAX"
 
 [[device.file]]
 path = "device.gob"
-size = 345
-sha256 = "7fece7e6f801c23940f383b5b996bcde30d7102864d8e6dd1e7b26bed0e10fcb"
+size = 2224
+sha256 = "342d057df33680becb24187ed1129c8f4bc45291093997d74d8ce09d9fea0980"
+
+[[device.file]]
+path = "inputs.gob"
+size = 646
+sha256 = "7fa7e375495051e7927224b1561f4c83e04dbb953a1f40668cd215ef92eb0039"
+
+[[device.file]]
+path = "views/behind.png"
+size = 603600
+sha256 = "0a33136870c7b8258c0225ade6b58100661bdfc51a11ddd28eb844bcf3c1a87d"
 
 [[device.file]]
 path = "views/main.png"
 size = 514349
 sha256 = "23a9a6285a6efe4362d7b877192bdc81ca799217ae1247448ee080bc80f12e4c"
 
+[[device.file]]
+path = "views/throttle.png"
+size = 641975
+sha256 = "397f02af87faa9b1ec4452cd89146ad930518788d522a98d8e8c03eb4d0016b9"
+
 [[device]]
 id = "virpil-control-panel-1"
 name = "Control Panel #1"
 brand = "VIRPIL"
-version = "1"
+version = "2"
 path = "virpil/control-panel-1"
 
 [[device.match]]
@@ -1531,8 +2245,13 @@ name = "Panel #1"
 
 [[device.file]]
 path = "device.gob"
-size = 352
-sha256 = "28de49bd9a186ad1b49f57e8b4672aefd38f8c3bf86d1157fa1b61110c0b590a"
+size = 2618
+sha256 = "4b68840ed16a4450746943bb4a411e542c2e128927da948867278fcee902ae00"
+
+[[device.file]]
+path = "inputs.gob"
+size = 841
+sha256 = "4b1138618cd6a0d93b1d4fba61bab4b8505f9a3ecd94ec39cc9d0a0113e39b32"
 
 [[device.file]]
 path = "views/main.png"
@@ -1543,7 +2262,7 @@ sha256 = "0e13e8b08578cb2c247856e9d4f9353de8dcef82d85026dac0bd5ea5e8f7769d"
 id = "virpil-control-panel-2"
 name = "Control Panel #2"
 brand = "VIRPIL"
-version = "1"
+version = "2"
 path = "virpil/control-panel-2"
 
 [[device.match]]
@@ -1552,8 +2271,13 @@ name = "Panel #2"
 
 [[device.file]]
 path = "device.gob"
-size = 352
-sha256 = "7693c6a4d9cb44b171218cf6c1b62a1a8e9bc363d7b64a122b7b95c6505bf4e7"
+size = 2420
+sha256 = "df7d2898eb5decd171b12da6d55eeb064bfd83d11434eade593975c42c6afe01"
+
+[[device.file]]
+path = "inputs.gob"
+size = 831
+sha256 = "9e5811c96d6ff32be0b2b5bc416680f516e53243b9fcfadf4255ed1eb2466f43"
 
 [[device.file]]
 path = "views/main.png"
@@ -1564,7 +2288,7 @@ sha256 = "3f6d3a3f88c98b9ddb35a2951c9e2dbc4972d764923a36b053a49dae253e79bb"
 id = "virpil-control-panel-3"
 name = "Control Panel #3"
 brand = "VIRPIL"
-version = "1"
+version = "2"
 path = "virpil/control-panel-3"
 
 [[device.match]]
@@ -1573,8 +2297,13 @@ name = "Panel #3"
 
 [[device.file]]
 path = "device.gob"
-size = 352
-sha256 = "2466bbdddc270b696948f41f653719754b56b98bdd70e01e53cee483809e89cd"
+size = 3185
+sha256 = "618cfa4758c9be708d39deff4cc750185e9291e975f2219a81bab381cbe50d54"
+
+[[device.file]]
+path = "inputs.gob"
+size = 987
+sha256 = "fd95cb759e17f34abc2771d7c3b4e23a9fa8c70fb7a204226b1ac0cbe3f5223b"
 
 [[device.file]]
 path = "views/main.png"
@@ -1582,10 +2311,61 @@ size = 766614
 sha256 = "b4933d6f73c536ad5ed0edc2877f09dac8dbc5c585784b869a8c46a3b655a490"
 
 [[device]]
+id = "virpil-mongoost-50cm3-throttle"
+name = "MongoosT-50CM3 Throttle"
+brand = "VIRPIL"
+version = "1"
+path = "virpil/mongoost-50cm3-throttle"
+
+[[device.match]]
+vid = 13124
+pid = 33172
+
+[[device.match]]
+vid = 13124
+pid = 33175
+
+[[device.match]]
+vid = 13124
+pid = 33176
+
+[[device.match]]
+vid = 13124
+pid = 407
+
+[[device.match]]
+vid = 13124
+pid = 404
+
+[[device.match]]
+vid = 13124
+name = "MT-50CM3"
+
+[[device.file]]
+path = "device.gob"
+size = 3760
+sha256 = "9056db3edea7299fafbbd4eca8c58f645d122c581f898850c8518afa6e1b044d"
+
+[[device.file]]
+path = "inputs.gob"
+size = 1259
+sha256 = "add8697819596beb20bb93161cb4a05b9bfd397cace0558863e36724c5c1d4e0"
+
+[[device.file]]
+path = "views/behind.png"
+size = 408361
+sha256 = "feee1f2a3dd5fca641bc63e81a85211d37f45d44d6915a00055e21f882902f15"
+
+[[device.file]]
+path = "views/main.png"
+size = 369897
+sha256 = "887d31065357ccf605e5db9781f8007fbb5424b9640c300148312033b9c2915e"
+
+[[device]]
 id = "virpil-mongoost-50cm4-throttle"
 name = "MongoosT-50CM4 Throttle"
 brand = "VIRPIL"
-version = "1"
+version = "2"
 path = "virpil/mongoost-50cm4-throttle"
 
 [[device.match]]
@@ -1594,13 +2374,28 @@ name = "50CM4"
 
 [[device.file]]
 path = "device.gob"
-size = 364
-sha256 = "7bc9039b6ee73b5434f90462f3c76c8f9e21bdf9a0b122f2e229ef3b0d57234f"
+size = 3209
+sha256 = "cb5f10faa64ee6c13c86a22ceb59a17c360426ca123b3ae2f82eefc25ae45b4b"
+
+[[device.file]]
+path = "inputs.gob"
+size = 972
+sha256 = "b260d0c091b93ca005a0cc2671cd4c3ad394befc540a10af7bccac2f457d1333"
+
+[[device.file]]
+path = "views/behind.png"
+size = 603600
+sha256 = "0a33136870c7b8258c0225ade6b58100661bdfc51a11ddd28eb844bcf3c1a87d"
 
 [[device.file]]
 path = "views/main.png"
 size = 488853
 sha256 = "f1ec0a36de49c25a883f27fd05e3ebeb2fbc2b489b0a4d3911c28ad0ee231d9f"
+
+[[device.file]]
+path = "views/throttle.png"
+size = 334136
+sha256 = "13800ebdce1e654ba44f1d732057ed248c0a412dc10582aa82d991945e4acb9e"
 
 [[device]]
 id = "virpil-r1-falcon"
@@ -1648,7 +2443,7 @@ sha256 = "9419bd07790da444496d54864fcf5ee056d14f3b58c1c367b152e0ad433cb4cf"
 id = "virpil-vmax-prime-throttle"
 name = "VMAX Prime Throttle"
 brand = "VIRPIL"
-version = "1"
+version = "2"
 path = "virpil/vmax-prime-throttle"
 
 [[device.match]]
@@ -1657,19 +2452,34 @@ name = "VMAX Prime"
 
 [[device.file]]
 path = "device.gob"
-size = 357
-sha256 = "23905c5378f0a4a30fd02a579fee653b9da20dd01cda08ec6dfb9b7d78f833b9"
+size = 3661
+sha256 = "9d4b7083ad051b8678d3c5d07c20fd661cd0ae917ef1413586f35911d0ae7079"
+
+[[device.file]]
+path = "inputs.gob"
+size = 1204
+sha256 = "6cc561e0b9096555842f4c4297677a0ff0a66a46534d7d75a53696c18238db84"
+
+[[device.file]]
+path = "views/behind.png"
+size = 619951
+sha256 = "f92ea3a0da72475b28f0f554c73c07c3c1107b31a68679f75d1f77c9df80542d"
 
 [[device.file]]
 path = "views/main.png"
 size = 410317
 sha256 = "cc4d988224ec5551dae850e1d927816f3e1a22cd35a7549470acd602b6015f4e"
 
+[[device.file]]
+path = "views/throttle.png"
+size = 121544
+sha256 = "998d7eaa64e53b8fa0a10b79f831e8db81e05a109a7f9bb6a4e6f2a83df6c5c4"
+
 [[device]]
 id = "vkb-gladiator-nxt-evo-f14"
 name = "Gladiator NXT EVO F-14"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/gladiator-nxt-evo-f14"
 
 [[device.match]]
@@ -1678,8 +2488,13 @@ name = "Gladiator EVO F14"
 
 [[device.file]]
 path = "device.gob"
-size = 418
-sha256 = "7aeb1216045ab194aeeb0fbf77e5490192593b06caba3f70a28ee1e0ed2fe39e"
+size = 1540
+sha256 = "8be2445523588820127d709847a34a506211edc29cb925da97ea7d70a78840d8"
+
+[[device.file]]
+path = "inputs.gob"
+size = 541
+sha256 = "9efd986087cf218b9d185a5bf032aac9868f3764feb3cfcfe0bfdda3e179e32e"
 
 [[device.file]]
 path = "views/main.png"
@@ -1690,7 +2505,7 @@ sha256 = "3a9e0419536ca015a3eaf30ed93af7a9d2955848c574323056b1f5299c8f28e9"
 id = "vkb-gladiator-nxt-evo-kg12"
 name = "Gladiator NXT EVO WWII (KG12)"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/gladiator-nxt-evo-kg12"
 
 [[device.match]]
@@ -1703,8 +2518,13 @@ name = "Gladiator EVO WWII"
 
 [[device.file]]
 path = "device.gob"
-size = 479
-sha256 = "ad4b9546f1e655ede061cc3e779462e4e101798fc1edeb4ed67c1274822d4c9f"
+size = 1390
+sha256 = "43d1b8e485ae05c0d084a908755aa6e8ab7a561e849881225e7fab13b23fbb2d"
+
+[[device.file]]
+path = "inputs.gob"
+size = 392
+sha256 = "5e4ea0022cfb3278564aa8e6e067b11df5c7c1652b3eec368e0d3e6406bac7e6"
 
 [[device.file]]
 path = "views/main.png"
@@ -1981,7 +2801,7 @@ sha256 = "8e7388479105bae463a737ffa4302ced1c44b2ae27f8d61455a14551f06852a4"
 id = "vkb-gunfighter-mk4-scg-l"
 name = "Gunfighter Mk.IV SCG (left)"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/gunfighter-mk4-scg-l"
 
 [[device.match]]
@@ -1990,8 +2810,13 @@ name = "Space Gunfighter L"
 
 [[device.file]]
 path = "device.gob"
-size = 413
-sha256 = "06e7a388d34f4945372126fffd8977f188b7a64519c85da06b0c726e2671cb2c"
+size = 1329
+sha256 = "3c7d751e17c5867975e6294a59382e3792e2912c7b9fe70c0328b74ec42817c0"
+
+[[device.file]]
+path = "inputs.gob"
+size = 602
+sha256 = "fa26721b6408fbb3e0e4a32fa6a4ac13d5c55d5cd5a9b99379ab444e6a6762f3"
 
 [[device.file]]
 path = "views/main.png"
@@ -2002,7 +2827,7 @@ sha256 = "fd7c4131c7356b17890e3916356e1c3c62de9b334059e7f7ec41256d7dc9c5df"
 id = "vkb-gunfighter-mk4-scg-r"
 name = "Gunfighter Mk.IV SCG (right)"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/gunfighter-mk4-scg-r"
 
 [[device.match]]
@@ -2011,8 +2836,13 @@ name = "Space Gunfighter"
 
 [[device.file]]
 path = "device.gob"
-size = 413
-sha256 = "682350a63b0c3936ed244ed4c7469bf2ad66b3e1ea2e0935b600e8b5bf319def"
+size = 1202
+sha256 = "71ffa1f590da6c40a064c949476b527dad14ee6a508be4faf718cc91fc0c2434"
+
+[[device.file]]
+path = "inputs.gob"
+size = 502
+sha256 = "8b424794e504b20a27d6de731baf720d8278c2ab1e000e7af1a9289004354aed"
 
 [[device.file]]
 path = "views/main.png"
@@ -2023,7 +2853,7 @@ sha256 = "97aa6e45673e648b5b5583651418dc677779bb6b25060206a6b1882caebac049"
 id = "vkb-stecs-modern-max"
 name = "STECS Modern Throttle Max"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/stecs-modern-max"
 
 [[device.match]]
@@ -2032,8 +2862,13 @@ name = "Modern Throttle Max"
 
 [[device.file]]
 path = "device.gob"
-size = 411
-sha256 = "670f630a78077a1b38094475ae5eb282516e5c084fc9d19c68c6261d82a22d99"
+size = 1841
+sha256 = "6218dd2a504157cb29a7c5f1d3235b2d968945b7110e5c2870c02edf953ab340"
+
+[[device.file]]
+path = "inputs.gob"
+size = 616
+sha256 = "299ac5dede2a135734c5cdfe9fc23be2c981268b3f1956ba698973ae0ed0eecd"
 
 [[device.file]]
 path = "views/main.png"
@@ -2044,7 +2879,7 @@ sha256 = "e77d79d036ededee6ef13f123fc9072632c2ae80ef798b7f947b5ab2a7d61a28"
 id = "vkb-stecs-modern-mini"
 name = "STECS Modern Throttle Mini"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/stecs-modern-mini"
 
 [[device.match]]
@@ -2053,8 +2888,13 @@ name = "Modern Throttle Mini"
 
 [[device.file]]
 path = "device.gob"
-size = 394
-sha256 = "224259a66170a40905b6addef1de4abda1c70421b58cee10b2836b21ad2c9406"
+size = 1963
+sha256 = "7ec928805873eadf42ff9831be58722f1cca35c40c70406da5b3e4bf8984dbc2"
+
+[[device.file]]
+path = "inputs.gob"
+size = 567
+sha256 = "9062f9482f3776bfe134b8333d00bd769787ef2d3b72a692e789e5692a931864"
 
 [[device.file]]
 path = "views/main.png"
@@ -2065,7 +2905,7 @@ sha256 = "ab9f2c427099e926a7b9004e944d267dddeddaa9812828ec8221a8ea644d3c99"
 id = "vkb-stecs-modern-mini-plus"
 name = "STECS Modern Throttle Mini Plus"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/stecs-modern-mini-plus"
 
 [[device.match]]
@@ -2074,8 +2914,18 @@ name = "Modern Throttle Mini Plus"
 
 [[device.file]]
 path = "device.gob"
-size = 414
-sha256 = "c794bd3b95c33e7a851068fc6b3fefc412785e2692326abaa5e658159799d40d"
+size = 2733
+sha256 = "ae8e2abd44eddb5baffe2a5fda0636ec8eb06a4475be68d398a504822bb340ec"
+
+[[device.file]]
+path = "inputs.gob"
+size = 754
+sha256 = "cc3974b7a528c17fd35107699b83c2a3e6000e2723866915d2b3da49c0dcd721"
+
+[[device.file]]
+path = "views/behind.png"
+size = 139589
+sha256 = "d6498c8dfe678ea7762086bfd54f3854d639ea790c1d3218c23e08ae54a851eb"
 
 [[device.file]]
 path = "views/main.png"
@@ -2086,7 +2936,7 @@ sha256 = "3df499b85647d0f73860da5198f60c07fa9f76b854622083cfe5e5b9fed67d96"
 id = "vkb-stecs-modern-standard"
 name = "STECS Modern Throttle Standard"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/stecs-modern-standard"
 
 [[device.match]]
@@ -2095,8 +2945,13 @@ name = "Modern Throttle Standard"
 
 [[device.file]]
 path = "device.gob"
-size = 422
-sha256 = "d9384e5ae514568e95909d3a7a8d119e32f6f0c32f65abe5b6b6b9a1507be721"
+size = 1986
+sha256 = "8cde7b4bc06f3c1ffd0f3f92084c4b875f7decbe5e7f44149f371d490619cf66"
+
+[[device.file]]
+path = "inputs.gob"
+size = 739
+sha256 = "2336d5147464890f7cbff1584f25c9f9a37ba8eba6e1341d15610400ffa963a1"
 
 [[device.file]]
 path = "views/main.png"
@@ -2107,7 +2962,7 @@ sha256 = "ae765726c7c54a7118a33409253d7f13825b30f03bb7c2e9a1abc0bd33b1ae30"
 id = "vkb-stecs-space-max-l"
 name = "STECS Space Throttle Max (left)"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/stecs-space-max-l"
 
 [[device.match]]
@@ -2116,8 +2971,13 @@ name = "Space-L Throttle Max"
 
 [[device.file]]
 path = "device.gob"
-size = 412
-sha256 = "e40a6160cb2297373868df188d1ae87a27b5755adb168a1ace97a246385ffc10"
+size = 3588
+sha256 = "4539afc97b18b0f25381ab6d110d7ecd620a328db35f3fb00da39eaa3160b421"
+
+[[device.file]]
+path = "inputs.gob"
+size = 1313
+sha256 = "aab975819abdf2f93860c85a4ea4bf7785ca708541ba6c9eb6a34c20b4ae7fc9"
 
 [[device.file]]
 path = "views/main.png"
@@ -2149,7 +3009,7 @@ sha256 = "62c6f5dc1c7c4f9bf3ba9fd518dd701c04b104f45b1d9e90b55ae558c3953629"
 id = "vkb-stecs-space-mini-l"
 name = "STECS Space Throttle Mini (left)"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/stecs-space-mini-l"
 
 [[device.match]]
@@ -2158,8 +3018,13 @@ name = "Space-L Throttle Mini"
 
 [[device.file]]
 path = "device.gob"
-size = 416
-sha256 = "2bdd2e6d253aa5e90e2064942701bb0d8bd116f08c98fcb675cc715d5ca08ced"
+size = 1433
+sha256 = "d60ffdf13d29eaa28e69877fea03ef7aa1d8d380ac30bc1eee4b703e68032e11"
+
+[[device.file]]
+path = "inputs.gob"
+size = 560
+sha256 = "6bb56c8c48a055f9f362128ac862e3d717009fdabcc2a72723be2eb5a6fb943a"
 
 [[device.file]]
 path = "views/main.png"
@@ -2170,7 +3035,7 @@ sha256 = "6e0a89d69321c121e080f3ffeae54a8b0db9a3051aecb3d1d2ca4d0631a3aa1e"
 id = "vkb-stecs-space-mini-plus-l"
 name = "STECS Space Throttle Mini Plus (left)"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/stecs-space-mini-plus-l"
 
 [[device.match]]
@@ -2179,8 +3044,13 @@ name = "Space-L Throttle Mini Plus"
 
 [[device.file]]
 path = "device.gob"
-size = 436
-sha256 = "860d92b280bd3d5f9fdaa9c0c0e0d76b5d67bbb8e8ac419214a997075acf9211"
+size = 2055
+sha256 = "e3fe0eac649f01316884d71e9d772751b9d3f188c3932e1789cf6ecb8287bb29"
+
+[[device.file]]
+path = "inputs.gob"
+size = 836
+sha256 = "e0a50c8f6c3ba5feac5568a74da9b6c1bd4aaacdd38ef45a3180d9487dd7202b"
 
 [[device.file]]
 path = "views/main.png"
@@ -2233,7 +3103,7 @@ sha256 = "821f86d95846dc9db80f67c650d5002e0e5ba460a2fc5c5e44ec2f2f6bcbe737"
 id = "vkb-stecs-space-standard-l"
 name = "STECS Space Throttle Standard (left)"
 brand = "VKB"
-version = "1"
+version = "2"
 path = "vkb/stecs-space-standard-l"
 
 [[device.match]]
@@ -2242,8 +3112,13 @@ name = "Space-L Throttle Standard"
 
 [[device.file]]
 path = "device.gob"
-size = 432
-sha256 = "2c8813ebec5519c00ac6e4ac224c400fdc5c2f4b5f42a419daf3cbb3898335a1"
+size = 2734
+sha256 = "2b52f9d1cb544fcdd4e1c8d2b29003a0963c257e2cf062046358bb0f530ca8e5"
+
+[[device.file]]
+path = "inputs.gob"
+size = 1037
+sha256 = "0c7a4d0e5f6d906f568209780ea8d50c81c8641e5133c3dc210d0e02a88fac68"
 
 [[device.file]]
 path = "views/main.png"
@@ -2291,3 +3166,220 @@ sha256 = "4d9d77be083805151121e87c356e9cec5f9a56aa3ab599ed79246482aa391fe1"
 path = "views/main.png"
 size = 534073
 sha256 = "7c28c92f378c784a77b2fcc7ca78f578ac6649715b53210a3cbf14ed5f5dd1c7"
+
+[[device]]
+id = "winwing-orion-combat-pedals"
+name = "Orion Combat Rudder Pedals"
+brand = "WINWING"
+version = "1"
+path = "winwing/orion-combat-pedals"
+
+[[device.match]]
+vid = 16536
+pid = 48880
+
+[[device.file]]
+path = "device.gob"
+size = 563
+sha256 = "72f2ce10e2aaa50f5e8eac45b429c714c195082dcb0b59e5c4e4bbe78862cf32"
+
+[[device.file]]
+path = "inputs.gob"
+size = 62
+sha256 = "ee78fa6fa53074af9fdf6223d36c7325ac264363955b856a8e3f44186a30243d"
+
+[[device.file]]
+path = "views/main.png"
+size = 399529
+sha256 = "eabe2e23e66c07ef70a7d9ffde6640a27deaed617736045a92138e6095744be0"
+
+[[device]]
+id = "winwing-orion2-throttle-f18"
+name = "Orion 2 Throttle (F/A-18)"
+brand = "WINWING"
+version = "1"
+path = "winwing/orion2-throttle-f18"
+
+[[device.match]]
+vid = 16536
+pid = 48738
+
+[[device.file]]
+path = "device.gob"
+size = 3631
+sha256 = "cb25b8304a1a47d2cca9e8d63be8a54e24f005145e35c73a9e32abb2e29a0483"
+
+[[device.file]]
+path = "inputs.gob"
+size = 1410
+sha256 = "2a950f7171c920b34d66fe023311b15d92f7f8463c9d2432e49736839d88f4bf"
+
+[[device.file]]
+path = "views/main.png"
+size = 635801
+sha256 = "fb80854b7243145901f83b0f0e35a632e32ea5bd65777f1c4acc2c7977decb83"
+
+[[device.file]]
+path = "views/throttle.png"
+size = 488605
+sha256 = "54e076a39c56da16523c795f07c7ca12991bdcbc6d9923250bae224b93838011"
+
+[[device]]
+id = "winwing-ursa-minor-airline-l"
+name = "URSA MINOR Airline (left)"
+brand = "WINWING"
+version = "1"
+path = "winwing/ursa-minor-airline-l"
+
+[[device.match]]
+vid = 16536
+pid = 48167
+
+[[device.file]]
+path = "device.gob"
+size = 1848
+sha256 = "38165ed8d98f2b463e59082b6d0f76b2086031ebc8c051a42dd8a4464d7c647f"
+
+[[device.file]]
+path = "inputs.gob"
+size = 482
+sha256 = "522837f7c261300a4633fadaab61281ac8dae6dda010e0a9af1ee676dd12a3c3"
+
+[[device.file]]
+path = "views/main.png"
+size = 484325
+sha256 = "2aa80ceef69789fe945bb49c2a8fdc53f187e40dbf8c65985cb35ee119eaf973"
+
+[[device]]
+id = "winwing-ursa-minor-airline-r"
+name = "URSA MINOR Airline (right)"
+brand = "WINWING"
+version = "1"
+path = "winwing/ursa-minor-airline-r"
+
+[[device.match]]
+vid = 16536
+pid = 48168
+
+[[device.file]]
+path = "device.gob"
+size = 1941
+sha256 = "2108f597c637f8b2da0294361036fdeed0180610a2b6f7182c5e3874309daa81"
+
+[[device.file]]
+path = "inputs.gob"
+size = 504
+sha256 = "ed4d22ec2392f71356c09263bf35b10e9a4054b9aa14f699814aa99397e3437a"
+
+[[device.file]]
+path = "views/main.png"
+size = 485957
+sha256 = "58bbfc391635cde9c4d805cf33e70dee3a338011b25db7491e0ceadcbb944330"
+
+[[device]]
+id = "winwing-ursa-minor-combat-throttle"
+name = "URSA MINOR Combat Throttle"
+brand = "WINWING"
+version = "1"
+path = "winwing/ursa-minor-combat-throttle"
+
+[[device.match]]
+vid = 16536
+pid = 47472
+
+[[device.match]]
+vid = 16536
+pid = 47424
+
+[[device.file]]
+path = "device.gob"
+size = 2149
+sha256 = "59d1d8a4e8489b5bcdb672853ac57be00969a600b51709c186590e635135d283"
+
+[[device.file]]
+path = "inputs.gob"
+size = 731
+sha256 = "29534795fe6633e750937fbb88ee3383a03921c43f969d8d651951492754e2d7"
+
+[[device.file]]
+path = "views/main.png"
+size = 514809
+sha256 = "235f81086731680a0d10bc683b9518d83151f7c5062e79c6f68d04a9e4cb5646"
+
+[[device]]
+id = "winwing-ursa-minor-fighter-l"
+name = "URSA MINOR Fighter (left)"
+brand = "WINWING"
+version = "1"
+path = "winwing/ursa-minor-fighter-l"
+
+[[device.match]]
+vid = 16536
+pid = 48169
+
+[[device.file]]
+path = "device.gob"
+size = 2547
+sha256 = "3f61c82ab66a15b997a828b59b2f1b655e337908d8f4e87f2296bfdf561daabf"
+
+[[device.file]]
+path = "inputs.gob"
+size = 923
+sha256 = "55a801a8ffc27fb9501ea9ee5abd4fbe5a97a712ea4a81ef1c37dabf53282a01"
+
+[[device.file]]
+path = "views/main.png"
+size = 434258
+sha256 = "21323000c7da33ad8cc77b87c284fe127b20764ad5d76e1ac18aa928fb462c11"
+
+[[device]]
+id = "winwing-ursa-minor-fighter-r"
+name = "URSA MINOR Fighter (right)"
+brand = "WINWING"
+version = "1"
+path = "winwing/ursa-minor-fighter-r"
+
+[[device.match]]
+vid = 16536
+pid = 48170
+
+[[device.file]]
+path = "device.gob"
+size = 2873
+sha256 = "b50b1b55a13a0ba9025327e6e598a02053e19a80a3cfe0e6ed126ea2414efb13"
+
+[[device.file]]
+path = "inputs.gob"
+size = 1074
+sha256 = "1081b8f2b1e1251c0cdb1d8519b48eeacd9d54007069f632c0bce404ca5ea003"
+
+[[device.file]]
+path = "views/main.png"
+size = 444652
+sha256 = "11b30b2d2d8849245ff7f4743c918fa6b9bdf414dd5d367ca425f1d441398b9f"
+
+[[device]]
+id = "winwing-viperace-ex"
+name = "ViperAce EX (F-16)"
+brand = "WINWING"
+version = "1"
+path = "winwing/viperace-ex"
+
+[[device.match]]
+vid = 16536
+name = "JGRIP-F16"
+
+[[device.file]]
+path = "device.gob"
+size = 2123
+sha256 = "dce5a5553ac804599b4e14c9117e1aa4979067e8ce2e4576c22c7c3e02dee1d0"
+
+[[device.file]]
+path = "inputs.gob"
+size = 1091
+sha256 = "4cc2cdca96c7cf58950d0c59f2f4d30ee99bf39026e24a610562016a9aeb6e16"
+
+[[device.file]]
+path = "views/main.png"
+size = 355880
+sha256 = "5b416e8da4cb9f490383c33c98d903a4daa6df484e568efc9c64c4ab17d67747"

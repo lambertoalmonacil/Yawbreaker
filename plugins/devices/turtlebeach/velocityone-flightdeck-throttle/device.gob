@@ -1,0 +1,191 @@
+# Turtle Beach VelocityOne Flightdeck throttle.
+id = "turtlebeach-velocityone-flightdeck-throttle"
+name = "VelocityOne Flightdeck Throttle"
+brand = "Turtle Beach"
+credit = "Product images (c) Turtle Beach"
+version = "1"
+
+[[match]]
+vid = 0x10F5
+pid = 0x7085
+
+[[view]]
+id = "main"
+name = "Side"
+image = "views/main.png"
+
+[[view]]
+id = "front"
+name = "Front"
+image = "views/front.png"
+
+[[control]]
+id = "b2"
+name = "B2"
+kind = "button"
+at = [575, 145]
+side = "right"
+
+[[control]]
+id = "b3"
+name = "B3"
+kind = "button"
+at = [565, 197]
+side = "left"
+
+[[control]]
+id = "b4"
+name = "B4"
+kind = "button"
+at = [563, 252]
+side = "left"
+
+[[control]]
+id = "hat_1"
+name = "HAT 1"
+kind = "hat"
+at = [628, 219]
+side = "right"
+
+[[control]]
+id = "b5_6"
+name = "B5-6"
+kind = "lever"
+at = [583, 310]
+side = "right"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [712, 99]
+side = "right"
+
+[[control]]
+id = "wheel"
+name = "Wheel"
+kind = "axis"
+at = [775, 89]
+side = "right"
+
+[[control]]
+id = "spd"
+name = "SPD"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [174, 434]
+side = "left"
+
+[[control]]
+id = "hdg"
+name = "HDG"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [355, 446]
+side = "left"
+
+[[control]]
+id = "alt_inner"
+name = "ALT 1"
+kind = "encoder"
+at = [537, 388]
+side = "left"
+
+[[control]]
+id = "alt_outer"
+name = "ALT 2"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [537, 439]
+side = "left"
+
+[[control]]
+id = "alt_dial"
+name = "ALT 3"
+kind = "axis"
+at = [521, 451]
+side = "left"
+
+[[control]]
+id = "fire"
+name = "FIRE"
+kind = "button"
+at = [805, 471]
+side = "right"
+
+[[control]]
+id = "flaps"
+name = "Flaps"
+kind = "axis"
+at = [182, 372]
+side = "left"
+
+[[control]]
+id = "flaps_end"
+name = "Flaps, end"
+kind = "switch"
+at = [214, 379]
+side = "left"
+
+[[control]]
+id = "left_throttle"
+name = "Left throttle"
+kind = "axis"
+at = [596, 397]
+side = "right"
+
+[[control]]
+id = "right_throttle"
+name = "Right throttle"
+kind = "axis"
+at = [676, 397]
+side = "right"
+
+[[control]]
+id = "b7_10"
+name = "B7-10"
+kind = "hat"
+view = "front"
+at = [303, 197]
+side = "left"
+
+[[control]]
+id = "wheel_2"
+name = "Wheel"
+kind = "axis"
+view = "front"
+at = [355, 184]
+side = "left"
+
+[[control]]
+id = "wheel_3"
+name = "Wheel"
+kind = "switch"
+view = "front"
+at = [368, 206]
+side = "left"
+
+[[control]]
+id = "b11"
+name = "B11"
+kind = "button"
+view = "front"
+at = [380, 250]
+side = "left"
+
+[[control]]
+id = "b12_13"
+name = "B12-13"
+kind = "switch"
+view = "front"
+at = [423, 238]
+side = "right"
+
+[[control]]
+id = "b14_15"
+name = "B14-15"
+kind = "switch"
+view = "front"
+at = [488, 258]
+side = "right"

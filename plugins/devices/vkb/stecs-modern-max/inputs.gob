@@ -1,0 +1,38 @@
+radio_push = "button:35"
+ots_push = "button:32"
+left_throttle = "axis:x"
+right_throttle = "axis:y"
+op_exec = "button:37"
+sys = "button:1"
+start = "button:2"
+atem_1 = "button:11"
+atem_2 = "button:12"
+atem_3 = "button:13"
+atem_4 = "button:14"
+
+[brk]
+up = "button:38"
+right = "button:40"
+down = "button:39"
+left = "button:41"
+push = "button:33"
+
+[atem_dial]
+up = "button:16"
+right = "button:18"
+down = "button:17"
+left = "button:19"
+push = "button:20"
+cw = "button:9"
+ccw = "button:8"
+
+[atem_switch]
+up = "button:10"
+down = "button:15"
+
+[mode]
+1 = "button:3"
+2 = "button:4"
+3 = "button:5"
+4 = "button:6"
+5 = "button:7"

@@ -1,0 +1,24 @@
+master_bat = "button:1"
+master_alt = "button:2"
+avionics = "button:3"
+fuel_pump = "button:4"
+de_ice = "button:5"
+pitot_heat = "button:6"
+cowl = "button:7"
+panel = "button:8"
+beacon = "button:9"
+nav = "button:10"
+strobe = "button:11"
+taxi = "button:12"
+landing = "button:13"
+
+[magneto]
+OFF = "button:14"
+R = "button:15"
+L = "button:16"
+BOTH = "button:17"
+START = "button:18"
+
+[gear]
+up = "button:19"
+down = "button:20"

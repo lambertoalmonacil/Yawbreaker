@@ -1,0 +1,69 @@
+b1 = "button:1"
+b2 = "button:2"
+b3 = "button:3"
+b4 = "button:4"
+b5 = "button:5"
+b6 = "button:6"
+b7 = "button:7"
+b8 = "button:8"
+b9 = "button:9"
+b10 = "button:10"
+b11 = "button:11"
+b12 = "button:12"
+a1 = "axis:slider"
+a2 = "axis:dial"
+
+[t1]
+up = "button:14"
+down = "button:13"
+
+[t2]
+up = "button:16"
+down = "button:15"
+
+[t3]
+left = "button:17"
+right = "button:18"
+
+[t4]
+left = "button:19"
+right = "button:20"
+
+[t5]
+up = "button:22"
+down = "button:21"
+
+[t6]
+up = "button:24"
+down = "button:23"
+
+[t7]
+up = "button:26"
+down = "button:25"
+
+[t8]
+up = "button:28"
+down = "button:27"
+
+[t9]
+up = "button:30"
+down = "button:29"
+
+[t10]
+up = "button:32"
+down = "button:31"
+
+[e1]
+cw = "button:35"
+ccw = "button:34"
+push = "button:33"
+
+[e2]
+cw = "button:38"
+ccw = "button:37"
+push = "button:36"
+
+[e3]
+cw = "button:41"
+ccw = "button:40"
+push = "button:39"

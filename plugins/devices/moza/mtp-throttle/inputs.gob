@@ -1,0 +1,90 @@
+button_19 = "button:19"
+reset = "button:64"
+
+[hat_right]
+up = "button:70"
+right = "button:10"
+down = "button:71"
+left = "button:8"
+push = "button:9"
+
+[hat_left]
+up = "button:11"
+right = "button:12"
+down = "button:13"
+left = "button:14"
+push = "button:15"
+
+[right_switch]
+fwd = "button:18"
+mid = "button:17"
+back = "button:16"
+
+[flir]
+up = "button:29"
+down = "button:27"
+mid = "button:28"
+
+[ltd_r]
+up = "button:31"
+down = "button:30"
+
+[rud_trim]
+up = "button:48"
+down = "button:46"
+mid = "button:47"
+
+[apu_o]
+up = "button:54"
+down = "button:53"
+
+[strobe]
+up = "button:59"
+down = "button:58"
+
+[intr_wing]
+up = "button:61"
+down = "button:60"
+
+[radar]
+1 = "button:34"
+2 = "button:35"
+3 = "button:36"
+4 = "button:37"
+
+[ins]
+1 = "button:44"
+2 = "button:45"
+3 = "button:38"
+4 = "button:39"
+5 = "button:40"
+6 = "button:41"
+7 = "button:42"
+8 = "button:43"
+
+[eng_crank]
+1 = "button:55"
+2 = "button:56"
+3 = "button:57"
+
+[rud_trim_dial]
+cw = "button:63"
+ccw = "button:62"
+push = "button:65"
+
+[light_control]
+cw = "button:67"
+ccw = "button:66"
+
+[formation]
+cw = "button:50"
+ccw = "button:49"
+
+[position]
+cw = "button:52"
+ccw = "button:51"
+
+[left_switch]
+fwd = "button:5"
+mid = "button:6"
+back = "button:7"

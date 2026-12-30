@@ -1,0 +1,44 @@
+button_3 = "button:3"
+button_6 = "button:6"
+button_5 = "button:5"
+
+[hat_trim]
+up = "button:12"
+right = "button:11"
+down = "button:9"
+left = "button:10"
+push = "button:8"
+
+[trigger]
+first = "button:1"
+second = "button:2"
+
+[stick]
+x = "axis:x"
+y = "axis:y"
+
+[wpn_select]
+up = "button:13"
+mid = "button:14"
+down = "button:15"
+push = "button:4"
+
+[sw1]
+up = "button:19"
+down = "button:20"
+
+[f1]
+1 = "button:21"
+2 = "button:27"
+
+[f2]
+1 = "button:22"
+2 = "button:28"
+
+[f3]
+1 = "button:23"
+2 = "button:29"
+
+[en1]
+up = "button:17"
+down = "button:18"

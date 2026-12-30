@@ -1,0 +1,47 @@
+radio = "button:35"
+mb2 = "button:36"
+left_throttle = "axis:y"
+right_throttle = "axis:x"
+trigger_front = "button:22"
+wpn_select = "button:23"
+rst = "button:24"
+ent = "button:31"
+op_exec = "button:37"
+sys = "button:1"
+start = "button:2"
+trigger_back_left = "button:21"
+trigger_back_right = "button:29"
+atem_1 = "button:11"
+atem_2 = "button:12"
+atem_3 = "button:13"
+atem_4 = "button:14"
+
+[brk]
+up = "button:41"
+right = "button:40"
+down = "button:39"
+left = "button:38"
+push = "button:33"
+
+[enc_1]
+cw = "button:25"
+ccw = "button:26"
+
+[enc_2]
+cw = "button:27"
+ccw = "button:28"
+
+[mode]
+1 = "button:3"
+2 = "button:4"
+3 = "button:5"
+4 = "button:6"
+5 = "button:7"
+
+[atem_switch]
+up = "button:10"
+down = "button:15"
+
+[atem_dial]
+cw = "button:9"
+ccw = "button:8"

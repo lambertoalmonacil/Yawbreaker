@@ -1,0 +1,17 @@
+throttle = "axis:z"
+hat_view = "hat:1"
+slider = "axis:slider"
+rudder = "axis:rz"
+button_1 = "button:1"
+
+[hat_saddle]
+up = "button:7"
+right = "button:8"
+down = "button:9"
+left = "button:10"
+
+[hat_castle]
+up = "button:11"
+right = "button:12"
+down = "button:13"
+left = "button:14"

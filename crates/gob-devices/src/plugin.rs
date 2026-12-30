@@ -47,9 +47,9 @@ pub const INPUTS: &str = "inputs.gob";
 pub const MAIN_VIEW: &str = "main";
 
 /// Every part name a control may have; "" = a control with one part.
-pub const PARTS: [&str; 16] = [
+pub const PARTS: [&str; 18] = [
     "", "up", "right", "down", "left", "push", "cw", "ccw", "first", "second", "fwd", "back", "x",
-    "y", "twist", "press",
+    "y", "twist", "press", "mid", "push2",
 ];
 
 /// What kind of control it is: sets its default parts and how its callout reads.
@@ -63,7 +63,8 @@ pub enum Kind {
     Hat,
     /// Rotary encoder: cw, ccw.
     Encoder,
-    /// Two-way toggle switch: up, down.
+    /// Two-way toggle switch: up, down. Other positions go by what is printed at them
+    /// (`parts = ["OFF", "R", "L"]`).
     Switch,
     /// Lever pushed forward or back: fwd, back.
     Lever,

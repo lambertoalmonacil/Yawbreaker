@@ -1,0 +1,156 @@
+# Thrustmaster TCA Yoke Boeing Edition.
+id = "thrustmaster-tca-yoke-boeing"
+name = "TCA Yoke Boeing"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0x0409
+
+[[view]]
+id = "main"
+name = "Yoke"
+image = "views/main.png"
+
+[[control]]
+id = "yoke"
+name = "Yoke"
+kind = "stick"
+at = [317, 461]
+side = "right"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [134, 85]
+side = "left"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+at = [21, 38]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [74, 31]
+side = "left"
+
+[[control]]
+id = "button_4"
+name = "Button 4"
+kind = "button"
+at = [71, 49]
+side = "left"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [102, 35]
+side = "left"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [98, 54]
+side = "left"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [526, 31]
+side = "right"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [559, 25]
+side = "right"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [536, 50]
+side = "right"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [569, 44]
+side = "right"
+
+[[control]]
+id = "button_11"
+name = "Button 11"
+kind = "button"
+at = [613, 38]
+side = "right"
+
+[[control]]
+id = "menu"
+name = "Menu"
+kind = "button"
+at = [348, 344]
+side = "right"
+
+[[control]]
+id = "share"
+name = "Share"
+kind = "button"
+at = [317, 344]
+side = "right"
+
+[[control]]
+id = "view"
+name = "View"
+kind = "button"
+at = [288, 344]
+side = "left"
+
+[[control]]
+id = "xbox_guide"
+name = "Xbox/Guide"
+kind = "button"
+at = [190, 430]
+side = "left"
+
+[[control]]
+id = "gear"
+name = "Landing gear"
+kind = "button"
+at = [451, 457]
+side = "right"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [500, 84]
+side = "right"
+
+[[control]]
+id = "lever_1"
+name = "Lever 1"
+kind = "axis"
+at = [294, 641]
+side = "left"
+
+[[control]]
+id = "lever_2"
+name = "Lever 2"
+kind = "axis"
+at = [344, 714]
+side = "right"

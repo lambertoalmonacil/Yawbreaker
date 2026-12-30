@@ -1,0 +1,57 @@
+hat_trim = "hat:1"
+ministick = "button:29"
+button_35 = "button:35"
+button_39 = "button:39"
+slider = "axis:slider"
+button_5 = "button:5"
+button_6 = "button:6"
+button_7 = "button:7"
+button_8 = "button:8"
+button_16 = "button:16"
+button_17 = "button:17"
+button_18 = "button:18"
+button_19 = "button:19"
+
+[stick]
+x = "axis:x"
+y = "axis:y"
+twist = "axis:rz"
+
+[hat_2]
+up = "button:32"
+right = "button:33"
+down = "button:34"
+left = "button:31"
+push = "button:30"
+
+[scroll_wheel]
+up = "button:36"
+push = "button:37"
+down = "button:38"
+
+[encoder_left]
+cw = "button:9"
+ccw = "button:10"
+push = "button:11"
+
+[1_2]
+up = "button:1"
+down = "button:2"
+
+[3_4]
+up = "button:3"
+down = "button:4"
+
+[12_13]
+up = "button:12"
+down = "button:13"
+
+[14_15]
+up = "button:14"
+down = "button:15"
+
+[selector]
+1 = "button:20"
+2 = "button:21"
+3 = "button:22"
+4 = "button:23"

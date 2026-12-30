@@ -1,10 +1,9 @@
 # VIRPIL MongoosT-50CM4 throttle.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "virpil-mongoost-50cm4-throttle"
 name = "MongoosT-50CM4 Throttle"
 brand = "VIRPIL"
 credit = "Product images (c) VIRPIL Controls"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x3344
@@ -14,3 +13,213 @@ name = "50CM4"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[view]]
+id = "throttle"
+name = "Handle"
+image = "views/throttle.png"
+
+[[view]]
+id = "behind"
+name = "Behind"
+image = "views/behind.png"
+
+[[control]]
+id = "throttle_left"
+name = "Left throttle"
+kind = "axis"
+at = [188, 179]
+side = "left"
+
+[[control]]
+id = "throttle_right"
+name = "Right throttle"
+kind = "axis"
+at = [242, 179]
+side = "left"
+
+[[control]]
+id = "lever_side"
+name = "Side lever"
+kind = "axis"
+at = [416, 201]
+side = "right"
+
+[[control]]
+id = "start"
+name = "START"
+kind = "button"
+at = [420, 425]
+side = "right"
+
+[[control]]
+id = "t1"
+name = "T1"
+kind = "switch"
+at = [455, 382]
+side = "right"
+
+[[control]]
+id = "t2"
+name = "T2"
+kind = "switch"
+at = [503, 358]
+side = "right"
+
+[[control]]
+id = "e1"
+name = "E1"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [492, 453]
+side = "right"
+
+[[control]]
+id = "e2"
+name = "E2"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [552, 419]
+side = "right"
+
+[[control]]
+id = "b1"
+name = "B1"
+kind = "button"
+at = [284, 506]
+side = "left"
+
+[[control]]
+id = "b2"
+name = "B2"
+kind = "button"
+at = [324, 488]
+side = "left"
+
+[[control]]
+id = "b3"
+name = "B3"
+kind = "button"
+at = [376, 460]
+side = "right"
+
+[[control]]
+id = "b4"
+name = "B4"
+kind = "button"
+at = [323, 539]
+side = "left"
+
+[[control]]
+id = "b5"
+name = "B5"
+kind = "button"
+at = [370, 520]
+side = "right"
+
+[[control]]
+id = "b6"
+name = "B6"
+kind = "button"
+at = [418, 494]
+side = "right"
+
+[[control]]
+id = "hat_upper"
+name = "Upper hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+view = "throttle"
+at = [627, 269]
+side = "right"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+view = "throttle"
+at = [747, 322]
+side = "right"
+
+[[control]]
+id = "button_21"
+name = "Button 21"
+kind = "button"
+view = "throttle"
+at = [555, 360]
+side = "left"
+
+[[control]]
+id = "hat_lower"
+name = "Lower hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+view = "throttle"
+at = [647, 413]
+side = "right"
+
+[[control]]
+id = "button_22"
+name = "Button 22"
+kind = "button"
+view = "throttle"
+at = [461, 426]
+side = "left"
+
+[[control]]
+id = "dial_top"
+name = "Top dial"
+kind = "axis"
+view = "behind"
+at = [112, 45]
+side = "left"
+
+[[control]]
+id = "dial_top_push"
+name = "Top dial, push"
+kind = "button"
+view = "behind"
+at = [130, 75]
+side = "left"
+
+[[control]]
+id = "hat_index"
+name = "Index hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+view = "behind"
+at = [203, 265]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+view = "behind"
+at = [373, 367]
+side = "left"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+view = "behind"
+at = [668, 242]
+side = "right"
+
+[[control]]
+id = "dial_side"
+name = "Side dial"
+kind = "axis"
+view = "behind"
+at = [890, 281]
+side = "right"
+
+[[control]]
+id = "dial_side_push"
+name = "Side dial, push"
+kind = "button"
+view = "behind"
+at = [955, 281]
+side = "right"

@@ -1,0 +1,157 @@
+# WINWING URSA MINOR combat throttle.
+id = "winwing-ursa-minor-combat-throttle"
+name = "URSA MINOR Combat Throttle"
+brand = "WINWING"
+credit = "Product images (c) WINWING"
+version = "1"
+
+[[match]]
+vid = 0x4098
+pid = 0xB970
+
+[[match]]
+vid = 0x4098
+pid = 0xB940
+
+[[view]]
+id = "main"
+name = "Throttle"
+image = "views/main.png"
+
+[[control]]
+id = "boat"
+name = "BOAT"
+kind = "lever"
+parts = ["fwd", "back", "mid"]
+at = [902, 265]
+side = "right"
+
+[[control]]
+id = "hat_1"
+name = "Hat 1"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [813, 218]
+side = "right"
+
+[[control]]
+id = "hat_2"
+name = "Hat 2"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [715, 346]
+side = "right"
+
+[[control]]
+id = "hat_3"
+name = "Hat 3"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [827, 323]
+side = "right"
+
+[[control]]
+id = "dial"
+name = "Dial"
+kind = "axis"
+at = [955, 122]
+side = "right"
+
+[[control]]
+id = "left_throttle"
+name = "Left throttle"
+kind = "axis"
+at = [560, 192]
+side = "right"
+
+[[control]]
+id = "right_throttle"
+name = "Right throttle"
+kind = "axis"
+at = [642, 192]
+side = "right"
+
+[[control]]
+id = "button_27"
+name = "Button 27"
+kind = "button"
+at = [759, 284]
+side = "right"
+
+[[control]]
+id = "mode"
+name = "MODE"
+kind = "switch"
+parts = ["1", "2", "3"]
+at = [120, 633]
+side = "left"
+
+[[control]]
+id = "e1"
+name = "E1"
+kind = "encoder"
+at = [217, 694]
+side = "left"
+
+[[control]]
+id = "e2"
+name = "E2"
+kind = "encoder"
+at = [284, 735]
+side = "left"
+
+[[control]]
+id = "b1"
+name = "B1"
+kind = "button"
+at = [279, 553]
+side = "left"
+
+[[control]]
+id = "b2"
+name = "B2"
+kind = "button"
+at = [335, 589]
+side = "left"
+
+[[control]]
+id = "b3"
+name = "B3"
+kind = "button"
+at = [391, 621]
+side = "right"
+
+[[control]]
+id = "b4"
+name = "B4"
+kind = "button"
+at = [451, 655]
+side = "right"
+
+[[control]]
+id = "b5"
+name = "B5"
+kind = "button"
+at = [204, 594]
+side = "left"
+
+[[control]]
+id = "b6"
+name = "B6"
+kind = "button"
+at = [261, 630]
+side = "left"
+
+[[control]]
+id = "b7"
+name = "B7"
+kind = "button"
+at = [318, 669]
+side = "left"
+
+[[control]]
+id = "b8"
+name = "B8"
+kind = "button"
+at = [376, 699]
+side = "left"

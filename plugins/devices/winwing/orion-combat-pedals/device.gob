@@ -1,0 +1,36 @@
+# WINWING Orion combat rudder pedals.
+id = "winwing-orion-combat-pedals"
+name = "Orion Combat Rudder Pedals"
+brand = "WINWING"
+credit = "Product images (c) WINWING"
+version = "1"
+
+[[match]]
+vid = 0x4098
+pid = 0xBEF0
+
+[[view]]
+id = "main"
+name = "Pedals"
+image = "views/main.png"
+
+[[control]]
+id = "rudder"
+name = "Rudder"
+kind = "axis"
+at = [500, 311]
+side = "right"
+
+[[control]]
+id = "toe_left"
+name = "Left toe brake"
+kind = "axis"
+at = [184, 27]
+side = "left"
+
+[[control]]
+id = "toe_right"
+name = "Right toe brake"
+kind = "axis"
+at = [837, 258]
+side = "right"

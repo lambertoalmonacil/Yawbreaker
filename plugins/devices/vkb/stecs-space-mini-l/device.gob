@@ -1,10 +1,9 @@
 # STECS Space Throttle System, Mini, left hand: STG grip.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "vkb-stecs-space-mini-l"
 name = "STECS Space Throttle Mini (left)"
 brand = "VKB"
 credit = "Product images (c) VKB-Sim, used with permission"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x231D
@@ -14,3 +13,79 @@ name = "Space-L Throttle Mini"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[control]]
+id = "hat_1"
+name = "Hat 1"
+kind = "lever"
+parts = ["up", "down", "fwd", "back", "push"]
+at = [358, 60]
+side = "right"
+
+[[control]]
+id = "speed_limiter"
+name = "Speed limiter"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [323, 172]
+side = "left"
+
+[[control]]
+id = "hat_index"
+name = "Index hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [413, 18]
+side = "right"
+
+[[control]]
+id = "hat_3"
+name = "Hat 3"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [300, 65]
+side = "left"
+
+[[control]]
+id = "hat_4"
+name = "Hat 4"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [289, 222]
+side = "left"
+
+[[control]]
+id = "b1"
+name = "B1"
+kind = "button"
+at = [335, 115]
+side = "right"
+
+[[control]]
+id = "b2"
+name = "B2"
+kind = "button"
+at = [266, 159]
+side = "left"
+
+[[control]]
+id = "sys"
+name = "SYS"
+kind = "button"
+at = [296, 431]
+side = "left"
+
+[[control]]
+id = "start"
+name = "START"
+kind = "button"
+at = [370, 351]
+side = "right"
+
+[[control]]
+id = "mode"
+name = "MODE"
+kind = "switch"
+parts = ["1", "2", "3", "4", "5"]
+at = [335, 380]
+side = "right"

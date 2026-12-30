@@ -3,7 +3,7 @@ id = "logitech-flight-yoke-system"
 name = "Flight Yoke System"
 brand = "Logitech"
 credit = "Product images (c) Logitech"
-version = "2"
+version = "3"
 
 [[match]]
 vid = 0x06A3
@@ -39,8 +39,8 @@ at = [65, 30]
 side = "left"
 
 [[control]]
-id = "button_1"
-name = "Button 1"
+id = "button_1_behind"
+name = "Button 1 (behind)"
 kind = "button"
 at = [100, 60]
 side = "left"

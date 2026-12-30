@@ -1,0 +1,77 @@
+lever_1 = "axis:x"
+lever_2 = "axis:y"
+lever_3 = "axis:rx"
+lever_4 = "axis:ry"
+b1 = "button:1"
+b2 = "button:2"
+b3 = "button:3"
+b4 = "button:4"
+b5 = "button:5"
+b6 = "button:6"
+b7 = "button:7"
+b8 = "button:8"
+b9 = "button:9"
+b10 = "button:10"
+b11 = "button:11"
+b12 = "button:12"
+b13 = "button:13"
+
+[lr]
+left = "button:31"
+mid = "button:32"
+right = "button:33"
+
+[master_arm]
+up = "button:34"
+mid = "button:35"
+down = "button:36"
+
+[t1]
+up = "button:14"
+mid = "button:15"
+down = "button:16"
+
+[mode]
+1 = "button:43"
+2 = "button:44"
+3 = "button:45"
+4 = "button:46"
+5 = "button:47"
+
+[t2]
+up = "button:17"
+down = "button:18"
+
+[t3]
+up = "button:19"
+down = "button:20"
+
+[t4]
+up = "button:21"
+down = "button:22"
+
+[t5]
+up = "button:23"
+down = "button:24"
+
+[t6]
+up = "button:25"
+down = "button:26"
+
+[t7]
+up = "button:27"
+down = "button:28"
+
+[t8]
+up = "button:29"
+down = "button:30"
+
+[e1]
+cw = "button:39"
+ccw = "button:38"
+push = "button:37"
+
+[e2]
+cw = "button:42"
+ccw = "button:41"
+push = "button:40"

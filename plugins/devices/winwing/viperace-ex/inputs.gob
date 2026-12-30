@@ -1,0 +1,75 @@
+weapon_release = "button:20"
+pinkie = "button:6"
+slider = "axis:slider"
+side_dial = "axis:dial"
+dial = "axis:rz"
+
+[hat_trim]
+up = "hat:1:up"
+right = "hat:1:right"
+down = "hat:1:down"
+left = "hat:1:left"
+push = "button:19"
+
+[ministick]
+up = "button:27"
+right = "button:28"
+down = "button:29"
+left = "button:30"
+x = "axis:rx"
+y = "axis:ry"
+push = "button:26"
+
+[trigger]
+first = "button:4"
+second = "button:5"
+
+[pinkie_lever]
+1 = "button:7"
+2 = "button:8"
+
+[stick]
+x = "axis:x"
+y = "axis:y"
+
+[hat_1]
+up = "button:10"
+right = "button:11"
+down = "button:12"
+left = "button:13"
+push = "button:9"
+
+[hat_2]
+up = "button:15"
+right = "button:16"
+down = "button:17"
+left = "button:18"
+push = "button:14"
+
+[hat_3]
+up = "button:32"
+right = "button:33"
+down = "button:34"
+left = "button:35"
+push = "button:31"
+
+[hat_4]
+up = "button:37"
+right = "button:38"
+down = "button:39"
+left = "button:40"
+push = "button:36"
+
+[hat_5]
+up = "button:22"
+right = "button:23"
+down = "button:24"
+left = "button:25"
+push = "button:21"
+
+[dial_2]
+1 = "button:1"
+2 = "button:2"
+3 = "button:3"
+41 = "button:41"
+42 = "button:42"

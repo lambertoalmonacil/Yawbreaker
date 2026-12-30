@@ -1,0 +1,37 @@
+a2 = "button:3"
+b1 = "button:4"
+
+[ministick]
+up = "hat:1:up"
+right = "hat:1:right"
+down = "hat:1:down"
+left = "hat:1:left"
+x = "axis:rx"
+y = "axis:ry"
+
+[trigger]
+first = "button:1"
+second = "button:2"
+
+[stick]
+x = "axis:x"
+y = "axis:y"
+twist = "axis:rz"
+
+[a4]
+up = "button:6"
+right = "button:7"
+down = "button:8"
+left = "button:9"
+push = "button:10"
+
+[a3]
+up = "button:11"
+right = "button:12"
+down = "button:13"
+left = "button:14"
+push = "button:15"
+
+[flip_trigger]
+up = "button:26"
+down = "button:27"

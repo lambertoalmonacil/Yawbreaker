@@ -8,6 +8,14 @@ use super::*;
 
 const TILE: Vec2 = Vec2::new(250.0, 200.0);
 
+/// "G923 (Xbox)" = "G923" for "Xbox": such versions share one tile and are chosen inside it.
+fn version(name: &str) -> (&str, &str) {
+    ["Xbox", "PlayStation"]
+        .into_iter()
+        .find_map(|v| Some((name.strip_suffix(&format!(" ({v})"))?, v)))
+        .unwrap_or((name, ""))
+}
+
 impl DevicesView {
     pub fn gallery(&mut self, ui: &mut egui::Ui, i18n: &I18n, devices: &[DeviceState]) {
         let pictures = self.pictures.get_or_insert_with(Default::default);
@@ -36,7 +44,14 @@ impl DevicesView {
         }
         let open = self.gallery_open.clone();
         if let Some([brand, name, id, _]) = all.iter().find(|p| Some(&p[2]) == open.as_ref()) {
-            self.gallery_device(ui, i18n, &format!("{brand} {name}"), id, connected.get(id));
+            let base = version(name).0;
+            let versions: Vec<[&str; 2]> = all
+                .iter()
+                .filter(|p| p[0] == *brand && version(&p[1]).0 == base)
+                .map(|p| [version(&p[1]).1, &p[2]])
+                .collect();
+            let title = format!("{brand} {base}");
+            self.gallery_device(ui, i18n, &title, id, &versions, connected.get(id));
             return;
         }
 
@@ -49,8 +64,11 @@ impl DevicesView {
                     ui.heading(&brand[0][0]);
                     ui.horizontal_wrapped(|ui| {
                         ui.spacing_mut().item_spacing = Vec2::splat(style::SPACE_S);
-                        for [_, name, id, view] in brand {
-                            let on = connected.contains_key(id);
+                        for same in brand.chunk_by(|a, b| version(&a[1]).0 == version(&b[1]).0) {
+                            let plugged = same.iter().find(|p| connected.contains_key(&p[2]));
+                            let [_, name, id, view] = plugged.unwrap_or(&same[0]);
+                            let name = version(name).0;
+                            let on = plugged.is_some();
                             if self.tile(ui, i18n, name, id, view, on).clicked() {
                                 self.gallery_open = Some(id.clone());
                                 self.picture_side.clear();
@@ -117,6 +135,7 @@ impl DevicesView {
         i18n: &I18n,
         title: &str,
         id: &str,
+        versions: &[[&str; 2]],
         connected: Option<&&DeviceState>,
     ) {
         ui.horizontal(|ui| {
@@ -124,6 +143,11 @@ impl DevicesView {
                 self.gallery_open = None;
             }
             ui.heading(title);
+            for [name, other] in versions.iter().filter(|_| versions.len() > 1) {
+                if ui.selectable_label(*other == id, *name).clicked() {
+                    self.gallery_open = Some(other.to_string());
+                }
+            }
             if connected.is_some() {
                 ui.colored_label(style::accent(ui), i18n.tr("gallery-connected"));
             } else {
@@ -191,5 +215,14 @@ mod tests {
         h.run_steps(3);
         h.get_by_label("Not connected");
         h.get_by_label("POV");
+        h.get_by_label_contains("All controllers").click();
+        h.run_steps(3);
+        // One tile for both versions, chosen inside it.
+        h.get_by_label("G923").click();
+        h.run_steps(3);
+        h.get_by_label("Triangle");
+        h.get_by_label("Xbox").click();
+        h.run_steps(3);
+        assert!(h.query_by_label("Triangle").is_none());
     }
 }

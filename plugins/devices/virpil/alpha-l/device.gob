@@ -1,0 +1,129 @@
+# VIRPIL Constellation ALPHA, left hand; the picture is the right hand one mirrored.
+id = "virpil-alpha-l"
+name = "Constellation ALPHA (left)"
+brand = "VIRPIL"
+credit = "Product images (c) VIRPIL"
+version = "1"
+
+[[match]]
+vid = 0x3344
+pid = 0x80CB
+
+[[match]]
+vid = 0x3344
+pid = 0xC0CB
+
+[[match]]
+vid = 0x3344
+pid = 0x83EB
+
+[[view]]
+id = "main"
+name = "Stick"
+image = "views/main.png"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [317, 67]
+side = "right"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [220, 62]
+side = "right"
+
+[[control]]
+id = "hat_1"
+name = "Hat 1"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [162, 96]
+side = "left"
+
+[[control]]
+id = "hat_2"
+name = "Hat 2"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [263, 139]
+side = "right"
+
+[[control]]
+id = "button_17"
+name = "Button 17"
+kind = "button"
+at = [178, 173]
+side = "left"
+
+[[control]]
+id = "scroll_wheel"
+name = "Scroll wheel"
+kind = "hat"
+parts = ["up", "down", "push", "push2"]
+at = [248, 230]
+side = "right"
+
+[[control]]
+id = "rocker_side"
+name = "Side rocker"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [23, 156]
+side = "left"
+
+[[control]]
+id = "flip_trigger"
+name = "Flip trigger"
+kind = "switch"
+parts = ["up", "push"]
+at = [78, 259]
+side = "left"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "trigger"
+at = [114, 274]
+side = "left"
+
+[[control]]
+id = "hat_thumb"
+name = "Thumb hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [377, 252]
+side = "right"
+
+[[control]]
+id = "button_30"
+name = "Button 30"
+kind = "button"
+at = [401, 582]
+side = "right"
+
+[[control]]
+id = "lever_brake"
+name = "Brake lever"
+kind = "axis"
+at = [138, 410]
+side = "left"
+
+[[control]]
+id = "button_32"
+name = "Button 32"
+kind = "button"
+at = [153, 470]
+side = "left"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [279, 424]
+side = "right"

@@ -1,10 +1,9 @@
 # Gunfighter Mk.IV "Space Combat Edition", right hand: SCG grip.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "vkb-gunfighter-mk4-scg-r"
 name = "Gunfighter Mk.IV SCG (right)"
 brand = "VKB"
 credit = "Product images (c) VKB-Sim, used with permission"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x231D
@@ -14,3 +13,63 @@ name = "Space Gunfighter"
 id = "main"
 name = "Stick"
 image = "views/main.png"
+
+[[control]]
+id = "a2"
+name = "A2"
+kind = "button"
+at = [413, 116]
+side = "left"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["up", "right", "down", "left", "x", "y"]
+at = [431, 56]
+side = "left"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "trigger"
+at = [527, 201]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [460, 453]
+side = "left"
+
+[[control]]
+id = "a4"
+name = "A4"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [487, 38]
+side = "right"
+
+[[control]]
+id = "a3"
+name = "A3"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [445, 87]
+side = "left"
+
+[[control]]
+id = "b1"
+name = "B1"
+kind = "button"
+at = [604, 121]
+side = "right"
+
+[[control]]
+id = "flip_trigger"
+name = "Flip trigger"
+kind = "switch"
+at = [561, 170]
+side = "right"

@@ -3,7 +3,7 @@ id = "thrustmaster-hotas-warthog-throttle"
 name = "HOTAS Warthog Throttle"
 brand = "Thrustmaster"
 credit = "Product images (c) Thrustmaster"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x044F
@@ -17,6 +17,11 @@ name = "Throttle - HOTAS Warthog"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[view]]
+id = "rear"
+name = "Behind"
+image = "views/rear.png"
 
 [[view]]
 id = "panel"
@@ -48,8 +53,9 @@ side = "left"
 id = "throttle_button"
 name = "Throttle button"
 kind = "button"
-at = [445, 20]
-side = "left"
+view = "rear"
+at = [465, 131]
+side = "right"
 
 [[control]]
 id = "idle_left"
@@ -69,8 +75,9 @@ side = "left"
 id = "hat_view"
 name = "View hat"
 kind = "hat"
-at = [712, 40]
-side = "right"
+view = "rear"
+at = [220, 130]
+side = "left"
 
 [[control]]
 id = "ministick"

@@ -1,0 +1,20 @@
+lever_1 = "axis:rx"
+lever_2 = "axis:ry"
+lever_3 = "axis:rz"
+button_2 = "button:2"
+button_3 = "button:3"
+button_7 = "button:7"
+button_8 = "button:8"
+button_9 = "button:9"
+button_10 = "button:10"
+button_11 = "button:11"
+
+[selector]
+IAS = "button:12"
+HDG = "button:13"
+ALT = "button:14"
+
+[sel]
+cw = "button:16"
+ccw = "button:15"
+push = "button:17"

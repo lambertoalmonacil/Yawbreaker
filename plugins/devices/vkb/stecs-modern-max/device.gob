@@ -1,10 +1,9 @@
 # STECS Modern Throttle System Mk.II, Max (with STEM and ATEM).
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "vkb-stecs-modern-max"
 name = "STECS Modern Throttle Max"
 brand = "VKB"
 credit = "Product images (c) VKB-Sim, used with permission"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x231D
@@ -14,3 +13,111 @@ name = "Modern Throttle Max"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[control]]
+id = "brk"
+name = "BRK"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [465, 283]
+side = "right"
+
+[[control]]
+id = "radio_push"
+name = "RADIO PUSH"
+kind = "button"
+at = [423, 243]
+side = "right"
+
+[[control]]
+id = "ots_push"
+name = "OTS PUSH"
+kind = "button"
+at = [482, 216]
+side = "right"
+
+[[control]]
+id = "atem_dial"
+name = "ATEM"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push", "cw", "ccw"]
+at = [182, 568]
+side = "left"
+
+[[control]]
+id = "left_throttle"
+name = "Left throttle"
+kind = "axis"
+at = [312, 198]
+side = "left"
+
+[[control]]
+id = "right_throttle"
+name = "Right throttle"
+kind = "axis"
+at = [374, 198]
+side = "right"
+
+[[control]]
+id = "op_exec"
+name = "OP EXEC"
+kind = "button"
+at = [414, 321]
+side = "right"
+
+[[control]]
+id = "atem_switch"
+name = "ATEM SW"
+kind = "switch"
+at = [240, 621]
+side = "left"
+
+[[control]]
+id = "sys"
+name = "SYS"
+kind = "button"
+at = [343, 510]
+side = "right"
+
+[[control]]
+id = "start"
+name = "START"
+kind = "button"
+at = [431, 433]
+side = "right"
+
+[[control]]
+id = "mode"
+name = "MODE"
+kind = "switch"
+parts = ["1", "2", "3", "4", "5"]
+at = [390, 461]
+side = "right"
+
+[[control]]
+id = "atem_1"
+name = "ATEM 1"
+kind = "button"
+at = [127, 521]
+side = "left"
+
+[[control]]
+id = "atem_2"
+name = "ATEM 2"
+kind = "button"
+at = [155, 537]
+side = "left"
+
+[[control]]
+id = "atem_3"
+name = "ATEM 3"
+kind = "button"
+at = [91, 563]
+side = "left"
+
+[[control]]
+id = "atem_4"
+name = "ATEM 4"
+kind = "button"
+at = [119, 579]
+side = "left"

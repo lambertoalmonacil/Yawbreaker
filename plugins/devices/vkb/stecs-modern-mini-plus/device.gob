@@ -1,10 +1,9 @@
 # STECS Modern Throttle System Mk.II, Mini Plus.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "vkb-stecs-modern-mini-plus"
 name = "STECS Modern Throttle Mini Plus"
 brand = "VKB"
 credit = "Product images (c) VKB-Sim, used with permission"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x231D
@@ -14,3 +13,179 @@ name = "Modern Throttle Mini Plus"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[view]]
+id = "behind"
+name = "Behind"
+image = "views/behind.png"
+
+[[control]]
+id = "brk"
+name = "BRK"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [230, 253]
+side = "left"
+
+[[control]]
+id = "radio"
+name = "RADIO"
+kind = "button"
+at = [186, 182]
+side = "left"
+
+[[control]]
+id = "mb2"
+name = "MB2"
+kind = "button"
+at = [385, 229]
+side = "right"
+
+[[control]]
+id = "left_throttle"
+name = "Left throttle"
+kind = "axis"
+at = [294, 97]
+side = "left"
+
+[[control]]
+id = "right_throttle"
+name = "Right throttle"
+kind = "axis"
+at = [350, 97]
+side = "right"
+
+[[control]]
+id = "trigger_front"
+name = "Front trigger"
+kind = "button"
+at = [472, 233]
+side = "right"
+
+[[control]]
+id = "wpn_select"
+name = "WPN SELECT"
+kind = "button"
+at = [478, 162]
+side = "right"
+
+[[control]]
+id = "rst"
+name = "RST"
+kind = "button"
+at = [433, 133]
+side = "right"
+
+[[control]]
+id = "ent"
+name = "ENT"
+kind = "button"
+at = [366, 168]
+side = "right"
+
+[[control]]
+id = "op_exec"
+name = "OP EXEC"
+kind = "button"
+at = [214, 290]
+side = "left"
+
+[[control]]
+id = "enc_1"
+name = "ENC 1"
+kind = "encoder"
+at = [413, 198]
+side = "right"
+
+[[control]]
+id = "enc_2"
+name = "ENC 2"
+kind = "encoder"
+at = [472, 95]
+side = "right"
+
+[[control]]
+id = "sys"
+name = "SYS"
+kind = "button"
+at = [150, 414]
+side = "left"
+
+[[control]]
+id = "start"
+name = "START"
+kind = "button"
+at = [256, 465]
+side = "left"
+
+[[control]]
+id = "mode"
+name = "MODE"
+kind = "switch"
+parts = ["1", "2", "3", "4", "5"]
+at = [201, 428]
+side = "left"
+
+[[control]]
+id = "trigger_back_left"
+name = "Back trigger, left"
+kind = "button"
+view = "behind"
+at = [119, 141]
+side = "left"
+
+[[control]]
+id = "trigger_back_right"
+name = "Back trigger, right"
+kind = "button"
+view = "behind"
+at = [167, 113]
+side = "right"
+
+[[control]]
+id = "atem_switch"
+name = "ATEM SW"
+kind = "switch"
+view = "behind"
+at = [294, 326]
+side = "right"
+
+[[control]]
+id = "atem_dial"
+name = "ATEM"
+kind = "encoder"
+view = "behind"
+at = [210, 315]
+side = "right"
+
+[[control]]
+id = "atem_1"
+name = "ATEM 1"
+kind = "button"
+view = "behind"
+at = [102, 319]
+side = "left"
+
+[[control]]
+id = "atem_2"
+name = "ATEM 2"
+kind = "button"
+view = "behind"
+at = [145, 319]
+side = "right"
+
+[[control]]
+id = "atem_3"
+name = "ATEM 3"
+kind = "button"
+view = "behind"
+at = [101, 345]
+side = "left"
+
+[[control]]
+id = "atem_4"
+name = "ATEM 4"
+kind = "button"
+view = "behind"
+at = [145, 345]
+side = "right"

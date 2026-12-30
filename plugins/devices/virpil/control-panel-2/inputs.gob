@@ -1,0 +1,70 @@
+b1 = "button:1"
+b2 = "button:2"
+b3 = "button:3"
+b4 = "button:4"
+b5 = "button:5"
+b6 = "button:6"
+b7 = "button:7"
+b8 = "button:8"
+b9 = "button:9"
+b10 = "button:10"
+
+[gear]
+up = "button:41"
+mid = "button:42"
+down = "button:43"
+
+[t1]
+up = "button:12"
+down = "button:11"
+
+[t2]
+up = "button:14"
+down = "button:13"
+
+[t3]
+up = "button:16"
+down = "button:15"
+
+[t4]
+up = "button:17"
+down = "button:18"
+
+[t5]
+up = "button:19"
+down = "button:20"
+
+[t6]
+up = "button:21"
+down = "button:22"
+
+[t7]
+up = "button:24"
+down = "button:23"
+
+[t8]
+up = "button:26"
+down = "button:25"
+
+[t9]
+left = "button:27"
+right = "button:28"
+
+[t10]
+left = "button:29"
+right = "button:30"
+
+[e1]
+cw = "button:32"
+ccw = "button:33"
+push = "button:31"
+
+[e2]
+cw = "button:35"
+ccw = "button:36"
+push = "button:34"
+
+[e3]
+cw = "button:38"
+ccw = "button:39"
+push = "button:37"

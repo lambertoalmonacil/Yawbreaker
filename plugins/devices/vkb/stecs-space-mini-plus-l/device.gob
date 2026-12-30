@@ -1,10 +1,9 @@
 # STECS Space Throttle System, Mini Plus, left hand: STG grip.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "vkb-stecs-space-mini-plus-l"
 name = "STECS Space Throttle Mini Plus (left)"
 brand = "VKB"
 credit = "Product images (c) VKB-Sim, used with permission"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x231D
@@ -14,3 +13,122 @@ name = "Space-L Throttle Mini Plus"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[control]]
+id = "hat_1"
+name = "Hat 1"
+kind = "lever"
+parts = ["up", "down", "fwd", "back", "push"]
+at = [406, 66]
+side = "right"
+
+[[control]]
+id = "speed_limiter"
+name = "Speed limiter"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [378, 183]
+side = "right"
+
+[[control]]
+id = "hat_index"
+name = "Index hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [477, 30]
+side = "right"
+
+[[control]]
+id = "hat_3"
+name = "Hat 3"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [354, 77]
+side = "right"
+
+[[control]]
+id = "hat_4"
+name = "Hat 4"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [339, 223]
+side = "right"
+
+[[control]]
+id = "atem_dial"
+name = "ATEM"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push", "cw", "ccw"]
+at = [171, 469]
+side = "left"
+
+[[control]]
+id = "b1"
+name = "B1"
+kind = "button"
+at = [385, 121]
+side = "right"
+
+[[control]]
+id = "b2"
+name = "B2"
+kind = "button"
+at = [310, 157]
+side = "left"
+
+[[control]]
+id = "atem_switch"
+name = "ATEM SW"
+kind = "switch"
+at = [249, 517]
+side = "left"
+
+[[control]]
+id = "sys"
+name = "SYS"
+kind = "button"
+at = [337, 421]
+side = "right"
+
+[[control]]
+id = "start"
+name = "START"
+kind = "button"
+at = [415, 349]
+side = "right"
+
+[[control]]
+id = "mode"
+name = "MODE"
+kind = "switch"
+parts = ["1", "2", "3", "4", "5"]
+at = [377, 377]
+side = "right"
+
+[[control]]
+id = "atem_1"
+name = "ATEM 1"
+kind = "button"
+at = [106, 421]
+side = "left"
+
+[[control]]
+id = "atem_2"
+name = "ATEM 2"
+kind = "button"
+at = [136, 440]
+side = "left"
+
+[[control]]
+id = "atem_3"
+name = "ATEM 3"
+kind = "button"
+at = [72, 459]
+side = "left"
+
+[[control]]
+id = "atem_4"
+name = "ATEM 4"
+kind = "button"
+at = [102, 479]
+side = "left"

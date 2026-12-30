@@ -1,6 +1,6 @@
 use std::path::{Path, PathBuf};
 
-use gob_devices::{Catalog, Direction, Input, Inputs, Level, check, taught_path};
+use gob_devices::{Catalog, Direction, Input, Inputs, Kind, Level, check, taught_path};
 
 fn sample_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/plugins")
@@ -64,6 +64,25 @@ fn finds_mistakes() {
         "{errors:?}"
     );
     assert!(errors.iter().any(|e| e.contains("outside")), "{errors:?}");
+}
+
+/// A switch's positions may be named as printed on it; other controls have the known parts only.
+#[test]
+fn printed_switch_positions() {
+    let mut plugin = Catalog::load(&[sample_dir()]).plugins.remove(0);
+    plugin.manifest.controls[0].parts = Some(vec!["NAV".into(), "A2G".into()]);
+    let unknown = |plugin: &_| {
+        let issues = check(plugin);
+        issues
+            .iter()
+            .filter(|i| i.message.contains("unknown part"))
+            .count()
+    };
+    assert_eq!(unknown(&plugin), 2);
+    plugin.manifest.controls[0].kind = Kind::Switch;
+    assert_eq!(unknown(&plugin), 0);
+    plugin.manifest.controls[0].parts = Some(vec!["nav".into()]);
+    assert_eq!(unknown(&plugin), 1);
 }
 
 /// The plugins the program ships load and have no errors.
@@ -319,6 +338,44 @@ fn logitech_devices_find_their_plugin() {
             "thrustmaster-t300rs",
         ),
         (0x044F, 0xB677, "Thrustmaster T150RS", "thrustmaster-t150"),
+        (
+            0x045E,
+            0x02FF,
+            "Controller (Xbox One For Windows)",
+            "microsoft-xbox-controller",
+        ),
+        (0x054C, 0x0CE6, "Wireless Controller", "sony-dualsense"),
+        (
+            0x3344,
+            0x43F5,
+            "R-VPC Stick WarBRD-D",
+            "virpil-alpha-prime-r",
+        ),
+        (
+            0x3344,
+            0x0194,
+            "VPC Throttle MT-50CM3",
+            "virpil-mongoost-50cm3-throttle",
+        ),
+        (
+            0x3344,
+            0x0193,
+            "L-VPC Stick CDT-AEROMAX",
+            "virpil-cdt-aeromax-l",
+        ),
+        (
+            0x4098,
+            0xBC2A,
+            "URSA MINOR Fighter Flight Stick R",
+            "winwing-ursa-minor-fighter-r",
+        ),
+        (
+            0x044F,
+            0x0422,
+            "Sol-R [R] Flightstick",
+            "thrustmaster-sol-r-flightstick",
+        ),
+        (0x16D0, 0x0A38, "MFG Crosswind V2", "mfg-crosswind"),
     ] {
         let found = catalog.find(vid, pid, name).map(|p| p.id());
         assert_eq!(found, Some(id), "{name}");

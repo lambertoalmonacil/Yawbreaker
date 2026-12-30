@@ -1,0 +1,25 @@
+l2 = "axis:rx"
+l1 = "button:5"
+share = "button:9"
+dpad = "hat:1"
+l2_button = "button:7"
+touchpad = "button:14"
+ps = "button:13"
+r2 = "axis:ry"
+r2_button = "button:8"
+r1 = "button:6"
+options = "button:10"
+triangle = "button:4"
+square = "button:1"
+circle = "button:3"
+cross = "button:2"
+
+[stick_left]
+x = "axis:x"
+y = "axis:y"
+push = "button:11"
+
+[stick_right]
+x = "axis:z"
+y = "axis:rz"
+push = "button:12"

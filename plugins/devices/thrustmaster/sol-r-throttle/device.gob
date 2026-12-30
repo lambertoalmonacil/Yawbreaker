@@ -1,0 +1,68 @@
+# Thrustmaster SOL-R 6 throttle.
+id = "thrustmaster-sol-r-throttle"
+name = "SOL-R 6 Throttle"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+name = "Sol-R Throttle"
+
+[[match]]
+vid = 0x044F
+name = "SOL-R 6 Throttle"
+
+[[view]]
+id = "main"
+name = "Throttle"
+image = "views/main.png"
+
+[[control]]
+id = "throttle"
+name = "Throttle"
+kind = "axis"
+at = [305, 191]
+side = "left"
+
+[[control]]
+id = "hat_saddle"
+name = "SADDLE"
+kind = "hat"
+at = [541, 139]
+side = "right"
+
+[[control]]
+id = "hat_castle"
+name = "CASTLE"
+kind = "hat"
+at = [543, 235]
+side = "right"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [533, 39]
+side = "right"
+
+[[control]]
+id = "slider"
+name = "Slider"
+kind = "axis"
+at = [109, 139]
+side = "left"
+
+[[control]]
+id = "rudder"
+name = "Rudder"
+kind = "axis"
+at = [257, 263]
+side = "left"
+
+[[control]]
+id = "button_1"
+name = "Button 1"
+kind = "button"
+at = [547, 319]
+side = "right"

@@ -1,0 +1,129 @@
+# Thrustmaster T.Flight Stick X.
+id = "thrustmaster-t-flight-stick-x"
+name = "T.Flight Stick X"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0xB107
+
+[[match]]
+vid = 0x044F
+pid = 0xB106
+
+[[match]]
+vid = 0x044F
+name = "T.Flight Stick X"
+
+[[view]]
+id = "main"
+name = "Stick"
+image = "views/main.png"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [98, 43]
+side = "left"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "button"
+at = [92, 88]
+side = "left"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [222, 150]
+side = "right"
+
+[[control]]
+id = "slider"
+name = "Slider"
+kind = "axis"
+at = [200, 420]
+side = "right"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+at = [145, 59]
+side = "right"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [150, 6]
+side = "right"
+
+[[control]]
+id = "button_4"
+name = "Button 4"
+kind = "button"
+at = [162, 27]
+side = "right"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [30, 388]
+side = "left"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [65, 360]
+side = "left"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [112, 348]
+side = "left"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [123, 324]
+side = "left"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [113, 377]
+side = "left"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [121, 394]
+side = "left"
+
+[[control]]
+id = "button_11"
+name = "Button 11"
+kind = "button"
+at = [338, 355]
+side = "right"
+
+[[control]]
+id = "button_12"
+name = "Button 12"
+kind = "button"
+at = [344, 330]
+side = "right"

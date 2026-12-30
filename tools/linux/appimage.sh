@@ -55,10 +55,7 @@ cp "$SRC"/lang/*.ftl "$APPDIR/usr/bin/lang/"
 # lists) stay out.
 cp -r "$SRC/plugins/export" "$APPDIR/usr/bin/export"
 mkdir -p "$APPDIR/usr/bin/devices"
-cp -r "$SRC/plugins/devices/logitech" "$SRC/plugins/devices/honeycomb" \
-  "$SRC/plugins/devices/thrustmaster" "$APPDIR/usr/bin/devices/"
-mkdir -p "$APPDIR/usr/bin/devices/vkb"
-cp -r "$SRC"/plugins/devices/vkb/gladiator-nxt-*[lr] "$APPDIR/usr/bin/devices/vkb/"
+cp -r "$SRC"/plugins/devices/*/ "$APPDIR/usr/bin/devices/"
 find "$APPDIR/usr/bin/export" -type d -name dev -prune -exec rm -rf {} +
 cp "$SRC/LICENSE" "$APPDIR/usr/bin/"
 cp "$SRC/assets/THIRD-PARTY-NOTICES.txt" "$APPDIR/usr/bin/"

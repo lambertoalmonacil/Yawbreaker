@@ -3,7 +3,7 @@ id = "logitech-x52"
 name = "X52 H.O.T.A.S."
 brand = "Logitech"
 credit = "Product images (c) Logitech"
-version = "2"
+version = "3"
 
 [[match]]
 vid = 0x06A3
@@ -41,6 +41,12 @@ name = "X52 Flight Control"
 id = "main"
 name = "HOTAS"
 image = "views/main.png"
+
+# Behind the throttle; the X52 and the X52 Pro have the same shape, this photo is of the Pro.
+[[view]]
+id = "rear"
+name = "Behind"
+image = "views/rear.png"
 
 [[control]]
 id = "throttle"
@@ -83,7 +89,8 @@ side = "left"
 id = "hat_throttle"
 name = "Throttle hat"
 kind = "hat"
-at = [125, 225]
+view = "rear"
+at = [192, 102]
 side = "left"
 
 [[control]]
@@ -97,8 +104,9 @@ side = "left"
 id = "scroll_wheel"
 name = "Scroll wheel"
 kind = "button"
-at = [95, 250]
-side = "left"
+view = "rear"
+at = [246, 114]
+side = "right"
 
 [[control]]
 id = "function"

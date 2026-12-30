@@ -1,0 +1,103 @@
+# Thrustmaster HOTAS Cougar, stick and throttle.
+id = "thrustmaster-hotas-cougar"
+name = "HOTAS Cougar"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0x0400
+
+[[match]]
+vid = 0x044F
+name = "HOTAS Cougar"
+
+[[view]]
+id = "main"
+name = "Stick"
+image = "views/main.png"
+
+[[control]]
+id = "hat_trim"
+name = "Trim hat"
+kind = "hat"
+at = [394, 32]
+side = "right"
+
+[[control]]
+id = "weapon_release"
+name = "WEAPON RELEASE"
+kind = "button"
+at = [348, 32]
+side = "right"
+
+[[control]]
+id = "tms"
+name = "TMS"
+kind = "hat"
+at = [353, 68]
+side = "right"
+
+[[control]]
+id = "dms"
+name = "DMS"
+kind = "hat"
+at = [397, 85]
+side = "right"
+
+[[control]]
+id = "cms"
+name = "CMS"
+kind = "hat"
+at = [335, 163]
+side = "right"
+
+[[control]]
+id = "uncage"
+name = "UNCAGE"
+kind = "button"
+at = [228, 31]
+side = "left"
+
+[[control]]
+id = "pinkie_lever"
+name = "Pinkie lever"
+kind = "button"
+at = [332, 237]
+side = "left"
+
+[[control]]
+id = "enable"
+name = "ENABLE"
+kind = "button"
+at = [188, 140]
+side = "left"
+
+[[control]]
+id = "throttle"
+name = "Throttle"
+kind = "axis"
+at = [106, 102]
+side = "left"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+at = [372, 354]
+side = "right"
+
+[[control]]
+id = "ant_elev"
+name = "ANT ELEV"
+kind = "axis"
+at = [236, 118]
+side = "left"
+
+[[control]]
+id = "man_rng"
+name = "MAN RNG"
+kind = "axis"
+at = [223, 37]
+side = "left"

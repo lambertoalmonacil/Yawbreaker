@@ -1,0 +1,132 @@
+# Thrustmaster TCA Sidestick X Airbus Edition.
+id = "thrustmaster-tca-sidestick-x"
+name = "TCA Sidestick X Airbus"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0x040E
+
+[[match]]
+vid = 0x044F
+pid = 0x040F
+
+[[view]]
+id = "main"
+name = "Stick"
+image = "views/main.png"
+
+[[control]]
+id = "tms"
+name = "TMS"
+kind = "hat"
+at = [314, 55]
+side = "left"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [280, 462]
+side = "left"
+
+[[control]]
+id = "slider"
+name = "Slider"
+kind = "axis"
+at = [180, 562]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [240, 62]
+side = "left"
+
+[[control]]
+id = "button_4"
+name = "Button 4"
+kind = "button"
+at = [387, 78]
+side = "right"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [523, 499]
+side = "right"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [480, 489]
+side = "right"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [429, 483]
+side = "right"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [396, 518]
+side = "right"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [454, 526]
+side = "right"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [498, 533]
+side = "right"
+
+[[control]]
+id = "button_14"
+name = "Button 14"
+kind = "button"
+at = [138, 469]
+side = "left"
+
+[[control]]
+id = "button_15"
+name = "Button 15"
+kind = "button"
+at = [125, 460]
+side = "left"
+
+[[control]]
+id = "button_16"
+name = "Button 16"
+kind = "button"
+at = [111, 457]
+side = "left"
+
+[[control]]
+id = "button_18"
+name = "Button 18"
+kind = "button"
+at = [103, 502]
+side = "left"
+
+[[control]]
+id = "button_19"
+name = "Button 19"
+kind = "button"
+at = [365, 555]
+side = "right"

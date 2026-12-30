@@ -249,9 +249,8 @@ jobs:
           Copy-Item lang\*.ftl "$dir\lang"
           Copy-Item target\export $dir -Recurse
           New-Item -ItemType Directory "$dir\devices" -Force | Out-Null
-          Copy-Item plugins\devices\logitech, plugins\devices\honeycomb, plugins\devices\thrustmaster "$dir\devices" -Recurse
-          New-Item -ItemType Directory "$dir\devices\vkb" -Force | Out-Null
-          Copy-Item plugins\devices\vkb\gladiator-nxt-*l, plugins\devices\vkb\gladiator-nxt-*r "$dir\devices\vkb" -Recurse
+          # Every brand's folder: the index beside them is for downloads only.
+          Get-ChildItem plugins\devices -Directory | Copy-Item -Destination "$dir\devices" -Recurse
           Copy-Item LICENSE $dir
           Copy-Item assets\THIRD-PARTY-NOTICES.txt $dir
           # files.gob: the files of this version, which an update replaces (update.rs MANIFEST).

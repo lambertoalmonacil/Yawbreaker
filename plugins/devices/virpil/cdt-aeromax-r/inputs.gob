@@ -1,0 +1,43 @@
+button_13 = "button:13"
+button_19 = "button:19"
+button_12 = "button:12"
+lever_brake = "axis:rz"
+
+[hat_upper]
+up = "button:15"
+right = "button:16"
+down = "button:17"
+left = "button:18"
+push = "button:14"
+
+[ministick]
+x = "axis:rx"
+y = "axis:ry"
+push = "button:6"
+
+[hat_lower]
+up = "button:21"
+right = "button:22"
+down = "button:23"
+left = "button:24"
+push = "button:20"
+
+[flip_trigger]
+up = "button:3"
+down = "button:4"
+
+[trigger]
+first = "button:1"
+second = "button:2"
+
+[hat_thumb]
+up = "button:8"
+right = "button:9"
+down = "button:10"
+left = "button:11"
+push = "button:7"
+
+[stick]
+x = "axis:x"
+y = "axis:y"
+twist = "axis:z"

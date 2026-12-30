@@ -1,10 +1,9 @@
 # VIRPIL CDT-AEROMAX [R] flightstick, right hand (the Z version reports the same).
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "virpil-cdt-aeromax-r"
 name = "CDT-AEROMAX (right)"
 brand = "VIRPIL"
 credit = "Product images (c) VIRPIL Controls"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x3344
@@ -18,3 +17,85 @@ name = "R-VPC Stick CDT-AEROMAX"
 id = "main"
 name = "Stick"
 image = "views/main.png"
+
+[[control]]
+id = "button_13"
+name = "Button 13"
+kind = "button"
+at = [167, 57]
+side = "left"
+
+[[control]]
+id = "hat_upper"
+name = "Upper hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [216, 45]
+side = "right"
+
+[[control]]
+id = "button_19"
+name = "Button 19"
+kind = "button"
+at = [254, 33]
+side = "right"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [174, 128]
+side = "left"
+
+[[control]]
+id = "hat_lower"
+name = "Lower hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [274, 88]
+side = "right"
+
+[[control]]
+id = "flip_trigger"
+name = "Flip trigger"
+kind = "switch"
+at = [164, 195]
+side = "left"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "trigger"
+at = [187, 195]
+side = "left"
+
+[[control]]
+id = "hat_thumb"
+name = "Thumb hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [229, 240]
+side = "right"
+
+[[control]]
+id = "button_12"
+name = "Button 12"
+kind = "button"
+at = [289, 320]
+side = "right"
+
+[[control]]
+id = "lever_brake"
+name = "Brake lever"
+kind = "axis"
+at = [139, 290]
+side = "left"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [295, 440]
+side = "right"

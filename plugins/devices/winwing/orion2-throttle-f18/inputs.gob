@@ -1,0 +1,98 @@
+dial = "axis:dial"
+slider = "axis:slider"
+left_throttle = "axis:ry"
+right_throttle = "axis:rx"
+wing_fold_push = "button:72"
+front_red_button = "button:80"
+a_g = "button:81"
+a_a = "button:82"
+jett = "button:96"
+button_18 = "button:18"
+button_19 = "button:19"
+button_20 = "button:20"
+button_21 = "button:21"
+
+[launch_bar]
+up = "button:65"
+down = "button:66"
+
+[hook]
+up = "button:67"
+down = "button:68"
+
+[wing_fold]
+up = "button:69"
+down = "button:71"
+mid = "button:70"
+
+[ldg_gear]
+up = "button:73"
+down = "button:74"
+
+[park_brk]
+up = "button:75"
+down = "button:76"
+
+[flap]
+up = "button:77"
+down = "button:79"
+mid = "button:78"
+
+[roll]
+up = "button:86"
+down = "button:88"
+mid = "button:87"
+
+[a_p]
+up = "button:89"
+down = "button:91"
+mid = "button:90"
+
+[master]
+up = "button:93"
+down = "button:95"
+mid = "button:94"
+
+[sw_slider]
+up = "button:106"
+down = "button:108"
+mid = "button:107"
+
+[sw_dial]
+up = "button:109"
+down = "button:111"
+mid = "button:110"
+
+[hmd]
+cw = "button:84"
+ccw = "button:83"
+push = "button:85"
+
+[hdg]
+cw = "button:98"
+ccw = "button:97"
+push = "button:99"
+
+[crs]
+cw = "button:101"
+ccw = "button:100"
+push = "button:102"
+
+[panel_lts]
+cw = "button:104"
+ccw = "button:103"
+push = "button:105"
+
+[hat_1]
+up = "button:9"
+right = "button:10"
+down = "button:11"
+left = "button:12"
+push = "button:8"
+
+[hat_2]
+up = "button:14"
+right = "button:15"
+down = "button:16"
+left = "button:17"
+push = "button:13"

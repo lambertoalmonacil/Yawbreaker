@@ -1,0 +1,51 @@
+dial = "axis:rz"
+left_throttle = "axis:rx"
+right_throttle = "axis:ry"
+button_27 = "button:27"
+b1 = "button:1"
+b2 = "button:2"
+b3 = "button:3"
+b4 = "button:4"
+b5 = "button:5"
+b6 = "button:6"
+b7 = "button:7"
+b8 = "button:8"
+
+[boat]
+fwd = "button:30"
+back = "button:32"
+mid = "button:31"
+
+[hat_1]
+up = "button:47"
+right = "button:48"
+down = "button:49"
+left = "button:46"
+push = "button:50"
+
+[hat_2]
+up = "button:36"
+right = "button:37"
+down = "button:38"
+left = "button:39"
+push = "button:40"
+
+[hat_3]
+up = "button:42"
+right = "button:43"
+down = "button:44"
+left = "button:41"
+push = "button:45"
+
+[mode]
+1 = "button:9"
+2 = "button:10"
+3 = "button:11"
+
+[e1]
+cw = "button:12"
+ccw = "button:13"
+
+[e2]
+cw = "button:14"
+ccw = "button:15"

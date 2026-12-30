@@ -1,0 +1,159 @@
+# Turtle Beach VelocityOne Flight yoke and throttle quadrant.
+id = "turtlebeach-velocityone-flight"
+name = "VelocityOne Flight"
+brand = "Turtle Beach"
+credit = "Product images (c) Turtle Beach"
+version = "1"
+
+[[match]]
+vid = 0x10F5
+pid = 0x7004
+
+[[match]]
+vid = 0x10F5
+pid = 0x7001
+
+[[view]]
+id = "main"
+name = "Yoke"
+image = "views/main.png"
+
+[[control]]
+id = "pov_1"
+name = "POV 1"
+kind = "hat"
+at = [105, 72]
+side = "left"
+
+[[control]]
+id = "pov_2"
+name = "POV 2"
+kind = "hat"
+at = [390, 171]
+side = "left"
+
+[[control]]
+id = "b1"
+name = "B1"
+kind = "button"
+at = [69, 62]
+side = "left"
+
+[[control]]
+id = "b2"
+name = "B2"
+kind = "button"
+at = [421, 186]
+side = "left"
+
+[[control]]
+id = "a"
+name = "A"
+kind = "button"
+at = [261, 334]
+side = "left"
+
+[[control]]
+id = "hat1"
+name = "HAT 1"
+kind = "hat"
+at = [70, 103]
+side = "left"
+
+[[control]]
+id = "hat2"
+name = "HAT 2"
+kind = "hat"
+at = [380, 214]
+side = "left"
+
+[[control]]
+id = "b"
+name = "B"
+kind = "button"
+at = [259, 358]
+side = "left"
+
+[[control]]
+id = "x"
+name = "X"
+kind = "button"
+at = [256, 383]
+side = "left"
+
+[[control]]
+id = "y"
+name = "Y"
+kind = "button"
+at = [256, 404]
+side = "left"
+
+[[control]]
+id = "b5"
+name = "B5"
+kind = "button"
+at = [733, 366]
+side = "right"
+
+[[control]]
+id = "b6"
+name = "B6"
+kind = "button"
+at = [722, 383]
+side = "right"
+
+[[control]]
+id = "b7"
+name = "B7"
+kind = "button"
+at = [764, 376]
+side = "right"
+
+[[control]]
+id = "b8"
+name = "B8"
+kind = "button"
+at = [753, 395]
+side = "right"
+
+[[control]]
+id = "b9"
+name = "B9"
+kind = "button"
+at = [795, 388]
+side = "right"
+
+[[control]]
+id = "b10"
+name = "B10"
+kind = "button"
+at = [783, 404]
+side = "right"
+
+[[control]]
+id = "b11"
+name = "B11"
+kind = "button"
+at = [831, 399]
+side = "right"
+
+[[control]]
+id = "b12"
+name = "B12"
+kind = "button"
+at = [819, 419]
+side = "right"
+
+[[control]]
+id = "b13"
+name = "B13"
+kind = "button"
+at = [862, 412]
+side = "right"
+
+[[control]]
+id = "b14"
+name = "B14"
+kind = "button"
+at = [850, 429]
+side = "right"

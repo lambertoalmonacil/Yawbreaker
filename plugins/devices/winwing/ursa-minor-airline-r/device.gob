@@ -1,0 +1,136 @@
+# WINWING URSA MINOR Airline, right hand.
+id = "winwing-ursa-minor-airline-r"
+name = "URSA MINOR Airline (right)"
+brand = "WINWING"
+credit = "Product images (c) WINWING"
+version = "1"
+
+[[match]]
+vid = 0x4098
+pid = 0xBC28
+
+[[view]]
+id = "main"
+name = "Stick"
+image = "views/main.png"
+
+[[control]]
+id = "hat_trim"
+name = "Trim hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [475, 88]
+side = "right"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "button"
+at = [571, 199]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [365, 616]
+side = "left"
+
+[[control]]
+id = "slider"
+name = "Slider"
+kind = "axis"
+at = [114, 831]
+side = "left"
+
+[[control]]
+id = "button_22"
+name = "Button 22"
+kind = "button"
+at = [361, 88]
+side = "left"
+
+[[control]]
+id = "button_1"
+name = "Button 1"
+kind = "button"
+at = [185, 587]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [155, 600]
+side = "left"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [101, 646]
+side = "left"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [147, 653]
+side = "left"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [133, 677]
+side = "left"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [604, 787]
+side = "right"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [565, 736]
+side = "right"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [586, 807]
+side = "right"
+
+[[control]]
+id = "button_11"
+name = "Button 11"
+kind = "button"
+at = [542, 758]
+side = "right"
+
+[[control]]
+id = "button_12"
+name = "Button 12"
+kind = "button"
+at = [506, 849]
+side = "right"
+
+[[control]]
+id = "button_13"
+name = "Button 13"
+kind = "button"
+at = [459, 801]
+side = "right"
+
+[[control]]
+id = "button_14"
+name = "Button 14"
+kind = "button"
+at = [424, 826]
+side = "right"

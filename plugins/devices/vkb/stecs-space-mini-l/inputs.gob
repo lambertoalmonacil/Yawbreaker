@@ -1,0 +1,40 @@
+b1 = "button:8"
+b2 = "button:10"
+sys = "button:1"
+start = "button:2"
+
+[hat_1]
+up = "button:23"
+down = "button:22"
+fwd = "button:21"
+back = "button:20"
+push = "button:15"
+
+[speed_limiter]
+up = "button:12"
+down = "button:13"
+push = "button:11"
+
+[hat_index]
+up = "button:16"
+right = "button:19"
+down = "button:17"
+left = "button:18"
+push = "button:14"
+
+[hat_3]
+up = "button:25"
+down = "button:24"
+push = "button:26"
+
+[hat_4]
+up = "button:28"
+down = "button:27"
+push = "button:29"
+
+[mode]
+1 = "button:3"
+2 = "button:4"
+3 = "button:5"
+4 = "button:6"
+5 = "button:7"

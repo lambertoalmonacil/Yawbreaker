@@ -1,0 +1,55 @@
+slider = "axis:slider"
+button_20 = "button:20"
+button_22 = "button:22"
+button_28 = "button:28"
+button_1 = "button:1"
+button_3 = "button:3"
+button_5 = "button:5"
+button_6 = "button:6"
+button_7 = "button:7"
+button_8 = "button:8"
+button_9 = "button:9"
+button_10 = "button:10"
+button_11 = "button:11"
+button_12 = "button:12"
+button_13 = "button:13"
+button_14 = "button:14"
+
+[hat_trim]
+up = "hat:1:up"
+right = "hat:1:right"
+down = "hat:1:down"
+left = "hat:1:left"
+push = "button:21"
+
+[ministick]
+up = "button:45"
+right = "button:46"
+down = "button:47"
+left = "button:48"
+x = "axis:rx"
+y = "axis:ry"
+push = "button:34"
+
+[trigger]
+first = "button:37"
+second = "button:38"
+
+[stick]
+x = "axis:x"
+y = "axis:y"
+twist = "axis:z"
+
+[hat_2]
+up = "button:30"
+right = "button:31"
+down = "button:32"
+left = "button:33"
+push = "button:29"
+
+[hat_3]
+up = "button:43"
+right = "button:44"
+down = "button:41"
+left = "button:42"
+push = "button:40"

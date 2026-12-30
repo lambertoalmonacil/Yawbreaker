@@ -1,0 +1,195 @@
+# Thrustmaster MFD Cougar panels (each one is a device of its own).
+id = "thrustmaster-mfd-cougar"
+name = "MFD Cougar"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0xB351
+
+[[match]]
+vid = 0x044F
+pid = 0xB352
+
+[[match]]
+vid = 0x044F
+name = "F16 MFD"
+
+[[match]]
+vid = 0x044F
+name = "MFD Cougar"
+
+[[view]]
+id = "main"
+name = "Panel"
+image = "views/main.png"
+
+[[control]]
+id = "button_1"
+name = "Button 1"
+kind = "button"
+at = [145, 29]
+side = "left"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+at = [181, 28]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [217, 26]
+side = "right"
+
+[[control]]
+id = "button_4"
+name = "Button 4"
+kind = "button"
+at = [253, 25]
+side = "right"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [290, 23]
+side = "right"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [344, 99]
+side = "right"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [336, 137]
+side = "right"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [329, 177]
+side = "right"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [322, 217]
+side = "right"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [315, 256]
+side = "right"
+
+[[control]]
+id = "button_11"
+name = "Button 11"
+kind = "button"
+at = [231, 338]
+side = "right"
+
+[[control]]
+id = "button_12"
+name = "Button 12"
+kind = "button"
+at = [192, 337]
+side = "right"
+
+[[control]]
+id = "button_13"
+name = "Button 13"
+kind = "button"
+at = [154, 336]
+side = "left"
+
+[[control]]
+id = "button_14"
+name = "Button 14"
+kind = "button"
+at = [116, 334]
+side = "left"
+
+[[control]]
+id = "button_15"
+name = "Button 15"
+kind = "button"
+at = [79, 333]
+side = "left"
+
+[[control]]
+id = "button_16"
+name = "Button 16"
+kind = "button"
+at = [36, 252]
+side = "left"
+
+[[control]]
+id = "button_17"
+name = "Button 17"
+kind = "button"
+at = [43, 215]
+side = "left"
+
+[[control]]
+id = "button_18"
+name = "Button 18"
+kind = "button"
+at = [51, 178]
+side = "left"
+
+[[control]]
+id = "button_19"
+name = "Button 19"
+kind = "button"
+at = [60, 141]
+side = "left"
+
+[[control]]
+id = "button_20"
+name = "Button 20"
+kind = "button"
+at = [67, 105]
+side = "left"
+
+[[control]]
+id = "gain"
+name = "GAIN"
+kind = "switch"
+at = [77, 60]
+side = "left"
+
+[[control]]
+id = "sym"
+name = "SYM"
+kind = "switch"
+at = [352, 50]
+side = "right"
+
+[[control]]
+id = "brt"
+name = "BRT"
+kind = "switch"
+at = [25, 292]
+side = "left"
+
+[[control]]
+id = "con"
+name = "CON"
+kind = "switch"
+at = [306, 300]
+side = "right"

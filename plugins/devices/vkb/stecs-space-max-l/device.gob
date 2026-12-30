@@ -1,10 +1,9 @@
 # STECS Space Throttle System, Max, left hand: STG grip.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "vkb-stecs-space-max-l"
 name = "STECS Space Throttle Max (left)"
 brand = "VKB"
 credit = "Product images (c) VKB-Sim, used with permission"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x231D
@@ -14,3 +13,243 @@ name = "Space-L Throttle Max"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[view]]
+id = "panel"
+name = "Panel"
+image = "views/main.png"
+
+[[control]]
+id = "hat_1"
+name = "Hat 1"
+kind = "lever"
+parts = ["up", "down", "fwd", "back", "push"]
+at = [271, 197]
+side = "left"
+
+[[control]]
+id = "speed_limiter"
+name = "Speed limiter"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [234, 269]
+side = "left"
+
+[[control]]
+id = "hat_index"
+name = "Index hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [326, 153]
+side = "right"
+
+[[control]]
+id = "hat_3"
+name = "Hat 3"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [224, 203]
+side = "left"
+
+[[control]]
+id = "hat_4"
+name = "Hat 4"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [219, 292]
+side = "left"
+
+[[control]]
+id = "atem_dial"
+name = "ATEM"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push", "cw", "ccw"]
+at = [97, 464]
+side = "left"
+
+[[control]]
+id = "b1"
+name = "B1"
+kind = "button"
+at = [250, 232]
+side = "left"
+
+[[control]]
+id = "b2"
+name = "B2"
+kind = "button"
+at = [197, 257]
+side = "left"
+
+[[control]]
+id = "atem_switch"
+name = "ATEM SW"
+kind = "switch"
+at = [134, 514]
+side = "left"
+
+[[control]]
+id = "sys"
+name = "SYS"
+kind = "button"
+at = [215, 436]
+side = "left"
+
+[[control]]
+id = "start"
+name = "START"
+kind = "button"
+at = [288, 380]
+side = "right"
+
+[[control]]
+id = "mode"
+name = "MODE"
+kind = "switch"
+parts = ["1", "2", "3", "4", "5"]
+at = [252, 402]
+side = "left"
+
+[[control]]
+id = "atem_1"
+name = "ATEM 1"
+kind = "button"
+at = [68, 420]
+side = "left"
+
+[[control]]
+id = "atem_2"
+name = "ATEM 2"
+kind = "button"
+at = [84, 437]
+side = "left"
+
+[[control]]
+id = "atem_3"
+name = "ATEM 3"
+kind = "button"
+at = [42, 448]
+side = "left"
+
+[[control]]
+id = "atem_4"
+name = "ATEM 4"
+kind = "button"
+at = [59, 465]
+side = "left"
+
+[[control]]
+id = "sw1"
+name = "SW1"
+kind = "switch"
+parts = ["up", "down", "mid"]
+view = "panel"
+at = [471, 104]
+side = "right"
+
+[[control]]
+id = "sw2"
+name = "SW2"
+kind = "switch"
+parts = ["up", "down", "mid"]
+view = "panel"
+at = [499, 117]
+side = "right"
+
+[[control]]
+id = "tgl"
+name = "TGL"
+kind = "switch"
+view = "panel"
+at = [396, 47]
+side = "right"
+
+[[control]]
+id = "stem_lever"
+name = "STEM"
+kind = "switch"
+view = "panel"
+at = [372, 110]
+side = "right"
+
+[[control]]
+id = "en1"
+name = "EN1"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+view = "panel"
+at = [426, 85]
+side = "right"
+
+[[control]]
+id = "en2"
+name = "EN2"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+view = "panel"
+at = [407, 150]
+side = "right"
+
+[[control]]
+id = "a1"
+name = "A1"
+kind = "button"
+view = "panel"
+at = [453, 158]
+side = "right"
+
+[[control]]
+id = "a2"
+name = "A2"
+kind = "button"
+view = "panel"
+at = [480, 169]
+side = "right"
+
+[[control]]
+id = "c1"
+name = "C1"
+kind = "button"
+view = "panel"
+at = [451, 188]
+side = "right"
+
+[[control]]
+id = "b1_2"
+name = "B1"
+kind = "button"
+view = "panel"
+at = [543, 102]
+side = "right"
+
+[[control]]
+id = "b2_2"
+name = "B2"
+kind = "button"
+view = "panel"
+at = [533, 129]
+side = "right"
+
+[[control]]
+id = "b3"
+name = "B3"
+kind = "button"
+view = "panel"
+at = [523, 159]
+side = "right"
+
+[[control]]
+id = "b4"
+name = "B4"
+kind = "button"
+view = "panel"
+at = [512, 189]
+side = "right"
+
+[[control]]
+id = "b5"
+name = "B5"
+kind = "button"
+view = "panel"
+at = [502, 213]
+side = "right"

@@ -1,0 +1,22 @@
+lt = "axis:z"
+lb = "button:5"
+view_button = "button:7"
+dpad = "hat:1"
+guide = "button:11"
+rb = "button:6"
+rt = "axis:rz"
+menu = "button:8"
+y = "button:4"
+b = "button:2"
+x = "button:3"
+a = "button:1"
+
+[stick_left]
+x = "axis:x"
+y = "axis:y"
+push = "button:9"
+
+[stick_right]
+x = "axis:rx"
+y = "axis:ry"
+push = "button:10"

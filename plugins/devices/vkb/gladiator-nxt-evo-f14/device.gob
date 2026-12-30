@@ -1,10 +1,9 @@
 # Gladiator NXT EVO "F-14 Combat Edition": F-14 grip on the GNX EVO base.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "vkb-gladiator-nxt-evo-f14"
 name = "Gladiator NXT EVO F-14"
 brand = "VKB"
 credit = "Product images (c) VKB-Sim, used with permission"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x231D
@@ -14,3 +13,92 @@ name = "Gladiator EVO F14"
 id = "main"
 name = "Stick"
 image = "views/main.png"
+
+[[control]]
+id = "hat_trim"
+name = "Trim hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [173, 24]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [198, 32]
+side = "right"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "trigger"
+at = [110, 123]
+side = "left"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [108, 230]
+side = "left"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+at = [185, 357]
+side = "right"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [150, 190]
+side = "left"
+
+[[control]]
+id = "wpn_select"
+name = "WPN SELECT"
+kind = "switch"
+parts = ["up", "mid", "down", "push"]
+at = [125, 35]
+side = "left"
+
+[[control]]
+id = "sw1"
+name = "SW1"
+kind = "switch"
+at = [285, 450]
+side = "right"
+
+[[control]]
+id = "f1"
+name = "F1"
+kind = "switch"
+parts = ["1", "2"]
+at = [279, 379]
+side = "right"
+
+[[control]]
+id = "f2"
+name = "F2"
+kind = "switch"
+parts = ["1", "2"]
+at = [254, 393]
+side = "right"
+
+[[control]]
+id = "f3"
+name = "F3"
+kind = "switch"
+parts = ["1", "2"]
+at = [306, 366]
+side = "right"
+
+[[control]]
+id = "en1"
+name = "EN1"
+kind = "switch"
+at = [341, 418]
+side = "right"

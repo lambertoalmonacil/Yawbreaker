@@ -1,10 +1,9 @@
 # Gladiator NXT EVO "WWII Combat Edition": KG12 grip on the GNX EVO base.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "vkb-gladiator-nxt-evo-kg12"
 name = "Gladiator NXT EVO WWII (KG12)"
 brand = "VKB"
 credit = "Product images (c) VKB-Sim, used with permission"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x231D
@@ -18,3 +17,83 @@ name = "Gladiator EVO WWII"
 id = "main"
 name = "Stick"
 image = "views/main.png"
+
+[[control]]
+id = "b2"
+name = "B2"
+kind = "hat"
+at = [125, 62]
+side = "left"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "button"
+at = [82, 94]
+side = "left"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [113, 244]
+side = "left"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [170, 203]
+side = "left"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+at = [201, 371]
+side = "left"
+
+[[control]]
+id = "b1"
+name = "B1"
+kind = "button"
+at = [152, 22]
+side = "left"
+
+[[control]]
+id = "sw1"
+name = "SW1"
+kind = "switch"
+at = [298, 457]
+side = "right"
+
+[[control]]
+id = "f1"
+name = "F1"
+kind = "switch"
+parts = ["1", "2"]
+at = [288, 386]
+side = "right"
+
+[[control]]
+id = "f2"
+name = "F2"
+kind = "switch"
+parts = ["1", "2"]
+at = [260, 402]
+side = "right"
+
+[[control]]
+id = "f3"
+name = "F3"
+kind = "switch"
+parts = ["1", "2"]
+at = [315, 372]
+side = "right"
+
+[[control]]
+id = "en1"
+name = "EN1"
+kind = "switch"
+at = [356, 429]
+side = "right"

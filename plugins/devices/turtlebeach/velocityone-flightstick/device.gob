@@ -1,0 +1,138 @@
+# Turtle Beach VelocityOne Flightstick.
+id = "turtlebeach-velocityone-flightstick"
+name = "VelocityOne Flightstick"
+brand = "Turtle Beach"
+credit = "Product images (c) Turtle Beach"
+version = "1"
+
+[[match]]
+vid = 0x10F5
+pid = 0x7055
+
+[[view]]
+id = "main"
+name = "Stick"
+image = "views/main.png"
+
+[[view]]
+id = "top"
+name = "Top"
+image = "views/top.png"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "button"
+at = [564, 250]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [459, 657]
+side = "left"
+
+[[control]]
+id = "b1"
+name = "B1"
+kind = "button"
+at = [673, 527]
+side = "right"
+
+[[control]]
+id = "b2"
+name = "B2"
+kind = "button"
+at = [645, 504]
+side = "right"
+
+[[control]]
+id = "b3"
+name = "B3"
+kind = "button"
+at = [617, 482]
+side = "right"
+
+[[control]]
+id = "b4"
+name = "B4"
+kind = "button"
+at = [587, 462]
+side = "right"
+
+[[control]]
+id = "b5"
+name = "B5"
+kind = "button"
+at = [167, 684]
+side = "left"
+
+[[control]]
+id = "b6"
+name = "B6"
+kind = "button"
+at = [160, 653]
+side = "left"
+
+[[control]]
+id = "b7"
+name = "B7"
+kind = "button"
+at = [137, 628]
+side = "left"
+
+[[control]]
+id = "b8"
+name = "B8"
+kind = "button"
+at = [116, 604]
+side = "left"
+
+[[control]]
+id = "left_lever"
+name = "Left lever"
+kind = "lever"
+at = [650, 583]
+side = "right"
+
+[[control]]
+id = "right_lever"
+name = "Right lever"
+kind = "lever"
+at = [298, 697]
+side = "left"
+
+[[control]]
+id = "tms"
+name = "TMS"
+kind = "hat"
+view = "top"
+at = [490, 247]
+side = "left"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+view = "top"
+at = [602, 167]
+side = "right"
+
+[[control]]
+id = "b16"
+name = "B16"
+kind = "button"
+view = "top"
+at = [575, 422]
+side = "left"
+
+[[control]]
+id = "b17"
+name = "B17"
+kind = "button"
+view = "top"
+at = [672, 329]
+side = "right"

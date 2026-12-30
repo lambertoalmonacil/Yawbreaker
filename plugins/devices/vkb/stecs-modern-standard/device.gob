@@ -1,10 +1,9 @@
 # STECS Modern Throttle System Mk.II, Standard (with STEM).
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "vkb-stecs-modern-standard"
 name = "STECS Modern Throttle Standard"
 brand = "VKB"
 credit = "Product images (c) VKB-Sim, used with permission"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x231D
@@ -14,3 +13,120 @@ name = "Modern Throttle Standard"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[control]]
+id = "brk"
+name = "BRK"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [328, 263]
+side = "left"
+
+[[control]]
+id = "radio"
+name = "RADIO"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [302, 191]
+side = "left"
+
+[[control]]
+id = "mb2"
+name = "MB2"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [503, 232]
+side = "right"
+
+[[control]]
+id = "ots"
+name = "OTS"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [338, 196]
+side = "left"
+
+[[control]]
+id = "left_throttle"
+name = "Left throttle"
+kind = "axis"
+at = [431, 93]
+side = "left"
+
+[[control]]
+id = "right_throttle"
+name = "Right throttle"
+kind = "axis"
+at = [491, 93]
+side = "right"
+
+[[control]]
+id = "trigger_front"
+name = "Front trigger"
+kind = "button"
+at = [585, 237]
+side = "right"
+
+[[control]]
+id = "wpn_select"
+name = "WPN SELECT"
+kind = "button"
+at = [583, 167]
+side = "right"
+
+[[control]]
+id = "rst"
+name = "RST"
+kind = "button"
+at = [539, 134]
+side = "right"
+
+[[control]]
+id = "ent"
+name = "ENT"
+kind = "button"
+at = [482, 170]
+side = "right"
+
+[[control]]
+id = "op_exec"
+name = "OP EXEC"
+kind = "button"
+at = [333, 299]
+side = "left"
+
+[[control]]
+id = "enc_wh"
+name = "ENC WH"
+kind = "encoder"
+at = [528, 206]
+side = "right"
+
+[[control]]
+id = "enc_wh_2"
+name = "ENC WH 2"
+kind = "encoder"
+at = [575, 103]
+side = "right"
+
+[[control]]
+id = "sys"
+name = "SYS"
+kind = "button"
+at = [266, 415]
+side = "left"
+
+[[control]]
+id = "start"
+name = "START"
+kind = "button"
+at = [369, 465]
+side = "left"
+
+[[control]]
+id = "mode"
+name = "MODE"
+kind = "switch"
+parts = ["1", "2", "3", "4", "5"]
+at = [317, 430]
+side = "left"

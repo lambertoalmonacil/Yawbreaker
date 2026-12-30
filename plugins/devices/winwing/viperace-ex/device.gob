@@ -1,0 +1,136 @@
+# WINWING ViperAce EX (F-16) grip on an Orion 2 base.
+id = "winwing-viperace-ex"
+name = "ViperAce EX (F-16)"
+brand = "WINWING"
+credit = "Product images (c) WINWING"
+version = "1"
+
+[[match]]
+vid = 0x4098
+name = "JGRIP-F16"
+
+[[view]]
+id = "main"
+name = "Stick"
+image = "views/main.png"
+
+[[control]]
+id = "hat_trim"
+name = "Trim hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [304, 134]
+side = "left"
+
+[[control]]
+id = "weapon_release"
+name = "WEAPON RELEASE"
+kind = "button"
+at = [169, 89]
+side = "left"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["up", "right", "down", "left", "x", "y", "push"]
+at = [45, 190]
+side = "left"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "trigger"
+at = [388, 370]
+side = "right"
+
+[[control]]
+id = "pinkie_lever"
+name = "Pinkie lever"
+kind = "switch"
+parts = ["1", "2"]
+at = [319, 671]
+side = "right"
+
+[[control]]
+id = "pinkie"
+name = "Pinkie button"
+kind = "button"
+at = [267, 721]
+side = "left"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+at = [163, 967]
+side = "left"
+
+[[control]]
+id = "slider"
+name = "Slider"
+kind = "axis"
+at = [322, 580]
+side = "right"
+
+[[control]]
+id = "side_dial"
+name = "Side dial"
+kind = "axis"
+at = [322, 605]
+side = "right"
+
+[[control]]
+id = "hat_1"
+name = "Hat 1"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [110, 399]
+side = "left"
+
+[[control]]
+id = "hat_2"
+name = "Hat 2"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [556, 232]
+side = "right"
+
+[[control]]
+id = "hat_3"
+name = "Hat 3"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [146, 213]
+side = "left"
+
+[[control]]
+id = "hat_4"
+name = "Hat 4"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [247, 263]
+side = "left"
+
+[[control]]
+id = "hat_5"
+name = "Hat 5"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [67, 66]
+side = "left"
+
+[[control]]
+id = "dial"
+name = "Dial"
+kind = "axis"
+at = [450, 291]
+side = "right"
+
+[[control]]
+id = "dial_2"
+name = "DIAL"
+kind = "switch"
+parts = ["1", "2", "3", "41", "42"]
+at = [450, 291]
+side = "right"

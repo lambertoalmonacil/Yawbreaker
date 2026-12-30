@@ -1,0 +1,37 @@
+throttle_left = "axis:rx"
+throttle_right = "axis:ry"
+lever_side = "axis:rz"
+button_21 = "button:21"
+button_22 = "button:22"
+dial_top = "axis:dial"
+dial_top_push = "button:9"
+button_3 = "button:3"
+button_2 = "button:2"
+dial_side = "axis:slider"
+dial_side_push = "button:1"
+
+[hat_upper]
+up = "button:14"
+right = "button:11"
+down = "button:12"
+left = "button:13"
+push = "button:10"
+
+[ministick]
+x = "axis:x"
+y = "axis:y"
+push = "button:15"
+
+[hat_lower]
+up = "button:20"
+right = "button:17"
+down = "button:18"
+left = "button:19"
+push = "button:16"
+
+[hat_index]
+up = "button:7"
+right = "button:8"
+down = "button:5"
+left = "button:6"
+push = "button:4"

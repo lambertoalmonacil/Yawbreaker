@@ -1,10 +1,9 @@
 # MOZA MTP throttle.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "moza-mtp-throttle"
 name = "MTP Throttle"
 brand = "MOZA"
 credit = "Product images (c) MOZA Racing"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x346E
@@ -14,3 +13,152 @@ name = "MTP"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[view]]
+id = "side"
+name = "Side"
+image = "views/side.png"
+
+[[control]]
+id = "hat_right"
+name = "Right hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [611, 66]
+side = "right"
+
+[[control]]
+id = "hat_left"
+name = "Left hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [577, 108]
+side = "right"
+
+[[control]]
+id = "right_switch"
+name = "Right switch"
+kind = "switch"
+parts = ["fwd", "mid", "back"]
+at = [573, 180]
+side = "right"
+
+[[control]]
+id = "button_19"
+name = "Button 19"
+kind = "button"
+at = [529, 222]
+side = "right"
+
+[[control]]
+id = "flir"
+name = "FLIR"
+kind = "switch"
+parts = ["up", "down", "mid"]
+at = [346, 205]
+side = "right"
+
+[[control]]
+id = "ltd_r"
+name = "LTD/R"
+kind = "switch"
+at = [381, 218]
+side = "right"
+
+[[control]]
+id = "rud_trim"
+name = "RUD TRIM"
+kind = "switch"
+parts = ["up", "down", "mid"]
+at = [196, 258]
+side = "left"
+
+[[control]]
+id = "apu_o"
+name = "APU O"
+kind = "switch"
+at = [111, 296]
+side = "left"
+
+[[control]]
+id = "strobe"
+name = "STROBE"
+kind = "switch"
+at = [141, 352]
+side = "left"
+
+[[control]]
+id = "intr_wing"
+name = "INTR WING"
+kind = "switch"
+at = [160, 380]
+side = "left"
+
+[[control]]
+id = "radar"
+name = "RADAR"
+kind = "switch"
+parts = ["1", "2", "3", "4"]
+at = [286, 224]
+side = "left"
+
+[[control]]
+id = "ins"
+name = "INS"
+kind = "switch"
+parts = ["1", "2", "3", "4", "5", "6", "7", "8"]
+at = [356, 256]
+side = "right"
+
+[[control]]
+id = "eng_crank"
+name = "ENG CRANK"
+kind = "switch"
+parts = ["1", "2", "3"]
+at = [68, 336]
+side = "left"
+
+[[control]]
+id = "rud_trim_dial"
+name = "RUD TRIM DIAL"
+kind = "encoder"
+parts = ["cw", "ccw", "push"]
+at = [240, 408]
+side = "left"
+
+[[control]]
+id = "light_control"
+name = "LIGHT CONTROL"
+kind = "encoder"
+at = [618, 253]
+side = "right"
+
+[[control]]
+id = "formation"
+name = "FORMATION"
+kind = "encoder"
+at = [286, 308]
+side = "left"
+
+[[control]]
+id = "position"
+name = "POSITION"
+kind = "encoder"
+at = [206, 316]
+side = "left"
+
+[[control]]
+id = "reset"
+name = "RESET"
+kind = "button"
+at = [298, 452]
+side = "left"
+
+[[control]]
+id = "left_switch"
+name = "Left switch"
+kind = "switch"
+parts = ["fwd", "mid", "back"]
+view = "side"
+at = [557, 83]
+side = "right"

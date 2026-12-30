@@ -1,10 +1,9 @@
 # VIRPIL CDT-AEROMAX [L] flightstick, left hand (the Z version reports the same).
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "virpil-cdt-aeromax-l"
 name = "CDT-AEROMAX (left)"
 brand = "VIRPIL"
 credit = "Product images (c) VIRPIL Controls"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x3344
@@ -18,3 +17,99 @@ name = "CDT-AEROMAX L"
 id = "main"
 name = "Stick"
 image = "views/main.png"
+
+[[control]]
+id = "flip_trigger"
+name = "Flip trigger"
+kind = "switch"
+at = [144, 176]
+side = "left"
+
+[[control]]
+id = "hat_upper"
+name = "Upper hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [244, 48]
+side = "left"
+
+[[control]]
+id = "hat_lower"
+name = "Lower hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [210, 118]
+side = "left"
+
+[[control]]
+id = "hat_thumb"
+name = "Thumb hat"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [338, 204]
+side = "right"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [284, 100]
+side = "right"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "trigger"
+at = [185, 203]
+side = "left"
+
+[[control]]
+id = "button_26"
+name = "Button 26"
+kind = "button"
+at = [343, 321]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [292, 479]
+side = "right"
+
+[[control]]
+id = "mode"
+name = "MODE"
+kind = "switch"
+at = [257, 134]
+side = "right"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [284, 27]
+side = "right"
+
+[[control]]
+id = "button_11"
+name = "Button 11"
+kind = "button"
+at = [194, 60]
+side = "left"
+
+[[control]]
+id = "button_20"
+name = "Button 20"
+kind = "button"
+at = [119, 95]
+side = "left"
+
+[[control]]
+id = "lever_brake"
+name = "Brake lever"
+kind = "axis"
+at = [240, 357]
+side = "left"
