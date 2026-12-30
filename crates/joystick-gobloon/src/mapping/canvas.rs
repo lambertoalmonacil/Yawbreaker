@@ -581,6 +581,7 @@ impl Mapper {
             strong,
             over,
             &live,
+            &|n| n.to_string(),
         );
     }
 

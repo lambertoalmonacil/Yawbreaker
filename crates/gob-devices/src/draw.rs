@@ -94,7 +94,6 @@ pub fn hat(
 ) {
     let lit = parts.iter().any(|p| p.part == Part::Lit);
     plate(painter, center, RADIUS, strong, lit, pal);
-    let font = FontId::proportional(12.0);
     if parts.len() < 5 {
         // No push: a plain middle.
         let (fill, edge, _) = pal.part(Part::Empty, false);
@@ -112,11 +111,11 @@ pub fn hat(
             if p.label.is_empty() {
                 chevron(painter, at, dir, 4.0, ink);
             } else {
-                painter.text(at, Align2::CENTER_CENTER, &p.label, font.clone(), ink);
+                fitted(painter, at, &p.label, 16.0, ink);
             }
         } else {
             painter.circle(center, MIDDLE, fill, Stroke::new(1.2, edge));
-            painter.text(center, Align2::CENTER_CENTER, &p.label, font.clone(), ink);
+            fitted(painter, center, &p.label, MIDDLE * 2.0 - 3.0, ink);
         }
     }
 }
@@ -337,13 +336,18 @@ pub fn tag(
         painter.circle_filled(at, TAG, pal.accent);
         painter.circle_stroke(at, TAG, ring);
     }
-    painter.text(
-        at,
-        Align2::CENTER_CENTER,
-        label,
-        FontId::proportional(12.0),
-        Color32::from_rgb(0x10, 0x12, 0x14),
-    );
+    let ink = Color32::from_rgb(0x10, 0x12, 0x14);
+    fitted(painter, at, label, TAG * 2.0 - 4.0, ink);
+}
+
+/// `text` centered at `at`, smaller when it is wider than `room`.
+fn fitted(painter: &egui::Painter, at: Pos2, text: &str, room: f32, ink: Color32) {
+    let wide = painter
+        .layout_no_wrap(text.to_string(), FontId::proportional(12.0), ink)
+        .size()
+        .x;
+    let font = FontId::proportional((12.0 * room / wide.max(room)).max(7.0));
+    painter.text(at, Align2::CENTER_CENTER, text, font, ink);
 }
 
 /// A caption on a dark plate, centered at `at`.
@@ -461,7 +465,7 @@ pub struct Live {
 
 /// Control `c` at `at` by its kind, its parts' inputs from `inputs` and what each does now from
 /// `live`; `badge` = the number on a button's tag (none: the button's own
-/// number); `over` = the hat part a dragged input would go to.
+/// number, as `number` writes it); `over` = the hat part a dragged input would go to.
 #[allow(clippy::too_many_arguments)]
 pub fn control(
     painter: &egui::Painter,
@@ -473,6 +477,7 @@ pub fn control(
     strong: bool,
     over: Option<&str>,
     live: &dyn Fn(Input) -> Live,
+    number: &dyn Fn(u16) -> String,
 ) {
     let state = |input: Option<Input>| match input {
         Some(i) if live(i).lit => Part::Lit,
@@ -494,7 +499,7 @@ pub fn control(
                     let input = inputs.get(&c.id, p);
                     // A button shows its number, a hat direction (or nothing) its chevron.
                     let label = match input {
-                        Some(Input::Button(b)) => b.to_string(),
+                        Some(Input::Button(b)) => number(b),
                         _ => String::new(),
                     };
                     PadPart {
@@ -543,7 +548,7 @@ pub fn control(
             let lit = own.iter().any(|i| live(*i).lit);
             let label = match (badge, own.as_slice()) {
                 (Some(n), _) => n.to_string(),
-                (None, [Input::Button(b)]) => b.to_string(),
+                (None, [Input::Button(b)]) => number(*b),
                 _ => String::new(),
             };
             tag(painter, pal, at, &label, lit, strong, false);

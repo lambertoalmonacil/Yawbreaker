@@ -17,6 +17,7 @@ use crate::settings::DeviceLayout;
 use crate::style::{self, icon};
 use gob_core::lanes::Shape;
 
+pub(crate) mod assigned;
 mod gallery;
 mod picture;
 

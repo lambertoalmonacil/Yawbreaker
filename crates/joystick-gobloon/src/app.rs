@@ -1925,10 +1925,11 @@ impl JoystickGobloonApp {
             let mut devices = devices.clone();
             crate::viewer_view::number_vjoy(&mut devices, &self.vjoy_view.device_list());
             devices.extend(self.logical_device());
+            let assigned = self.assigned_outputs(&devices);
             let (viewer, i18n) = (&mut self.viewer_view, &self.i18n);
             let title = i18n.tr("nav-viewer");
             let attach = detached_window(ctx, "input-viewer", &title, BIG_WINDOW, |ui| {
-                viewer.show(ui, i18n, &devices, true)
+                viewer.show(ui, i18n, &devices, &assigned, true)
             });
             if attach {
                 self.viewer_window = false;
@@ -2584,6 +2585,28 @@ impl JoystickGobloonApp {
                 ctx.request_repaint_after(SETTLE - t.elapsed());
             }
         }
+    }
+
+    /// What the controllers' inputs send in the running mode, else in the one the profile's page
+    /// shows, by device id; empty without a profile.
+    fn assigned_outputs(
+        &self,
+        devices: &[gob_input::DeviceState],
+    ) -> std::collections::HashMap<String, crate::devices_view::assigned::Assigned> {
+        let Some(p) = &self.profile else {
+            return Default::default();
+        };
+        let mode = (self.activation.status().map(|s| s.mode))
+            .filter(|m| !m.is_empty())
+            .unwrap_or_else(|| self.devices_view.mode(&p.profile));
+        let of = |d: &gob_input::DeviceState| {
+            use crate::devices_view::assigned::assigned;
+            Some((
+                d.info.guid.clone(),
+                assigned(&self.i18n, &p.profile, &mode, &d.info)?,
+            ))
+        };
+        devices.iter().filter_map(of).collect()
     }
 
     /// The profile's logical device with the values of the running profile.
@@ -3450,7 +3473,9 @@ impl eframe::App for JoystickGobloonApp {
                     let mut devices = self.input.devices();
                     crate::viewer_view::number_vjoy(&mut devices, &self.vjoy_view.device_list());
                     devices.extend(self.logical_device());
-                    if self.viewer_view.show(ui, &self.i18n, &devices, false) {
+                    let assigned = self.assigned_outputs(&devices);
+                    let viewer = &mut self.viewer_view;
+                    if viewer.show(ui, &self.i18n, &devices, &assigned, false) {
                         self.viewer_window = true;
                     }
                 }

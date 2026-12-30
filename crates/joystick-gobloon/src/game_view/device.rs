@@ -364,6 +364,7 @@ impl GameView {
                         r.hovered == Some(n),
                         None,
                         &live,
+                        &|n| n.to_string(),
                     );
                 }
             });

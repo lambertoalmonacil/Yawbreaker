@@ -190,3 +190,68 @@ fn a_command_to_show_has_its_groups_unfolded() {
     reveal_voice(&p, &mut folded, inner);
     assert!(folded.contains(&inner));
 }
+
+#[test]
+fn the_viewer_shows_what_an_input_sends_and_nothing_for_an_unbound_one() {
+    let vjoy = |id: &str, kind: &str, n: u32| {
+        let props = prop("vjoy-device-id", "1")
+            + &prop("vjoy-input-type", kind)
+            + &prop("vjoy-input-id", &n.to_string());
+        format!(r#"<action id="{id}" type="map-to-vjoy">{props}</action>"#)
+    };
+    let root = |id: &str, children: &[&str]| {
+        let ids: String = (children.iter())
+            .map(|c| format!("<action-id>{c}</action-id>"))
+            .collect();
+        format!(r#"<action id="{id}" type="root"><actions>{ids}</actions></action>"#)
+    };
+    let inputs = [
+        binding(STICK, 1, "Default", "r1", ""),
+        binding(STICK, 2, "Default", "r2", ""),
+        binding(STICK, 3, "Default", "r3", ""),
+        binding(STICK, 1, "Child", "r2", ""),
+        binding(STICK, 1, "Default", "r1", "").replace(">button<", ">axis<"),
+    ]
+    .concat();
+    let library = [
+        root("r1", &["b12", "b7"]),
+        root("r2", &["x", "h"]),
+        root("r3", &[]),
+        vjoy("b12", "button", 12),
+        vjoy("b7", "button", 7),
+        vjoy("x", "axis", 4),
+        vjoy("h", "hat", 1),
+    ]
+    .concat();
+    let xml = format!(
+        r#"<profile app="Gobloon" version="1"><devices><device><device-id>{STICK}</device-id><device-name>Stick</device-name></device></devices>
+            <inputs>{inputs}</inputs><settings/><library>{library}</library>
+            <modes><mode>Default</mode><mode parent="Default">Child</mode></modes></profile>"#
+    );
+    let p = gob_gremlin::from_str(&xml).expect("profile");
+    let i18n = I18n::new(crate::LANGUAGES, None);
+    let shown = |guid: &str, name: &str, mode: &str| {
+        let info = gob_input::DeviceInfo {
+            guid: guid.into(),
+            name: name.into(),
+            ..Default::default()
+        };
+        let labels = assigned::assigned(&i18n, &p, mode, &info).expect("a real controller");
+        move |kind, n| labels.get(&(kind, n)).cloned().unwrap_or_default()
+    };
+    let default = shown(STICK, "Stick", "Default");
+    assert_eq!(default(InputType::Button, 1), "12+7");
+    assert_eq!(default(InputType::Button, 2), "Rx+H1");
+    assert_eq!(default(InputType::Axis, 1), "B12+B7");
+    assert_eq!(default(InputType::Button, 3), "", "bound to no action");
+    assert_eq!(default(InputType::Button, 4), "", "not bound");
+    let child = shown(STICK, "Stick", "Child");
+    assert_eq!(child(InputType::Button, 1), "Rx+H1", "the nearest mode");
+    assert_eq!(child(InputType::Button, 2), "Rx+H1", "inherited");
+    // The same stick under another id.
+    assert_eq!(
+        shown(LINKED, "Stick", "Default")(InputType::Button, 1),
+        "12+7"
+    );
+    assert_eq!(shown(LINKED, "Pedals", "Default")(InputType::Button, 1), "");
+}

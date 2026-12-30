@@ -12,6 +12,7 @@ use gob_engine::LogicalValues;
 use gob_i18n::I18n;
 use gob_input::{AXIS_SLOTS, DeviceInfo, DeviceState};
 
+use crate::devices_view::assigned::Assigned;
 use crate::devices_view::hat_glyph;
 use crate::mapping::Mapper;
 use crate::mapping::download::Offer;
@@ -171,13 +172,15 @@ impl ViewerView {
         true
     }
 
-    /// `detached`: shown in its own window. Returns true when the user switches between
+    /// `assigned`: per device id what its inputs send in the profile, shown instead of their own
+    /// numbers. `detached`: shown in its own window. Returns true when the user switches between
     /// the page and the separate window.
     pub fn show(
         &mut self,
         ui: &mut egui::Ui,
         i18n: &I18n,
         devices: &[DeviceState],
+        assigned: &HashMap<String, Assigned>,
         detached: bool,
     ) -> bool {
         self.sample(devices);
@@ -354,7 +357,7 @@ impl ViewerView {
                 for d in devices {
                     let shown = self.shown.get(&d.info.guid).copied().unwrap_or_default();
                     let name = d.info.name.trim();
-                    let names = Names::of(i18n, &d.info);
+                    let names = Names::of(i18n, &d.info, assigned.get(&d.info.guid));
                     if shown.picture
                         && let Some(mapped) = mapped.get(&d.info.guid)
                     {
@@ -380,7 +383,7 @@ impl ViewerView {
                         if export_it {
                             self.mapper.export_file(&mapped.id);
                         }
-                        self.picture(ui, d, mapped);
+                        self.picture(ui, d, mapped, &names);
                     }
                     if shown.history && !d.info.axes.is_empty() {
                         section(ui, &format!("{name} · {}", i18n.tr("viewer-history")));
@@ -428,7 +431,7 @@ impl ViewerView {
 
     /// The device's pictures with its controls drawn on them, lit as they are worked; the
     /// control under the pointer shows its name.
-    fn picture(&mut self, ui: &mut egui::Ui, d: &DeviceState, mapped: &Mapped) {
+    fn picture(&mut self, ui: &mut egui::Ui, d: &DeviceState, mapped: &Mapped, names: &Names) {
         let (buttons, hats) = self.lit_state(d);
         let now = Instant::now();
         let (at, moved) = self
@@ -504,7 +507,28 @@ impl ViewerView {
                     strong,
                     None,
                     &live,
+                    &|n| match names.sends(InputType::Button, n.into()) {
+                        Some(text) => text.to_string(),
+                        None => n.to_string(),
+                    },
                 );
+                // Axes and hats have no number of their own on them: under them what they send.
+                let mut under: Vec<&str> = Vec::new();
+                for part in c.parts() {
+                    let text = match mapped.inputs.get(&c.id, part) {
+                        Some(gob_devices::Input::Axis(n)) => names.sends(InputType::Axis, n.into()),
+                        Some(
+                            gob_devices::Input::Hat(n) | gob_devices::Input::HatDirection(n, _),
+                        ) => names.sends(InputType::Hat, n.into()),
+                        _ => None,
+                    };
+                    under.extend(text.filter(|t| !t.is_empty() && !under.contains(t)));
+                }
+                if !under.is_empty() {
+                    let at =
+                        to_screen(c.drawn()) + Vec2::new(0.0, gob_devices::draw::reach(c) + 9.0);
+                    gob_devices::draw::caption(&painter, &pal, at, &under.join(" "));
+                }
             }
             if let Some(c) = hovered
                 .as_deref()
@@ -643,14 +667,23 @@ fn section(ui: &mut egui::Ui, title: &str) {
 struct Names<'a> {
     i18n: &'a I18n,
     pad: Option<gob_virtual::GamepadInputs>,
+    assigned: Option<&'a Assigned>,
 }
 
 impl<'a> Names<'a> {
-    fn of(i18n: &'a I18n, info: &DeviceInfo) -> Self {
+    fn of(i18n: &'a I18n, info: &DeviceInfo, assigned: Option<&'a Assigned>) -> Self {
         Self {
             i18n,
             pad: gob_virtual::gamepad_inputs(&info.name),
+            assigned,
         }
+    }
+
+    /// What the input sends in the profile, empty for nothing; `None` when inputs show their
+    /// own numbers (a virtual controller, or no profile).
+    fn sends(&self, kind: InputType, n: u32) -> Option<&str> {
+        let text = self.assigned?.get(&(kind, n));
+        Some(text.map_or("", String::as_str))
     }
 
     fn control(&self, c: gob_virtual::GamepadControl) -> String {
@@ -658,6 +691,9 @@ impl<'a> Names<'a> {
     }
 
     fn axis(&self, slot: u8) -> String {
+        if let Some(text) = self.sends(InputType::Axis, slot.into()) {
+            return text.to_string();
+        }
         let pad = self.pad.as_ref().and_then(|p| {
             let &(_, c) = p.axes.iter().find(|(s, _)| *s == slot)?;
             Some(self.control(c))
@@ -665,8 +701,13 @@ impl<'a> Names<'a> {
         pad.unwrap_or_else(|| crate::devices_view::axis_name(self.i18n, slot.into()))
     }
 
-    /// (caption on the button, full name) of a gamepad button; `None` for numbered buttons.
+    /// (caption on the button, full name) of a gamepad button or one showing what it sends;
+    /// `None` for numbered buttons.
     fn button(&self, n: u32) -> Option<(String, String)> {
+        if let Some(text) = self.sends(InputType::Button, n) {
+            let own = self.i18n.trf("vjoy-button-n", &[("n", n.into())]);
+            return Some((text.to_string(), own));
+        }
         let &(_, c) = self.pad.as_ref()?.buttons.iter().find(|(b, _)| *b == n)?;
         let key = format!("pad-{}-short", c.name());
         let short = self.i18n.tr(&key);
@@ -785,7 +826,9 @@ fn buttons_and_hats(ui: &mut egui::Ui, names: &Names, buttons: &[bool], hats: &[
     ui.horizontal_top(|ui| {
         // Hats first, then the buttons.
         for (n, &direction) in hats.iter().enumerate() {
-            let r = hat_rose(ui, n + 1, direction, accent);
+            let number = (n + 1).to_string();
+            let label = names.sends(InputType::Hat, n as u32 + 1);
+            let r = hat_rose(ui, label.unwrap_or(&number), direction, accent);
             if let Some(name) = names.hat(n as u32 + 1) {
                 r.on_hover_text(name);
             }
@@ -839,10 +882,10 @@ fn buttons_and_hats(ui: &mut egui::Ui, names: &Names, buttons: &[bool], hats: &[
     });
 }
 
-/// Eight direction marks around the hat number; the active one is highlighted.
+/// Eight direction marks around the hat's label; the active one is highlighted.
 fn hat_rose(
     ui: &mut egui::Ui,
-    n: usize,
+    label: &str,
     direction: Option<u16>,
     accent: Color32,
 ) -> egui::Response {
@@ -867,7 +910,7 @@ fn hat_rose(
     painter.text(
         c,
         Align2::CENTER_CENTER,
-        n.to_string(),
+        label,
         FontId::proportional(14.0),
         center_color,
     );
