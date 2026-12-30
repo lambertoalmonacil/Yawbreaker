@@ -1,5 +1,5 @@
 name: Device picture
-description: Share a controller picture you made, fix one, or ask for one that is missing.
+description: Share a controller picture you made or fix one.
 labels: [device picture]
 body:
   - type: markdown
@@ -15,7 +15,6 @@ body:
       options:
         - Share a picture I made
         - Fix a picture (wrong button, control in the wrong place)
-        - Ask for a controller that has no picture yet
     validations:
       required: true
   - type: input
@@ -34,7 +33,6 @@ body:
         - **Sharing:** in the Input viewer open the controller's picture, then Edit mapping and the export button.
           Attach the `.zip` here.
         - **Fixing:** which control is wrong and what it should be.
-        - **Asking:** a link to the controller on the maker's site helps.
 
         Use only photos you took yourself or are allowed to share.
     validations:

@@ -1,0 +1,51 @@
+name: Pedir un mando / Request a controller
+description: Pide que Yawbreaker incluya un mando que falta. Ask for a controller that is missing.
+title: "[Mando / Controller] "
+labels: [controller request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **ES:** Mira antes en la página *Mandos* del programa si ya está. Un mando por petición, en español o en inglés.
+        Si alguien ya lo ha pedido, ponle un 👍 a su petición: así se ve cuáles interesan más.
+
+        **EN:** Check the *Controllers* page of the program first. One controller per request, in Spanish or English.
+        If somebody already asked for it, give that request a 👍: it shows which ones matter most.
+  - type: input
+    id: model
+    attributes:
+      label: Marca y modelo / Maker and model
+      placeholder: Thrustmaster T-Rudder
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Enlace a su página o manual / Link to its page or manual
+      placeholder: https://
+  - type: dropdown
+    id: own
+    attributes:
+      label: ¿Lo tienes? / Do you have it?
+      description: Quien lo tiene puede comprobar los números de los botones. An owner can check the button numbers.
+      options:
+        - Sí, puedo probarlo / Yes, I can test it
+        - No / No
+    validations:
+      required: true
+  - type: input
+    id: ids
+    attributes:
+      label: Identificador USB / USB id
+      description: |
+        Si lo sabes. Administrador de dispositivos > el mando > Detalles > Id. de hardware.
+        If you know it. Device Manager > the controller > Details > Hardware Ids.
+      placeholder: VID_044F&PID_B679
+  - type: textarea
+    id: controls
+    attributes:
+      label: Botones y ejes / Buttons and axes
+      description: |
+        Si puedes: qué número sale en el programa al pulsar cada botón o mover cada eje. Puedes arrastrar aquí fotos hechas por ti.
+        If you can: the number the program shows for each button or axis. You may drop photos you took yourself here.
+      placeholder: "Gatillo / Trigger = 1"
