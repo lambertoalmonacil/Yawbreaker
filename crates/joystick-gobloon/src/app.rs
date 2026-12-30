@@ -15,7 +15,7 @@ use crate::style::{self, icon};
 use crate::substitute_view::{SubstituteDialog, missing_devices};
 use crate::vjoy_view::VJoyView;
 
-const LOGO_PNG: &[u8] = include_bytes!("../../../assets/icon/JoystickGobloon-256.png");
+const LOGO_PNG: &[u8] = include_bytes!("../../../assets/icon/Yawbreaker-256.png");
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Page {
@@ -145,8 +145,6 @@ pub struct JoystickGobloonApp {
     cloak_click: Option<f64>,
     /// Memory and CPU the program uses, for the status bar and the overlay.
     usage: crate::usage::UsageMeter,
-    /// The box asking for a star on GitHub.
-    star: gob_ui::StarPrompt,
     /// Asking whether to switch device hiding to this state.
     cloak_confirm: Option<bool>,
     /// The user already agreed to close without saving.
@@ -318,6 +316,7 @@ impl JoystickGobloonApp {
         };
         let live_input = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(true));
         let main_window = crate::platform::main_window(cc);
+        gob_input::identity::set_known(settings.device_ids.clone());
         let input = {
             let (ctx, live) = (cc.egui_ctx.clone(), live_input.clone());
             gob_input::InputService::start(move || {
@@ -403,9 +402,6 @@ impl JoystickGobloonApp {
             gremlin_dont_ask: false,
             cloak_click: None,
             usage: Default::default(),
-            star: gob_ui::StarPrompt::new(
-                crate::settings::data_dir().map(std::path::Path::to_path_buf),
-            ),
             cloak_confirm: None,
             allow_close: false,
             was_minimized: false,
@@ -439,6 +435,9 @@ impl JoystickGobloonApp {
         }
         for (device, ms) in &app.settings.debounce {
             app.input.set_debounce(&device.to_ascii_lowercase(), *ms);
+        }
+        for (device, ms) in &app.settings.min_press {
+            app.input.set_min_press(&device.to_ascii_lowercase(), *ms);
         }
         if let (Some(main_window), Some(instance)) = (app.main_window, instance) {
             let (restored, ctx) = (app.restored.clone(), cc.egui_ctx.clone());
@@ -1925,11 +1924,11 @@ impl JoystickGobloonApp {
         }
         if self.calibration_window {
             let (view, i18n, saved) = (&mut self.calibration_view, &self.i18n, &self.calibrations);
-            let debounce = &self.settings.debounce;
+            let settings = &self.settings;
             let title = i18n.tr("nav-calibration");
             let mut out = crate::calibration_view::Output::default();
             let attach = detached_window(ctx, "calibration", &title, BIG_WINDOW, |ui| {
-                out = view.show(ui, i18n, &devices, saved, debounce, true);
+                out = view.show(ui, i18n, &devices, saved, settings, true);
                 out.toggle_window
             });
             self.apply_calibration(out);
@@ -1998,6 +1997,7 @@ impl JoystickGobloonApp {
 
     /// Saves and applies calibrations from the calibration page.
     fn apply_calibration(&mut self, out: crate::calibration_view::Output) {
+        let saved = !out.save.is_empty();
         for (device, slot, c) in out.save {
             log::debug!("calibration saved: {device} axis {slot}: {c:?}");
             self.settings
@@ -2017,7 +2017,16 @@ impl JoystickGobloonApp {
                 self.settings.debounce.insert(device, ms);
             }
             self.settings.save();
-        } else if !self.calibrations.is_empty() {
+        } else if let Some((device, ms)) = out.min_press {
+            log::debug!("shortest press of {device}: {ms} ms");
+            self.input.set_min_press(&device, ms);
+            if ms == 0 {
+                self.settings.min_press.remove(&device);
+            } else {
+                self.settings.min_press.insert(device, ms);
+            }
+            self.settings.save();
+        } else if saved {
             self.settings.save();
         }
     }
@@ -2899,8 +2908,6 @@ impl eframe::App for JoystickGobloonApp {
         crate::mapping::download::set_alpha(
             self.settings.update_channel == crate::settings::UpdateChannel::Alpha,
         );
-        // Here too: nothing is drawn while the window is in the tray.
-        self.star.watch(ctx);
         self.sync_activation();
         self.release_unseen(ctx);
         self.set_hid_rules();
@@ -3215,6 +3222,12 @@ impl eframe::App for JoystickGobloonApp {
             modifiers,
         );
         self.was_shown = shown;
+        // A controller with a serial number was seen for the first time: its id is kept.
+        let ids = gob_input::identity::known();
+        if ids != self.settings.device_ids {
+            self.settings.device_ids = ids;
+            self.settings.save();
+        }
     }
 
     fn ui(&mut self, root: &mut egui::Ui, _frame: &mut eframe::Frame) {
@@ -3410,7 +3423,7 @@ impl eframe::App for JoystickGobloonApp {
                         &self.i18n,
                         &devices,
                         &self.calibrations,
-                        &self.settings.debounce,
+                        &self.settings,
                         false,
                     );
                     if out.toggle_window {
@@ -3585,19 +3598,6 @@ impl eframe::App for JoystickGobloonApp {
                 loaded.refresh();
                 self.edited = Some(std::time::Instant::now());
             }
-        }
-        let texts = gob_ui::StarTexts {
-            title: &self.i18n.tr("star-title"),
-            text: &self.i18n.tr("star-text"),
-            star: &self.i18n.tr("star-open"),
-            later: &self.i18n.tr("star-later"),
-        };
-        // Not while a press is being recorded: a click on the box would become the input (as a
-        // modifier it would block the left mouse button everywhere). Above the status bar.
-        let capturing = crate::key_capture::recording(ctx)
-            || (self.show_modifiers && self.modifiers_window.capturing());
-        if !capturing {
-            self.star.show(ctx, 24.0, settings_view::REPO_URL, &texts);
         }
         self.unsaved_dialog(ctx);
         self.switch_dialogs(ctx);

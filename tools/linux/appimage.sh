@@ -1,8 +1,8 @@
 #!/bin/sh
-# Builds the Linux release file JoystickGobloon-<version>-x86_64.AppImage
+# Builds the Linux release file Yawbreaker-<version>-x86_64.AppImage
 # from a built program. Used by .github/workflows/release.yml; locally in Podman:
 #   podman run --rm -v "${PWD}:/src:ro" -v joystick-gobloon-target:/target ... joystick-gobloon-linux
-#     sh /src/tools/linux/appimage.sh <version> /target/appimage /target/release/JoystickGobloon
+#     sh /src/tools/linux/appimage.sh <version> /target/appimage /target/release/Yawbreaker
 #
 # The AppImage carries the program, SystemGobloon next to it (the program installs it as a
 # service from there), its extra languages, the game export plugins and the desktop entry; GTK, the
@@ -14,7 +14,7 @@ set -eu
 
 VERSION=$1
 OUT=$2
-BIN=${3:-target/release/JoystickGobloon}
+BIN=${3:-target/release/Yawbreaker}
 SERVICE=$(dirname "$BIN")/SystemGobloon
 SRC=$(cd "$(dirname "$0")/../.." && pwd)
 
@@ -38,11 +38,11 @@ fetch "$TOOL_URL" "$TOOL_SHA" "$TOOLS/appimagetool"
 fetch "$RUNTIME_URL" "$RUNTIME_SHA" "$TOOLS/runtime"
 chmod +x "$TOOLS/appimagetool"
 
-APPDIR="$OUT/JoystickGobloon.AppDir"
+APPDIR="$OUT/Yawbreaker.AppDir"
 rm -rf "$APPDIR"
 mkdir -p "$APPDIR/usr/bin/lang" "$APPDIR/usr/lib" "$APPDIR/usr/share/applications" \
     "$APPDIR/usr/share/icons/hicolor/256x256/apps"
-install -m 755 "$BIN" "$APPDIR/usr/bin/JoystickGobloon"
+install -m 755 "$BIN" "$APPDIR/usr/bin/Yawbreaker"
 install -m 755 "$SERVICE" "$APPDIR/usr/bin/SystemGobloon"
 for lib in $BUNDLED; do
     path=$(/sbin/ldconfig -p | awk -v l="$lib" '$1 == l && /x86-64/ { print $NF; exit }')
@@ -57,14 +57,14 @@ cp -r "$SRC/plugins/export" "$APPDIR/usr/bin/export"
 find "$APPDIR/usr/bin/export" -type d -name dev -prune -exec rm -rf {} +
 cp "$SRC/LICENSE" "$APPDIR/usr/bin/"
 cp "$SRC/assets/THIRD-PARTY-NOTICES.txt" "$APPDIR/usr/bin/"
-cp "$SRC/assets/icon/JoystickGobloon-256.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/joystick-gobloon.png"
-cp "$SRC/assets/icon/JoystickGobloon-256.png" "$APPDIR/joystick-gobloon.png"
+cp "$SRC/assets/icon/Yawbreaker-256.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/joystick-gobloon.png"
+cp "$SRC/assets/icon/Yawbreaker-256.png" "$APPDIR/joystick-gobloon.png"
 cat > "$APPDIR/joystick-gobloon.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Joystick Gobloon
 Comment=Device hiding, virtual joysticks and input mapping
-Exec=JoystickGobloon
+Exec=Yawbreaker
 Icon=joystick-gobloon
 Categories=Game;
 Terminal=false
@@ -75,11 +75,11 @@ cat > "$APPDIR/AppRun" <<'EOF'
 #!/bin/sh
 HERE=$(dirname "$(readlink -f "$0")")
 export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-exec "$HERE/usr/bin/JoystickGobloon" "$@"
+exec "$HERE/usr/bin/Yawbreaker" "$@"
 EOF
 chmod +x "$APPDIR/AppRun"
 
-FILE="$OUT/JoystickGobloon-$VERSION-x86_64.AppImage"
+FILE="$OUT/Yawbreaker-$VERSION-x86_64.AppImage"
 # No FUSE in containers and CI: appimagetool runs from its extracted copy.
 APPIMAGE_EXTRACT_AND_RUN=1 ARCH=x86_64 "$TOOLS/appimagetool" --no-appstream \
     --runtime-file "$TOOLS/runtime" "$APPDIR" "$FILE"

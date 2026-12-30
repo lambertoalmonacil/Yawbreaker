@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 
 use crate::APP_ID;
 
-const ICON: &[u8] = include_bytes!("../../../../../assets/icon/JoystickGobloon-256.png");
+const ICON: &[u8] = include_bytes!("../../../../../assets/icon/Yawbreaker-256.png");
 
 /// `$XDG_DATA_HOME`, by default `~/.local/share`.
 fn data_home() -> Option<PathBuf> {

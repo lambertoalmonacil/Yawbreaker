@@ -13,9 +13,9 @@ use windows::core::HSTRING;
 
 /// Debug builds get their own names, so a development build runs next to an installed one.
 const BASE: &str = if cfg!(debug_assertions) {
-    "Local\\JoystickGobloon.debug"
+    "Local\\Yawbreaker.debug"
 } else {
-    "Local\\JoystickGobloon"
+    "Local\\Yawbreaker"
 };
 
 /// Wrapper so the event handle can move to the listener thread.

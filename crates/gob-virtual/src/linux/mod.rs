@@ -138,7 +138,7 @@ fn config_path() -> Option<PathBuf> {
             .filter(|d| !d.is_empty())
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))?;
-        Some(config.join("JoystickGobloon"))
+        Some(config.join("Yawbreaker"))
     })?;
     Some(dir.join(CONFIG_FILE))
 }

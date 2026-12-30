@@ -149,7 +149,7 @@ pub(super) fn dark_mode() -> Option<bool> {
 }
 
 const RUN_KEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-const RUN_VALUE: &str = "JoystickGobloon";
+const RUN_VALUE: &str = "Yawbreaker";
 
 /// Adds or removes the `HKCU\...\Run` entry that starts the running exe with `arg`.
 pub(super) fn set_autostart(enabled: bool, arg: &str) -> Result<(), String> {

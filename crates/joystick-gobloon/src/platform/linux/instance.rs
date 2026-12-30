@@ -9,9 +9,9 @@ use std::os::unix::net::{SocketAddr, UnixListener, UnixStream};
 
 /// Debug builds get their own name, so a development build runs next to an installed one.
 const BASE: &str = if cfg!(debug_assertions) {
-    "JoystickGobloon.debug"
+    "Yawbreaker.debug"
 } else {
-    "JoystickGobloon"
+    "Yawbreaker"
 };
 
 /// The listening socket; `None` when it could not be made (the copy then starts without it).
@@ -86,7 +86,7 @@ mod tests {
 
     #[test]
     fn second_start_wakes_the_first() {
-        let name = format!("JoystickGobloon.test.{}", std::process::id());
+        let name = format!("Yawbreaker.test.{}", std::process::id());
         let first = claim_named(&name).expect("first copy");
         assert!(first.is_some(), "listening");
         let (tx, rx) = mpsc::channel();

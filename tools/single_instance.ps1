@@ -1,6 +1,6 @@
 # Starts the app, hides it to the tray (or minimizes it), starts the exe again and checks that
 # the second start exits while the first window comes back. Needs "close button hides to tray".
-param([string]$Exe = "target\debug\JoystickGobloon.exe")
+param([string]$Exe = "target\debug\Yawbreaker.exe")
 Add-Type @'
 using System; using System.Runtime.InteropServices; using System.Text;
 public class SI {

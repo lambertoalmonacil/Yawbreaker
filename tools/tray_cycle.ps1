@@ -1,7 +1,7 @@
 # Hide to tray (WM_CLOSE with close-to-tray on) and restore (tray left click message), N times.
 # In the tray the window stays visible to Windows (so the app keeps running frames) but is a
 # transparent tool window: `hidden` checks that style.
-param([int]$Cycles = 5, [string]$Exe = "target\debug\JoystickGobloon.exe")
+param([int]$Cycles = 5, [string]$Exe = "target\debug\Yawbreaker.exe")
 Add-Type @'
 using System; using System.Runtime.InteropServices; using System.Text;
 public class TC {

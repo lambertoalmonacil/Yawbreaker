@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex, RwLock};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-use crate::filter::Filtered;
+use crate::filter::{ButtonTimes, Filtered};
 use crate::{Calibration, DeviceState, HidRule, InputEvent, Timed};
 
 /// Calibration per (device GUID, axis slot); axes without one use DirectInput's range.
@@ -28,6 +28,9 @@ pub const DEFAULT_POLL_INTERVAL: Duration = Duration::from_millis(1);
 pub const MAX_JITTER: u16 = 50;
 /// Largest debounce time of [`InputService::set_debounce`].
 pub const MAX_DEBOUNCE_MS: u16 = 100;
+/// Largest shortest press of [`InputService::set_min_press`], and the one to suggest.
+pub const MAX_MIN_PRESS_MS: u16 = 50;
+pub const DEFAULT_MIN_PRESS_MS: u16 = 25;
 
 /// Keys and mouse buttons reported down and not up yet (see [`crate::held_inputs`]).
 #[derive(Default)]
@@ -158,9 +161,9 @@ pub struct InputService {
     stop: Arc<AtomicBool>,
     thread: Option<JoinHandle<()>>,
     calibrations: Arc<RwLock<Calibrations>>,
-    /// Button and hat debounce time per device, in milliseconds.
-    debounce: Arc<RwLock<HashMap<String, u16>>>,
-    /// Bumped on every calibration or debounce change, so the polling thread copies the maps
+    /// Button and hat times per device.
+    button_times: Arc<RwLock<HashMap<String, ButtonTimes>>>,
+    /// Bumped on every calibration or button time change, so the polling thread copies the maps
     /// only then.
     calibration_version: Arc<AtomicU64>,
     /// See [`InputService::set_hid_rules`].
@@ -208,7 +211,7 @@ impl InputService {
     pub fn start(on_change: impl Fn() + Send + Sync + 'static) -> Self {
         let on_change = Arc::new(on_change);
         let calibrations: Arc<RwLock<Calibrations>> = Arc::default();
-        let debounce: Arc<RwLock<HashMap<String, u16>>> = Arc::default();
+        let button_times: Arc<RwLock<HashMap<String, ButtonTimes>>> = Arc::default();
         let calibration_version = Arc::new(AtomicU64::new(0));
         let hid_rules: Arc<RwLock<Vec<HidRule>>> = Arc::default();
         let hid_version = Arc::new(AtomicU64::new(0));
@@ -223,7 +226,7 @@ impl InputService {
         let thread = {
             let (snapshot, stop, tx) = (snapshot.clone(), stop.clone(), broadcast.clone());
             let (on_change, cal) = (on_change.clone(), calibrations.clone());
-            let debounce = debounce.clone();
+            let button_times = button_times.clone();
             let (version, mode) = (calibration_version.clone(), event_mode.clone());
             let (poll, polling) = (poll_interval.clone(), polling.clone());
             let scanned = scanned.clone();
@@ -236,7 +239,7 @@ impl InputService {
                         stop: &stop,
                         tx: &tx,
                         calibrations: &cal,
-                        debounce: &debounce,
+                        button_times: &button_times,
                         calibration_version: &version,
                         hid_rules: &rules,
                         hid_version: &rules_version,
@@ -283,7 +286,7 @@ impl InputService {
             stop,
             thread,
             calibrations,
-            debounce,
+            button_times,
             calibration_version,
             hid_rules,
             hid_version,
@@ -350,12 +353,19 @@ impl InputService {
     /// [`MAX_DEBOUNCE_MS`]): after a change, further ones within that time are ignored, then
     /// the final state follows. Applies from the next poll.
     pub fn set_debounce(&self, device: &str, ms: u16) {
-        let mut map = self.debounce.write().unwrap_or_else(|e| e.into_inner());
-        if ms == 0 {
-            map.remove(device);
-        } else {
-            map.insert(device.to_string(), ms.min(MAX_DEBOUNCE_MS));
-        }
+        self.change_times(device, |t| t.debounce = ms.min(MAX_DEBOUNCE_MS));
+    }
+
+    /// Sets the shortest button press of one device (0 = off, at most [`MAX_MIN_PRESS_MS`]):
+    /// shorter ones are dropped, for hardware that reports presses nobody made. Every press is
+    /// sent this much later; releases are not delayed.
+    pub fn set_min_press(&self, device: &str, ms: u16) {
+        self.change_times(device, |t| t.min_press = ms.min(MAX_MIN_PRESS_MS));
+    }
+
+    fn change_times(&self, device: &str, change: impl FnOnce(&mut ButtonTimes)) {
+        let mut map = self.button_times.write().unwrap_or_else(|e| e.into_inner());
+        change(map.entry(device.to_string()).or_default());
         drop(map);
         self.calibration_version.fetch_add(1, Ordering::Release);
     }
@@ -463,7 +473,7 @@ struct Shared<'a> {
     stop: &'a AtomicBool,
     tx: &'a Broadcast,
     calibrations: &'a RwLock<Calibrations>,
-    debounce: &'a RwLock<HashMap<String, u16>>,
+    button_times: &'a RwLock<HashMap<String, ButtonTimes>>,
     calibration_version: &'a AtomicU64,
     hid_rules: &'a RwLock<Vec<HidRule>>,
     hid_version: &'a AtomicU64,
@@ -535,7 +545,7 @@ fn run(shared: &Shared, on_change: &dyn Fn()) {
     let mut announce = true;
     let mut events = shared.event_mode.load(Ordering::Relaxed);
     let mut cal = Calibrations::new();
-    let mut debounce: HashMap<String, u16> = HashMap::new();
+    let mut button_times: HashMap<String, ButtonTimes> = HashMap::new();
     // What every device last sent, by device id (see `filter`).
     let mut filters: HashMap<String, Filtered> = HashMap::new();
     let mut cal_version = None;
@@ -599,7 +609,7 @@ fn run(shared: &Shared, on_change: &dyn Fn()) {
                 };
                 dev.set_calibrations(&cal);
                 let mut filter = Filtered::new(dev.state());
-                filter.configure(&cal, debounce.get(id).copied().unwrap_or(0));
+                filter.configure(&cal, button_times.get(id).copied().unwrap_or_default());
                 filters.insert(id.clone(), filter);
                 if Platform::EXCLUSIVE {
                     dev.set_exclusive(crate::exclusive::wanted(id));
@@ -622,12 +632,17 @@ fn run(shared: &Shared, on_change: &dyn Fn()) {
                     .read()
                     .unwrap_or_else(|e| e.into_inner()),
             );
-            debounce.clone_from(&shared.debounce.read().unwrap_or_else(|e| e.into_inner()));
+            button_times.clone_from(
+                &shared
+                    .button_times
+                    .read()
+                    .unwrap_or_else(|e| e.into_inner()),
+            );
             for dev in &mut devices {
                 dev.set_calibrations(&cal);
             }
             for (id, filter) in &mut filters {
-                filter.configure(&cal, debounce.get(id).copied().unwrap_or(0));
+                filter.configure(&cal, button_times.get(id).copied().unwrap_or_default());
             }
         }
 

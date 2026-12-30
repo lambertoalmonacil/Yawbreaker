@@ -19,7 +19,11 @@ fn filtered(jitter: u16, debounce: u16) -> Filtered {
         ..Default::default()
     };
     cal.insert(("dev".into(), 1), c);
-    f.configure(&cal, debounce);
+    let times = ButtonTimes {
+        debounce,
+        min_press: 0,
+    };
+    f.configure(&cal, times);
     f
 }
 
@@ -111,5 +115,94 @@ fn debounce_keeps_the_first_change_and_sends_the_final_state() {
     s.buttons[0] = true;
     assert!(f.event(press(true), t).is_some());
     assert!(f.event(press(false), t).is_some());
+    assert_eq!(f.next_deadline(), None);
+}
+
+fn with_min_press(debounce: u16, min_press: u16) -> Filtered {
+    let mut f = Filtered::new(&device());
+    let times = ButtonTimes {
+        debounce,
+        min_press,
+    };
+    f.configure(&Calibrations::new(), times);
+    f
+}
+
+/// The presses and releases sent for one read of the button.
+fn button(f: &mut Filtered, pressed: bool, at: Instant) -> Vec<bool> {
+    let mut s = device();
+    s.buttons[0] = pressed;
+    let mut sent = Vec::new();
+    f.update(&s, at, &mut |e| {
+        if let InputEvent::Button { pressed, .. } = e {
+            sent.push(pressed);
+        }
+    });
+    sent
+}
+
+#[test]
+fn a_press_shorter_than_the_shortest_never_passes() {
+    let ms = Duration::from_millis;
+    let mut f = with_min_press(0, 25);
+    let t = Instant::now();
+    // Polled: down for 10 ms.
+    assert!(button(&mut f, true, t).is_empty());
+    assert_eq!(f.next_deadline(), Some(t + ms(25)));
+    assert!(button(&mut f, false, t + ms(10)).is_empty());
+    assert_eq!(f.next_deadline(), None);
+    assert_eq!(f.out.phantom_presses, 1);
+    // Buffered: down and up between two reads.
+    let edge = |pressed| Buffered::Button { id: 1, pressed };
+    assert!(f.event(edge(true), t + ms(50)).is_none());
+    assert!(f.event(edge(false), t + ms(50)).is_none());
+    assert!(button(&mut f, false, t + ms(50)).is_empty());
+    assert_eq!(f.out.phantom_presses, 2);
+    // Two short ones in a row do not add up to a long one.
+    button(&mut f, true, t + ms(100));
+    button(&mut f, false, t + ms(115));
+    button(&mut f, true, t + ms(117));
+    assert!(button(&mut f, true, t + ms(130)).is_empty());
+}
+
+#[test]
+fn a_real_press_passes_once_and_releases_at_once() {
+    let ms = Duration::from_millis;
+    let t = Instant::now();
+    for debounce in [0, 20] {
+        let mut f = with_min_press(debounce, 25);
+        assert!(button(&mut f, true, t).is_empty());
+        assert!(button(&mut f, true, t + ms(24)).is_empty());
+        assert_eq!(button(&mut f, true, t + ms(25)), [true]);
+        assert!(button(&mut f, true, t + ms(50)).is_empty());
+        let release = Buffered::Button {
+            id: 1,
+            pressed: false,
+        };
+        assert!(f.event(release, t + ms(60)).is_some());
+        assert!(button(&mut f, false, t + ms(60)).is_empty(), "sent once");
+        assert_eq!(f.out.phantom_presses, 0);
+    }
+}
+
+#[test]
+fn phantom_presses_are_counted_with_the_filter_off() {
+    let mut f = with_min_press(0, 0);
+    let t = Instant::now();
+    assert_eq!(button(&mut f, true, t), [true], "still passes");
+    button(&mut f, false, t + Duration::from_millis(10));
+    assert_eq!(f.out.phantom_presses, 1);
+    button(&mut f, true, t + Duration::from_millis(100));
+    button(&mut f, false, t + Duration::from_millis(160));
+    assert_eq!(f.out.phantom_presses, 1, "a real press");
+}
+
+#[test]
+fn an_ended_hold_leaves_no_deadline() {
+    let mut f = filtered(0, 20);
+    let t = Instant::now();
+    button(&mut f, true, t);
+    assert!(f.next_deadline().is_some());
+    button(&mut f, true, t + Duration::from_millis(20));
     assert_eq!(f.next_deadline(), None);
 }

@@ -96,9 +96,10 @@ impl Default for Updater {
     }
 }
 
-/// Debug builds never update themselves (their exe is the developer's build).
+/// Off in Yawbreaker: the releases above are Joystick Gobloon's and would replace this program.
+/// Turn it on (except in debug builds) once Yawbreaker publishes releases of its own.
 pub fn enabled() -> bool {
-    !cfg!(debug_assertions)
+    false
 }
 
 /// Managed by the system's installer (Windows: the setup's uninstaller is next to the exe).
@@ -284,7 +285,7 @@ pub(crate) fn agent() -> ureq::Agent {
         .build();
     ureq::Agent::config_builder()
         .tls_config(tls)
-        .user_agent(format!("JoystickGobloon/{}", crate::VERSION))
+        .user_agent(format!("Yawbreaker/{}", crate::VERSION))
         .timeout_global(Some(Duration::from_secs(120)))
         .build()
         .new_agent()
@@ -352,7 +353,7 @@ fn from_pages(
         .collect();
     found.sort_by(|a, b| b.0.cmp(&a.0));
     for (version, tag) in found {
-        let name = format!("JoystickGobloon-{version}{suffix}");
+        let name = format!("Yawbreaker-{version}{suffix}");
         let page = match get(&format!("{PAGES}/expanded_assets/{tag}")) {
             Ok(mut page) => page
                 .body_mut()
@@ -451,7 +452,7 @@ fn newest(
 
 /// Downloads (and for portable copies unpacks) the update into a temporary folder.
 fn prepare(release: &Release) -> Result<Prepared, String> {
-    let dir = std::env::temp_dir().join(format!("JoystickGobloon-update-{}", release.version));
+    let dir = std::env::temp_dir().join(format!("Yawbreaker-update-{}", release.version));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let bytes = agent()
@@ -483,8 +484,8 @@ fn prepare(release: &Release) -> Result<Prepared, String> {
         let out = dir.join("unpacked");
         std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
         unpack_zip(&file, &out)?;
-        // The zip holds a JoystickGobloon folder.
-        let root = out.join("JoystickGobloon");
+        // The zip holds a Yawbreaker folder.
+        let root = out.join("Yawbreaker");
         let root = if root.is_dir() { root } else { out };
         check_portable(&root)?;
         Ok(Prepared::Portable(root))

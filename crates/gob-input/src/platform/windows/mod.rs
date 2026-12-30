@@ -8,7 +8,7 @@ pub(crate) mod keyboard;
 mod xinput;
 
 use std::cell::RefCell;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -40,6 +40,9 @@ pub(crate) struct Platform {
     xinput: Option<Arc<xinput::XInput>>,
     /// XInput slots read by open controllers.
     slots: Arc<Mutex<HashSet<u32>>>,
+    /// Serial number keys (`crate::identity`) of the attached controllers by system id: asked
+    /// once, when a controller appears.
+    serials: RefCell<HashMap<String, Option<String>>>,
     /// Reused by `wait`, so waiting does not allocate.
     handles: RefCell<Vec<HANDLE>>,
     /// High resolution timer that paces the polled devices while waiting for the others'
@@ -62,7 +65,8 @@ impl Drop for Platform {
 }
 
 impl super::Backend for Platform {
-    type Found = DIDEVICEINSTANCEW;
+    /// The id to know the controller by, and its DirectInput instance.
+    type Found = (String, DIDEVICEINSTANCEW);
     type Device = Controller;
     const SCAN_ON_THREAD: bool = true;
 
@@ -82,6 +86,7 @@ impl super::Backend for Platform {
             di,
             xinput: xinput::XInput::load().map(Arc::new),
             slots: Arc::default(),
+            serials: RefCell::default(),
             handles: RefCell::default(),
             timer,
             arrivals: std::cell::OnceCell::new(),
@@ -105,24 +110,45 @@ impl super::Backend for Platform {
         }
     }
 
-    fn attached(&self) -> Vec<(String, DIDEVICEINSTANCEW)> {
-        self.di
+    fn attached(&self) -> Vec<(String, Self::Found)> {
+        let mut serials = self.serials.borrow_mut();
+        let found: Vec<_> = self
+            .di
             .enumerate()
             .into_iter()
             .map(|inst| {
                 let g = inst.guidInstance;
                 (format_guid(g.data1, g.data2, g.data3, g.data4), inst)
             })
+            .collect();
+        serials.retain(|system, _| found.iter().any(|(id, _)| id == system));
+        let keyed: Vec<_> = found
+            .iter()
+            .map(|(system, inst)| {
+                let ask = || {
+                    let (vendor_id, product_id, serial) = self.di.serial(inst)?;
+                    // vJoy's devices keep the system's ids: games are given those.
+                    (vendor_id != 0x1234)
+                        .then(|| crate::identity::key(vendor_id, product_id, &serial))?
+                };
+                let key = serials.entry(system.clone()).or_insert_with(ask);
+                (system.clone(), key.clone())
+            })
+            .collect();
+        crate::identity::resolve(&keyed)
+            .into_iter()
+            .zip(found)
+            .map(|(id, (_, inst))| (id.clone(), (id, inst)))
             .collect()
     }
 
     fn open(
         &self,
-        found: &DIDEVICEINSTANCEW,
+        (id, inst): &Self::Found,
         events: bool,
         _: &[crate::HidRule],
     ) -> Option<Controller> {
-        let di = self.di.open(found, events).ok()?;
+        let di = self.di.open(id, inst, events).ok()?;
         let pad = self
             .xinput
             .as_ref()

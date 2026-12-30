@@ -254,7 +254,7 @@ impl Overlay {
 
         let pos = settings.overlay_pos.unwrap_or(DEFAULT_POS);
         let builder = egui::ViewportBuilder::default()
-            .with_title("Joystick Gobloon overlay")
+            .with_title("Yawbreaker overlay")
             .with_position(egui::pos2(pos[0], pos[1]))
             .with_inner_size([10.0, 10.0])
             .with_decorations(false)

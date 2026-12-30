@@ -66,9 +66,9 @@ impl super::Desktop for Desktop {
     type InstanceEvent = instance::Event;
     type Window = window::Window;
 
-    /// `$XDG_CONFIG_HOME/JoystickGobloon`, where gob-virtual and gob-hide look without one too.
+    /// `$XDG_CONFIG_HOME/Yawbreaker`, where gob-virtual and gob-hide look without one too.
     fn default_data_dir() -> Option<PathBuf> {
-        Some(config_home()?.join("JoystickGobloon"))
+        Some(config_home()?.join("Yawbreaker"))
     }
 
     /// `XDG_DOCUMENTS_DIR` from `user-dirs.dirs` when it exists, else the home folder.
@@ -323,7 +323,7 @@ impl super::Desktop for Desktop {
     }
 
     fn exe_name() -> &'static str {
-        "JoystickGobloon"
+        "Yawbreaker"
     }
 
     /// The new AppImage replaces the running one and starts.

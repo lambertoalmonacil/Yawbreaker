@@ -12,7 +12,7 @@ apt-get install -y -qq --no-install-recommends xvfb x11-apps imagemagick libgl1-
 # APP: the program to start (e.g. an AppImage); by default a fresh debug build.
 if [ -z "${APP:-}" ]; then
     cargo build -q -p joystick-gobloon
-    APP=/target/debug/JoystickGobloon
+    APP=/target/debug/Yawbreaker
 fi
 # No FUSE in containers: an AppImage runs from its extracted copy.
 export APPIMAGE_EXTRACT_AND_RUN=1
@@ -31,6 +31,6 @@ xwd -root -silent | convert xwd:- png:/out/linux-smoke.png
 kill $PID 2>/dev/null || true
 sleep 1
 echo "--- data dir:"
-ls -la "$HOME/.config/JoystickGobloon" 2>&1
+ls -la "$HOME/.config/Yawbreaker" 2>&1
 echo "--- log:"
-cat "$(ls -1 "$HOME"/.config/JoystickGobloon/logs/JoystickGobloon_*.log 2>/dev/null | tail -1)" 2>&1 | tail -40
+cat "$(ls -1 "$HOME"/.config/Yawbreaker/logs/Yawbreaker_*.log 2>/dev/null | tail -1)" 2>&1 | tail -40

@@ -1,5 +1,25 @@
+# Yawbreaker Mapper
+
+Hides your sticks, creates virtual joysticks and maps one to the other, for Windows. Yawbreaker is a **modified
+version of [Joystick Gobloon](https://github.com/h0useRus/JoystickGobloon)** by Denis Ibragimov (changed since
+December 2026) under the same license, the [GNU GPL 3](LICENSE).
+
+What it changes:
+
+- **Phantom presses**: *Calibration* counts button presses too short for a finger and can ignore them.
+- **Same stick, any USB port**: a controller with a serial number keeps its profiles and calibration.
+- **Recenter**: makes the rest position the center, after asking.
+- Its own settings folder (`%APPDATA%\Yawbreaker`), and no automatic updates.
+- It adds itself to HidHide's allowed programs only when *Settings > See hidden devices* is switched on.
+
+Profiles keep Joystick Gobloon's file format, so both programs open them.
+
+Build: `cargo build --release` gives `target/release/Yawbreaker.exe`. The rest of this page is Joystick Gobloon's own.
+
+---
+
 <p align="center">
-  <img src="assets/icon/JoystickGobloon.svg" width="140" alt="Joystick Gobloon logo">
+  <img src="assets/icon/Yawbreaker.svg" width="140" alt="Joystick Gobloon logo">
 </p>
 
 <h1 align="center">Joystick Gobloon</h1>
@@ -85,7 +105,7 @@ signed **HidHide** and **vJoy 2.1.9.1** drivers when they are missing. Import yo
 **Map controls** on the Devices page if it was made on another PC) or start one with the **wizard** (the wand
 button), hide your sticks and press **Activate** (▶).
 
-**Linux (x86_64):** download `JoystickGobloon-<version>-x86_64.AppImage`, make it executable (Properties →
+**Linux (x86_64):** download `Yawbreaker-<version>-x86_64.AppImage`, make it executable (Properties →
 Executable as Program, or `chmod +x`) and start it. Click **Install** on the System Gobloon banner and enter your
 password once, then import your profile or use the wizard as above.
 

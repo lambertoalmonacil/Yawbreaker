@@ -7,7 +7,8 @@ use crate::leds::{LedDevice, LedValue};
 use crate::settings::{LedDefault, LogLevel, Settings, Theme};
 use crate::style::{self, icon};
 
-pub const REPO_URL: &str = "https://github.com/h0useRus/JoystickGobloon";
+/// Joystick Gobloon, the program Yawbreaker is made from; so are the author and the donations.
+const REPO_URL: &str = "https://github.com/h0useRus/JoystickGobloon";
 const DONATE_URL: &str = "https://www.paypal.com/paypalme/h0userus";
 /// The author's name is not translated.
 const AUTHOR: &str = "Denis Ibragimov";
@@ -361,10 +362,12 @@ fn general(
         &mut settings.program_starts_profile,
         i18n.tr("settings-program-starts-profile"),
     ));
-    let updates = ui.add(style::switch(
-        &mut settings.check_updates,
-        i18n.tr("settings-check-updates"),
-    ));
+    let updates = crate::update::enabled().then(|| {
+        ui.add(style::switch(
+            &mut settings.check_updates,
+            i18n.tr("settings-check-updates"),
+        ))
+    });
 
     ui.add_space(18.0);
     section_title(ui, icon::JOYSTICK, &i18n.tr("settings-group-devices"));
@@ -558,7 +561,6 @@ fn general(
         &reopen,
         &activate,
         &program_starts,
-        &updates,
         &input_events,
         &poll,
         &focus,
@@ -573,6 +575,7 @@ fn general(
     .iter()
     .any(|r| r.changed())
         || see_hidden.is_some_and(|r| r.changed())
+        || updates.is_some_and(|r| r.changed())
         || keep_alive_front.is_some_and(|r| r.changed())
         || log_level
         || keep_alive_keys
@@ -789,39 +792,41 @@ fn about(
         );
         // Update check, centered under the version, with the channel it follows.
         ui.add_space(6.0);
-        ui.scope_builder(
-            egui::UiBuilder::new().layout(egui::Layout::top_down(egui::Align::Center)),
-            |ui| {
-                use crate::settings::UpdateChannel;
-                let choices = [
-                    (UpdateChannel::Release, "update-channel-release"),
-                    (UpdateChannel::Alpha, "update-channel-alpha"),
-                ];
-                let current = choices
-                    .iter()
-                    .find(|(c, _)| c == channel)
-                    .map_or_else(String::new, |(_, key)| i18n.tr(key));
-                egui::ComboBox::from_id_salt("update-channel")
-                    .selected_text(current)
-                    .show_ui(ui, |ui| {
-                        for (choice, key) in choices {
-                            let item = ui
-                                .selectable_label(*channel == choice, i18n.tr(key))
-                                .on_hover_text(i18n.tr(&format!("{key}-tip")));
-                            if item.clicked() && *channel != choice {
-                                *channel = choice;
-                                channel_changed = true;
+        if crate::update::enabled() {
+            ui.scope_builder(
+                egui::UiBuilder::new().layout(egui::Layout::top_down(egui::Align::Center)),
+                |ui| {
+                    use crate::settings::UpdateChannel;
+                    let choices = [
+                        (UpdateChannel::Release, "update-channel-release"),
+                        (UpdateChannel::Alpha, "update-channel-alpha"),
+                    ];
+                    let current = choices
+                        .iter()
+                        .find(|(c, _)| c == channel)
+                        .map_or_else(String::new, |(_, key)| i18n.tr(key));
+                    egui::ComboBox::from_id_salt("update-channel")
+                        .selected_text(current)
+                        .show_ui(ui, |ui| {
+                            for (choice, key) in choices {
+                                let item = ui
+                                    .selectable_label(*channel == choice, i18n.tr(key))
+                                    .on_hover_text(i18n.tr(&format!("{key}-tip")));
+                                if item.clicked() && *channel != choice {
+                                    *channel = choice;
+                                    channel_changed = true;
+                                }
                             }
-                        }
-                    })
-                    .response
-                    .on_hover_text(i18n.tr("update-channel-tip"));
-                if channel_changed {
-                    updater.forget();
-                }
-                updater.ui(ui, i18n, *channel);
-            },
-        );
+                        })
+                        .response
+                        .on_hover_text(i18n.tr("update-channel-tip"));
+                    if channel_changed {
+                        updater.forget();
+                    }
+                    updater.ui(ui, i18n, *channel);
+                },
+            );
+        }
         ui.add_space(10.0);
         ui.label(RichText::new(i18n.tr("about-text")).size(15.0));
         ui.add_space(6.0);
@@ -856,15 +861,7 @@ fn about(
         ui.add_space(12.0);
         ui.horizontal(|ui| {
             // Center the row of links under the button.
-            let links = [
-                (icon::GITHUB_LOGO, "about-source", REPO_URL.to_string()),
-                (icon::BUG, "about-issues", format!("{REPO_URL}/issues")),
-                (
-                    icon::DOWNLOAD_SIMPLE,
-                    "about-releases",
-                    format!("{REPO_URL}/releases"),
-                ),
-            ];
+            let links = [(icon::GITHUB_LOGO, "about-source", REPO_URL.to_string())];
             let width: f32 = links
                 .iter()
                 .map(|(g, k, _)| {

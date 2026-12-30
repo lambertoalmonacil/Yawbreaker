@@ -93,8 +93,7 @@ pub fn run_admin(args: &[String]) -> i32 {
 
 /// The user's side: runs `exe` elevated with [`ARG`] (UAC prompt) and waits for it.
 pub fn run_elevated(exe: &Path, change: &Change) -> Result<Outcome, String> {
-    let file =
-        std::env::temp_dir().join(format!("JoystickGobloon-vjoy-{}.txt", std::process::id()));
+    let file = std::env::temp_dir().join(format!("Yawbreaker-vjoy-{}.txt", std::process::id()));
     let _ = std::fs::remove_file(&file);
     let mut args = vec![
         ARG.to_string(),

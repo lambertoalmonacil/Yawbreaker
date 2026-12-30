@@ -75,12 +75,12 @@ jobs:
         run: cargo build --release -p joystick-gobloon -p system-gobloon
 
       - name: AppImage
-        run: sh tools/linux/appimage.sh "${{ steps.version.outputs.version }}" target/appimage target/release/JoystickGobloon
+        run: sh tools/linux/appimage.sh "${{ steps.version.outputs.version }}" target/appimage target/release/Yawbreaker
 
       - uses: actions/upload-artifact@v7
         with:
           name: appimage
-          path: target/appimage/JoystickGobloon-${{ steps.version.outputs.version }}-x86_64.AppImage
+          path: target/appimage/Yawbreaker-${{ steps.version.outputs.version }}-x86_64.AppImage
           if-no-files-found: error
 
   # Windows: the app, the installer and the portable zip, at the same time as the AppImage.
@@ -144,7 +144,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: unsigned-exe
-          path: target/release/JoystickGobloon.exe
+          path: target/release/Yawbreaker.exe
           if-no-files-found: error
 
       - name: Sign the app
@@ -153,7 +153,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'JoystickGobloon' }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'Yawbreaker' }}
           signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY || 'release-signing' }}
           artifact-configuration-slug: app
           github-artifact-id: ${{ steps.unsigned-exe.outputs.artifact-id }}
@@ -164,7 +164,7 @@ jobs:
       - name: Use the signed app
         if: env.SIGN == 'true'
         shell: pwsh
-        run: Copy-Item target\signed-exe\JoystickGobloon.exe target\release\JoystickGobloon.exe -Force
+        run: Copy-Item target\signed-exe\Yawbreaker.exe target\release\Yawbreaker.exe -Force
 
       # The installer installs the signed HidHide and vJoy drivers when they are missing. Pinned
       # by hash: a changed file fails the release instead of shipping something unchecked.
@@ -208,7 +208,7 @@ jobs:
           if (-not (Test-Path $iscc)) {
             choco install innosetup -y --no-progress
           }
-          & $iscc "/DAppVersion=${{ steps.version.outputs.version }}" installer\JoystickGobloon.iss
+          & $iscc "/DAppVersion=${{ steps.version.outputs.version }}" installer\Yawbreaker.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload the installer for signing
@@ -217,7 +217,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: unsigned-setup
-          path: target/installer/JoystickGobloon-${{ steps.version.outputs.version }}-setup.exe
+          path: target/installer/Yawbreaker-${{ steps.version.outputs.version }}-setup.exe
           if-no-files-found: error
 
       - name: Sign the installer
@@ -226,7 +226,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'JoystickGobloon' }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'Yawbreaker' }}
           signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY || 'release-signing' }}
           artifact-configuration-slug: installer
           github-artifact-id: ${{ steps.unsigned-setup.outputs.artifact-id }}
@@ -241,11 +241,11 @@ jobs:
       - name: Portable zip
         shell: pwsh
         run: |
-          $dir = "target\portable\JoystickGobloon"
+          $dir = "target\portable\Yawbreaker"
           # The cached target folder may hold the last run's copy: start from an empty one.
           if (Test-Path $dir) { Remove-Item $dir -Recurse -Force }
           New-Item -ItemType Directory -Force "$dir\lang" | Out-Null
-          Copy-Item target\release\JoystickGobloon.exe $dir
+          Copy-Item target\release\Yawbreaker.exe $dir
           Copy-Item lang\*.ftl "$dir\lang"
           Copy-Item target\export $dir -Recurse
           Copy-Item LICENSE $dir
@@ -254,14 +254,14 @@ jobs:
           $root = (Resolve-Path $dir).Path
           $files = Get-ChildItem $dir -Recurse -File | ForEach-Object { '  "' + $_.FullName.Substring($root.Length + 1).Replace('\', '/') + '",' }
           Set-Content "$dir\files.gob" (@('# The files of this Joystick Gobloon version, replaced by updates.', 'files = [') + $files + @('  "files.gob",', ']')) -Encoding utf8NoBOM
-          Compress-Archive -Path $dir -DestinationPath "target\JoystickGobloon-${{ steps.version.outputs.version }}-portable.zip" -Force
+          Compress-Archive -Path $dir -DestinationPath "target\Yawbreaker-${{ steps.version.outputs.version }}-portable.zip" -Force
 
       - uses: actions/upload-artifact@v7
         with:
           name: windows
           path: |
-            target/installer/JoystickGobloon-${{ steps.version.outputs.version }}-setup.exe
-            target/JoystickGobloon-${{ steps.version.outputs.version }}-portable.zip
+            target/installer/Yawbreaker-${{ steps.version.outputs.version }}-setup.exe
+            target/Yawbreaker-${{ steps.version.outputs.version }}-portable.zip
           if-no-files-found: error
 
   # The release with every file, once both builds are done.
@@ -319,9 +319,9 @@ jobs:
           fail_on_unmatched_files: true
           # The windows artifact keeps its folders below target/: the installer is in installer/.
           files: |
-            target/release-files/installer/JoystickGobloon-${{ env.VERSION }}-setup.exe
-            target/release-files/JoystickGobloon-${{ env.VERSION }}-portable.zip
-            target/release-files/JoystickGobloon-${{ env.VERSION }}-x86_64.AppImage
+            target/release-files/installer/Yawbreaker-${{ env.VERSION }}-setup.exe
+            target/release-files/Yawbreaker-${{ env.VERSION }}-portable.zip
+            target/release-files/Yawbreaker-${{ env.VERSION }}-x86_64.AppImage
 
       # Discord: final releases to DISCORD_WEBHOOK, alpha builds to DISCORD_WEBHOOK_ALPHA
       # (each only when that secret is set). A failed post never fails the release.

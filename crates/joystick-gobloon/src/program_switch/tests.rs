@@ -12,7 +12,7 @@ fn program(name: &str) -> Program {
     Program::new(1, PathBuf::from(format!("C:/Other/{name}")))
 }
 
-const OWN: &str = "JoystickGobloon.exe";
+const OWN: &str = "Yawbreaker.exe";
 
 /// What the app does: apply the due program at once.
 trait Check {
@@ -42,7 +42,7 @@ fn apps() -> Vec<AppEntry> {
         app("C:/Games/One/One.exe", Some("one.xml")),
         app("C:/Games/Two/Two.exe", Some("two.xml")),
         app("C:/Tools/radio.exe", None),
-        app("C:/Tools/JoystickGobloon.exe", Some("own.xml")),
+        app("C:/Tools/Yawbreaker.exe", Some("own.xml")),
     ]
 }
 

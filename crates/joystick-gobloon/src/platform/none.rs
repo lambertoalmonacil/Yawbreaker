@@ -147,7 +147,7 @@ impl super::Desktop for Desktop {
     }
 
     fn exe_name() -> &'static str {
-        "JoystickGobloon"
+        "Yawbreaker"
     }
 
     fn run_installer(_setup: &Path) -> Result<(), String> {

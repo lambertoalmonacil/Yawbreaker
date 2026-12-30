@@ -1,34 +1,33 @@
-﻿; Joystick Gobloon installer (Inno Setup 6).
-; Build: iscc /DAppVersion=0.1.0 installer\JoystickGobloon.iss  (after `cargo build --release`)
+﻿; Yawbreaker installer (Inno Setup 6).
+; Build: iscc /DAppVersion=0.1.0 installer\Yawbreaker.iss  (after `cargo build --release`)
 ; Needs the HidHide and vJoy installers in target\installer\deps (release.yml downloads them
-; and checks their hashes). Output: target\installer\JoystickGobloon-<version>-setup.exe
+; and checks their hashes). Output: target\installer\Yawbreaker-<version>-setup.exe
 
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif
 
-#define AppName "Joystick Gobloon"
-#define AppExe "JoystickGobloon.exe"
+#define AppName "Yawbreaker"
+#define AppExe "Yawbreaker.exe"
 ; Latest signed HidHide release (https://github.com/nefarius/HidHide/releases, MIT).
 #define HidHideSetup "HidHide_1.5.230_x64.exe"
 ; Official signed vJoy 2.1.9.1 (https://github.com/jshafer817/vJoy/releases, MIT): the driver
-; version Joystick Gobloon's vJoy code is written and tested for.
+; version Yawbreaker's vJoy code is written and tested for.
 #define VJoySetup "vJoySetup.exe"
 
 [Setup]
-AppId={{31D3CD9B-BF83-41A1-8D79-FDD6912A6458}
+AppId={{C7C8C0B2-6B1E-4F0B-9B53-2E4C1F0A7D58}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=h0use
-AppPublisherURL=https://github.com/h0useRus/JoystickGobloon
+AppPublisher=Yawbreaker
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 LicenseFile=..\LICENSE
 OutputDir=..\target\installer
-OutputBaseFilename=JoystickGobloon-{#AppVersion}-setup
-SetupIconFile=..\assets\icon\JoystickGobloon.ico
+OutputBaseFilename=Yawbreaker-{#AppVersion}-setup
+SetupIconFile=..\assets\icon\Yawbreaker.ico
 UninstallDisplayIcon={app}\{#AppExe}
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -154,8 +153,8 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Registry]
-; Joystick Gobloon writes this value itself ("Start with Windows"); only remove it on uninstall.
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "JoystickGobloon"; Flags: uninsdeletevalue
+; Yawbreaker writes this value itself ("Start with Windows"); only remove it on uninstall.
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Yawbreaker"; Flags: uninsdeletevalue
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
@@ -166,7 +165,7 @@ Filename: "{app}\{#AppExe}"; Flags: nowait runasoriginaluser; Check: IsUpdate
 var
   RestartNeeded: Boolean;
 
-{ The HidHide filter driver is installed (Joystick Gobloon talks to it directly). }
+{ The HidHide filter driver is installed (Yawbreaker talks to it directly). }
 function HidHideInstalled(): Boolean;
 begin
   Result := RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\HidHide')
@@ -179,7 +178,7 @@ begin
   Result := FileExists(ExpandConstant('{app}\settings.gob'));
 end;
 
-{ Started by Joystick Gobloon's updater (JoystickGobloon.exe runs the new setup with /UPDATE=1). }
+{ Started by Yawbreaker's updater (Yawbreaker.exe runs the new setup with /UPDATE=1). }
 function IsUpdate(): Boolean;
 begin
   Result := ExpandConstant('{param:UPDATE|0}') = '1';
@@ -190,7 +189,7 @@ begin
   Result := not HidHideInstalled();
 end;
 
-{ The vJoy driver is installed (Joystick Gobloon talks to it directly, like gob-vjoy checks). }
+{ The vJoy driver is installed (Yawbreaker talks to it directly, like gob-vjoy checks). }
 function VJoyInstalled(): Boolean;
 begin
   Result := RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\vjoy')
@@ -260,7 +259,7 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   Code: Integer;
 begin
-  // Joystick Gobloon adds itself to HidHide's application list; it takes itself off again.
+  // Yawbreaker adds itself to HidHide's application list; it takes itself off again.
   // The HidHide driver stays: other programs may use it.
   if CurUninstallStep <> usUninstall then
     Exit;

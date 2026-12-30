@@ -6,15 +6,19 @@ use std::mem::size_of;
 use windows::Win32::Devices::HumanInterfaceDevice::{
     DI8DEVCLASS_GAMECTRL, DIDATAFORMAT, DIDEVCAPS, DIDEVICEINSTANCEW, DIDEVICEOBJECTDATA,
     DIEDFL_ATTACHEDONLY, DIJOYSTATE2, DIPH_BYOFFSET, DIPH_DEVICE, DIPROPDWORD, DIPROPGUIDANDPATH,
-    DIPROPHEADER, DIPROPRANGE, DirectInput8Create, IDirectInput8W, IDirectInputDevice8W,
+    DIPROPHEADER, DIPROPRANGE, DirectInput8Create, HidD_GetSerialNumberString, IDirectInput8W,
+    IDirectInputDevice8W,
 };
 use windows::Win32::Foundation::{CloseHandle, HANDLE};
+use windows::Win32::Storage::FileSystem::{
+    CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING,
+};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Threading::CreateEventW;
-use windows::core::{BOOL, GUID, Interface};
+use windows::core::{BOOL, GUID, HSTRING, Interface};
 
 use super::super::Buffered;
-use super::{format_guid, normalize_axis, pov_direction};
+use super::{normalize_axis, pov_direction};
 use crate::{AXIS_SLOTS, Calibration, DeviceInfo, DeviceState};
 
 const DIRECTINPUT_VERSION: u32 = 0x0800;
@@ -93,9 +97,47 @@ impl DirectInput {
         found
     }
 
-    /// Opens a controller. With `events`, DirectInput buffers its changes and signals
+    /// A controller's vendor and product id and its USB serial number, which needs no access to
+    /// its data; `None` when it tells none.
+    pub fn serial(&self, inst: &DIDEVICEINSTANCEW) -> Option<(u16, u16, String)> {
+        let mut dev = None;
+        // SAFETY: a COM call on the live DirectInput object; the out pointer is a local.
+        unsafe { self.di.CreateDevice(&inst.guidInstance, &mut dev, None) }.ok()?;
+        let path = HSTRING::from(hid_path(&dev?));
+        let mut buffer = [0u16; 128];
+        // SAFETY: `path` outlives the call; the handle is closed below; the buffer's size is
+        // given in bytes.
+        let read = unsafe {
+            let handle = CreateFileW(
+                &path,
+                0,
+                FILE_SHARE_READ | FILE_SHARE_WRITE,
+                None,
+                OPEN_EXISTING,
+                FILE_FLAGS_AND_ATTRIBUTES(0),
+                None,
+            )
+            .ok()?;
+            let bytes = size_of_val(&buffer) as u32;
+            let read = HidD_GetSerialNumberString(handle, buffer.as_mut_ptr().cast(), bytes);
+            let _ = CloseHandle(handle);
+            read
+        };
+        let product = inst.guidProduct.data1;
+        read.then(|| {
+            let (vendor_id, product_id) = ((product & 0xFFFF) as u16, (product >> 16) as u16);
+            (vendor_id, product_id, wide_to_string(&buffer))
+        })
+    }
+
+    /// Opens a controller, known as `id`. With `events`, DirectInput buffers its changes and signals
     /// [`Device::event`] when there are new ones; otherwise it is only polled.
-    pub fn open(&self, inst: &DIDEVICEINSTANCEW, events: bool) -> windows::core::Result<Device> {
+    pub fn open(
+        &self,
+        id: &str,
+        inst: &DIDEVICEINSTANCEW,
+        events: bool,
+    ) -> windows::core::Result<Device> {
         // SAFETY: COM calls on the live DirectInput object; every out pointer is a local.
         unsafe {
             let mut dev = None;
@@ -136,10 +178,9 @@ impl DirectInput {
             }
             let _ = dev.Acquire();
 
-            let g = inst.guidInstance;
             let product = inst.guidProduct.data1;
             let info = DeviceInfo {
-                guid: format_guid(g.data1, g.data2, g.data3, g.data4),
+                guid: id.to_string(),
                 name: wide_to_string(&inst.tszProductName),
                 vendor_id: (product & 0xFFFF) as u16,
                 product_id: (product >> 16) as u16,

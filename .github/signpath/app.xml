@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SignPath artifact configuration "app": the GitHub artifact (a zip) holds JoystickGobloon.exe. -->
+<!-- SignPath artifact configuration "app": the GitHub artifact (a zip) holds Yawbreaker.exe. -->
 <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
   <zip-file>
-    <pe-file path="JoystickGobloon.exe">
+    <pe-file path="Yawbreaker.exe">
       <authenticode-sign />
     </pe-file>
   </zip-file>

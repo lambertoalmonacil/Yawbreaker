@@ -1,4 +1,4 @@
-//! Settings and other user data. They live in `%APPDATA%\JoystickGobloon`, unless the exe's own
+//! Settings and other user data. They live in `%APPDATA%\Yawbreaker`, unless the exe's own
 //! folder has a `settings.gob`: then that folder is used (a development copy that must not touch
 //! the settings of the installed one). The `.gob` files are TOML text.
 
@@ -166,6 +166,11 @@ pub struct Settings {
     /// Button and hat debounce per device GUID, in milliseconds (see
     /// `gob_input::InputService::set_debounce`).
     pub debounce: BTreeMap<String, u16>,
+    /// Shortest button press per device GUID, in milliseconds (see
+    /// `gob_input::InputService::set_min_press`).
+    pub min_press: BTreeMap<String, u16>,
+    /// Device id by "vendor:product:serial" (see `gob_input::identity`).
+    pub device_ids: BTreeMap<String, String>,
     /// Default LED colors: device GUID -> LEDs, set when a profile that changed that
     /// device's LEDs stops (VKB keeps written colors until the stick restarts).
     pub leds: BTreeMap<String, DeviceLeds>,
@@ -409,7 +414,8 @@ impl Default for Settings {
             accent: None,
             language: gob_i18n::DEFAULT_LANG.into(),
             reopen_last: true,
-            hidhide_whitelist_self: true,
+            // Opt-in: it changes HidHide's own configuration.
+            hidhide_whitelist_self: false,
             hidhide_hide_disconnected: true,
             hidhide_gaming_only: true,
             last_profile: None,
@@ -463,6 +469,8 @@ impl Default for Settings {
             lane_editor: false,
             calibration: BTreeMap::new(),
             debounce: BTreeMap::new(),
+            min_press: BTreeMap::new(),
+            device_ids: BTreeMap::new(),
             leds: BTreeMap::new(),
             experimental: false,
             keep_alive: false,

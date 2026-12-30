@@ -29,6 +29,7 @@ fn main() {
                         i.hid_path
                     );
                 }
+                println!("by serial number: {:?}", gob_input::identity::known());
             } else {
                 println!("{event:?}");
             }

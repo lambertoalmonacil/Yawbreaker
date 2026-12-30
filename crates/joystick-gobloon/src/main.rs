@@ -47,7 +47,7 @@ mod voice;
 mod voice_view;
 mod wizard_view;
 
-pub const APP_NAME: &str = "Joystick Gobloon";
+pub const APP_NAME: &str = "Yawbreaker";
 /// The window's app id (Wayland) and class (X11); on Linux also the menu entry's name.
 pub const APP_ID: &str = "joystick-gobloon";
 /// Version shown to users, from build.rs: what CI sets in `JOYSTICK_GOBLOON_VERSION`
@@ -117,7 +117,7 @@ fn main() -> eframe::Result {
             .with_maximized(settings.window_maximized)
             .with_icon(
                 eframe::icon_data::from_png_bytes(include_bytes!(
-                    "../../../assets/icon/JoystickGobloon-256.png"
+                    "../../../assets/icon/Yawbreaker-256.png"
                 ))
                 .expect("embedded icon is a valid PNG"),
             ),

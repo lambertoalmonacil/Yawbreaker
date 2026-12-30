@@ -6,7 +6,7 @@ fn release(tag: &str, prerelease: bool) -> GhRelease {
         prerelease,
         draft: false,
         assets: vec![GhAsset {
-            name: format!("JoystickGobloon-{}-setup.exe", tag.trim_start_matches('v')),
+            name: format!("Yawbreaker-{}-setup.exe", tag.trim_start_matches('v')),
             browser_download_url: String::new(),
             digest: None,
         }],
@@ -98,9 +98,9 @@ fn unpacks_a_portable_zip_and_refuses_paths_outside_the_folder() {
     let dir = std::env::temp_dir().join(format!("gobloon-unzip-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("out")).unwrap();
-    let good = zip_with(&dir, &["JoystickGobloon/lang/de.ftl"]);
+    let good = zip_with(&dir, &["Yawbreaker/lang/de.ftl"]);
     unpack_zip(&good, &dir.join("out")).unwrap();
-    assert!(dir.join("out/JoystickGobloon/lang/de.ftl").is_file());
+    assert!(dir.join("out/Yawbreaker/lang/de.ftl").is_file());
     let bad = zip_with(&dir, &["../evil.txt"]);
     assert!(unpack_zip(&bad, &dir.join("out")).is_err());
     assert!(!dir.join("evil.txt").exists());
@@ -257,7 +257,7 @@ fn a_manifest_never_leaves_the_folder() {
         "/etc/evil",
         "lang\\..\\..\\evil.dll",
         "a/./b",
-        "JoystickGobloon.exe.old",
+        "Yawbreaker.exe.old",
         "",
     ] {
         std::fs::write(

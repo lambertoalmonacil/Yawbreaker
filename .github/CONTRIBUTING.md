@@ -29,8 +29,8 @@ The two things that help most:
 
 1. **The log.** Settings → General → Log level → **All**, make the problem happen once more, then attach
    the newest file from the `logs` folder (one file per run, named by date and time; the last 10 are kept).
-   That folder is next to the settings: `%APPDATA%\JoystickGobloon` on Windows,
-   `~/.config/JoystickGobloon` on Linux, or next to the program for a portable copy.
+   That folder is next to the settings: `%APPDATA%\Yawbreaker` on Windows,
+   `~/.config/Yawbreaker` on Linux, or next to the program for a portable copy.
 2. **The profile** (`.xml`) if the problem is about a profile.
 
 Plus the version (Settings → About) and the steps. That's usually enough to find the cause without questions back
@@ -44,7 +44,7 @@ lines in an issue if Git is not your thing.
 
 A new language: copy `en.ftl` to `<code>.ftl` (e.g. `pl.ftl`), translate the text after each `=`, and keep the
 keys and `{ $placeholders }` as they are. To try it without building, put a `lang` folder with your file next to
-`JoystickGobloon.exe` and pick it in Settings. Product names (Joystick Gobloon, vJoy, HidHide, Joystick Gremlin)
+`Yawbreaker.exe` and pick it in Settings. Product names (Joystick Gobloon, vJoy, HidHide, Joystick Gremlin)
 stay untranslated.
 
 ## Code
@@ -56,7 +56,7 @@ Joystick Gobloon is written in Rust with [egui](https://github.com/emilk/egui). 
 
 ```sh
 git clone https://github.com/h0useRus/JoystickGobloon
-cd JoystickGobloon
+cd Yawbreaker
 git switch dev
 cargo run -p joystick-gobloon
 ```
@@ -66,7 +66,7 @@ cargo run -p joystick-gobloon
 - **Linux:** the system libraries the CI uses, e.g. on Debian/Ubuntu:
   `sudo apt install pkg-config libasound2-dev libgtk-3-dev libxdo-dev libayatana-appindicator3-dev libudev-dev libssl-dev libxkbcommon-dev libwayland-dev`
 
-> Debug builds keep their own settings: put a `settings.gob` next to `target/debug/JoystickGobloon.exe` (an empty
+> Debug builds keep their own settings: put a `settings.gob` next to `target/debug/Yawbreaker.exe` (an empty
 > file is fine) so your build never touches the settings of the copy you play with.
 
 ### Where things are

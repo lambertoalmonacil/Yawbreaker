@@ -95,7 +95,7 @@ pub(crate) trait Device {
 
 /// Formats GUID parts the way Gremlin writes device ids.
 #[cfg_attr(not(any(windows, target_os = "linux")), allow(dead_code))]
-fn format_guid(data1: u32, data2: u16, data3: u16, data4: [u8; 8]) -> String {
+pub(crate) fn format_guid(data1: u32, data2: u16, data3: u16, data4: [u8; 8]) -> String {
     let d = data4;
     format!(
         "{data1:08x}-{data2:04x}-{data3:04x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}",

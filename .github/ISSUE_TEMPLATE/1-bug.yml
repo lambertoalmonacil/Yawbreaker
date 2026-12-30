@@ -59,7 +59,7 @@ body:
         Drag files right into this box.
         - **Log:** set Settings > General > Log level to **All**, make the problem happen once more, then attach
           the newest file from the `logs` folder (one per run, named by date and time). The folder is next to the
-          settings: `%APPDATA%\JoystickGobloon` on Windows, `~/.config/JoystickGobloon` on Linux (portable copies:
+          settings: `%APPDATA%\Yawbreaker` on Windows, `~/.config/Yawbreaker` on Linux (portable copies:
           next to the program).
         - **Profile:** the `.xml` file, if the problem is about a profile. Zip it if GitHub refuses the file.
         - **Screenshot:** if something looks wrong.

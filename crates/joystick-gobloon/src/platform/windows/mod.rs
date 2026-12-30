@@ -18,7 +18,7 @@ impl super::Desktop for Desktop {
     type Window = window::Window;
 
     fn default_data_dir() -> Option<PathBuf> {
-        std::env::var_os("APPDATA").map(|p| PathBuf::from(p).join("JoystickGobloon"))
+        std::env::var_os("APPDATA").map(|p| PathBuf::from(p).join("Yawbreaker"))
     }
 
     /// The Documents known folder (wherever the user moved it, e.g. into OneDrive).
@@ -174,7 +174,7 @@ impl super::Desktop for Desktop {
     }
 
     fn exe_name() -> &'static str {
-        "JoystickGobloon.exe"
+        "Yawbreaker.exe"
     }
 
     fn run_installer(setup: &Path) -> Result<(), String> {

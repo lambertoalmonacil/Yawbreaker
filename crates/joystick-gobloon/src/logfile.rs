@@ -1,5 +1,5 @@
 //! Technical log: one file per run in `logs/` next to the settings (`settings::data_dir`), named by
-//! when the run started (`JoystickGobloon_2026-12-13_12-15-07.log`); the newest [`KEEP`] are kept.
+//! when the run started (`Yawbreaker_2026-12-13_12-15-07.log`); the newest [`KEEP`] are kept.
 //! Processing results, warnings, errors; messages are English, not translated. How much is written
 //! follows the `log_level` setting ([`set_level`]).
 
@@ -47,7 +47,7 @@ fn enabled(level: LogLevel, metadata: &Metadata) -> bool {
     let target = metadata.target();
     let ours = target.starts_with("gob_")
         || target.starts_with("joystick_gobloon")
-        || target.starts_with("JoystickGobloon");
+        || target.starts_with("Yawbreaker");
     let (own, libraries) = filters(level);
     metadata.level() <= if ours { own } else { libraries }
 }
@@ -82,7 +82,7 @@ impl Log for FileLog {
 
 /// How many runs' logs are kept, this one included.
 const KEEP: usize = 10;
-const PREFIX: &str = "JoystickGobloon_";
+const PREFIX: &str = "Yawbreaker_";
 
 /// This run's log file, once [`init`] made it.
 static PATH: OnceLock<PathBuf> = OnceLock::new();
@@ -98,7 +98,7 @@ pub fn init(level: LogLevel) {
         return;
     };
     // The single log of earlier versions and its copy of the run before.
-    for old in ["JoystickGobloon.log", "JoystickGobloon.old.log"] {
+    for old in ["Yawbreaker.log", "Yawbreaker.old.log"] {
         let _ = std::fs::remove_file(data.join(old));
     }
     let dir = data.join("logs");
@@ -111,7 +111,7 @@ pub fn init(level: LogLevel) {
     // Whatever the level: which version wrote the log.
     let _ = write!(
         file,
-        "{} INFO  JoystickGobloon: {} {} started, log level {level:?}\r\n",
+        "{} INFO  Yawbreaker: {} {} started, log level {level:?}\r\n",
         timestamp(),
         crate::APP_NAME,
         crate::VERSION
@@ -199,7 +199,7 @@ mod tests {
         }
         // Same second: a file of its own.
         let (second, _) = create(&dir, "2026-12-12_10-00-00").unwrap();
-        assert!(second.ends_with("JoystickGobloon_2026-12-12_10-00-00_2.log"));
+        assert!(second.ends_with("Yawbreaker_2026-12-12_10-00-00_2.log"));
         prune(&dir, KEEP - 1);
         let mut left: Vec<String> = std::fs::read_dir(&dir)
             .unwrap()
@@ -208,7 +208,7 @@ mod tests {
             .collect();
         left.sort();
         assert_eq!(left.len(), KEEP);
-        assert_eq!(left[0], "JoystickGobloon_2026-12-05_10-00-00.log");
+        assert_eq!(left[0], "Yawbreaker_2026-12-05_10-00-00.log");
         assert_eq!(left[KEEP - 1], "notes.txt");
         std::fs::remove_dir_all(&dir).unwrap();
     }

@@ -8,6 +8,7 @@
 pub mod exclusive;
 mod filter;
 mod hid_buttons;
+pub mod identity;
 mod platform;
 mod service;
 
@@ -16,8 +17,8 @@ pub use hid_buttons::{HidButton, HidRule, buttons_for, match_score};
 #[cfg(target_os = "linux")]
 pub use platform::{Nodes, Opener, controller_nodes, held_keys, key_held, set_opener};
 pub use service::{
-    Calibrations, DEFAULT_POLL_INTERVAL, InputHandle, InputService, MAX_DEBOUNCE_MS, MAX_JITTER,
-    MAX_POLL_INTERVAL, MIN_POLL_INTERVAL, OscStatus,
+    Calibrations, DEFAULT_MIN_PRESS_MS, DEFAULT_POLL_INTERVAL, InputHandle, InputService,
+    MAX_DEBOUNCE_MS, MAX_JITTER, MAX_MIN_PRESS_MS, MAX_POLL_INTERVAL, MIN_POLL_INTERVAL, OscStatus,
 };
 
 /// Keeps keyboard keys (set 1 scan code, extended) and mouse buttons (ids as in
@@ -59,7 +60,8 @@ pub const AXIS_SLOTS: usize = 8;
 
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct DeviceInfo {
-    /// Instance GUID formatted like Gremlin: lowercase, no braces.
+    /// Instance GUID formatted like Gremlin: lowercase, no braces. A controller with a serial
+    /// number keeps the first one it was seen with (see [`identity`]).
     pub guid: String,
     pub name: String,
     pub vendor_id: u16,
@@ -161,6 +163,9 @@ pub struct DeviceState {
     pub buttons: Vec<bool>,
     /// Hat direction in hundredths of a degree (0 = up, clockwise); `None` when centered.
     pub hats: Vec<Option<u16>>,
+    /// Button presses too short for a finger since the device was opened (see
+    /// [`InputService::set_min_press`]).
+    pub phantom_presses: u32,
 }
 
 impl DeviceState {
@@ -170,6 +175,7 @@ impl DeviceState {
             raw: [0; AXIS_SLOTS],
             buttons: vec![false; info.buttons],
             hats: vec![None; info.hats],
+            phantom_presses: 0,
             info,
         }
     }
@@ -180,6 +186,7 @@ impl DeviceState {
         self.raw = other.raw;
         self.buttons.clone_from(&other.buttons);
         self.hats.clone_from(&other.hats);
+        self.phantom_presses = other.phantom_presses;
     }
 
     pub fn axis(&self, id: u8) -> Option<f32> {

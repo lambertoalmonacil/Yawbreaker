@@ -1,4 +1,11 @@
 # Joystick Gobloon
+
+**Yawbreaker is a fork of Joystick Gobloon.** The program, exe, icon, settings folder and texts say Yawbreaker; crate
+names, code comments and the profile format marker (`APP` in gob-gremlin, "Joystick Gobloon" sources) stay as upstream so
+its changes merge and profiles stay exchangeable. Added here: shortest press and phantom press count
+(gob-input filter.rs), device ids by USB serial number (gob-input identity.rs, kept in `Settings::device_ids`), recentering
+(calibration_view.rs). `update::enabled()` is off until Yawbreaker has releases of its own.
+
 Rust replacement for HidHide UI + vJoy UI + Joystick Gremlin. Uses existing HidHide/vJoy drivers.
 License: GPL-3.0-or-later (tinyasr is GPL; versions before the switch were MIT).
 Plans (local only, gitignored): phases 0-10 in plans/ROADMAP.md (phases 0-8 done; R14+ profiles only, no R13); Linux port (phase 10, Linux only,
@@ -21,7 +28,7 @@ branch (16.x) - read it for behavior. Work on ONE crate per session.
   gob-i18n = Fluent i18n: the app passes its embedded languages (`joystick-gobloon` main.rs `LANGUAGES`: `lang/en.ftl`
   (default) + de, es, fr, ko, ru, zh) to `I18n::new`; more `lang/*.ftl` load from `<exe>/lang/`. Chinese/Korean glyphs
   come from Windows fonts (msyh.ttc, malgun.ttf; joystick-gobloon style.rs).
-- crates/joystick-gobloon    eframe/egui GUI binary -> JoystickGobloon.exe; OS code only in src/platform/ (`Desktop` trait:
+- crates/joystick-gobloon    eframe/egui GUI binary -> Yawbreaker.exe; OS code only in src/platform/ (`Desktop` trait:
   data dir, fonts, single instance, keys, window/tray (`Window` handle), autostart, updates; windows/ = Win32 + Inno Setup)
 - joystick-gobloon overlay.rs = game overlay (Settings > Overlay): a deferred viewport (transparent, on top,
   click-through) whose lines `logic` builds from RunnerStatus (also while in the tray); Ctrl+Alt+F polled from
@@ -61,7 +68,7 @@ branch (16.x) - read it for behavior. Work on ONE crate per session.
 - crates/gob-vjoy    talks to the vJoy driver directly (direct.rs: device_NNN handles + IOCTLs, HID caps; no
   vJoyInterface.dll / vJoyConfig.exe); VJoy::acquire -> Device (reset+release on drop); axis slots 1..8 like
   gob-input. Config = HID descriptors in HKLM\...\services\vjoy\Parameters\DeviceNN (descriptor.rs, vJoy 2.1.9
-  layout), changed by `JoystickGobloon.exe --vjoy-config <vJoyConfig-style args>` run elevated (configure.rs).
+  layout), changed by `Yawbreaker.exe --vjoy-config <vJoyConfig-style args>` run elevated (configure.rs).
   Examples `vjoy_info [--sweep <id>]` (read-only), `vjoy_config <args>` (UAC, changes the user's vJoy)
 - crates/gob-virtual virtual joysticks (linux/service.rs: through SystemGobloon when it runs, devices kept by the service,
   `Emitter` writes to the lent uinput fd, virtual.gob moved there once), the interface engine and GUI use: `Backend` (devices, acquire, config, capabilities)
@@ -225,7 +232,7 @@ branch (16.x) - read it for behavior. Work on ONE crate per session.
 - The product name in UI, docs, installer and release notes is "Joystick Gobloon" (two words); its system
   part is "System Gobloon" there too (two words), `SystemGobloon` only in code, binary, unit and paths;
   Never "JoyGob"/"joygob" (it was only a chat nickname): not in code, identifiers, crate or file names, comments
-  or docs. Code uses `joystick-gobloon` (crate), `JoystickGobloon` (types, exe and file names), `JOYSTICK_GOBLOON_`
+  or docs. Code uses `joystick-gobloon` (crate), `Yawbreaker` (types, exe and file names), `JOYSTICK_GOBLOON_`
   (env vars). Exception: default names of virtual devices are "JoyGob N" (joysticks) and "GameGob N" (gamepads).
 - Profiles are Joystick Gobloon's own format (since 2026-10-23): human-readable XML, changed freely for what
   Joystick Gobloon needs; no workarounds to stay readable by Gremlin. Gremlin profiles must still import
@@ -235,11 +242,11 @@ branch (16.x) - read it for behavior. Work on ONE crate per session.
   backend crates behind a common interface; UI, engine and model use only the interface and its capabilities, never
   `windows::`/`cfg(windows)`/`cfg(target_os)`. A platform part (e.g. our own Windows driver instead of vJoy) must be
   replaceable without touching UI or logic. Layout and migration: plans/LINUX_PLAN.md, "Архитектура".
-- Settings: TOML text in %APPDATA%\JoystickGobloon\settings.gob (old settings.toml is read once), programs of
+- Settings: TOML text in %APPDATA%\Yawbreaker\settings.gob (old settings.toml is read once), programs of
   the Applications page in apps.gob next to it. If the exe's folder has its own settings.gob, that folder is
   used instead for settings, apps and the log (joystick-gobloon/src/settings.rs `data_dir`).
 - Messages: technical output (processing results, import/engine warnings, errors) goes to the log: one file per
-  run in `logs/` next to the settings (`JoystickGobloon_<date>_<time>.log`, newest 10 kept) via the `log` crate (English, not i18n; joystick-gobloon/src/logfile.rs).
+  run in `logs/` next to the settings (`Yawbreaker_<date>_<time>.log`, newest 10 kept) via the `log` crate (English, not i18n; joystick-gobloon/src/logfile.rs).
   Only warnings/errors that matter to a general user become dialogs (`JoystickGobloonApp::error` / `alerts`),
   translated; routine info goes to the status bar. No report/diagnostics windows.
   Log levels (Settings > General > Log level: All = debug+, Important = info+, Critical (default) = warn+;
@@ -257,10 +264,10 @@ branch (16.x) - read it for behavior. Work on ONE crate per session.
   (`0.9.0-alpha.45+3.g728daf5`, joystick-gobloon build.rs), `[workspace.package] version` only without git.
   `bash .github/scripts/next-version.sh` prints the next version.
 - Releases (.github/workflows/release.yml): push to `main` publishes `v<version>`, push to `dev` a
-  pre-release `v<version>-alpha.<run>`; both ship the Inno Setup installer (installer/JoystickGobloon.iss), a
+  pre-release `v<version>-alpha.<run>`; both ship the Inno Setup installer (installer/Yawbreaker.iss), a
   portable zip and a Linux AppImage (job `appimage`, tools/linux/appimage.sh; it updates itself in place). The installer bundles the signed HidHide and vJoy 2.1.9.1 (jshafer817) installers
   (downloaded by release.yml, SHA-256 pinned) and runs each when its driver is missing; no
-  speech libraries are shipped; uninstall runs `JoystickGobloon.exe
+  speech libraries are shipped; uninstall runs `Yawbreaker.exe
   --hidhide-unregister`. `JOYSTICK_GOBLOON_VERSION` (env at build time) is the version the app shows. CI (ci.yml) checks commit
   messages, runs fmt, cargo-machete (unused dependencies), clippy -D warnings and tests on pull requests and work branches,
   and clippy + tests on Linux (job `linux`).
@@ -304,9 +311,9 @@ branch (16.x) - read it for behavior. Work on ONE crate per session.
 - target\debug\settings.gob = local debug settings (copy of the user's + `multi_instance = true`): debug runs
   never touch the installed copy's settings and may run next to the user's own debug window.
   `cargo clean` deletes it: recreate it the same way.
-- HidHide hides the VKB sticks; target\debug\JoystickGobloon.exe and examples\monitor.exe are whitelisted.
+- HidHide hides the VKB sticks; target\debug\Yawbreaker.exe and examples\monitor.exe are whitelisted.
 - Profile device GUIDs come from another PC: use "Map controls" (banner on the Devices page).
-- Joystick Gobloon whitelists its own exe in HidHide on start: scratch builds land there too, unregister them afterwards.
+- Yawbreaker puts its own exe on HidHide's program list only with `hidhide_whitelist_self` (off by default).
 - vJoy reports only on change: start `monitor` BEFORE activating a profile to see vJoy output.
 - No real Xbox controller here: ViGEmBus 1.22 (signed, installed 2026-10-25) makes virtual Xbox 360 pads;
   `cargo test -p gob-input --test vigem -- --ignored` reads one back through XInput (vigem-client, tests only).
