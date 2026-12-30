@@ -442,7 +442,7 @@ impl Default for Settings {
             profile_dir: None,
             show_tray: true,
             close_to_tray: false,
-            minimize_to_tray: false,
+            minimize_to_tray: true,
             tray_double_click_activates: true,
             start_with_windows: false,
             focus_used_input: true,
