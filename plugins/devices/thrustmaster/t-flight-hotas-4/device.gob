@@ -1,0 +1,132 @@
+# Thrustmaster T.Flight Hotas 4 with its switch on PC.
+id = "thrustmaster-t-flight-hotas-4"
+name = "T.Flight Hotas 4"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0xB67C
+
+[[match]]
+vid = 0x044F
+name = "T.Flight Hotas 4"
+
+[[view]]
+id = "main"
+name = "HOTAS"
+image = "views/main.png"
+
+[[control]]
+id = "throttle"
+name = "Throttle"
+kind = "axis"
+at = [90, 110]
+side = "left"
+
+[[control]]
+id = "rocker"
+name = "Rocker"
+kind = "axis"
+at = [170, 70]
+side = "left"
+
+[[control]]
+id = "square"
+name = "Square"
+kind = "button"
+at = [263, 107]
+side = "left"
+
+[[control]]
+id = "cross"
+name = "Cross"
+kind = "button"
+at = [270, 127]
+side = "left"
+
+[[control]]
+id = "circle"
+name = "Circle"
+kind = "button"
+at = [273, 150]
+side = "left"
+
+[[control]]
+id = "triangle"
+name = "Triangle"
+kind = "button"
+at = [206, 188]
+side = "left"
+
+[[control]]
+id = "r2"
+name = "R2"
+kind = "button"
+at = [300, 60]
+side = "left"
+
+[[control]]
+id = "l2"
+name = "L2"
+kind = "button"
+at = [295, 85]
+side = "left"
+
+[[control]]
+id = "share"
+name = "SHARE"
+kind = "button"
+at = [203, 429]
+side = "left"
+
+[[control]]
+id = "options"
+name = "OPTIONS"
+kind = "button"
+at = [251, 439]
+side = "left"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [410, 35]
+side = "right"
+
+[[control]]
+id = "l1"
+name = "L1"
+kind = "button"
+at = [450, 42]
+side = "right"
+
+[[control]]
+id = "l3"
+name = "L3"
+kind = "button"
+at = [485, 55]
+side = "right"
+
+[[control]]
+id = "r3"
+name = "R3"
+kind = "button"
+at = [520, 50]
+side = "right"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "button"
+at = [380, 118]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [430, 200]
+side = "right"

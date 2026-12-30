@@ -80,6 +80,44 @@ fn channels_pick_the_newest_release_they_take() {
     );
 }
 
+#[test]
+fn a_new_version_found_on_start_asks_before_downloading() {
+    use egui_kittest::kittest::Queryable;
+    let i18n = I18n::new(crate::LANGUAGES, None);
+    let found = || {
+        State::Available(Release {
+            version: Version::parse("99.0.0").unwrap(),
+            asset: release("v99.0.0", false).assets.remove(0),
+        })
+    };
+    let mut h = egui_kittest::Harness::builder()
+        .with_size(egui::Vec2::new(800.0, 600.0))
+        .with_accessibility_check(false)
+        .with_context_setup(|ctx| crate::style::install_fonts(ctx, false))
+        .build_ui_state(
+            move |ui, u: &mut Updater| u.dialog(ui.ctx(), &i18n),
+            Updater {
+                state: found(),
+                job: None,
+                tell: false,
+            },
+        );
+    h.run_steps(3);
+    assert!(
+        h.query_by_label_contains("Later").is_none(),
+        "asked for with the button: no notice"
+    );
+    h.state_mut().tell = true;
+    h.run_steps(3);
+    h.get_by_label_contains("99.0.0");
+    assert!(h.state().job.is_none(), "nothing is downloaded unasked");
+    h.get_by_label("Later").click();
+    h.run_steps(3);
+    assert!(h.query_by_label_contains("Later").is_none());
+    assert!(matches!(h.state().state, State::Available(_)));
+    assert!(h.state().job.is_none());
+}
+
 fn zip_with(dir: &Path, names: &[&str]) -> PathBuf {
     use std::io::Write;
     let path = dir.join("test.zip");
@@ -464,12 +502,12 @@ fn asks_github_for_the_latest_release() {
     assert!(latest(UpdateChannel::Release).unwrap().is_none());
 }
 
-/// Network: downloads the 0.4.0 portable zip, checks its digest and unpacks it.
+/// Network: downloads the 1.4.0 portable zip, checks its digest and unpacks it.
 #[test]
 #[ignore]
 fn downloads_and_unpacks_a_release() {
     let release: GhRelease = agent()
-        .get("https://api.github.com/repos/h0useRus/JoystickGobloon/releases/tags/v0.4.0")
+        .get("https://api.github.com/repos/lambertoalmonacil/Yawbreaker/releases/tags/v1.4.0")
         .call()
         .unwrap()
         .body_mut()
@@ -482,7 +520,7 @@ fn downloads_and_unpacks_a_release() {
         .unwrap();
     assert!(asset.digest.is_some(), "GitHub gives the digest");
     let release = Release {
-        version: Version::parse("0.4.0").unwrap(),
+        version: Version::parse("1.4.0").unwrap(),
         asset,
     };
     let Prepared::Portable(dir) = prepare(&release).unwrap() else {

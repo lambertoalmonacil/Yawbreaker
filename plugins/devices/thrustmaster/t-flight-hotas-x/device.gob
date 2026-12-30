@@ -1,0 +1,132 @@
+# Thrustmaster T.Flight Hotas X with its switch on PC.
+id = "thrustmaster-t-flight-hotas-x"
+name = "T.Flight Hotas X"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0xB108
+
+[[match]]
+vid = 0x044F
+name = "T.Flight Hotas X"
+
+[[view]]
+id = "main"
+name = "HOTAS"
+image = "views/main.png"
+
+[[control]]
+id = "throttle"
+name = "Throttle"
+kind = "axis"
+at = [103, 280]
+side = "left"
+
+[[control]]
+id = "rocker"
+name = "Rocker"
+kind = "axis"
+at = [60, 300]
+side = "left"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [125, 205]
+side = "left"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [138, 225]
+side = "left"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [148, 250]
+side = "left"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [163, 305]
+side = "left"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [85, 212]
+side = "left"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [78, 235]
+side = "left"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [239, 45]
+side = "left"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "button"
+at = [206, 93]
+side = "left"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+at = [245, 25]
+side = "right"
+
+[[control]]
+id = "button_4"
+name = "Button 4"
+kind = "button"
+at = [270, 22]
+side = "right"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [284, 45]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [273, 130]
+side = "right"
+
+[[control]]
+id = "se"
+name = "SE"
+kind = "button"
+at = [313, 410]
+side = "right"
+
+[[control]]
+id = "st"
+name = "ST"
+kind = "button"
+at = [329, 386]
+side = "right"

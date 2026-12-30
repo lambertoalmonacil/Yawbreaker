@@ -57,8 +57,8 @@ thread_local! {
     static LIVE: RefCell<Option<Live>> = const { RefCell::new(None) };
 }
 
-/// Tray images (assets/icon/tray-*.svg): the logo's joystick on a green circle while a
-/// profile is active, on a light grey one otherwise; one per Windows tray size.
+/// Tray images (assets/icon/tray-*.svg): the logo with a green arrow while a
+/// profile is active, a grey one otherwise; one per Windows tray size.
 const ICONS: [(u32, &[u8], &[u8]); 4] = [
     (
         16,

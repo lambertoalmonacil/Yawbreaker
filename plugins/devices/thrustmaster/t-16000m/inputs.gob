@@ -1,4 +1,4 @@
-slider = "axis:slider"
+throttle_slider = "axis:slider"
 button_1 = "button:1"
 button_10 = "button:10"
 button_11 = "button:11"

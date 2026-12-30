@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon/Yawbreaker.svg" width="140" alt="Yawbreaker logo">
+</p>
+
 # Yawbreaker Mapper
 
 Hides your sticks, creates virtual joysticks and maps one to the other, for Windows. Yawbreaker is a **modified
@@ -9,7 +13,9 @@ What it changes:
 - **Phantom presses**: *Calibration* counts button presses too short for a finger and can ignore them.
 - **Same stick, any USB port**: a controller with a serial number keeps its profiles and calibration.
 - **Recenter**: makes the rest position the center, after asking.
-- Its own settings folder (`%APPDATA%\Yawbreaker`), and no automatic updates.
+- Its own settings folder (`%APPDATA%\Yawbreaker`).
+- **Updates**: looks for a new version on every start and asks before installing it.
+- **Controllers page**: pictures of flight and racing controllers with their buttons and axes marked.
 - It adds itself to HidHide's allowed programs only when *Settings > See hidden devices* is switched on.
 
 Profiles keep Joystick Gobloon's file format, so both programs open them.
@@ -18,10 +24,6 @@ Build: `cargo build --release` gives `target/release/Yawbreaker.exe`. The rest o
 
 ---
 
-<p align="center">
-  <img src="assets/icon/Yawbreaker.svg" width="140" alt="Joystick Gobloon logo">
-</p>
-
 <h1 align="center">Joystick Gobloon</h1>
 
 <p align="center">
@@ -29,8 +31,8 @@ Build: `cargo build --release` gives `target/release/Yawbreaker.exe`. The rest o
 </p>
 
 <p align="center">
-  <a href="https://github.com/h0useRus/JoystickGobloon/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/h0useRus/JoystickGobloon?label=release"></a>
-  <a href="https://github.com/h0useRus/JoystickGobloon/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/h0useRus/JoystickGobloon/ci.yml?branch=dev&label=CI"></a>
+  <a href="https://github.com/lambertoalmonacil/Yawbreaker/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/lambertoalmonacil/Yawbreaker?label=release"></a>
+  <a href="https://github.com/lambertoalmonacil/Yawbreaker/actions/workflows/release.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/lambertoalmonacil/Yawbreaker/release.yml?branch=main&label=CI"></a>
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4">
   <img alt="Linux" src="https://img.shields.io/badge/Linux-AppImage-FCC624">
   <a href="https://discord.gg/8cd9APqwG4"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
@@ -39,7 +41,7 @@ Build: `cargo build --release` gives `target/release/Yawbreaker.exe`. The rest o
 
 <p align="center">
   <a href="https://h0userus.github.io/joystick-gobloon/"><b>Website</b></a> ·
-  <a href="https://github.com/h0useRus/JoystickGobloon/releases/latest"><b>Download</b></a> ·
+  <a href="https://github.com/lambertoalmonacil/Yawbreaker/releases/latest"><b>Download</b></a> ·
   <a href="https://h0userus.github.io/joystick-gobloon/learn.html"><b>Documentation</b></a> ·
   <a href="https://h0userus.github.io/joystick-gobloon/emulation.html"><b>Virtual devices and hiding</b></a> ·
   <a href="https://discord.gg/8cd9APqwG4"><b>Discord</b></a>
@@ -100,7 +102,7 @@ Everything else — every action with a picture of its editor, Windows and Linux
 ## Getting started
 
 **Windows 10 / 11 (x64):** download the installer from the
-[latest release](https://github.com/h0useRus/JoystickGobloon/releases/latest) (or the portable zip). It installs the
+[latest release](https://github.com/lambertoalmonacil/Yawbreaker/releases/latest) (or the portable zip). It installs the
 signed **HidHide** and **vJoy 2.1.9.1** drivers when they are missing. Import your Joystick Gremlin profile (use
 **Map controls** on the Devices page if it was made on another PC) or start one with the **wizard** (the wand
 button), hide your sticks and press **Activate** (▶).
@@ -112,7 +114,7 @@ password once, then import your profile or use the wizard as above.
 Code signing through SignPath is being set up ([code signing policy](docs/CODE_SIGNING.md)); until then Windows
 SmartScreen may warn on the first start: *More info → Run anyway*.
 
-> **Status:** 1.0 — stable. Bugs and ideas are welcome in [issues](https://github.com/h0useRus/JoystickGobloon/issues)
+> **Status:** 1.0 — stable. Bugs and ideas are welcome in [issues](https://github.com/lambertoalmonacil/Yawbreaker/issues)
 > and on [Discord](https://discord.gg/8cd9APqwG4).
 
 ## Building from source

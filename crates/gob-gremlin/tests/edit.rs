@@ -143,6 +143,15 @@ fn move_child_reorders() {
 }
 
 #[test]
+fn a_startup_mode_the_profile_lacks_is_none() {
+    let mut p = sample();
+    p.set_startup_mode("Use Heuristic");
+    assert_eq!(p.startup_mode(), None);
+    p.set_startup_mode("Default");
+    assert_eq!(p.startup_mode().as_deref(), Some("Default"));
+}
+
+#[test]
 fn rename_mode_updates_every_reference() {
     let mut p = sample();
     assert!(p.rename_mode("Default", "Main"));

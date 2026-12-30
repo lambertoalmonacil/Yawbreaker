@@ -3,7 +3,7 @@ id = "thrustmaster-t-16000m"
 name = "T.16000M"
 brand = "Thrustmaster"
 credit = "Product images (c) Thrustmaster"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x044F
@@ -22,143 +22,143 @@ image = "views/main.png"
 id = "button_1"
 name = "Button 1"
 kind = "button"
-at = [467, 323]
-glyph = [756, -116]
+at = [322, 128]
+glyph = [611, -311]
 side = "right"
 
 [[control]]
 id = "button_2"
 name = "Button 2"
 kind = "button"
-at = [471, 518]
-glyph = [761, 1]
+at = [326, 323]
+glyph = [616, -194]
 
 [[control]]
 id = "button_3"
 name = "Button 3"
 kind = "button"
-at = [396, 422]
-glyph = [756, 128]
+at = [251, 227]
+glyph = [611, -67]
 
 [[control]]
 id = "button_4"
 name = "Button 4"
 kind = "button"
-at = [550, 420]
-glyph = [764, 255]
+at = [405, 225]
+glyph = [619, 60]
 side = "right"
 
 [[control]]
 id = "hat_1"
 name = "Hat 1"
 kind = "hat"
-at = [474, 423]
-glyph = [232, -103]
+at = [329, 228]
+glyph = [87, -298]
 side = "right"
 
 [[control]]
 id = "button_5"
 name = "Button 5"
 kind = "button"
-at = [210, 455]
-glyph = [32, 260]
+at = [65, 260]
+glyph = [-113, 65]
 
 [[control]]
 id = "button_6"
 name = "Button 6"
 kind = "button"
-at = [260, 495]
-glyph = [33, 138]
+at = [115, 300]
+glyph = [-112, -57]
 
 [[control]]
 id = "button_7"
 name = "Button 7"
 kind = "button"
-at = [314, 535]
-glyph = [26, 4]
+at = [169, 340]
+glyph = [-119, -191]
 
 [[control]]
 id = "button_8"
 name = "Button 8"
 kind = "button"
-at = [302, 666]
-glyph = [31, 719]
+at = [157, 471]
+glyph = [-114, 524]
 
 [[control]]
 id = "button_9"
 name = "Button 9"
 kind = "button"
-at = [245, 602]
-glyph = [32, 614]
+at = [100, 407]
+glyph = [-113, 419]
 
 [[control]]
 id = "button_10"
 name = "Button 10"
 kind = "button"
-at = [202, 542]
-glyph = [30, 497]
+at = [57, 347]
+glyph = [-115, 302]
 
 [[control]]
 id = "button_11"
 name = "Button 11"
 kind = "button"
-at = [690, 431]
-glyph = [1056, 127]
+at = [545, 236]
+glyph = [911, -68]
 side = "right"
 
 [[control]]
 id = "button_16"
 name = "Button 16"
 kind = "button"
-at = [700, 535]
-glyph = [1075, 494]
+at = [555, 340]
+glyph = [930, 299]
 side = "right"
 
 [[control]]
 id = "button_12"
 name = "Button 12"
 kind = "button"
-at = [638, 476]
-glyph = [1062, 262]
+at = [493, 281]
+glyph = [917, 67]
 side = "right"
 
 [[control]]
 id = "button_13"
 name = "Button 13"
 kind = "button"
-at = [601, 524]
-glyph = [1072, 368]
+at = [456, 329]
+glyph = [927, 173]
 side = "right"
 
 [[control]]
 id = "button_14"
 name = "Button 14"
 kind = "button"
-at = [607, 659]
-glyph = [1066, 778]
+at = [462, 464]
+glyph = [921, 583]
 side = "right"
 
 [[control]]
 id = "button_15"
 name = "Button 15"
 kind = "button"
-at = [655, 584]
-glyph = [1074, 624]
+at = [510, 389]
+glyph = [929, 429]
 side = "right"
 
 [[control]]
-id = "slider"
+id = "throttle_slider"
 name = "Slider"
 kind = "axis"
-at = [458, 831]
-glyph = [218, 1076]
-side = "right"
+at = [313, 636]
+glyph = [73, 881]
+side = "left"
 
 [[control]]
 id = "stick"
 name = "Stick"
 kind = "stick"
 parts = ["x", "y", "twist"]
-at = [458, 621]
-glyph = [728, 1094]
+at = [313, 426]
+glyph = [583, 899]
 side = "right"

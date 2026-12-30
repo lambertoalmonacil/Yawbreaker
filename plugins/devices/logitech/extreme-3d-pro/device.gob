@@ -1,10 +1,9 @@
 # Logitech G (formerly Saitek) Extreme 3D Pro joystick.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "logitech-extreme-3d-pro"
 name = "Extreme 3D Pro"
 brand = "Logitech"
 credit = "Product images (c) Logitech"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x046D
@@ -24,5 +23,118 @@ name = "Extreme 3D"
 
 [[view]]
 id = "main"
-name = "Stick"
+name = "Top"
 image = "views/main.png"
+
+[[view]]
+id = "side"
+name = "Side"
+image = "views/side.png"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "button"
+view = "side"
+at = [215, 165]
+side = "left"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+view = "side"
+at = [293, 132]
+side = "right"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [343, 222]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [370, 285]
+side = "left"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [217, 305]
+side = "left"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [250, 348]
+side = "left"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [150, 422]
+side = "left"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [208, 438]
+side = "left"
+
+[[control]]
+id = "button_11"
+name = "Button 11"
+kind = "button"
+at = [148, 560]
+side = "left"
+
+[[control]]
+id = "button_12"
+name = "Button 12"
+kind = "button"
+at = [205, 545]
+side = "left"
+
+[[control]]
+id = "pov"
+name = "POV"
+kind = "hat"
+at = [407, 212]
+side = "right"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [470, 222]
+side = "right"
+
+[[control]]
+id = "button_4"
+name = "Button 4"
+kind = "button"
+at = [446, 285]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [440, 520]
+side = "right"
+
+[[control]]
+id = "throttle_slider"
+name = "Throttle"
+kind = "axis"
+at = [330, 790]
+side = "right"

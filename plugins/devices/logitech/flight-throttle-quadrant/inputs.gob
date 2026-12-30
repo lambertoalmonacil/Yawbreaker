@@ -1,0 +1,18 @@
+lever_1 = "axis:x"
+lever_2 = "axis:y"
+lever_3 = "axis:z"
+detent_1 = "button:7"
+detent_2 = "button:8"
+detent_3 = "button:9"
+
+[t1_t2]
+up = "button:1"
+down = "button:2"
+
+[t3_t4]
+up = "button:3"
+down = "button:4"
+
+[t5_t6]
+up = "button:5"
+down = "button:6"

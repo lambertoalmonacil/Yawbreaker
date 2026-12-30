@@ -57,19 +57,113 @@ fn stack(cards: &[(f32, f32)], room: f32) -> Vec<f32> {
     tops
 }
 
-/// How far the photo reaches at a card's height: the least of its start and the most of its end,
-/// as shares of its width. A card reaching past the photo's top or bottom keeps off all of it.
-fn reach(outline: &[[f32; 2]], top: f32, bottom: f32, height: f32) -> [f32; 2] {
-    let n = outline.len() as f32;
-    if n == 0.0 || bottom > height {
-        return [0.0, 1.0];
-    }
-    let band = |y: f32| ((y / height * n).max(0.0) as usize).min(outline.len() - 1);
-    let mut rows = outline[band(top)..=band(bottom)]
+/// How far the photo reaches: its start and its end, as shares of its width.
+fn reach(outline: &[[f32; 2]]) -> [f32; 2] {
+    let [start, end] = outline
         .iter()
-        .filter(|b| b[0] < b[1]);
-    let first = rows.next().copied().unwrap_or([0.5, 0.5]);
-    rows.fold(first, |a, b| [a[0].min(b[0]), a[1].max(b[1])])
+        .filter(|b| b[0] < b[1])
+        .fold([1.0f32, 0.0f32], |a, b| [a[0].min(b[0]), a[1].max(b[1])]);
+    if start < end {
+        [start, end]
+    } else {
+        [0.0, 1.0]
+    }
+}
+
+/// How far `p` is from the line `a`-`b`.
+fn distance(p: Vec2, a: Vec2, b: Vec2) -> f32 {
+    let along = b - a;
+    let t = ((p - a).dot(along) / along.length_sq().max(1e-6)).clamp(0.0, 1.0);
+    (a + along * t - p).length()
+}
+
+fn cross(a: (Vec2, Vec2), b: (Vec2, Vec2)) -> bool {
+    let side = |a: Vec2, b: Vec2, p: Vec2| (b - a).x * (p - a).y - (b - a).y * (p - a).x;
+    side(a.0, a.1, b.0) * side(a.0, a.1, b.1) < 0.0
+        && side(b.0, b.1, a.0) * side(b.0, b.1, a.1) < 0.0
+}
+
+/// Where the cards go beside a photo.
+struct Room {
+    height: f32,
+    /// Where the lines of the left and the right cards bend.
+    bends: [f32; 2],
+    /// From a card's top to its line.
+    title: f32,
+}
+
+/// The column (0 = left) and the top of every card, so that no lines cross where that can be:
+/// from the columns asked for, cards change places or columns while it gets better.
+fn arrange(spots: &[Vec2], heights: &[f32], left: &[bool], room: &Room) -> Vec<(usize, f32)> {
+    let tops = |column: &[usize]| {
+        let wants: Vec<(f32, f32)> = column
+            .iter()
+            .map(|&i| (spots[i].y - room.title, heights[i]))
+            .collect();
+        stack(&wants, room.height)
+    };
+    let cost = |columns: &[Vec<usize>; 2]| {
+        let mut lines = Vec::with_capacity(spots.len());
+        let mut cost = 0.0;
+        for (side, column) in columns.iter().enumerate() {
+            for (&i, top) in column.iter().zip(tops(column)) {
+                let bend = Vec2::new(room.bends[side], top + room.title);
+                cost += (spots[i] - bend).length();
+                // Below the photo's end the page has to be scrolled.
+                cost += 5.0 * (top + heights[i] - room.height).max(0.0);
+                lines.push((bend, spots[i]));
+            }
+        }
+        for (n, &a) in lines.iter().enumerate() {
+            for (m, &b) in lines.iter().enumerate() {
+                if m > n && cross(a, b) {
+                    cost += 2000.0;
+                }
+                // Through another control's spot.
+                if m != n && (a.1 - b.1).length() > 9.0 && distance(b.1, a.0, a.1) < 9.0 {
+                    cost += 300.0;
+                }
+            }
+        }
+        cost
+    };
+    let mut columns = [true, false].map(|side| {
+        let mut column: Vec<usize> = (0..spots.len()).filter(|&i| left[i] == side).collect();
+        column.sort_by(|&a, &b| spots[a].y.total_cmp(&spots[b].y));
+        column
+    });
+    let mut best = cost(&columns);
+    // Each round makes it better, so it ends; a few are enough.
+    for _ in 0..12 {
+        let before = best;
+        for card in 0..spots.len() {
+            let from = usize::from(!columns[0].contains(&card));
+            let at = columns[from].iter().position(|&i| i == card).unwrap_or(0);
+            let mut to = (from, at);
+            columns[from].remove(at);
+            for side in 0..2 {
+                for place in 0..=columns[side].len() {
+                    columns[side].insert(place, card);
+                    let now = cost(&columns);
+                    if now < best - 0.01 {
+                        (best, to) = (now, (side, place));
+                    }
+                    columns[side].remove(place);
+                }
+            }
+            columns[to.0].insert(to.1, card);
+        }
+        if best >= before {
+            break;
+        }
+    }
+    let mut out = vec![(0, 0.0); spots.len()];
+    for (side, column) in columns.iter().enumerate() {
+        for (&i, top) in column.iter().zip(tops(column)) {
+            out[i] = (side, top);
+        }
+    }
+    out
 }
 
 /// The photo with the cards right beside it, looking like the list's. Returns the input clicked.
@@ -137,22 +231,38 @@ fn show_cards(
         (places, title_h + 2.0 + lines as f32 * line_h + 2.0 * PAD.y)
     };
     let laid: Vec<_> = cards.iter().map(lay).collect();
-    let mut tops = vec![0.0; cards.len()];
-    let mut bottom = photo.y;
-    for left in [true, false] {
-        let mut order: Vec<usize> = (0..cards.len())
-            .filter(|&i| cards[i].left == left)
-            .collect();
-        order.sort_by(|&a, &b| cards[a].at.y.total_cmp(&cards[b].at.y));
-        let wants: Vec<(f32, f32)> = order
-            .iter()
-            .map(|&i| (cards[i].at.y * scale - laid[i].1 / 2.0, laid[i].1))
-            .collect();
-        for (&i, top) in order.iter().zip(stack(&wants, photo.y)) {
-            tops[i] = top;
-            bottom = bottom.max(top + laid[i].1);
-        }
-    }
+    let heights: Vec<f32> = laid.iter().map(|l| l.1).collect();
+    let reach = reach(outline).map(|x| x * photo.x);
+    // The best places take a while to find: kept until something changes size.
+    let sizes = heights.iter().map(|h| h.to_bits());
+    let known = ui
+        .scope_id()
+        .with(("picture-places", photo.x.to_bits()))
+        .with((
+            photo.y.to_bits(),
+            reach.map(f32::to_bits),
+            sizes.collect::<Vec<_>>(),
+            cards
+                .iter()
+                .map(|c| (c.at.x.to_bits(), c.at.y.to_bits(), c.left))
+                .collect::<Vec<_>>(),
+        ));
+    let places: Vec<(usize, f32)> = ui.data(|d| d.get_temp(known)).unwrap_or_else(|| {
+        let spots: Vec<Vec2> = cards.iter().map(|c| c.at * scale).collect();
+        let left: Vec<bool> = cards.iter().map(|c| c.left).collect();
+        let room = Room {
+            height: photo.y,
+            bends: [reach[0] - GAP / 2.0, reach[1] + GAP / 2.0],
+            title: PAD.y + title_h / 2.0,
+        };
+        let places = arrange(&spots, &heights, &left, &room);
+        ui.data_mut(|d| d.insert_temp(known, places.clone()));
+        places
+    });
+    let bottom = places
+        .iter()
+        .zip(&heights)
+        .fold(photo.y, |bottom, (p, h)| bottom.max(p.1 + h));
 
     let (rect, _) = ui.allocate_exact_size(Vec2::new(width, bottom + line_h), Sense::hover());
     let photo = Rect::from_min_size(
@@ -176,22 +286,15 @@ fn show_cards(
     let mut order: Vec<usize> = (0..cards.len()).collect();
     order.sort_by_key(|&i| cards[i].parts.iter().any(|p| p.on));
     for i in order {
-        let (c, (places, card_h)) = (&cards[i], &laid[i]);
-        let reach = reach(
-            outline,
-            tops[i] - BETWEEN,
-            tops[i] + card_h + BETWEEN,
-            photo.height(),
-        );
-        let x = if c.left {
-            photo.left() + reach[0] * photo.width() - GAP - column
+        let (c, (parts, card_h)) = (&cards[i], &laid[i]);
+        let (side, top) = places[i];
+        let left = side == 0;
+        let x = if left {
+            photo.left() + reach[0] - GAP - column
         } else {
-            photo.left() + reach[1] * photo.width() + GAP
+            photo.left() + reach[1] + GAP
         };
-        let card = Rect::from_min_size(
-            Pos2::new(x, rect.top() + tops[i]),
-            Vec2::new(column, *card_h),
-        );
+        let card = Rect::from_min_size(Pos2::new(x, rect.top() + top), Vec2::new(column, *card_h));
         let spot = photo.min + c.at * scale;
         let id = ui.scope_id().with(("picture-card", &c.title, i));
         let near = Rect::from_center_size(spot, Vec2::splat(20.0));
@@ -201,7 +304,7 @@ fn show_cards(
             .on_hover_cursor(egui::CursorIcon::PointingHand);
         response
             .widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, c.title.as_str()));
-        let places: Vec<Rect> = places
+        let places: Vec<Rect> = parts
             .iter()
             .map(|&(x, line, w)| {
                 let min = card.min + PAD + Vec2::new(x, title_h + 2.0 + line as f32 * line_h);
@@ -220,7 +323,7 @@ fn show_cards(
         let lit = c.parts.iter().any(|p| p.on);
         let hot = lit || response.hovered();
         // Line, spot and card, in the list's colors.
-        let (edge, bend) = if c.left {
+        let (edge, bend) = if left {
             (card.right(), card.right() + GAP / 2.0)
         } else {
             (card.left(), card.left() - GAP / 2.0)
@@ -380,6 +483,12 @@ fn paint_spot(
     }
 }
 
+/// The inputs' bindings and the profile's actions by id.
+type Bindings<'a> = (
+    &'a BTreeMap<Key, Bound<'a>>,
+    &'a HashMap<&'a str, &'a Action>,
+);
+
 /// What the picture needs of the controller's device plugin.
 pub(super) struct Pictured {
     id: String,
@@ -399,6 +508,21 @@ fn key_of(input: Input) -> Key {
 }
 
 impl Pictured {
+    pub(super) fn of(p: &gob_devices::DevicePlugin) -> Self {
+        Self {
+            id: p.id().to_string(),
+            views: p
+                .manifest
+                .views
+                .iter()
+                .map(|v| (v.id.clone(), v.name.clone()))
+                .collect(),
+            controls: p.manifest.controls.clone(),
+            inputs: p.inputs.clone(),
+            credit: p.manifest.credit.clone(),
+        }
+    }
+
     /// A control's inputs with their part names, each once: a POV hat is one input.
     fn keys(&self, c: &Control) -> Vec<(String, Key, Input)> {
         let mut out: Vec<(String, Key, Input)> = Vec::new();
@@ -438,11 +562,21 @@ impl Pictured {
     }
 }
 
-/// A control's name: translated when it is a common one ("Trigger"), else as on the device.
+/// A control's name: translated when it is a common one ("Trigger",
+/// "Button 7"), else as on the device.
 fn control_name(i18n: &I18n, c: &Control) -> String {
     let key = format!("control-{}", c.id);
     let name = i18n.tr(&key);
-    if name == key { c.name.clone() } else { name }
+    if name != key {
+        return name;
+    }
+    let numbered = |word: &str, key: &str| {
+        let n: u32 = c.name.strip_prefix(word)?.parse().ok()?;
+        Some(i18n.trf(key, &[("n", n.into())]))
+    };
+    numbered("Button ", "vjoy-button-n")
+        .or_else(|| numbered("Hat ", "vjoy-hat-n"))
+        .unwrap_or_else(|| c.name.clone())
 }
 
 impl DevicesView {
@@ -455,18 +589,7 @@ impl DevicesView {
         if p.manifest.controls.is_empty() {
             return None;
         }
-        Some(Pictured {
-            id: p.id().to_string(),
-            views: p
-                .manifest
-                .views
-                .iter()
-                .map(|v| (v.id.clone(), v.name.clone()))
-                .collect(),
-            controls: p.manifest.controls.clone(),
-            inputs: p.inputs.clone(),
-            credit: p.manifest.credit.clone(),
-        })
+        Some(Pictured::of(p))
     }
 
     /// The page is not shown: its pictures leave the memory.
@@ -493,7 +616,8 @@ impl DevicesView {
         })
     }
 
-    /// The picture with its cards. Returns the input whose card was clicked.
+    /// The picture with its cards, saying what each input does in the profile (`bound`: the inputs'
+    /// bindings and the actions by id), else its name. Returns the input whose card was clicked.
     #[allow(clippy::too_many_arguments)]
     pub(super) fn picture(
         &mut self,
@@ -501,8 +625,7 @@ impl DevicesView {
         i18n: &I18n,
         device: &DeviceState,
         shown: &Pictured,
-        rows: &BTreeMap<Key, Bound>,
-        index: &HashMap<&str, &Action>,
+        bound: Option<Bindings>,
         selected: Option<Key>,
         // Height to fit in.
         room: f32,
@@ -538,21 +661,30 @@ impl DevicesView {
             .filter(|c| c.view == view)
             .map(|c| {
                 let keys = shown.keys(c);
+                let title = control_name(i18n, c);
+                let says = |key: Key| match bound {
+                    Some((rows, index)) => {
+                        let bound = rows.get(&key).copied().unwrap_or(Bound::None);
+                        self.input_text(i18n, bound, index)
+                    }
+                    None => Some(input_name(i18n, key, None)).filter(|name| *name != title),
+                };
+                let texts: Vec<_> = keys.iter().map(|(_, key, _)| says(*key)).collect();
                 Card {
                     at: Vec2::new(c.at[0], c.at[1]),
                     left: c.side == Side::Left,
-                    title: control_name(i18n, c),
+                    title,
                     selected: keys.iter().any(|(_, k, _)| Some(*k) == selected),
                     parts: keys
                         .into_iter()
-                        .map(|(part, key, input)| {
-                            let bound = rows.get(&key).copied().unwrap_or(Bound::None);
+                        .zip(texts)
+                        .map(|((part, key, input), text)| {
                             let value = gob_devices::axis_value(device, input);
                             Part {
                                 label: part_label(i18n, &part),
                                 name: part,
                                 key,
-                                text: self.input_text(i18n, bound, index),
+                                text,
                                 on: match value {
                                     Some(v) => self.axis_moving(&device.info.guid, key.1, v, now),
                                     None => gob_devices::is_active(device, input),
@@ -742,11 +874,65 @@ mod tests {
         assert_eq!(stack(&[(-10.0, 20.0), (5.0, 20.0)], 100.0), [0.0, 25.0]);
         assert_eq!(stack(&[(90.0, 20.0), (95.0, 20.0)], 100.0), [55.0, 80.0]);
         assert_eq!(stack(&[(0.0, 60.0), (0.0, 60.0)], 100.0), [0.0, 65.0]);
-        // A narrow top half and a wide bottom one: only cards up there come closer.
-        let outline = [[0.4, 0.6], [0.1, 1.0]];
-        assert_eq!(reach(&outline, -5.0, 40.0, 100.0), [0.4, 0.6]);
-        assert_eq!(reach(&outline, 40.0, 60.0, 100.0), [0.1, 1.0]);
-        assert_eq!(reach(&outline, 90.0, 120.0, 100.0), [0.0, 1.0]);
+        assert_eq!(reach(&[[0.4, 0.6], [1.0, 0.0], [0.1, 0.9]]), [0.1, 0.9]);
+        assert_eq!(reach(&[]), [0.0, 1.0]);
+    }
+
+    /// Every shipped picture, at the size of a small window.
+    #[test]
+    fn no_lines_cross_on_any_picture() {
+        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../plugins/devices");
+        let catalog = gob_devices::Catalog::load(&[dir.into()]);
+        let mut bad = Vec::new();
+        for plugin in &catalog.plugins {
+            let shown = Pictured::of(plugin);
+            for (view, _) in &shown.views {
+                let on: Vec<&Control> = shown.controls.iter().filter(|c| c.view == *view).collect();
+                if on.is_empty() {
+                    continue;
+                }
+                let image = &plugin
+                    .manifest
+                    .views
+                    .iter()
+                    .find(|v| v.id == *view)
+                    .unwrap()
+                    .image;
+                let bytes = std::fs::read(plugin.dir.join(image)).unwrap();
+                let size =
+                    |at: usize| u32::from_be_bytes(bytes[at..at + 4].try_into().unwrap()) as f32;
+                let (w, h) = (size(16), size(20));
+                let scale = (700.0 / w).min(800.0 / h);
+                let spots: Vec<Vec2> = on
+                    .iter()
+                    .map(|c| Vec2::new(c.at[0], c.at[1]) * scale)
+                    .collect();
+                let heights: Vec<f32> = on
+                    .iter()
+                    .map(|c| 30.0 + 16.0 * if c.parts().len() > 2 { 4.0 } else { 1.0 })
+                    .collect();
+                let left: Vec<bool> = on.iter().map(|c| c.side == Side::Left).collect();
+                let room = Room {
+                    height: h * scale,
+                    bends: [-11.0, w * scale + 11.0],
+                    title: 14.0,
+                };
+                let places = arrange(&spots, &heights, &left, &room);
+                let lines: Vec<(Vec2, Vec2)> = places
+                    .iter()
+                    .zip(&spots)
+                    .map(|(p, s)| (Vec2::new(room.bends[p.0], p.1 + room.title), *s))
+                    .collect();
+                for n in 0..lines.len() {
+                    for m in 0..n {
+                        if cross(lines[n], lines[m]) {
+                            bad.push(format!("{} {view}: {} x {}", shown.id, on[m].id, on[n].id));
+                        }
+                    }
+                }
+            }
+        }
+        assert!(bad.is_empty(), "{bad:#?}");
     }
 
     #[test]

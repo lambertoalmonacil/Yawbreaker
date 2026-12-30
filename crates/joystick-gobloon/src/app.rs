@@ -23,6 +23,7 @@ enum Page {
     Apps,
     VJoy,
     Viewer,
+    Gallery,
     Calibration,
     Scripts,
     Game,
@@ -464,6 +465,7 @@ impl JoystickGobloonApp {
             Ok("apps") => app.page = Page::Apps,
             Ok("vjoy") => app.page = Page::VJoy,
             Ok("viewer") => app.page = Page::Viewer,
+            Ok("gallery") => app.page = Page::Gallery,
             Ok("calibration") => app.page = Page::Calibration,
             Ok("scripts") => app.page = Page::Scripts,
             Ok("game") => app.page = Page::Game,
@@ -672,9 +674,8 @@ impl JoystickGobloonApp {
                     .any(|d| style::has_cjk(&d.info.name));
             style::release_cjk(ctx, keep);
         }
-        if away(Page::Devices, false) {
-            self.devices_view.release_pictures();
-        }
+        // Also between the Devices and the Controllers page: each shows other ones.
+        self.devices_view.release_pictures();
         if away(Page::Game, self.game_window) {
             self.game_view.release_pictures();
         }
@@ -1922,6 +1923,7 @@ impl JoystickGobloonApp {
         let devices = self.input.devices();
         if self.viewer_window {
             let mut devices = devices.clone();
+            crate::viewer_view::number_vjoy(&mut devices, &self.vjoy_view.device_list());
             devices.extend(self.logical_device());
             let (viewer, i18n) = (&mut self.viewer_view, &self.i18n);
             let title = i18n.tr("nav-viewer");
@@ -2219,7 +2221,7 @@ impl JoystickGobloonApp {
     }
 
     /// The rail's pages: page, icon (empty: drawn, the Game page), short label, tooltip.
-    const NAV_PAGES: [(Page, &'static str, &'static str, &'static str); 8] = [
+    const NAV_PAGES: [(Page, &'static str, &'static str, &'static str); 9] = [
         (
             Page::Devices,
             icon::JOYSTICK,
@@ -2238,6 +2240,12 @@ impl JoystickGobloonApp {
             icon::CHART_LINE,
             "nav-label-viewer",
             "nav-viewer",
+        ),
+        (
+            Page::Gallery,
+            icon::IMAGES,
+            "nav-label-gallery",
+            "nav-gallery",
         ),
         (
             Page::Calibration,
@@ -2437,7 +2445,7 @@ impl JoystickGobloonApp {
                 }
                 // Calibration has nothing to add or remove; the Game page and the viewer keep
                 // their buttons with them, as both can move into their own window.
-                Page::Viewer | Page::Calibration | Page::Game | Page::Settings => {}
+                Page::Viewer | Page::Gallery | Page::Calibration | Page::Game | Page::Settings => {}
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let active = self.activation.is_active();
@@ -3041,9 +3049,18 @@ impl eframe::App for JoystickGobloonApp {
         if self.vjoy_view.busy() {
             ctx.request_repaint_after(std::time::Duration::from_millis(300));
         }
-        if let Some(prepared) = self.updater.poll(ctx) {
-            self.update = Some(prepared);
-            self.request(Pending::Update, ctx);
+        match self.updater.poll() {
+            Some(Ok(prepared)) => {
+                self.update = Some(prepared);
+                self.request(Pending::Update, ctx);
+            }
+            Some(Err(e)) => {
+                let text = self
+                    .i18n
+                    .trf("update-install-error", &[("error", e.into())]);
+                self.error(text);
+            }
+            None => {}
         }
         self.activation_done();
         if let Some(k) = &mut self.keep_alive {
@@ -3226,7 +3243,7 @@ impl eframe::App for JoystickGobloonApp {
             && ((shown
                 && matches!(
                     self.page,
-                    Page::Devices | Page::Viewer | Page::Calibration | Page::Game
+                    Page::Devices | Page::Viewer | Page::Gallery | Page::Calibration | Page::Game
                 ))
                 || self.viewer_window
                 || self.calibration_window
@@ -3394,6 +3411,10 @@ impl eframe::App for JoystickGobloonApp {
             .frame(frame)
             .show(root, |ui| match self.page {
                 Page::Devices => self.devices_page(ui),
+                Page::Gallery => {
+                    let devices = self.input.devices();
+                    self.devices_view.gallery(ui, &self.i18n, &devices);
+                }
                 Page::Apps => {
                     let running = self.switched.as_ref().map(|(path, _, _)| path.as_path());
                     let current = self.profile.as_ref().and_then(|p| p.path.as_deref());
@@ -3427,6 +3448,7 @@ impl eframe::App for JoystickGobloonApp {
                 }
                 Page::Viewer => {
                     let mut devices = self.input.devices();
+                    crate::viewer_view::number_vjoy(&mut devices, &self.vjoy_view.device_list());
                     devices.extend(self.logical_device());
                     if self.viewer_view.show(ui, &self.i18n, &devices, false) {
                         self.viewer_window = true;
@@ -3636,6 +3658,7 @@ impl eframe::App for JoystickGobloonApp {
         self.switch_dialogs(ctx);
         self.gremlin_dialog(ctx);
         self.cloak_dialog(ctx);
+        self.updater.dialog(ctx, &self.i18n);
         self.alert_dialog(ctx);
         self.detached_windows(ctx);
     }

@@ -17,14 +17,15 @@ use serde::{Deserialize, Serialize};
 
 use crate::style::{self, icon};
 
-const LATEST: &str = "https://api.github.com/repos/h0useRus/JoystickGobloon/releases/latest";
+const LATEST: &str = "https://api.github.com/repos/lambertoalmonacil/Yawbreaker/releases/latest";
 /// The newest releases, alpha builds included (newest first).
-const RECENT: &str = "https://api.github.com/repos/h0useRus/JoystickGobloon/releases?per_page=30";
+const RECENT: &str =
+    "https://api.github.com/repos/lambertoalmonacil/Yawbreaker/releases?per_page=30";
 /// The release pages, read when the API refuses: `/latest` redirects to the latest final
 /// release's tag, `.atom` lists the newest releases (only 10, the API path reads 30: enough
 /// for an update, a build without this copy's file is rare), `/download/<tag>/<file>` serves
 /// an asset.
-const PAGES: &str = "https://github.com/h0useRus/JoystickGobloon/releases";
+const PAGES: &str = "https://github.com/lambertoalmonacil/Yawbreaker/releases";
 /// The restarted copy waits for the old process (`--wait-pid <pid>`) before the
 /// single-instance check, which would otherwise hand over to the old window.
 pub const WAIT_PID: &str = "--wait-pid";
@@ -82,8 +83,8 @@ enum Done {
 pub struct Updater {
     state: State,
     job: Option<Receiver<Done>>,
-    /// Download and apply a found update without asking (the check on start).
-    auto: bool,
+    /// Tell about a found update in a dialog (the check on start).
+    tell: bool,
 }
 
 impl Default for Updater {
@@ -91,15 +92,14 @@ impl Default for Updater {
         Self {
             state: State::Idle,
             job: None,
-            auto: false,
+            tell: false,
         }
     }
 }
 
-/// Off in Yawbreaker: the releases above are Joystick Gobloon's and would replace this program.
-/// Turn it on (except in debug builds) once Yawbreaker publishes releases of its own.
+/// Debug builds never update.
 pub fn enabled() -> bool {
-    false
+    !cfg!(debug_assertions)
 }
 
 /// Managed by the system's installer (Windows: the setup's uninstaller is next to the exe).
@@ -121,13 +121,13 @@ fn exe_dir() -> Option<PathBuf> {
 }
 
 impl Updater {
-    /// Asks GitHub for the newest release of `channel` in the background. `auto`: install it
-    /// right away.
-    pub fn check(&mut self, ctx: &egui::Context, auto: bool, which: UpdateChannel) {
+    /// Asks GitHub for the newest release of `channel` in the background. `tell`: a
+    /// newer one opens [`Self::dialog`].
+    pub fn check(&mut self, ctx: &egui::Context, tell: bool, which: UpdateChannel) {
         if self.job.is_some() {
             return;
         }
-        self.auto = auto;
+        self.tell = tell;
         self.state = State::Checking;
         let (tx, rx) = channel();
         let ctx = ctx.clone();
@@ -145,7 +145,7 @@ impl Updater {
             return;
         }
         self.job = None;
-        self.auto = false;
+        self.tell = false;
         self.state = State::Idle;
     }
 
@@ -165,17 +165,15 @@ impl Updater {
         self.job = Some(rx);
     }
 
-    /// Collects background work; returns an update to apply (the app closes for it).
-    pub fn poll(&mut self, ctx: &egui::Context) -> Option<Prepared> {
+    /// Collects background work; returns an update to apply (the app closes for it) or why its
+    /// download failed.
+    pub fn poll(&mut self) -> Option<Result<Prepared, String>> {
         let done = self.job.as_ref()?.try_recv().ok()?;
         self.job = None;
         match done {
             Done::Checked(Ok(Some(release))) => {
                 log::info!("update: version {} is available", release.version);
                 self.state = State::Available(release);
-                if self.auto && enabled() {
-                    self.download(ctx);
-                }
                 None
             }
             Done::Checked(Ok(None)) => {
@@ -184,18 +182,53 @@ impl Updater {
             }
             Done::Downloaded(Ok(prepared)) => {
                 self.state = State::Idle;
-                Some(prepared)
+                Some(Ok(prepared))
             }
-            Done::Checked(Err(e)) | Done::Downloaded(Err(e)) => {
+            Done::Checked(Err(e)) => {
                 log::warn!("update: {e}");
                 self.state = State::Failed(e);
                 None
             }
+            Done::Downloaded(Err(e)) => {
+                log::warn!("update: {e}");
+                self.state = State::Failed(e.clone());
+                Some(Err(e))
+            }
         }
     }
 
-    /// The update block of the About page: a status line and a button, each centered by the
-    /// caller's top-down layout.
+    /// The notice of a new version found on start: update now or later.
+    pub fn dialog(&mut self, ctx: &egui::Context, i18n: &I18n) {
+        let State::Available(release) = &self.state else {
+            return;
+        };
+        if !self.tell {
+            return;
+        }
+        let version = release.version.to_string();
+        let mut choice = None;
+        style::modal(ctx, "update").show(ctx, |ui| {
+            ui.set_width(420.0);
+            let title = i18n.trf("update-available", &[("version", version.into())]);
+            style::dialog_title(ui, Some((icon::GIFT, None)), &title);
+            ui.label(i18n.trf("update-ask", &[("current", crate::VERSION.into())]));
+            let install = format!("{}  {}", icon::DOWNLOAD_SIMPLE, i18n.tr("update-install"));
+            let buttons = [
+                style::DialogButton::primary(install),
+                style::DialogButton::secondary(i18n.tr("update-later")),
+            ];
+            choice = style::dialog_buttons(ui, &buttons);
+        });
+        if let Some(button) = choice {
+            self.tell = false;
+            if button == 0 {
+                self.download(ctx);
+            }
+        }
+    }
+
+    /// The update block of the settings: a status line and a button, placed by the caller's
+    /// layout.
     pub fn ui(&mut self, ui: &mut egui::Ui, i18n: &I18n, channel: UpdateChannel) {
         let busy = self.job.is_some();
         let weak = |t: String| RichText::new(t).weak();
@@ -258,7 +291,7 @@ impl Updater {
                 )
                 .on_disabled_hover_text(i18n.tr("update-debug"));
             if install.clicked() {
-                self.auto = false;
+                self.tell = false;
                 self.download(ui.ctx());
             }
         } else if ui
@@ -313,12 +346,14 @@ fn latest(channel: UpdateChannel) -> Result<Option<Release>, String> {
     match api() {
         Ok(releases) => newest(releases, &current, suffix, channel),
         // GitHub refused (403/429: the request limit; the pages have none) or failed (5xx).
-        // Other answers (404: no final release yet) and network errors stay what they are:
-        // the pages would only say the same, or fail again slowly.
+        // Other answers and network errors stay what they are: the pages would only say the
+        // same, or fail again slowly.
         Err(e @ ureq::Error::StatusCode(403 | 429 | 500..=599)) => {
             log::debug!("update: GitHub API: {e}; reading the release pages");
             from_pages(channel, &current, suffix).map_err(|p| format!("{e}; release pages: {p}"))
         }
+        // No final release yet.
+        Err(ureq::Error::StatusCode(404)) => Ok(None),
         Err(e) => Err(e.to_string()),
     }
 }

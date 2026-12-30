@@ -1492,7 +1492,7 @@ impl Profile {
                 }
             }
         }
-        if self.startup_mode().as_deref() == Some(old) {
+        if self.settings.child_text("startup-mode").as_deref() == Some(old) {
             self.settings.replace_text(old, new);
         }
         true
@@ -1513,7 +1513,7 @@ impl Profile {
             }
         }
         self.inputs.retain(|b| b.mode != name);
-        if self.startup_mode().as_deref() == Some(name) {
+        if self.settings.child_text("startup-mode").as_deref() == Some(name) {
             let first = self.modes[0].name.clone();
             self.settings.replace_text(name, &first);
         }

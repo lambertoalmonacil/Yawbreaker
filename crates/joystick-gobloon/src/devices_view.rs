@@ -17,6 +17,7 @@ use crate::settings::DeviceLayout;
 use crate::style::{self, icon};
 use gob_core::lanes::Shape;
 
+mod gallery;
 mod picture;
 
 const LIVE_WIDTH: f32 = 110.0;
@@ -176,6 +177,8 @@ pub struct DevicesView {
     axis_moves: HashMap<(String, u32), (f32, f64)>,
     /// The device plugins with their pictures, loaded when first needed.
     pictures: Option<crate::mapping::Mapper>,
+    /// The controller opened on the Controllers page (plugin id).
+    gallery_open: Option<String>,
     /// The lane editor's state: made when it is switched on, dropped when off.
     lanes: Option<Box<crate::lanes_view::LanesState>>,
 }
@@ -913,7 +916,7 @@ impl DevicesView {
             if self.picture_editor {
                 egui::Panel::right(egui::Id::unique(("picture-editor", tab.guid)))
                     .resizable(true)
-                    .default_size(400.0)
+                    .default_size(456.0)
                     .min_size(300.0)
                     .show(ui, |ui| {
                         picked = self.picture_editor_head(ui, i18n, shown, selected);
@@ -1019,8 +1022,15 @@ impl DevicesView {
                     egui::ScrollArea::vertical()
                         .auto_shrink(false)
                         .show(ui, |ui| {
-                            let clicked =
-                                self.picture(ui, i18n, live, shown, &rows, &index, selected, room);
+                            let clicked = self.picture(
+                                ui,
+                                i18n,
+                                live,
+                                shown,
+                                Some((&rows, &index)),
+                                selected,
+                                room,
+                            );
                             picked = clicked.or(picked);
                         });
                 });

@@ -3,7 +3,7 @@ id = "thrustmaster-twcs-throttle"
 name = "TWCS Throttle"
 brand = "Thrustmaster"
 credit = "Product images (c) Thrustmaster"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x044F
@@ -22,95 +22,98 @@ image = "views/main.png"
 id = "button_2"
 name = "Button 2"
 kind = "button"
-at = [648, 352]
-glyph = [885, 188]
+at = [648, 127]
+glyph = [885, -37]
 side = "right"
 
 [[control]]
 id = "button_3"
 name = "Button 3"
 kind = "button"
-at = [604, 362]
-glyph = [888, 60]
+at = [604, 137]
+glyph = [888, -165]
+side = "right"
 
 [[control]]
 id = "button_4"
 name = "Button 4"
 kind = "button"
-at = [569, 347]
-glyph = [885, -76]
+at = [569, 122]
+glyph = [885, -301]
+side = "right"
 
 [[control]]
 id = "button_5"
 name = "Button 5"
 kind = "button"
-at = [551, 409]
-glyph = [893, 342]
+at = [551, 184]
+glyph = [893, 117]
+side = "right"
 
 [[control]]
 id = "button_6"
 name = "Button 6"
 kind = "button"
-at = [501, 386]
-glyph = [493, -178]
+at = [501, 161]
+glyph = [493, -403]
 side = "right"
 
 [[control]]
 id = "hat_2"
 name = "Hat 2"
 kind = "hat"
-at = [303, 358]
-glyph = [-117, 295]
+at = [303, 133]
+glyph = [-117, 70]
 
 [[control]]
 id = "button_1"
 name = "Button 1"
 kind = "button"
-at = [271, 460]
-glyph = [-107, 664]
+at = [271, 235]
+glyph = [-107, 439]
 
 [[control]]
 id = "hat_3"
 name = "Hat 3"
 kind = "hat"
-at = [280, 434]
-glyph = [-112, 490]
+at = [280, 209]
+glyph = [-112, 265]
 
 [[control]]
 id = "hat_1"
 name = "Hat 1"
 kind = "hat"
-at = [350, 308]
-glyph = [-112, 115]
+at = [350, 83]
+glyph = [-112, -110]
 
 [[control]]
 id = "throttle"
 name = "Throttle"
 kind = "axis"
-at = [591, 574]
-glyph = [960, 812]
+at = [591, 349]
+glyph = [960, 587]
 side = "right"
 
 [[control]]
 id = "rocker"
 name = "Rocker"
 kind = "axis"
-at = [605, 475]
-glyph = [955, 676]
+at = [605, 250]
+glyph = [955, 451]
 side = "right"
 
 [[control]]
 id = "wheel"
 name = "Wheel"
 kind = "axis"
-at = [696, 299]
-glyph = [948, 556]
+at = [696, 74]
+glyph = [948, 331]
 side = "right"
 
 [[control]]
-id = "mini_stick"
+id = "ministick"
 name = "Mini-stick"
 kind = "stick"
-at = [501, 389]
-glyph = [-119, -155]
+at = [501, 164]
+glyph = [-119, -380]
 side = "right"

@@ -1253,6 +1253,34 @@ mod tests {
     }
 
     #[test]
+    fn a_virtual_button_is_picked_from_a_grid() {
+        let mut h = harness("en");
+        let id = h.state().id.clone();
+        let step = MacroStep::VjoyButton {
+            device: 1,
+            id: 58,
+            pressed: true,
+        };
+        let p = &mut h.state_mut().profile;
+        p.insert_macro_steps(&id, 0, &[step]);
+        h.set_size(egui::vec2(1100.0, 620.0));
+        h.run_steps(3);
+        h.get_by_label_contains("58").click();
+        h.run_steps(3);
+        h.get_by_value("Button 58").click();
+        h.run_steps(3);
+        let at = |label: &str| h.get_by_label(label).rect().min;
+        assert_eq!(at("1").y, at("16").y, "16 buttons in a row");
+        assert_eq!(at("1").x, at("113").x);
+        h.get_by_label("60").click();
+        h.run_steps(3);
+        assert!(matches!(
+            steps(&h)[..],
+            [MacroStep::VjoyButton { id: 60, .. }]
+        ));
+    }
+
+    #[test]
     fn records_edits_and_removes_steps() {
         let mut h = harness("en");
         let (tx, rx) = std::sync::mpsc::channel();

@@ -1,0 +1,206 @@
+# Thrustmaster HOTAS Warthog throttle (the stick is a device of its own).
+id = "thrustmaster-hotas-warthog-throttle"
+name = "HOTAS Warthog Throttle"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0x0404
+
+[[match]]
+vid = 0x044F
+name = "Throttle - HOTAS Warthog"
+
+[[view]]
+id = "main"
+name = "Throttle"
+image = "views/main.png"
+
+[[view]]
+id = "panel"
+name = "Panel"
+image = "views/main.png"
+
+[[control]]
+id = "throttle_left"
+name = "Left throttle"
+kind = "axis"
+at = [298, 130]
+side = "left"
+
+[[control]]
+id = "throttle_right"
+name = "Right throttle"
+kind = "axis"
+at = [538, 160]
+side = "left"
+
+[[control]]
+id = "pinky_switch"
+name = "PINKY"
+kind = "lever"
+at = [193, 150]
+side = "left"
+
+[[control]]
+id = "throttle_button"
+name = "Throttle button"
+kind = "button"
+at = [445, 20]
+side = "left"
+
+[[control]]
+id = "idle_left"
+name = "IDLE L"
+kind = "button"
+at = [403, 500]
+side = "left"
+
+[[control]]
+id = "idle_right"
+name = "IDLE R"
+kind = "button"
+at = [430, 520]
+side = "left"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [712, 40]
+side = "right"
+
+[[control]]
+id = "ministick"
+name = "Mini stick"
+kind = "stick"
+parts = ["x", "y", "push"]
+at = [716, 75]
+side = "right"
+
+[[control]]
+id = "mic"
+name = "MIC"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [735, 137]
+side = "right"
+
+[[control]]
+id = "speedbrake"
+name = "Speedbrake"
+kind = "lever"
+at = [723, 225]
+side = "right"
+
+[[control]]
+id = "boat"
+name = "BOAT"
+kind = "lever"
+at = [698, 290]
+side = "right"
+
+[[control]]
+id = "china"
+name = "CHINA"
+kind = "lever"
+at = [683, 365]
+side = "right"
+
+[[control]]
+id = "flaps"
+name = "Flaps"
+kind = "switch"
+view = "panel"
+at = [226, 425]
+side = "left"
+
+[[control]]
+id = "eac"
+name = "EAC"
+kind = "button"
+view = "panel"
+at = [168, 595]
+side = "left"
+
+[[control]]
+id = "rdr"
+name = "RDR ALTM"
+kind = "button"
+view = "panel"
+at = [275, 630]
+side = "left"
+
+[[control]]
+id = "ap_engage"
+name = "ENGAGE"
+kind = "button"
+view = "panel"
+at = [383, 670]
+side = "left"
+
+[[control]]
+id = "ap_mode"
+name = "PATH / ALT"
+kind = "switch"
+view = "panel"
+at = [453, 690]
+side = "left"
+
+[[control]]
+id = "silence"
+name = "L/G WRN"
+kind = "button"
+view = "panel"
+at = [546, 592]
+side = "right"
+
+[[control]]
+id = "friction"
+name = "Slider"
+kind = "axis"
+view = "panel"
+at = [673, 570]
+side = "right"
+
+[[control]]
+id = "apu"
+name = "APU"
+kind = "button"
+view = "panel"
+at = [623, 500]
+side = "right"
+
+[[control]]
+id = "eng_left"
+name = "ENG OPER L"
+kind = "switch"
+view = "panel"
+at = [628, 425]
+side = "right"
+
+[[control]]
+id = "eng_right"
+name = "ENG OPER R"
+kind = "switch"
+view = "panel"
+at = [735, 450]
+side = "right"
+
+[[control]]
+id = "flow_left"
+name = "FUEL FLOW L"
+kind = "button"
+view = "panel"
+at = [703, 330]
+side = "right"
+
+[[control]]
+id = "flow_right"
+name = "FUEL FLOW R"
+kind = "button"
+view = "panel"
+at = [811, 365]
+side = "right"

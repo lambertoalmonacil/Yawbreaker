@@ -842,6 +842,8 @@ pub struct Engine {
     script_keys: HashMap<InputKey, usize>,
     /// The profile's modes, for scripts' `mode.switch`.
     script_modes: HashSet<String>,
+    /// vJoy devices the scripts' output variables name.
+    script_vjoy: BTreeSet<u32>,
     /// Keys and virtual stick hats scripts hold, released by [`Engine::release_all`].
     script_keys_down: Vec<Key>,
     script_hats: Vec<(u32, u8)>,
@@ -876,7 +878,6 @@ impl Engine {
         let index = profile.action_index();
         let start = profile
             .startup_mode()
-            .filter(|m| profile.modes.iter().any(|x| &x.name == m))
             .or_else(|| profile.modes.first().map(|m| m.name.clone()))
             .unwrap_or_else(|| "Default".into());
         let mut engine = Self {
@@ -968,6 +969,7 @@ impl Engine {
             scripts: None,
             script_keys: HashMap::default(),
             script_modes: HashSet::default(),
+            script_vjoy: BTreeSet::new(),
             script_keys_down: Vec::new(),
             script_hats: Vec::new(),
             action_labels: HashMap::default(),
@@ -1272,6 +1274,7 @@ impl Engine {
                     .collect(),
                 _ => Vec::new(),
             })
+            .chain(self.script_vjoy.iter().copied())
             .collect()
     }
 
@@ -1522,6 +1525,14 @@ impl Engine {
         if loaded.is_empty() {
             return;
         }
+        self.script_vjoy = loaded
+            .iter()
+            .flat_map(|s| &s.values)
+            .filter_map(|(_, v)| match v {
+                gob_core::ScriptValue::Vjoy { device, .. } => Some(*device),
+                _ => None,
+            })
+            .collect();
         let mut host = ScriptHost::load(&loaded);
         let modes: Vec<(String, Option<String>)> = profile
             .modes

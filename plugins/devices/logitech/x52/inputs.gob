@@ -1,0 +1,58 @@
+throttle = "axis:z"
+button_d = "button:7"
+slider = "axis:slider"
+mouse_button = "button:31"
+scroll_wheel = "button:32"
+function = "button:27"
+start_stop = "button:28"
+reset = "button:29"
+pinkie = "button:6"
+button_c = "button:5"
+fire = "button:2"
+button_a = "button:3"
+button_b = "button:4"
+hat_view = "hat:1"
+mode_m1 = "button:24"
+mode_m2 = "button:25"
+mode_m3 = "button:26"
+
+[button_e]
+twist = "axis:ry"
+push = "button:8"
+
+[button_i]
+twist = "axis:rx"
+push = "button:30"
+
+[hat_throttle]
+up = "button:20"
+right = "button:21"
+down = "button:22"
+left = "button:23"
+
+[hat_thumb]
+up = "button:16"
+right = "button:17"
+down = "button:18"
+left = "button:19"
+
+[trigger]
+first = "button:1"
+second = "button:15"
+
+[stick]
+x = "axis:x"
+y = "axis:y"
+twist = "axis:rz"
+
+[t1_t2]
+up = "button:9"
+down = "button:10"
+
+[t3_t4]
+up = "button:11"
+down = "button:12"
+
+[t5_t6]
+up = "button:13"
+down = "button:14"

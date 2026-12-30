@@ -174,7 +174,13 @@ pub(crate) const LAST_VJOY_DEVICE: &str = "vjoy-last-device";
 /// Temp memory key of the gamepad picked last, the default for new map-to-gamepad actions.
 pub(crate) const LAST_GAMEPAD: &str = "gamepad-last";
 
-/// One output button of a quickmap popup.
+/// The button list of a virtual stick: a grid of this many columns, like the Virtual joysticks
+/// page's.
+const BUTTON_COLUMNS: f32 = 16.0;
+const BUTTON_CELL: egui::Vec2 = egui::Vec2::new(40.0, 36.0);
+const BUTTON_GAP: f32 = 8.0;
+
+/// One output button of a grid ([`Editor::output_grid`]).
 struct Cell {
     output: VirtualOutput,
     /// Text on the button.
@@ -2138,6 +2144,52 @@ impl Editor<'_> {
             .unwrap_or(0)
     }
 
+    /// Outputs (`cells`) as buttons `height` high, those in use marked and those another action
+    /// of this input writes disabled. A click closes the popup they are in and returns the output.
+    fn output_grid(
+        &self,
+        ui: &mut egui::Ui,
+        action: &str,
+        current: &VirtualOutput,
+        cells: Vec<Cell>,
+        height: f32,
+    ) -> Option<VirtualOutput> {
+        let mut picked = None;
+        let marks = self.output_marks(action);
+        let blocked = self.input_outputs(action);
+        ui.horizontal_wrapped(|ui| {
+            for cell in cells {
+                let selected = cell.output == *current;
+                let enabled = selected || !blocked.contains(&cell.output);
+                let (mark, count) = if enabled {
+                    marks.mark(&cell.output)
+                } else {
+                    (OutputMark::Free, 0)
+                };
+                // Allocated at its size, not in a scope: a scope never wraps the row.
+                let size = egui::Vec2::new(cell.width, height);
+                let r = ui
+                    .allocate_ui(size, |ui| {
+                        if !enabled {
+                            ui.disable();
+                        }
+                        style::output_button(ui, cell.label, size, selected, mark, count)
+                    })
+                    .inner;
+                let r = r
+                    .on_hover_ui(|ui| {
+                        ui.label(marks.tooltip(self.i18n, &cell.output, &cell.name));
+                    })
+                    .on_disabled_hover_text(self.i18n.tr("output-same-input"));
+                if r.clicked() {
+                    picked = Some(cell.output);
+                    ui.close();
+                }
+            }
+        });
+        picked
+    }
+
     /// Quickmap button: a popup with a tab per device and its outputs (`cells`) as buttons,
     /// those in use marked; returns the clicked output. `current` = the action's device and
     /// output; `salt` tells apart several of one action.
@@ -2161,8 +2213,6 @@ impl Editor<'_> {
         .config(config)
         .ui(ui, |ui| {
             ui.set_width(44.0 * 10.0);
-            let marks = self.output_marks(action);
-            let blocked = self.input_outputs(action);
             let mut tab: u32 = ui.data(|m| m.get_temp(tab_id)).unwrap_or(current.0);
             if !tabs.iter().any(|(id, _)| *id == tab) {
                 tab = tabs.first().map_or(1, |(id, _)| *id);
@@ -2176,37 +2226,8 @@ impl Editor<'_> {
             });
             ui.data_mut(|m| m.insert_temp(tab_id, tab));
             ui.separator();
-            ui.horizontal_wrapped(|ui| {
-                ui.spacing_mut().item_spacing = egui::Vec2::splat(4.0);
-                for cell in cells(tab) {
-                    let selected = cell.output == *current.1;
-                    let enabled = selected || !blocked.contains(&cell.output);
-                    let (mark, count) = if enabled {
-                        marks.mark(&cell.output)
-                    } else {
-                        (OutputMark::Free, 0)
-                    };
-                    // Allocated at its size, not in a scope: a scope never wraps the row.
-                    let size = egui::Vec2::new(cell.width, 26.0);
-                    let r = ui
-                        .allocate_ui(size, |ui| {
-                            if !enabled {
-                                ui.disable();
-                            }
-                            style::output_button(ui, cell.label, size, selected, mark, count)
-                        })
-                        .inner;
-                    let r = r
-                        .on_hover_ui(|ui| {
-                            ui.label(marks.tooltip(self.i18n, &cell.output, &cell.name));
-                        })
-                        .on_disabled_hover_text(self.i18n.tr("output-same-input"));
-                    if r.clicked() {
-                        picked = Some(cell.output);
-                        ui.close();
-                    }
-                }
-            });
+            ui.spacing_mut().item_spacing = egui::Vec2::splat(4.0);
+            picked = self.output_grid(ui, action, current.1, cells(tab), 26.0);
         });
         // Closed: the next opening starts on the action's device again.
         if open.is_none() {
@@ -2217,7 +2238,7 @@ impl Editor<'_> {
     }
 
     /// Device and output pickers of a virtual stick output of type `ty` (button, axis or hat):
-    /// a device list, an output list with the uses marked and the quickmap. Returns the picked
+    /// a device list, an output list with the uses marked (buttons: a grid) and the quickmap. Returns the picked
     /// device and output id (one the device has). `salt` tells apart several pickers of one
     /// action (macro steps).
     pub(crate) fn vjoy_target(
@@ -2250,23 +2271,6 @@ impl Editor<'_> {
                     }
                 }
             });
-        let marks = self.output_marks(action);
-        let blocked = self.input_outputs(action);
-        egui::ComboBox::from_id_salt(("vjoy-input", action, salt))
-            .selected_text(name(input_id))
-            .height(320.0)
-            .show_ui(ui, |ui| {
-                for &n in &inputs {
-                    let output = OutputMarks::vjoy(device, ty, n);
-                    let off = n != input_id && blocked.contains(&output);
-                    if self
-                        .output_item(ui, &marks, &output, n == input_id, off, name(n))
-                        .clicked()
-                    {
-                        set_input = Some(n);
-                    }
-                }
-            });
         let tabs: Vec<(u32, String)> = devices.iter().map(|d| (d.id, device_name(d.id))).collect();
         let cells = |tab: u32| {
             vjoy_outputs(devices.iter().find(|d| d.id == tab), ty)
@@ -2278,14 +2282,53 @@ impl Editor<'_> {
                         _ => n.to_string(),
                     },
                     name: vjoy_output_name(self.i18n, ty, n),
-                    width: if ty == InputType::Axis { 84.0 } else { 40.0 },
+                    width: if ty == InputType::Axis {
+                        84.0
+                    } else {
+                        BUTTON_CELL.x
+                    },
                 })
                 .collect()
         };
         let current = OutputMarks::vjoy(device, ty, input_id);
-        if let Some(VirtualOutput::Vjoy {
-            device: d, id: n, ..
-        }) = self.quickmap(ui, action, salt, &tabs, (device, &current), cells)
+        let marks = self.output_marks(action);
+        let blocked = self.input_outputs(action);
+        let list = egui::ComboBox::from_id_salt(("vjoy-input", action, salt))
+            .selected_text(name(input_id));
+        // Up to 128 buttons: all in sight as a grid, which needs no quickmap beside it.
+        if ty == InputType::Button {
+            let grid = list.height(400.0).show_ui(ui, |ui| {
+                ui.spacing_mut().item_spacing = egui::Vec2::splat(BUTTON_GAP);
+                let row = BUTTON_COLUMNS * (BUTTON_CELL.x + BUTTON_GAP) - BUTTON_GAP;
+                let width = row.min(ui.ctx().content_rect().width() - 60.0);
+                ui.set_width(width);
+                // The popup takes its size from its first pass, which does not know the rows yet.
+                let columns = ((width + BUTTON_GAP) / (BUTTON_CELL.x + BUTTON_GAP)).floor();
+                let rows = (inputs.len() as f32 / columns.max(1.0)).ceil();
+                ui.set_min_height(rows * (BUTTON_CELL.y + BUTTON_GAP) - BUTTON_GAP);
+                self.output_grid(ui, action, &current, cells(device), BUTTON_CELL.y)
+            });
+            if let Some(Some(VirtualOutput::Vjoy { id, .. })) = grid.inner {
+                set_input = Some(id);
+            }
+        } else {
+            list.height(320.0).show_ui(ui, |ui| {
+                for &n in &inputs {
+                    let output = OutputMarks::vjoy(device, ty, n);
+                    let off = n != input_id && blocked.contains(&output);
+                    if self
+                        .output_item(ui, &marks, &output, n == input_id, off, name(n))
+                        .clicked()
+                    {
+                        set_input = Some(n);
+                    }
+                }
+            });
+        }
+        if ty != InputType::Button
+            && let Some(VirtualOutput::Vjoy {
+                device: d, id: n, ..
+            }) = self.quickmap(ui, action, salt, &tabs, (device, &current), cells)
         {
             set_device = Some(d);
             set_input = Some(n);

@@ -1,0 +1,58 @@
+throttle_left = "axis:rz"
+throttle_right = "axis:z"
+throttle_button = "button:15"
+idle_left = "button:30"
+idle_right = "button:29"
+hat_view = "hat:1"
+eac = "button:24"
+rdr = "button:25"
+ap_engage = "button:26"
+silence = "button:21"
+friction = "axis:slider"
+apu = "button:20"
+flow_left = "button:16"
+flow_right = "button:17"
+
+[pinky_switch]
+fwd = "button:13"
+back = "button:14"
+
+[ministick]
+x = "axis:x"
+y = "axis:y"
+push = "button:1"
+
+[mic]
+up = "button:3"
+right = "button:4"
+down = "button:5"
+left = "button:6"
+push = "button:2"
+
+[speedbrake]
+fwd = "button:7"
+back = "button:8"
+
+[boat]
+fwd = "button:9"
+back = "button:10"
+
+[china]
+fwd = "button:11"
+back = "button:12"
+
+[flaps]
+up = "button:22"
+down = "button:23"
+
+[ap_mode]
+up = "button:27"
+down = "button:28"
+
+[eng_left]
+up = "button:31"
+down = "button:18"
+
+[eng_right]
+up = "button:32"
+down = "button:19"

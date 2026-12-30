@@ -1,0 +1,161 @@
+# Thrustmaster T300 RS wheel with its pedals (GT Edition shown, with a clutch).
+id = "thrustmaster-t300rs"
+name = "T300 RS"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0xB66E
+
+[[match]]
+vid = 0x044F
+pid = 0xB66F
+
+[[match]]
+vid = 0x044F
+pid = 0xB66D
+
+[[match]]
+vid = 0x044F
+name = "T300RS"
+
+[[view]]
+id = "main"
+name = "Wheel"
+image = "views/main.png"
+
+[[view]]
+id = "pedals"
+name = "Pedals"
+image = "views/pedals.png"
+
+[[control]]
+id = "paddle_left"
+name = "Left paddle"
+kind = "button"
+at = [230, 230]
+side = "left"
+
+[[control]]
+id = "l2"
+name = "L2"
+kind = "button"
+at = [201, 293]
+side = "left"
+
+[[control]]
+id = "dpad"
+name = "D-pad"
+kind = "hat"
+at = [259, 373]
+side = "left"
+
+[[control]]
+id = "se"
+name = "SE"
+kind = "button"
+at = [236, 454]
+side = "left"
+
+[[control]]
+id = "ps"
+name = "PS"
+kind = "button"
+at = [346, 525]
+side = "left"
+
+[[control]]
+id = "steering"
+name = "Steering wheel"
+kind = "axis"
+at = [385, 45]
+side = "right"
+
+[[control]]
+id = "paddle_right"
+name = "Right paddle"
+kind = "button"
+at = [625, 235]
+side = "right"
+
+[[control]]
+id = "r2"
+name = "R2"
+kind = "button"
+at = [547, 310]
+side = "right"
+
+[[control]]
+id = "triangle"
+name = "Triangle"
+kind = "button"
+at = [473, 362]
+side = "right"
+
+[[control]]
+id = "square"
+name = "Square"
+kind = "button"
+at = [444, 387]
+side = "right"
+
+[[control]]
+id = "circle"
+name = "Circle"
+kind = "button"
+at = [496, 391]
+side = "right"
+
+[[control]]
+id = "cross"
+name = "Cross"
+kind = "button"
+at = [467, 415]
+side = "right"
+
+[[control]]
+id = "st"
+name = "ST"
+kind = "button"
+at = [471, 468]
+side = "right"
+
+[[control]]
+id = "l3"
+name = "L3"
+kind = "button"
+at = [679, 640]
+side = "right"
+
+[[control]]
+id = "r3"
+name = "R3"
+kind = "button"
+at = [732, 645]
+side = "right"
+
+[[control]]
+id = "clutch"
+name = "Clutch"
+kind = "axis"
+view = "pedals"
+at = [80, 90]
+side = "left"
+
+[[control]]
+id = "brake"
+name = "Brake"
+kind = "axis"
+view = "pedals"
+at = [290, 90]
+side = "left"
+
+[[control]]
+id = "accelerator"
+name = "Accelerator"
+kind = "axis"
+view = "pedals"
+at = [520, 90]
+side = "right"

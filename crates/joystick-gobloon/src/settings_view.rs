@@ -8,7 +8,7 @@ use crate::settings::{LedDefault, LogLevel, Settings, Theme};
 use crate::style::{self, icon};
 
 /// Joystick Gobloon, the program Yawbreaker is made from; so are the author and the donations.
-const REPO_URL: &str = "https://github.com/h0useRus/JoystickGobloon";
+const REPO_URL: &str = "https://github.com/lambertoalmonacil/Yawbreaker";
 const DONATE_URL: &str = "https://www.paypal.com/paypalme/h0userus";
 /// The author's name is not translated.
 const AUTHOR: &str = "Denis Ibragimov";
@@ -128,7 +128,7 @@ pub fn show(
             tray_section(ui, i18n, settings, attached.tray_missing).or(change)
         }
         SettingsTab::General => {
-            let change = general(ui, i18n, settings, attached.polls_devices);
+            let change = general(ui, i18n, settings, updater, attached.polls_devices);
             attached.system_part.section(ui, i18n);
             change
         }
@@ -339,6 +339,7 @@ fn general(
     ui: &mut egui::Ui,
     i18n: &I18n,
     settings: &mut Settings,
+    updater: &mut crate::update::Updater,
     polls_devices: bool,
 ) -> Option<Change> {
     section_title(ui, icon::POWER, &i18n.tr("settings-group-startup"));
@@ -363,10 +364,12 @@ fn general(
         i18n.tr("settings-program-starts-profile"),
     ));
     let updates = crate::update::enabled().then(|| {
-        ui.add(style::switch(
+        let switch = ui.add(style::switch(
             &mut settings.check_updates,
             i18n.tr("settings-check-updates"),
-        ))
+        ));
+        ui.horizontal(|ui| updater.ui(ui, i18n, settings.update_channel));
+        switch
     });
 
     ui.add_space(18.0);

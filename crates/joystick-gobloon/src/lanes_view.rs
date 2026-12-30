@@ -401,6 +401,7 @@ impl LanesState {
         };
         let mut answer = None;
         let modal = style::modal(ctx, "lane-clear").show(ctx, |ui| {
+            ui.set_width(420.0);
             let title = i18n.trf("lane-clear-title", &[("lane", name.into())]);
             style::dialog_title(ui, Some((icon::TRASH, None)), &title);
             ui.label(i18n.trf("lane-clear-text", &[("count", count.into())]));

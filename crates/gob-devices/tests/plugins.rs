@@ -239,11 +239,86 @@ fn logitech_devices_find_their_plugin() {
             "logitech-extreme-3d-pro",
         ),
         (
+            0x046D,
+            0xC24F,
+            "Logitech G29 Driving Force Racing Wheel",
+            "logitech-g29",
+        ),
+        (
             0x06A3,
             0x0763,
             "Saitek Pro Flight Rudder Pedals",
             "logitech-flight-rudder-pedals",
         ),
+        (
+            0x06A3,
+            0x0BAC,
+            "Saitek Pro Flight Yoke",
+            "logitech-flight-yoke-system",
+        ),
+        (
+            0x046D,
+            0xC262,
+            "Logitech G920 Driving Force Racing Wheel for Xbox One",
+            "logitech-g920",
+        ),
+        (
+            0x046D,
+            0xC266,
+            "Logitech G923 Racing Wheel for PlayStation",
+            "logitech-g923-ps",
+        ),
+        (0x046D, 0xC26E, "G923 Racing Wheel", "logitech-g923-xbox"),
+        (
+            0x044F,
+            0x0402,
+            "Joystick - HOTAS Warthog",
+            "thrustmaster-hotas-warthog-stick",
+        ),
+        (
+            0x044F,
+            0x0404,
+            "Throttle - HOTAS Warthog",
+            "thrustmaster-hotas-warthog-throttle",
+        ),
+        (0x044F, 0xB679, "T-Rudder", "thrustmaster-tfrp"),
+        (
+            0x044F,
+            0xB67C,
+            "T.Flight Hotas 4",
+            "thrustmaster-t-flight-hotas-4",
+        ),
+        (
+            0x044F,
+            0xB108,
+            "T.Flight Hotas X",
+            "thrustmaster-t-flight-hotas-x",
+        ),
+        (
+            0x044F,
+            0xB68D,
+            "T.Flight Hotas One",
+            "thrustmaster-t-flight-hotas-one",
+        ),
+        (
+            0x044F,
+            0x0406,
+            "T.A320 Copilot",
+            "thrustmaster-tca-sidestick-airbus",
+        ),
+        (
+            0x044F,
+            0x0407,
+            "TCA Q-Eng 1&2",
+            "thrustmaster-tca-quadrant-airbus",
+        ),
+        (
+            0x044F,
+            0xB66E,
+            "Thrustmaster T300RS Racing wheel",
+            "thrustmaster-t300rs",
+        ),
+        (0x044F, 0xB677, "Thrustmaster T150RS", "thrustmaster-t150"),
     ] {
         let found = catalog.find(vid, pid, name).map(|p| p.id());
         assert_eq!(found, Some(id), "{name}");

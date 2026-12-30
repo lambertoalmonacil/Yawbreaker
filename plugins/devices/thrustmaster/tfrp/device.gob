@@ -1,0 +1,40 @@
+# Thrustmaster T.Flight Rudder Pedals (TFRP) on USB; through a stick they are axes of the stick.
+id = "thrustmaster-tfrp"
+name = "T.Flight Rudder Pedals"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0xB679
+
+[[match]]
+vid = 0x044F
+name = "T-Rudder"
+
+[[view]]
+id = "main"
+name = "Pedals"
+image = "views/main.png"
+
+[[control]]
+id = "toe_left"
+name = "Left toe brake"
+kind = "axis"
+at = [190, 150]
+side = "left"
+
+[[control]]
+id = "rudder"
+name = "Rudder"
+kind = "axis"
+at = [383, 400]
+side = "right"
+
+[[control]]
+id = "toe_right"
+name = "Right toe brake"
+kind = "axis"
+at = [565, 150]
+side = "right"

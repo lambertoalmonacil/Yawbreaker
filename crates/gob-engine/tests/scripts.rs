@@ -266,3 +266,20 @@ end)
     assert!(out.0.contains(&"key 30 false".to_string()), "{:?}", out.0);
     assert!(out.0.contains(&"hat 1 1 None".to_string()), "{:?}", out.0);
 }
+
+/// The runner takes only the devices the engine names: one that just a script writes counts too.
+#[test]
+fn a_virtual_stick_only_a_script_writes_is_taken() {
+    let code = r#"script.virtual_output{ name = "Out", types = { "axis" } }"#;
+    let out = ScriptValue::Vjoy {
+        device: 2,
+        input_type: InputType::Axis,
+        id: 4,
+    };
+    assert!(!engine_with(code, &[]).vjoy_devices().contains(&2));
+    assert!(
+        engine_with(code, &[("Out", out)])
+            .vjoy_devices()
+            .contains(&2)
+    );
+}

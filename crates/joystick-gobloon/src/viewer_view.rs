@@ -874,9 +874,52 @@ fn hat_rose(
     response
 }
 
+/// Windows gives every vJoy device the same name: "vJoy N" tells them apart. Virtual devices
+/// with a name of their own keep it.
+pub fn number_vjoy(devices: &mut [DeviceState], vjoy: &[gob_virtual::DeviceInfo]) {
+    for d in devices.iter_mut().filter(|d| d.info.is_own()) {
+        if let Some(id) = gob_virtual::joystick_of_input(&d.info.hid_path, vjoy)
+            && vjoy.iter().any(|v| v.id == id && v.name.is_none())
+        {
+            d.info.name = format!("vJoy {id}");
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(windows)]
+    #[test]
+    fn vjoy_devices_are_told_apart_by_number() {
+        let vjoy = [1, 3].map(|id| gob_virtual::DeviceInfo {
+            id,
+            status: gob_virtual::Status::Free,
+            axes: Vec::new(),
+            buttons: 0,
+            cont_hats: 0,
+            disc_hats: 0,
+            name: None,
+        });
+        let device = |vendor_id, product_id, col: &str| {
+            DeviceState::new(DeviceInfo {
+                name: "Stick".into(),
+                vendor_id,
+                product_id,
+                hid_path: format!(r"\\?\hid#hidclass&{col}#1"),
+                ..Default::default()
+            })
+        };
+        let mut devices = [
+            device(0x1234, 0xBEAD, "col02"),
+            device(0x1234, 0xBEAD, "col01"),
+            device(0x0738, 0x2221, "col01"),
+        ];
+        number_vjoy(&mut devices, &vjoy);
+        let names = devices.map(|d| d.info.name);
+        assert_eq!(names, ["vJoy 3", "vJoy 1", "Stick"]);
+    }
 
     fn at(start: Instant, ms: u64) -> Instant {
         start + Duration::from_millis(ms)

@@ -1,0 +1,168 @@
+# Thrustmaster TCA Sidestick Airbus Edition, set for the right hand. Button 17 = the slider at reverse.
+id = "thrustmaster-tca-sidestick-airbus"
+name = "TCA Sidestick Airbus"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0x0405
+
+[[match]]
+vid = 0x044F
+pid = 0x0406
+
+[[match]]
+vid = 0x044F
+name = "T.A320 Pilot"
+
+[[match]]
+vid = 0x044F
+name = "T.A320 Copilot"
+
+[[view]]
+id = "main"
+name = "Stick"
+image = "views/main.png"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "button"
+at = [415, 20]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [295, 282]
+side = "left"
+
+[[control]]
+id = "button_11"
+name = "Button 11"
+kind = "button"
+at = [89, 195]
+side = "left"
+
+[[control]]
+id = "button_12"
+name = "Button 12"
+kind = "button"
+at = [140, 255]
+side = "left"
+
+[[control]]
+id = "button_13"
+name = "Button 13"
+kind = "button"
+at = [200, 315]
+side = "left"
+
+[[control]]
+id = "button_14"
+name = "Button 14"
+kind = "button"
+at = [195, 455]
+side = "left"
+
+[[control]]
+id = "button_15"
+name = "Button 15"
+kind = "button"
+at = [132, 390]
+side = "left"
+
+[[control]]
+id = "button_16"
+name = "Button 16"
+kind = "button"
+at = [78, 330]
+side = "left"
+
+[[control]]
+id = "throttle"
+name = "Throttle"
+kind = "axis"
+at = [437, 775]
+side = "left"
+
+[[control]]
+id = "button_17"
+name = "Button 17"
+kind = "button"
+at = [437, 835]
+side = "left"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+at = [465, 30]
+side = "right"
+
+[[control]]
+id = "button_4"
+name = "Button 4"
+kind = "button"
+at = [610, 285]
+side = "right"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [437, 275]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [437, 480]
+side = "right"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [785, 195]
+side = "right"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [733, 255]
+side = "right"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [675, 320]
+side = "right"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [680, 455]
+side = "right"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [742, 390]
+side = "right"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [797, 330]
+side = "right"

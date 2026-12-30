@@ -1,0 +1,66 @@
+hat_view = "hat:1"
+button_1 = "button:1"
+button_2 = "button:2"
+button_3 = "button:3"
+button_4 = "button:4"
+magneto_off = "button:31"
+magneto_r = "button:32"
+magneto_l = "button:33"
+magneto_both = "button:34"
+magneto_start = "button:35"
+
+[rocker_left]
+up = "button:6"
+down = "button:5"
+
+[rocker_right]
+up = "button:8"
+down = "button:7"
+
+[yoke]
+x = "axis:x"
+y = "axis:y"
+
+[rocker_top]
+left = "button:9"
+right = "button:10"
+
+[rocker_bottom]
+left = "button:11"
+right = "button:12"
+
+[alt]
+up = "button:13"
+down = "button:14"
+
+[bat]
+up = "button:15"
+down = "button:16"
+
+[bus1]
+up = "button:17"
+down = "button:18"
+
+[bus2]
+up = "button:19"
+down = "button:20"
+
+[bcn]
+up = "button:21"
+down = "button:22"
+
+[land]
+up = "button:23"
+down = "button:24"
+
+[taxi]
+up = "button:25"
+down = "button:26"
+
+[nav]
+up = "button:27"
+down = "button:28"
+
+[strobe]
+up = "button:29"
+down = "button:30"

@@ -67,6 +67,9 @@ pub(crate) fn part_label(i18n: &I18n, part: &str) -> String {
         "y" => "Y".into(),
         "push" => i18n.tr("map-part-push"),
         "twist" => i18n.tr("map-part-twist"),
+        "first" | "second" | "fwd" | "back" => i18n.tr(&format!("map-part-{part}")),
+        "cw" => icon::ARROW_CLOCKWISE.into(),
+        "ccw" => icon::ARROW_COUNTER_CLOCKWISE.into(),
         other => other.to_string(),
     }
 }

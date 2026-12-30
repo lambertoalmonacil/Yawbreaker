@@ -1,0 +1,27 @@
+paddle_left = "button:6"
+dpad = "hat:1"
+l2 = "button:8"
+l3 = "button:12"
+share = "button:9"
+options = "button:10"
+ps = "button:25"
+steering = "axis:x"
+paddle_right = "button:5"
+triangle = "button:4"
+square = "button:2"
+circle = "button:3"
+cross = "button:1"
+r2 = "button:7"
+r3 = "button:11"
+clutch = "axis:slider"
+brake = "axis:rz"
+accelerator = "axis:y"
+
+[plus_minus]
+up = "button:20"
+down = "button:21"
+
+[dial]
+cw = "button:22"
+ccw = "button:23"
+push = "button:24"

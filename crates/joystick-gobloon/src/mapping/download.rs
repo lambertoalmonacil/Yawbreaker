@@ -1,8 +1,8 @@
 //! Device plugins downloaded on demand: the program ships without them; the list of plugins
 //! (`plugins/devices/index.gob`) is read from the project's repository the first time a
 //! connected device has no plugin, and a plugin fitting it is downloaded on request into the
-//! user's plugin folder, every file checked against the list's size and SHA-256. Final releases
-//! read the `main` branch, the Alpha update channel `dev`. One state for the whole program: the
+//! user's plugin folder, every file checked against the list's size and SHA-256. They come
+//! from the `main` branch. One state for the whole program: the
 //! Input viewer and the Game page share it.
 
 use std::path::{Path, PathBuf};
@@ -16,7 +16,7 @@ use gob_devices::index::{Entry, FILE_MAX, INDEX};
 use gob_devices::plugin::MANIFEST;
 use gob_input::DeviceInfo;
 
-const RAW: &str = "https://raw.githubusercontent.com/h0useRus/JoystickGobloon";
+const RAW: &str = "https://raw.githubusercontent.com/lambertoalmonacil/Yawbreaker";
 /// How long after a failed read of the list it is tried again.
 const RETRY: Duration = Duration::from_secs(10 * 60);
 
@@ -62,7 +62,7 @@ fn state() -> MutexGuard<'static, State> {
     STATE.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Which branch the list and plugins come from: `dev` for the Alpha update channel.
+/// The update channel changed: the list is read again.
 pub fn set_alpha(alpha: bool) {
     if ALPHA.swap(alpha, Ordering::Relaxed) != alpha {
         state().list = List::NotRead;
@@ -70,11 +70,8 @@ pub fn set_alpha(alpha: bool) {
 }
 
 fn branch() -> &'static str {
-    if ALPHA.load(Ordering::Relaxed) {
-        "dev"
-    } else {
-        "main"
-    }
+    // Yawbreaker has no `dev` branch on GitHub.
+    "main"
 }
 
 pub fn downloaded() -> u64 {

@@ -1,0 +1,93 @@
+# Thrustmaster TCA Quadrant Airbus Edition. Buttons 9 to 16 = the notches of the two levers.
+id = "thrustmaster-tca-quadrant-airbus"
+name = "TCA Quadrant Airbus"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0x0407
+
+[[match]]
+vid = 0x044F
+pid = 0x0408
+
+[[match]]
+vid = 0x044F
+name = "TCA Q-Eng"
+
+[[view]]
+id = "main"
+name = "Throttle"
+image = "views/main.png"
+
+[[control]]
+id = "button_1"
+name = "Button 1"
+kind = "button"
+at = [305, 85]
+side = "left"
+
+[[control]]
+id = "throttle_left"
+name = "Left throttle"
+kind = "axis"
+at = [357, 70]
+side = "left"
+
+[[control]]
+id = "eng_1"
+name = "ENG 1"
+kind = "button"
+at = [215, 405]
+side = "left"
+
+[[control]]
+id = "eng_2"
+name = "ENG 2"
+kind = "button"
+at = [325, 438]
+side = "right"
+
+[[control]]
+id = "mode_crank"
+name = "CRANK"
+kind = "button"
+at = [165, 490]
+side = "left"
+
+[[control]]
+id = "mode_start"
+name = "IGN/START"
+kind = "button"
+at = [197, 508]
+side = "left"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [122, 503]
+side = "left"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [247, 540]
+side = "right"
+
+[[control]]
+id = "throttle_right"
+name = "Right throttle"
+kind = "axis"
+at = [480, 95]
+side = "right"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+at = [557, 117]
+side = "right"

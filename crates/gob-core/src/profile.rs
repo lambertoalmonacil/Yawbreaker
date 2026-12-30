@@ -774,8 +774,12 @@ impl Profile {
         })
     }
 
+    /// The mode the profile names to start in, when it has that mode (Gremlin's "Use Heuristic"
+    /// names none).
     pub fn startup_mode(&self) -> Option<String> {
-        self.settings.child_text("startup-mode")
+        self.settings
+            .child_text("startup-mode")
+            .filter(|m| self.modes.iter().any(|x| &x.name == m))
     }
 
     pub fn device_name(&self, id: &str) -> Option<&str> {

@@ -1,10 +1,9 @@
 # Logitech G (formerly Saitek) Flight Throttle Quadrant.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "logitech-flight-throttle-quadrant"
 name = "Flight Throttle Quadrant"
 brand = "Logitech"
 credit = "Product images (c) Logitech"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x06A3
@@ -26,3 +25,66 @@ name = "Throttle Quadrant"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[control]]
+id = "lever_1"
+name = "Lever 1"
+kind = "axis"
+at = [240, 75]
+side = "left"
+
+[[control]]
+id = "lever_2"
+name = "Lever 2"
+kind = "axis"
+at = [310, 65]
+side = "left"
+
+[[control]]
+id = "lever_3"
+name = "Lever 3"
+kind = "axis"
+at = [365, 50]
+side = "right"
+
+[[control]]
+id = "detent_1"
+name = "Lever 1, end"
+kind = "button"
+at = [370, 415]
+side = "left"
+
+[[control]]
+id = "detent_2"
+name = "Lever 2, end"
+kind = "button"
+at = [430, 393]
+side = "right"
+
+[[control]]
+id = "detent_3"
+name = "Lever 3, end"
+kind = "button"
+at = [488, 373]
+side = "right"
+
+[[control]]
+id = "t1_t2"
+name = "T1 / T2"
+kind = "switch"
+at = [383, 470]
+side = "left"
+
+[[control]]
+id = "t3_t4"
+name = "T3 / T4"
+kind = "switch"
+at = [437, 445]
+side = "right"
+
+[[control]]
+id = "t5_t6"
+name = "T5 / T6"
+kind = "switch"
+at = [492, 425]
+side = "right"

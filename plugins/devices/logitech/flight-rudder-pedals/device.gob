@@ -1,10 +1,9 @@
 # Logitech G (formerly Saitek) Flight Rudder Pedals.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "logitech-flight-rudder-pedals"
 name = "Flight Rudder Pedals"
 brand = "Logitech"
 credit = "Product images (c) Logitech"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x06A3
@@ -26,3 +25,24 @@ name = "Flight Rudder Pedals"
 id = "main"
 name = "Pedals"
 image = "views/main.png"
+
+[[control]]
+id = "toe_left"
+name = "Left toe brake"
+kind = "axis"
+at = [93, 60]
+side = "left"
+
+[[control]]
+id = "rudder"
+name = "Rudder"
+kind = "axis"
+at = [283, 270]
+side = "right"
+
+[[control]]
+id = "toe_right"
+name = "Right toe brake"
+kind = "axis"
+at = [473, 60]
+side = "right"

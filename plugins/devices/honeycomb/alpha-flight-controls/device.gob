@@ -1,10 +1,9 @@
 # Honeycomb Alpha Flight Controls yoke.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "honeycomb-alpha-flight-controls"
 name = "Alpha Flight Controls"
 brand = "Honeycomb"
 credit = "Product images (c) Honeycomb Aeronautical"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x294B
@@ -14,3 +13,192 @@ name = "Alpha Flight Controls"
 id = "main"
 name = "Yoke"
 image = "views/main.png"
+
+[[view]]
+id = "panel"
+name = "Panel"
+image = "views/main.png"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [130, 22]
+side = "left"
+
+[[control]]
+id = "button_1"
+name = "Button 1"
+kind = "button"
+at = [80, 55]
+side = "left"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+at = [169, 61]
+side = "left"
+
+[[control]]
+id = "rocker_left"
+name = "Left rocker"
+kind = "switch"
+at = [100, 95]
+side = "left"
+
+[[control]]
+id = "rocker_right"
+name = "Right rocker"
+kind = "switch"
+at = [140, 95]
+side = "left"
+
+[[control]]
+id = "yoke"
+name = "Yoke"
+kind = "stick"
+at = [500, 480]
+side = "left"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [832, 64]
+side = "right"
+
+[[control]]
+id = "button_4"
+name = "Button 4"
+kind = "button"
+at = [872, 35]
+side = "right"
+
+[[control]]
+id = "rocker_top"
+name = "Upper rocker"
+kind = "hat"
+parts = ["left", "right"]
+at = [875, 75]
+side = "right"
+
+[[control]]
+id = "rocker_bottom"
+name = "Lower rocker"
+kind = "hat"
+parts = ["left", "right"]
+at = [875, 105]
+side = "right"
+
+[[control]]
+id = "alt"
+name = "MASTER ALT"
+kind = "switch"
+view = "panel"
+at = [230, 310]
+side = "left"
+
+[[control]]
+id = "bat"
+name = "MASTER BAT"
+kind = "switch"
+view = "panel"
+at = [273, 310]
+side = "left"
+
+[[control]]
+id = "bus1"
+name = "AVIONICS BUS 1"
+kind = "switch"
+view = "panel"
+at = [321, 310]
+side = "left"
+
+[[control]]
+id = "bus2"
+name = "AVIONICS BUS 2"
+kind = "switch"
+view = "panel"
+at = [365, 310]
+side = "left"
+
+[[control]]
+id = "bcn"
+name = "BCN"
+kind = "switch"
+view = "panel"
+at = [168, 400]
+side = "left"
+
+[[control]]
+id = "land"
+name = "LAND"
+kind = "switch"
+view = "panel"
+at = [218, 395]
+side = "left"
+
+[[control]]
+id = "taxi"
+name = "TAXI"
+kind = "switch"
+view = "panel"
+at = [268, 385]
+side = "left"
+
+[[control]]
+id = "nav"
+name = "NAV"
+kind = "switch"
+view = "panel"
+at = [318, 385]
+side = "left"
+
+[[control]]
+id = "strobe"
+name = "STROBE"
+kind = "switch"
+view = "panel"
+at = [365, 385]
+side = "left"
+
+[[control]]
+id = "magneto_off"
+name = "OFF"
+kind = "button"
+view = "panel"
+at = [757, 342]
+side = "right"
+
+[[control]]
+id = "magneto_r"
+name = "R"
+kind = "button"
+view = "panel"
+at = [780, 316]
+side = "right"
+
+[[control]]
+id = "magneto_l"
+name = "L"
+kind = "button"
+view = "panel"
+at = [812, 316]
+side = "right"
+
+[[control]]
+id = "magneto_both"
+name = "BOTH"
+kind = "button"
+view = "panel"
+at = [838, 335]
+side = "right"
+
+[[control]]
+id = "magneto_start"
+name = "START"
+kind = "button"
+view = "panel"
+at = [843, 356]
+side = "right"

@@ -5,11 +5,14 @@ names, code comments and the profile format marker (`APP` in gob-gremlin, "Joyst
 its changes merge and profiles stay exchangeable. Added here: shortest press and phantom press count
 (gob-input filter.rs), device ids by USB serial number (gob-input identity.rs, kept in `Settings::device_ids`), recentering
 (calibration_view.rs), the controller's picture beside the list (`DeviceLayout`), with notes and an editor, on the Devices page (devices_view/picture.rs;
-the X-56 plugins have their controls placed and ship in `devices/` next to the exe), names beside icons (`style::icon_button`), hiding the
+cards and lines placed so that no lines cross: `arrange`;
+every Logitech and Thrustmaster plugin with controls, Honeycomb and the VKB Gladiators ship in `devices/` next to the exe), the
+Controllers page (devices_view/gallery.rs) with all of those, connected or not, names beside icons (`style::icon_button`), hiding the
 profile's controllers while it runs (`auto_hide`, off by default, auto_hide.rs run by activation.rs).
 macros like G HUB (macro_editor.rs = kinds as tiles, steps as chips; macro_recorder.rs = recording with real times; own steps
 `text`/`launch`, `Sequence` = press/held/released parts split by `part` steps, `use-standard-delay`).
-`update::enabled()` is off until Yawbreaker has releases of its own.
+Updates come from github.com/lambertoalmonacil/Yawbreaker releases (a push to its `main` publishes one; no `dev` branch
+there): checked on every start, a new version asks first (`Updater::dialog`), a button in Settings > General and About.
 
 Rust replacement for HidHide UI + vJoy UI + Joystick Gremlin. Uses existing HidHide/vJoy drivers.
 License: GPL-3.0-or-later (tinyasr is GPL; versions before the switch were MIT).
@@ -208,8 +211,8 @@ branch (16.x) - read it for behavior. Work on ONE crate per session.
   sherpa-onnx 1.13.8 C API (libloading), downloaded on request, its `#[repr(C)]` structs mirror that version's c-api.h (a
   test pins sizes/offsets: bump the library and the structs together)
 - plans/completed/GREMLIN_ACTIONS.md  (local) all Gremlin actions, inputs, Joystick Gobloon status and per-action notes; update when adding one
-- User documentation lives only on the website (site/, published from `main` by website.yml
-  on every release: start.html = getting started + new profile wizard, devices.html = device pictures (download, make your own, file format; its controller list
+- User documentation lives only on the website (site/, upstream's; this fork does not publish it:
+   start.html = getting started + new profile wizard, devices.html = device pictures (download, make your own, file format; its controller list
   is built from plugins/devices/index.gob, update it with new pictures), emulation.html = virtual joysticks and
   hiding, learn.html = every action with a
   picture of its editor in site/img/actions/, the right panel cropped from a 1102x732 window; screenshots in
@@ -291,7 +294,7 @@ branch (16.x) - read it for behavior. Work on ONE crate per session.
   so it keeps access to private items; tests that need only the public API go to the crate's `tests/`.
 - Never change the user's real HidHide/vJoy state in tests without asking.
 - No synthetic mouse clicks for GUI checks: other windows may overlap and receive them. Screenshot only, ask the user to click.
-  Debug builds open a page at start with env `JOYSTICK_GOBLOON_START_PAGE` = hidhide (window) | modifiers (window) | modes (window) | apps | vjoy | viewer | viewer-window | calibration | scripts | game | wizard (new profile wizard) | switch-unsaved / switch-stopped (switching-by-program dialogs) | settings | general | about | lighting | panels | overlay (Settings > Overlay, placing it),
+  Debug builds open a page at start with env `JOYSTICK_GOBLOON_START_PAGE` = hidhide (window) | modifiers (window) | modes (window) | apps | vjoy | viewer | gallery | viewer-window | calibration | scripts | game | wizard (new profile wizard) | switch-unsaved / switch-stopped (switching-by-program dialogs) | settings | general | about | lighting | panels | overlay (Settings > Overlay, placing it),
   select an input with `JOYSTICK_GOBLOON_EXPAND` = axis1 | button3 | hat1 ... (script2 = the second script on the Scripts page), a tab with `JOYSTICK_GOBLOON_TAB` = keyboard | mouse | voice | osc | events | logical | game-wiring (Game page schematic; the table is its first tab),
   `JOYSTICK_GOBLOON_GAME_IMPORT=1` takes the game's bindings into a profile without any on the Game page (debug only),
   `JOYSTICK_GOBLOON_GAME_DIALOG` = capture | conflict | choose | unmapped opens that dialog of the Game page with sample data,

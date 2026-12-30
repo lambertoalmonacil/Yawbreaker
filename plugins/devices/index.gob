@@ -5,7 +5,7 @@
 id = "honeycomb-alpha-flight-controls"
 name = "Alpha Flight Controls"
 brand = "Honeycomb"
-version = "1"
+version = "2"
 path = "honeycomb/alpha-flight-controls"
 
 [[device.match]]
@@ -14,8 +14,13 @@ name = "Alpha Flight Controls"
 
 [[device.file]]
 path = "device.gob"
-size = 391
-sha256 = "98c9c13f3ea7098f3e435a2eaa9b341e47462ea52b9d22353cf2ea03b0c6e3f0"
+size = 2827
+sha256 = "47fd7722641ca095a626957dc2ef86dc5f57cc1de928a4e53bbd13753bb0393e"
+
+[[device.file]]
+path = "inputs.gob"
+size = 871
+sha256 = "776edc5415be87841a3e24fedbd7b228bc80d354f2d90f98bb3c9bc45f885e59"
 
 [[device.file]]
 path = "views/main.png"
@@ -76,7 +81,7 @@ sha256 = "b6412ae39fb6c4ca2212cb3cfdb4b976b3597098a49acbfa632d584e9fbd3f23"
 id = "honeycomb-bravo-throttle-quadrant"
 name = "Bravo Throttle Quadrant"
 brand = "Honeycomb"
-version = "1"
+version = "2"
 path = "honeycomb/bravo-throttle-quadrant"
 
 [[device.match]]
@@ -85,8 +90,13 @@ name = "Bravo Throttle"
 
 [[device.file]]
 path = "device.gob"
-size = 389
-sha256 = "dc13c7858f1e53a188c81c6bbee7dfbec6cf8c63ec3e75cbad10ced1081322fe"
+size = 4553
+sha256 = "bd781a5c56425a91a9cde5b395e72d1f85e2638d5a0cf5fc7d6a54a665f09286"
+
+[[device.file]]
+path = "inputs.gob"
+size = 1217
+sha256 = "d76e05431010a1c87b9d4f046cb4a318a37c2e79b41f0f5094c170ae925b945e"
 
 [[device.file]]
 path = "views/main.png"
@@ -231,7 +241,7 @@ sha256 = "c7075ef83f1baedbee9917970eb3257aaa8bac1808f47094231b93def545ff21"
 id = "logitech-extreme-3d-pro"
 name = "Extreme 3D Pro"
 brand = "Logitech"
-version = "1"
+version = "2"
 path = "logitech/extreme-3d-pro"
 
 [[device.match]]
@@ -252,11 +262,21 @@ name = "Extreme 3D"
 
 [[device.file]]
 path = "device.gob"
-size = 492
-sha256 = "ce2275bac94500f216e73975c3efbf0a0787324520f0f930bc312851ffd641ac"
+size = 1919
+sha256 = "355a1bbc136975ee5560c47d452eb90e5d6f3bda82295f9ea44abfd1c05929be"
+
+[[device.file]]
+path = "inputs.gob"
+size = 368
+sha256 = "0264afac0e39bc50c482eaf25d61bec755a03cae92dd708b41ceb9d4f4060d8a"
 
 [[device.file]]
 path = "views/main.png"
+size = 969133
+sha256 = "3c38e11f5410a71f475d5de79d7fd2ef4a9ada6e2a2f3299b6df8039b40667ed"
+
+[[device.file]]
+path = "views/side.png"
 size = 372113
 sha256 = "a64ca0aca953ac97f03662944fa6128885e29ef9b063d2d1ed36911f67f6dbd6"
 
@@ -330,7 +350,7 @@ sha256 = "840ab291855475d3330a6053eaa775f8857dcede0118bbf5645ef6901b714f1d"
 id = "logitech-flight-rudder-pedals"
 name = "Flight Rudder Pedals"
 brand = "Logitech"
-version = "1"
+version = "2"
 path = "logitech/flight-rudder-pedals"
 
 [[device.match]]
@@ -351,8 +371,13 @@ name = "Flight Rudder Pedals"
 
 [[device.file]]
 path = "device.gob"
-size = 532
-sha256 = "84f0a6f2ab3ee1e68291dc22a7030c3b2223abb4ce9f002783e2efbf03d84d84"
+size = 736
+sha256 = "ab4023f10b41750735a32b3ae1d1d3927aa4ac6e96bfd11eb40fbf8d450ceef4"
+
+[[device.file]]
+path = "inputs.gob"
+size = 60
+sha256 = "89739e53671bf3c518e4d3df1ffebcdcc033c102eea29a39521238c40cf022f6"
 
 [[device.file]]
 path = "views/main.png"
@@ -396,7 +421,7 @@ sha256 = "1d351d8206b6692e93ac11c8f2292adc543202873e6b390543ce15bee0bdc2f7"
 id = "logitech-flight-throttle-quadrant"
 name = "Flight Throttle Quadrant"
 brand = "Logitech"
-version = "1"
+version = "2"
 path = "logitech/flight-throttle-quadrant"
 
 [[device.match]]
@@ -417,8 +442,13 @@ name = "Throttle Quadrant"
 
 [[device.file]]
 path = "device.gob"
-size = 537
-sha256 = "a3f5106e7f1faa029ee18bdf26540301daa552378ba4232145cf98db97fa7210"
+size = 1286
+sha256 = "a01b4e241f968d4be7e1d82ce189e00c1d87ade0b0238b81aaea9bd897033d82"
+
+[[device.file]]
+path = "inputs.gob"
+size = 252
+sha256 = "10d50ac389aa5577946941ea4e5cb267cbff7f3ffcfc56ae723c827138266281"
 
 [[device.file]]
 path = "views/main.png"
@@ -429,7 +459,7 @@ sha256 = "924995a9608432a1aab54464bfe027dab517da54b4008dc026919a7db19f03cb"
 id = "logitech-flight-yoke-system"
 name = "Flight Yoke System"
 brand = "Logitech"
-version = "1"
+version = "2"
 path = "logitech/flight-yoke-system"
 
 [[device.match]]
@@ -450,19 +480,177 @@ name = "Flight Yoke"
 
 [[device.file]]
 path = "device.gob"
-size = 531
-sha256 = "da41d580c53805e1978698dc3c158464df9ef2ae17db5a8c8469de6531336790"
+size = 2137
+sha256 = "1f3ee2bd8490c3306cff1f58d48cfc3afc9013c4e98d72ee09d48780dbb7a92c"
+
+[[device.file]]
+path = "inputs.gob"
+size = 489
+sha256 = "896c4283a185cc7a4f7f70251dc54ed34670afa61b0acc817d0a4da4fd51238f"
 
 [[device.file]]
 path = "views/main.png"
 size = 176827
 sha256 = "5072a5f92730f822a58f571d989d5b3fec61284a7ea70f1910e1c3a53b66c32f"
 
+[[device.file]]
+path = "views/quadrant.png"
+size = 268231
+sha256 = "924995a9608432a1aab54464bfe027dab517da54b4008dc026919a7db19f03cb"
+
+[[device]]
+id = "logitech-g29"
+name = "G29 Driving Force"
+brand = "Logitech"
+version = "1"
+path = "logitech/g29"
+
+[[device.match]]
+vid = 1133
+pid = 49743
+
+[[device.match]]
+vid = 1133
+name = "G29"
+
+[[device.file]]
+path = "device.gob"
+size = 2309
+sha256 = "2df81e092c3ff4ee9a011ebd98841b424c57f21cec6b943017ad6e78e412802a"
+
+[[device.file]]
+path = "inputs.gob"
+size = 471
+sha256 = "d0c3371403a51626a9a493fb630da89d6cde5414b6149873f40b4560da334a8f"
+
+[[device.file]]
+path = "views/main.png"
+size = 733386
+sha256 = "9d1374f55675bfdeb9bb5a4774ae16f047489f169cbaa87cc2c37fe83b70e82d"
+
+[[device.file]]
+path = "views/pedals.png"
+size = 569998
+sha256 = "d7dbb2183d222e6c6b157072c31434fd97f27cb0d4b8382411377929f01d8274"
+
+[[device]]
+id = "logitech-g920"
+name = "G920 Driving Force"
+brand = "Logitech"
+version = "1"
+path = "logitech/g920"
+
+[[device.match]]
+vid = 1133
+pid = 49762
+
+[[device.match]]
+vid = 1133
+name = "G920"
+
+[[device.file]]
+path = "device.gob"
+size = 1917
+sha256 = "7499686700a81ae72ec15de9cc6bd8b76abecb798209346a20bff4b5cb00d779"
+
+[[device.file]]
+path = "inputs.gob"
+size = 328
+sha256 = "43d9f0fc9054ffafad838a793ed8a178043023b1f50ca108d5ff995232f39ccc"
+
+[[device.file]]
+path = "views/main.png"
+size = 307134
+sha256 = "9b485af295038aac9747b2523fb0ea5b14e4ec508935b988e1d576a208130ae3"
+
+[[device.file]]
+path = "views/pedals.png"
+size = 82376
+sha256 = "4bb8b8f88ad31f7f59fd85cb6ca3a3acc7d83f6c4b7756fa24e9275c17190fcb"
+
+[[device]]
+id = "logitech-g923-ps"
+name = "G923 (PlayStation)"
+brand = "Logitech"
+version = "1"
+path = "logitech/g923-ps"
+
+[[device.match]]
+vid = 1133
+pid = 49766
+
+[[device.match]]
+vid = 1133
+pid = 49767
+
+[[device.match]]
+vid = 1133
+name = "G923 Racing Wheel for PlayStation"
+
+[[device.file]]
+path = "device.gob"
+size = 2375
+sha256 = "b8ca6b1e516a9d231bdede8990e23c655aea72a50c6a7552755f72986c3c02b2"
+
+[[device.file]]
+path = "inputs.gob"
+size = 467
+sha256 = "2ea89fe3ba678903f278f5bbbe374ec75418b055c8640e11415510ed1d13719b"
+
+[[device.file]]
+path = "views/main.png"
+size = 713371
+sha256 = "e8754f263cdc633a730db47b18ade9b51f83a463ce58c83e9c83851f14bb3962"
+
+[[device.file]]
+path = "views/pedals.png"
+size = 130736
+sha256 = "34d00f30d8051a8960414b1c3a39523ca2d8cad42bc696df195f86836eff4f72"
+
+[[device]]
+id = "logitech-g923-xbox"
+name = "G923 (Xbox)"
+brand = "Logitech"
+version = "1"
+path = "logitech/g923-xbox"
+
+[[device.match]]
+vid = 1133
+pid = 49774
+
+[[device.match]]
+vid = 1133
+pid = 49773
+
+[[device.match]]
+vid = 1133
+name = "G923 Racing Wheel for Xbox"
+
+[[device.file]]
+path = "device.gob"
+size = 1971
+sha256 = "8202038a2f670af90e2db963153bf8f89be430be2d9090234e909f2e8d09910e"
+
+[[device.file]]
+path = "inputs.gob"
+size = 328
+sha256 = "43d9f0fc9054ffafad838a793ed8a178043023b1f50ca108d5ff995232f39ccc"
+
+[[device.file]]
+path = "views/main.png"
+size = 719073
+sha256 = "32bc18937c04a46087fea3c8c5068c75b6d64703f61b75cea47738da177a8291"
+
+[[device.file]]
+path = "views/pedals.png"
+size = 143623
+sha256 = "197d6e0ae1ec0f721ff80554d38d32d91b00924599fbb0a263810c6b6fa78b10"
+
 [[device]]
 id = "logitech-x52"
 name = "X52 H.O.T.A.S."
 brand = "Logitech"
-version = "1"
+version = "2"
 path = "logitech/x52"
 
 [[device.match]]
@@ -499,8 +687,13 @@ name = "X52 Flight Control"
 
 [[device.file]]
 path = "device.gob"
-size = 698
-sha256 = "f0137c36a15c606638797aab8b0f4a3322af8a63b06acff17fb5064aaffa66a1"
+size = 3044
+sha256 = "c259f628b8363384ca6ab17814b9dc33841172575f3c641dfdd03ae1ec44dfb2"
+
+[[device.file]]
+path = "inputs.gob"
+size = 890
+sha256 = "7e829fe97fdfac4b98ddef2803de099173986b4d210f363ff2480040ce69f32c"
 
 [[device.file]]
 path = "views/main.png"
@@ -511,7 +704,7 @@ sha256 = "c939c192a552c4b900301c0b7c0df49b054897a832bf48fbe0ad9fd5f5d522ea"
 id = "logitech-x52-pro"
 name = "X52 Professional H.O.T.A.S."
 brand = "Logitech"
-version = "1"
+version = "2"
 path = "logitech/x52-pro"
 
 [[device.match]]
@@ -544,8 +737,13 @@ name = "X52 Pro"
 
 [[device.file]]
 path = "device.gob"
-size = 664
-sha256 = "2e48b4fb2687ea05ba2fe2a723668a8348507aedf2e11ba31805e02f199446ba"
+size = 2861
+sha256 = "25c2b7c66ef0f32c5fe06c6fb6e4230162c393cdadc870a6e592de14a06971e8"
+
+[[device.file]]
+path = "inputs.gob"
+size = 889
+sha256 = "4dde9031211b732a6900756abd2fa790502be08a7b36a53dfb038a6a7b60926a"
 
 [[device.file]]
 path = "views/main.png"
@@ -855,10 +1053,75 @@ size = 310678
 sha256 = "e6bd64ddc12a45c8b5ac4d51160afde97fd9fcc6f3c645e50a16c44b9d8192cf"
 
 [[device]]
+id = "thrustmaster-hotas-warthog-stick"
+name = "HOTAS Warthog Stick"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/hotas-warthog-stick"
+
+[[device.match]]
+vid = 1103
+pid = 1026
+
+[[device.match]]
+vid = 1103
+name = "Joystick - HOTAS Warthog"
+
+[[device.file]]
+path = "device.gob"
+size = 1430
+sha256 = "c4e5ce29b57fd41600a72138d32d40bb7793ce763273d40bc037e4569380394b"
+
+[[device.file]]
+path = "inputs.gob"
+size = 455
+sha256 = "6f8405939ab5032a2574a3e8f76b7bf5b2bae5c08a314ba6a38decc644add5ba"
+
+[[device.file]]
+path = "views/main.png"
+size = 368636
+sha256 = "688198996c35d77a930b3251b50ccc55630732210778b06e0dfcdda5fd270903"
+
+[[device.file]]
+path = "views/side.png"
+size = 374572
+sha256 = "a23ed9013729308c136e8dc218ed173ee7d564996122d5da93740c7e7d37f9cf"
+
+[[device]]
+id = "thrustmaster-hotas-warthog-throttle"
+name = "HOTAS Warthog Throttle"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/hotas-warthog-throttle"
+
+[[device.match]]
+vid = 1103
+pid = 1028
+
+[[device.match]]
+vid = 1103
+name = "Throttle - HOTAS Warthog"
+
+[[device.file]]
+path = "device.gob"
+size = 2930
+sha256 = "3f831b74a74468ca3c455b89776b1c6b57d84263b0819039c726a28799d6c646"
+
+[[device.file]]
+path = "inputs.gob"
+size = 858
+sha256 = "8c6279a9007f308177e5292eac7b1556bea8048e60ab77c7cce9c6c024deb528"
+
+[[device.file]]
+path = "views/main.png"
+size = 833045
+sha256 = "210a304aea2c07778374a160fa77b52c8cfc61a66b2fb54f11d1c6fc2eb171cb"
+
+[[device]]
 id = "thrustmaster-t-16000m"
 name = "T.16000M"
 brand = "Thrustmaster"
-version = "1"
+version = "2"
 path = "thrustmaster/t-16000m"
 
 [[device.match]]
@@ -871,24 +1134,294 @@ name = "T.16000M"
 
 [[device.file]]
 path = "device.gob"
-size = 2353
-sha256 = "83955a5072d9ef03b28bd7bf7198f46cafa7baf175d64ab26471811cce281538"
+size = 2364
+sha256 = "c49eab8105e50d69350e4af923ee0a395f62c4a396ab3ab83722367533d94418"
 
 [[device.file]]
 path = "inputs.gob"
-size = 458
-sha256 = "adddf523bbf86cb1334e39797ce9e2a9c3b5d7ada432fe27715f45c25d112d11"
+size = 467
+sha256 = "eb7ced82fa8b56fb0df35ce3a8b4541bfaaec7ab526f660ae056b5ee3cda7819"
 
 [[device.file]]
 path = "views/main.png"
-size = 380158
-sha256 = "2c007c8ab4c326dca74073d2eb13162990241ac5cf3058f06a66dbbc53f4a1c5"
+size = 416473
+sha256 = "0b6fa8ffe12e6c1d85b260a74cff66d97635206ee87466a37f1be3d8f1f260ed"
+
+[[device]]
+id = "thrustmaster-t-flight-hotas-4"
+name = "T.Flight Hotas 4"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/t-flight-hotas-4"
+
+[[device.match]]
+vid = 1103
+pid = 46716
+
+[[device.match]]
+vid = 1103
+name = "T.Flight Hotas 4"
+
+[[device.file]]
+path = "device.gob"
+size = 1759
+sha256 = "0ed4841127ffe64389de9f1d5d534bfcca9eec2ed7839bafbca42e0c4b02aec4"
+
+[[device.file]]
+path = "inputs.gob"
+size = 340
+sha256 = "20dc8f59e97335d04788fcd54873b133d687de15306c4bbf031a7c8f990514d8"
+
+[[device.file]]
+path = "views/main.png"
+size = 482873
+sha256 = "578966894e30f471ec0bf63b9c5810a4adcc2a3412b77d0c30c672d0c282f07c"
+
+[[device]]
+id = "thrustmaster-t-flight-hotas-one"
+name = "T.Flight Hotas One"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/t-flight-hotas-one"
+
+[[device.match]]
+vid = 1103
+pid = 46733
+
+[[device.match]]
+vid = 1103
+name = "T.Flight Hotas One"
+
+[[device.file]]
+path = "device.gob"
+size = 2147
+sha256 = "38c3359557c7ef941497fcf67004c122559df5c37987a504d414c88be16151d9"
+
+[[device.file]]
+path = "inputs.gob"
+size = 454
+sha256 = "43abf9cc5e23953272d1fab2c6458fdb8b7467f0c4c8c202802aac373c399e84"
+
+[[device.file]]
+path = "views/main.png"
+size = 307842
+sha256 = "3dc94195fe298b5cff856e6a3a7c62cf713240d8f5758afef06811f8c8898b6a"
+
+[[device]]
+id = "thrustmaster-t-flight-hotas-x"
+name = "T.Flight Hotas X"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/t-flight-hotas-x"
+
+[[device.match]]
+vid = 1103
+pid = 45320
+
+[[device.match]]
+vid = 1103
+name = "T.Flight Hotas X"
+
+[[device.file]]
+path = "device.gob"
+size = 1819
+sha256 = "d90b6e7d4127b9de4ca099bd5966e43091bae14b439072c13dcde1e4f69888ca"
+
+[[device.file]]
+path = "inputs.gob"
+size = 370
+sha256 = "952172a0ab1c313a82a658bc3662a6d67b5d446f916bfe53b4dd30264c324580"
+
+[[device.file]]
+path = "views/main.png"
+size = 208662
+sha256 = "704bf9d375fdef3918d29770e0c5c0c4bbb94049b928d85f4ebc752e6c7fcbbc"
+
+[[device]]
+id = "thrustmaster-t150"
+name = "T150"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/t150"
+
+[[device.match]]
+vid = 1103
+pid = 46711
+
+[[device.match]]
+vid = 1103
+name = "T150"
+
+[[device.file]]
+path = "device.gob"
+size = 1895
+sha256 = "7cf0a8007acd3e12e3e9a56546d465116c497f614015f7156480214163c4ae7d"
+
+[[device.file]]
+path = "inputs.gob"
+size = 324
+sha256 = "8b69102c84845cb3bbaee42befbfb38a8a9fe29419ef6b8f2696a595ab4175b8"
+
+[[device.file]]
+path = "views/main.png"
+size = 976231
+sha256 = "be85641fb175464adc5604c566dc7121a0af7b084cc22ee482794d16bd922532"
+
+[[device.file]]
+path = "views/pedals.png"
+size = 428225
+sha256 = "cea0b35b1d8fa152ecf46265885f6597cafeaf478146d09cf897a59d29ec8c57"
+
+[[device]]
+id = "thrustmaster-t300rs"
+name = "T300 RS"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/t300rs"
+
+[[device.match]]
+vid = 1103
+pid = 46702
+
+[[device.match]]
+vid = 1103
+pid = 46703
+
+[[device.match]]
+vid = 1103
+pid = 46701
+
+[[device.match]]
+vid = 1103
+name = "T300RS"
+
+[[device.file]]
+path = "device.gob"
+size = 2112
+sha256 = "173436ee6d2b72d58d7819ac3240150f4cfbd99e31d78a67f3231d2339f4c6d7"
+
+[[device.file]]
+path = "inputs.gob"
+size = 347
+sha256 = "fc48bec0637e0f8750783c3b800990c43029703c26a576f40fb5ea7bb7cfb827"
+
+[[device.file]]
+path = "views/main.png"
+size = 654439
+sha256 = "714cbb87069adb27d548f2c21db13d5586705aea059dfd6b03fb3da0d429d0fa"
+
+[[device.file]]
+path = "views/pedals.png"
+size = 372983
+sha256 = "b81110949620ae6fb3008da94a640e92bb45cf01e078421633afde5d18888506"
+
+[[device]]
+id = "thrustmaster-tca-quadrant-airbus"
+name = "TCA Quadrant Airbus"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/tca-quadrant-airbus"
+
+[[device.match]]
+vid = 1103
+pid = 1031
+
+[[device.match]]
+vid = 1103
+pid = 1032
+
+[[device.match]]
+vid = 1103
+name = "TCA Q-Eng"
+
+[[device.file]]
+path = "device.gob"
+size = 1363
+sha256 = "69e63ac7d14b1e851a073cebe1afb946452dc37ba5feec59233864e5e544b2d4"
+
+[[device.file]]
+path = "inputs.gob"
+size = 225
+sha256 = "644ddc9e12f70b825bb9209bed9ef0f93a29ef4c0640eafd8e4878798b826d97"
+
+[[device.file]]
+path = "views/main.png"
+size = 564196
+sha256 = "64fa98909400ba5c57733019d27ce0b095bc509f1a8395da3ffbd09e6a7593d5"
+
+[[device]]
+id = "thrustmaster-tca-sidestick-airbus"
+name = "TCA Sidestick Airbus"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/tca-sidestick-airbus"
+
+[[device.match]]
+vid = 1103
+pid = 1029
+
+[[device.match]]
+vid = 1103
+pid = 1030
+
+[[device.match]]
+vid = 1103
+name = "T.A320 Pilot"
+
+[[device.match]]
+vid = 1103
+name = "T.A320 Copilot"
+
+[[device.file]]
+path = "device.gob"
+size = 2381
+sha256 = "12976f717315285fdbc9125945323fa4c295e55de4419d3f579fc6ce9118990e"
+
+[[device.file]]
+path = "inputs.gob"
+size = 486
+sha256 = "1626d89b82e458d272ee0858fb2842c40df18503bbb7c1c3a8270cc30fcb061b"
+
+[[device.file]]
+path = "views/main.png"
+size = 1144966
+sha256 = "e6a5ec77fb0e786e45b571db8ce8050caab42a6f3faa12ff30ec2c290ee80707"
+
+[[device]]
+id = "thrustmaster-tfrp"
+name = "T.Flight Rudder Pedals"
+brand = "Thrustmaster"
+version = "1"
+path = "thrustmaster/tfrp"
+
+[[device.match]]
+vid = 1103
+pid = 46713
+
+[[device.match]]
+vid = 1103
+name = "T-Rudder"
+
+[[device.file]]
+path = "device.gob"
+size = 661
+sha256 = "7816827cfab2d0ff0be2b09a797c3af877876a3ea73ada96e00988f1f35db7da"
+
+[[device.file]]
+path = "inputs.gob"
+size = 59
+sha256 = "cfa4665b4a1ea9697c98261a7beed75e413a57f9dc3de53df8c0badc8c895a87"
+
+[[device.file]]
+path = "views/main.png"
+size = 372122
+sha256 = "bfbc6d582ce79c0bc9dcd613a9e14fd35ff75c7da51080e46ad17109929d469b"
 
 [[device]]
 id = "thrustmaster-twcs-throttle"
 name = "TWCS Throttle"
 brand = "Thrustmaster"
-version = "1"
+version = "2"
 path = "thrustmaster/twcs-throttle"
 
 [[device.match]]
@@ -901,18 +1434,18 @@ name = "TWCS"
 
 [[device.file]]
 path = "device.gob"
-size = 1637
-sha256 = "e589ca3ff94944f01a47bb3cb00191b901473cc3d836cb270ce5c70afd1d34e0"
+size = 1682
+sha256 = "f7c157bb6f32be9ce7ed1b35be3f507ae7e81f1719ef783d4de0719b1ffa414e"
 
 [[device.file]]
 path = "inputs.gob"
-size = 412
-sha256 = "add041bd077184a8af5da9aa9038c8007787cd1c0d87ab7c7ccfa68d41f20d8a"
+size = 411
+sha256 = "00052ee2fcf5edd5a5bedf95dbf754a7da4bd27842685d17b76cace2bfc5c0c2"
 
 [[device.file]]
 path = "views/main.png"
-size = 451526
-sha256 = "cfcd57c7af83dfaaebaac5a13ad87082947b438cea150922ec12b3acd7b1e3ee"
+size = 441226
+sha256 = "6b956b6273a258a7afd74c5cae60130c3cb9494bf4dfc1f9677981e22728a178"
 
 [[device]]
 id = "virpil-cdt-aeromax-l"

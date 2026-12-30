@@ -127,9 +127,16 @@ Source: "..\target\release\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\lang\*.ftl"; DestDir: "{app}\lang"; Flags: ignoreversion
 ; Game export plugins (release.yml copies plugins\export there, without the dev folders).
 Source: "..\target\export\*"; DestDir: "{app}\export"; Flags: ignoreversion recursesubdirs createallsubdirs
-; The X-56 pictures with their controls placed: the ones to download are upstream's, without controls.
-Source: "..\plugins\devices\logitech\x56-stick\*"; DestDir: "{app}\devices\logitech\x56-stick"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
-Source: "..\plugins\devices\logitech\x56-throttle\*"; DestDir: "{app}\devices\logitech\x56-throttle"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
+; Pictures with their controls placed: the ones to download are upstream's.
+Source: "..\plugins\devices\logitech\*"; DestDir: "{app}\devices\logitech"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
+Source: "..\plugins\devices\honeycomb\*"; DestDir: "{app}\devices\honeycomb"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
+Source: "..\plugins\devices\thrustmaster\*"; DestDir: "{app}\devices\thrustmaster"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
+Source: "..\plugins\devices\vkb\gladiator-nxt-l\*"; DestDir: "{app}\devices\vkb\gladiator-nxt-l"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
+Source: "..\plugins\devices\vkb\gladiator-nxt-r\*"; DestDir: "{app}\devices\vkb\gladiator-nxt-r"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
+Source: "..\plugins\devices\vkb\gladiator-nxt-evo-l\*"; DestDir: "{app}\devices\vkb\gladiator-nxt-evo-l"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
+Source: "..\plugins\devices\vkb\gladiator-nxt-evo-r\*"; DestDir: "{app}\devices\vkb\gladiator-nxt-evo-r"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
+Source: "..\plugins\devices\vkb\gladiator-nxt-evo-ot-l\*"; DestDir: "{app}\devices\vkb\gladiator-nxt-evo-ot-l"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
+Source: "..\plugins\devices\vkb\gladiator-nxt-evo-ot-r\*"; DestDir: "{app}\devices\vkb\gladiator-nxt-evo-ot-r"; Flags: ignoreversion recursesubdirs; Check: not LocalDataDir
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\assets\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 ; Extracted to {tmp} only when needed (InstallHidHide / InstallVJoy); not installed or

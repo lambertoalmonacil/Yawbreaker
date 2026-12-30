@@ -1,0 +1,145 @@
+# Thrustmaster T150 wheel with its pedals.
+id = "thrustmaster-t150"
+name = "T150"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0xB677
+
+[[match]]
+vid = 0x044F
+name = "T150"
+
+[[view]]
+id = "main"
+name = "Wheel"
+image = "views/main.png"
+
+[[view]]
+id = "pedals"
+name = "Pedals"
+image = "views/pedals.png"
+
+[[control]]
+id = "paddle_left"
+name = "Left paddle"
+kind = "button"
+at = [210, 260]
+side = "left"
+
+[[control]]
+id = "l2"
+name = "L2"
+kind = "button"
+at = [234, 341]
+side = "left"
+
+[[control]]
+id = "dpad"
+name = "D-pad"
+kind = "hat"
+at = [320, 431]
+side = "left"
+
+[[control]]
+id = "se"
+name = "SE"
+kind = "button"
+at = [304, 524]
+side = "left"
+
+[[control]]
+id = "ps"
+name = "PS"
+kind = "button"
+at = [451, 597]
+side = "left"
+
+[[control]]
+id = "steering"
+name = "Steering wheel"
+kind = "axis"
+at = [450, 45]
+side = "right"
+
+[[control]]
+id = "paddle_right"
+name = "Right paddle"
+kind = "button"
+at = [690, 260]
+side = "right"
+
+[[control]]
+id = "r2"
+name = "R2"
+kind = "button"
+at = [667, 338]
+side = "right"
+
+[[control]]
+id = "triangle"
+name = "Triangle"
+kind = "button"
+at = [585, 402]
+side = "right"
+
+[[control]]
+id = "square"
+name = "Square"
+kind = "button"
+at = [555, 433]
+side = "right"
+
+[[control]]
+id = "circle"
+name = "Circle"
+kind = "button"
+at = [617, 432]
+side = "right"
+
+[[control]]
+id = "cross"
+name = "Cross"
+kind = "button"
+at = [585, 463]
+side = "right"
+
+[[control]]
+id = "st"
+name = "ST"
+kind = "button"
+at = [597, 522]
+side = "right"
+
+[[control]]
+id = "l3"
+name = "L3"
+kind = "button"
+at = [710, 688]
+side = "right"
+
+[[control]]
+id = "r3"
+name = "R3"
+kind = "button"
+at = [745, 700]
+side = "right"
+
+[[control]]
+id = "brake"
+name = "Brake"
+kind = "axis"
+view = "pedals"
+at = [180, 130]
+side = "left"
+
+[[control]]
+id = "accelerator"
+name = "Accelerator"
+kind = "axis"
+view = "pedals"
+at = [385, 195]
+side = "right"

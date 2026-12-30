@@ -1,0 +1,37 @@
+hat_view = "hat:1"
+button_1 = "button:1"
+button_2 = "button:2"
+lever_1 = "axis:z"
+lever_2 = "axis:rx"
+lever_3 = "axis:ry"
+detent_1 = "button:21"
+detent_2 = "button:22"
+detent_3 = "button:23"
+
+[t1_t2]
+up = "button:3"
+down = "button:4"
+
+[yoke]
+x = "axis:x"
+y = "axis:y"
+
+[t3_t4]
+up = "button:5"
+down = "button:6"
+
+[t5_t6]
+up = "button:7"
+down = "button:8"
+
+[q1_q2]
+up = "button:15"
+down = "button:16"
+
+[q3_q4]
+up = "button:17"
+down = "button:18"
+
+[q5_q6]
+up = "button:19"
+down = "button:20"

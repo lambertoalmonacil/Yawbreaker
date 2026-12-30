@@ -1,10 +1,9 @@
 # Logitech G (formerly Saitek) Flight Yoke System (yoke with its throttle quadrant).
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "logitech-flight-yoke-system"
 name = "Flight Yoke System"
 brand = "Logitech"
 credit = "Product images (c) Logitech"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x06A3
@@ -26,3 +25,129 @@ name = "Flight Yoke"
 id = "main"
 name = "Yoke"
 image = "views/main.png"
+
+[[view]]
+id = "quadrant"
+name = "Throttle"
+image = "views/quadrant.png"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [65, 30]
+side = "left"
+
+[[control]]
+id = "button_1"
+name = "Button 1"
+kind = "button"
+at = [100, 60]
+side = "left"
+
+[[control]]
+id = "t1_t2"
+name = "T1 / T2"
+kind = "switch"
+at = [37, 62]
+side = "left"
+
+[[control]]
+id = "yoke"
+name = "Yoke"
+kind = "stick"
+at = [300, 290]
+side = "left"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+at = [557, 33]
+side = "right"
+
+[[control]]
+id = "t3_t4"
+name = "T3 / T4"
+kind = "switch"
+at = [527, 50]
+side = "right"
+
+[[control]]
+id = "t5_t6"
+name = "T5 / T6"
+kind = "switch"
+at = [555, 65]
+side = "right"
+
+[[control]]
+id = "lever_1"
+name = "Lever 1"
+kind = "axis"
+view = "quadrant"
+at = [240, 75]
+side = "left"
+
+[[control]]
+id = "lever_2"
+name = "Lever 2"
+kind = "axis"
+view = "quadrant"
+at = [310, 65]
+side = "left"
+
+[[control]]
+id = "lever_3"
+name = "Lever 3"
+kind = "axis"
+view = "quadrant"
+at = [365, 50]
+side = "right"
+
+[[control]]
+id = "detent_1"
+name = "Lever 1, end"
+kind = "button"
+view = "quadrant"
+at = [370, 415]
+side = "left"
+
+[[control]]
+id = "detent_2"
+name = "Lever 2, end"
+kind = "button"
+view = "quadrant"
+at = [430, 393]
+side = "right"
+
+[[control]]
+id = "detent_3"
+name = "Lever 3, end"
+kind = "button"
+view = "quadrant"
+at = [488, 373]
+side = "right"
+
+[[control]]
+id = "q1_q2"
+name = "T1 / T2"
+kind = "switch"
+view = "quadrant"
+at = [383, 470]
+side = "left"
+
+[[control]]
+id = "q3_q4"
+name = "T3 / T4"
+kind = "switch"
+view = "quadrant"
+at = [437, 445]
+side = "right"
+
+[[control]]
+id = "q5_q6"
+name = "T5 / T6"
+kind = "switch"
+view = "quadrant"
+at = [492, 425]
+side = "right"

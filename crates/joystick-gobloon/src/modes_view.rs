@@ -46,8 +46,9 @@ pub fn apply(p: &mut Profile, op: ModeOp) {
     }
 }
 
-/// Narrowest the name field and the parent dropdown get; they grow with the window.
-const MIN_FIELD_WIDTH: f32 = 150.0;
+/// Width of the name field and of the parent dropdown. Fixed: fields that fill the window, beside
+/// buttons whose names differ in length, would push it wider every frame.
+const FIELD_WIDTH: f32 = 180.0;
 /// egui's default text field margin: where the text starts inside it.
 const TEXT_INSET: f32 = 4.0;
 
@@ -70,30 +71,17 @@ impl ModesWindow {
         let names: Vec<String> = profile.modes.iter().map(|m| m.name.clone()).collect();
         let style = ctx.global_style();
         let (h, gap) = (style.spacing.interact_size.y, style.spacing.item_spacing.x);
-        // Name, parent, then the colour swatch (two heights wide), its reset and the delete
-        // button: the fields get exactly what is left, or the row would push the window wider
-        // every frame.
-        let fixed = h * 4.0 + gap * 4.0;
-        let min_width = MIN_FIELD_WIDTH * 2.0 + fixed;
         let title = i18n.tr("modes-title");
         let window = egui::Window::new(&title)
             .collapsible(false)
-            .resizable([true, false])
-            .min_width(min_width)
-            .default_width(min_width)
+            .resizable(false)
             .pivot(egui::Align2::CENTER_CENTER)
             .default_pos(ctx.content_rect().center());
         style::dialog_window(ctx, window, &title, open, |ui| {
-            // Invisible grid: two equal columns (name, parent) share the window width,
-            // the delete button keeps its size. Not egui's Grid: it limits text fields to
-            // last frame's column width, so they would never grow.
-            let field_w = ((ui.available_width() - fixed) / 2.0).max(MIN_FIELD_WIDTH);
-            let (name_w, parent_w) = (field_w, field_w);
-
             // Captions are painted after the rows, where the first row's field and
             // dropdown text really starts.
             let (header, _) =
-                ui.allocate_exact_size(egui::vec2(ui.available_width(), h), egui::Sense::hover());
+                ui.allocate_exact_size(egui::vec2(FIELD_WIDTH, h), egui::Sense::hover());
             let mut columns: Option<[f32; 2]> = None;
             for mode in &profile.modes {
                 ui.horizontal(|ui| {
@@ -101,7 +89,7 @@ impl ModesWindow {
                         .names
                         .entry(mode.name.clone())
                         .or_insert_with(|| mode.name.clone());
-                    let r = ui.add_sized([name_w, h], style::text_field(text));
+                    let r = ui.add_sized([FIELD_WIDTH, h], style::text_field(text));
                     let name_x = r.rect.left() + TEXT_INSET;
                     if r.lost_focus() && *text != mode.name {
                         ops.push(ModeOp::Rename {
@@ -114,7 +102,7 @@ impl ModesWindow {
                     let combo_x = ui.cursor().left() + ui.spacing().button_padding.x;
                     egui::ComboBox::from_id_salt(("parent", &mode.name))
                         .selected_text(parent)
-                        .width(parent_w)
+                        .width(FIELD_WIDTH)
                         .show_ui(ui, |ui| {
                             if ui.selectable_label(mode.parent.is_none(), "—").clicked() {
                                 ops.push(ModeOp::SetParent {
@@ -186,7 +174,7 @@ impl ModesWindow {
             ui.horizontal(|ui| {
                 // Spans both columns; the add button sits in the delete column.
                 let edit = style::text_field(&mut self.new_name).hint_text(i18n.tr("modes-new"));
-                let r = ui.add_sized([name_w + gap + parent_w, h], edit);
+                let r = ui.add_sized([FIELD_WIDTH * 2.0 + gap, h], edit);
                 let valid = !self.new_name.trim().is_empty()
                     && !names.iter().any(|n| n == self.new_name.trim());
                 let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
@@ -221,6 +209,8 @@ mod tests {
             .with_accessibility_check(false)
             .with_context_setup(|ctx| crate::style::install_fonts(ctx, false))
             .build_ui(move |ui| {
+                // The names beside the icons made the rows too wide once.
+                style::set_toolbar_labels(ui.ctx(), true);
                 let mut open = true;
                 window.show(&ui.ctx().clone(), &i18n, &profile, &mut open);
             });
@@ -231,7 +221,14 @@ mod tests {
         };
         h.run_steps(5);
         let first = width(&h);
+        let right = |h: &Harness| {
+            h.get_all_by_role(egui::accesskit::Role::Button)
+                .map(|n| n.accesskit_node().raw_bounds().map_or(0.0, |b| b.x1))
+                .fold(0.0, f64::max)
+        };
+        let edge = right(&h);
         h.run_steps(30);
+        assert!(right(&h) <= edge.min(900.0), "the window kept growing");
         assert!(first > 0.0);
         assert_eq!(width(&h), first, "the name fields kept growing");
     }

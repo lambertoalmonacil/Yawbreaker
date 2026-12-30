@@ -1,0 +1,140 @@
+# Logitech G920 Driving Force wheel with its pedals. Buttons 12 to 18 are the gears of the
+# separate Driving Force Shifter.
+id = "logitech-g920"
+name = "G920 Driving Force"
+brand = "Logitech"
+credit = "Product images (c) Logitech"
+version = "1"
+
+[[match]]
+vid = 0x046D
+pid = 0xC262
+
+[[match]]
+vid = 0x046D
+name = "G920"
+
+[[view]]
+id = "main"
+name = "Wheel"
+image = "views/main.png"
+
+[[view]]
+id = "pedals"
+name = "Pedals"
+image = "views/pedals.png"
+
+[[control]]
+id = "paddle_left"
+name = "Left paddle"
+kind = "button"
+at = [155, 420]
+side = "left"
+
+[[control]]
+id = "dpad"
+name = "D-pad"
+kind = "hat"
+at = [236, 257]
+side = "left"
+
+[[control]]
+id = "view"
+name = "View"
+kind = "button"
+at = [225, 333]
+side = "left"
+
+[[control]]
+id = "lsb"
+name = "LSB"
+kind = "button"
+at = [163, 373]
+side = "left"
+
+[[control]]
+id = "xbox"
+name = "Xbox"
+kind = "button"
+at = [297, 487]
+side = "left"
+
+[[control]]
+id = "steering"
+name = "Steering wheel"
+kind = "axis"
+at = [425, 40]
+side = "right"
+
+[[control]]
+id = "paddle_right"
+name = "Right paddle"
+kind = "button"
+at = [625, 280]
+side = "right"
+
+[[control]]
+id = "button_y"
+name = "Y"
+kind = "button"
+at = [514, 258]
+side = "right"
+
+[[control]]
+id = "button_x"
+name = "X"
+kind = "button"
+at = [482, 285]
+side = "right"
+
+[[control]]
+id = "button_b"
+name = "B"
+kind = "button"
+at = [536, 286]
+side = "right"
+
+[[control]]
+id = "button_a"
+name = "A"
+kind = "button"
+at = [502, 311]
+side = "right"
+
+[[control]]
+id = "menu"
+name = "Menu"
+kind = "button"
+at = [467, 367]
+side = "right"
+
+[[control]]
+id = "rsb"
+name = "RSB"
+kind = "button"
+at = [499, 426]
+side = "right"
+
+[[control]]
+id = "clutch"
+name = "Clutch"
+kind = "axis"
+view = "pedals"
+at = [286, 55]
+side = "left"
+
+[[control]]
+id = "brake"
+name = "Brake"
+kind = "axis"
+view = "pedals"
+at = [383, 65]
+side = "left"
+
+[[control]]
+id = "accelerator"
+name = "Accelerator"
+kind = "axis"
+view = "pedals"
+at = [521, 95]
+side = "right"

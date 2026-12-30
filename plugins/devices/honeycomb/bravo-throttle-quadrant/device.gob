@@ -1,10 +1,9 @@
 # Honeycomb Bravo Throttle Quadrant.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "honeycomb-bravo-throttle-quadrant"
 name = "Bravo Throttle Quadrant"
 brand = "Honeycomb"
 credit = "Product images (c) Honeycomb Aeronautical"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x294B
@@ -14,3 +13,330 @@ name = "Bravo Throttle"
 id = "main"
 name = "Throttle"
 image = "views/main.png"
+
+[[view]]
+id = "panel"
+name = "Panel"
+image = "views/main.png"
+
+[[control]]
+id = "lever_1"
+name = "Lever 1"
+kind = "axis"
+at = [195, 330]
+side = "left"
+
+[[control]]
+id = "lever_2"
+name = "Lever 2"
+kind = "axis"
+at = [257, 100]
+side = "left"
+
+[[control]]
+id = "lever_3"
+name = "Lever 3"
+kind = "axis"
+at = [335, 100]
+side = "left"
+
+[[control]]
+id = "lever_4"
+name = "Lever 4"
+kind = "axis"
+at = [420, 100]
+side = "right"
+
+[[control]]
+id = "lever_5"
+name = "Lever 5"
+kind = "axis"
+at = [497, 100]
+side = "right"
+
+[[control]]
+id = "lever_6"
+name = "Lever 6"
+kind = "axis"
+at = [575, 290]
+side = "right"
+
+[[control]]
+id = "lever_1_button"
+name = "L1"
+kind = "button"
+at = [220, 380]
+side = "left"
+
+[[control]]
+id = "lever_2_button"
+name = "L2"
+kind = "button"
+at = [295, 252]
+side = "left"
+
+[[control]]
+id = "lever_3_button"
+name = "L3"
+kind = "button"
+at = [367, 252]
+side = "left"
+
+[[control]]
+id = "lever_4_button"
+name = "L4"
+kind = "button"
+at = [392, 252]
+side = "right"
+
+[[control]]
+id = "lever_5_button"
+name = "L5"
+kind = "button"
+at = [464, 252]
+side = "right"
+
+[[control]]
+id = "reverse_3"
+name = "L3 REV"
+kind = "button"
+at = [345, 135]
+side = "left"
+
+[[control]]
+id = "reverse_4"
+name = "L4 REV"
+kind = "button"
+at = [430, 135]
+side = "right"
+
+[[control]]
+id = "detent_1"
+name = "Lever 1, end"
+kind = "button"
+at = [202, 600]
+side = "left"
+
+[[control]]
+id = "detent_2"
+name = "Lever 2, end"
+kind = "button"
+at = [270, 600]
+side = "left"
+
+[[control]]
+id = "detent_3"
+name = "Lever 3, end"
+kind = "button"
+at = [347, 600]
+side = "left"
+
+[[control]]
+id = "detent_4"
+name = "Lever 4, end"
+kind = "button"
+at = [420, 600]
+side = "right"
+
+[[control]]
+id = "detent_5"
+name = "Lever 5, end"
+kind = "button"
+at = [497, 600]
+side = "right"
+
+[[control]]
+id = "detent_6"
+name = "Lever 6, end"
+kind = "button"
+at = [565, 600]
+side = "right"
+
+[[control]]
+id = "gear"
+name = "Landing gear"
+kind = "switch"
+at = [75, 440]
+side = "left"
+
+[[control]]
+id = "trim"
+name = "Trim wheel"
+kind = "switch"
+at = [112, 580]
+side = "left"
+
+[[control]]
+id = "flaps"
+name = "Flaps"
+kind = "switch"
+at = [685, 312]
+side = "right"
+
+[[control]]
+id = "mode_alt"
+name = "ALT"
+kind = "button"
+view = "panel"
+at = [197, 143]
+side = "left"
+
+[[control]]
+id = "mode_vs"
+name = "VS"
+kind = "button"
+view = "panel"
+at = [186, 156]
+side = "left"
+
+[[control]]
+id = "mode_hdg"
+name = "HDG"
+kind = "button"
+view = "panel"
+at = [180, 169]
+side = "left"
+
+[[control]]
+id = "mode_crs"
+name = "CRS"
+kind = "button"
+view = "panel"
+at = [183, 182]
+side = "left"
+
+[[control]]
+id = "mode_ias"
+name = "IAS"
+kind = "button"
+view = "panel"
+at = [195, 195]
+side = "left"
+
+[[control]]
+id = "encoder"
+name = "INCR / DECR"
+kind = "encoder"
+view = "panel"
+at = [557, 170]
+side = "right"
+
+[[control]]
+id = "hdg"
+name = "HDG"
+kind = "button"
+view = "panel"
+at = [263, 170]
+side = "left"
+
+[[control]]
+id = "nav"
+name = "NAV"
+kind = "button"
+view = "panel"
+at = [305, 170]
+side = "left"
+
+[[control]]
+id = "apr"
+name = "APR"
+kind = "button"
+view = "panel"
+at = [340, 170]
+side = "left"
+
+[[control]]
+id = "rev"
+name = "REV"
+kind = "button"
+view = "panel"
+at = [381, 170]
+side = "left"
+
+[[control]]
+id = "alt"
+name = "ALT"
+kind = "button"
+view = "panel"
+at = [423, 170]
+side = "right"
+
+[[control]]
+id = "vs"
+name = "VS"
+kind = "button"
+view = "panel"
+at = [460, 170]
+side = "right"
+
+[[control]]
+id = "ias"
+name = "IAS"
+kind = "button"
+view = "panel"
+at = [500, 170]
+side = "right"
+
+[[control]]
+id = "autopilot"
+name = "AUTO PILOT"
+kind = "button"
+view = "panel"
+at = [643, 170]
+side = "right"
+
+[[control]]
+id = "switch_1"
+name = "1"
+kind = "switch"
+view = "panel"
+at = [242, 300]
+side = "left"
+
+[[control]]
+id = "switch_2"
+name = "2"
+kind = "switch"
+view = "panel"
+at = [289, 300]
+side = "left"
+
+[[control]]
+id = "switch_3"
+name = "3"
+kind = "switch"
+view = "panel"
+at = [335, 300]
+side = "left"
+
+[[control]]
+id = "switch_4"
+name = "4"
+kind = "switch"
+view = "panel"
+at = [382, 300]
+side = "left"
+
+[[control]]
+id = "switch_5"
+name = "5"
+kind = "switch"
+view = "panel"
+at = [429, 300]
+side = "right"
+
+[[control]]
+id = "switch_6"
+name = "6"
+kind = "switch"
+view = "panel"
+at = [475, 300]
+side = "right"
+
+[[control]]
+id = "switch_7"
+name = "7"
+kind = "switch"
+view = "panel"
+at = [522, 300]
+side = "right"

@@ -1,0 +1,76 @@
+lever_1 = "axis:y"
+lever_2 = "axis:x"
+lever_3 = "axis:rz"
+lever_4 = "axis:ry"
+lever_5 = "axis:rx"
+lever_6 = "axis:z"
+lever_1_button = "button:29"
+lever_2_button = "button:9"
+lever_3_button = "button:10"
+lever_4_button = "button:11"
+lever_5_button = "button:12"
+reverse_3 = "button:30"
+reverse_4 = "button:48"
+detent_1 = "button:24"
+detent_2 = "button:25"
+detent_3 = "button:26"
+detent_4 = "button:27"
+detent_5 = "button:28"
+detent_6 = "button:33"
+mode_alt = "button:21"
+mode_vs = "button:20"
+mode_hdg = "button:19"
+mode_crs = "button:18"
+mode_ias = "button:17"
+hdg = "button:1"
+nav = "button:2"
+apr = "button:3"
+rev = "button:4"
+alt = "button:5"
+vs = "button:6"
+ias = "button:7"
+autopilot = "button:8"
+
+[gear]
+up = "button:31"
+down = "button:32"
+
+[trim]
+up = "button:23"
+down = "button:22"
+
+[flaps]
+up = "button:16"
+down = "button:15"
+
+[encoder]
+cw = "button:13"
+ccw = "button:14"
+
+[switch_1]
+up = "button:34"
+down = "button:35"
+
+[switch_2]
+up = "button:36"
+down = "button:37"
+
+[switch_3]
+up = "button:38"
+down = "button:39"
+
+[switch_4]
+up = "button:40"
+down = "button:41"
+
+[switch_5]
+up = "button:42"
+down = "button:43"
+
+[switch_6]
+up = "button:44"
+down = "button:45"
+
+[switch_7]
+up = "button:46"
+down = "button:47"

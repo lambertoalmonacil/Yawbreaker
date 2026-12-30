@@ -1,0 +1,195 @@
+//! The Controllers page: every controller with a picture and its controls placed, connected or
+//! not. A click on one shows its picture with the input behind each control, lit while worked.
+
+use eframe::egui::Pos2;
+
+use super::picture::Pictured;
+use super::*;
+
+const TILE: Vec2 = Vec2::new(250.0, 200.0);
+
+impl DevicesView {
+    pub fn gallery(&mut self, ui: &mut egui::Ui, i18n: &I18n, devices: &[DeviceState]) {
+        let pictures = self.pictures.get_or_insert_with(Default::default);
+        pictures.update(devices);
+        let connected: HashMap<String, &DeviceState> = devices
+            .iter()
+            .filter_map(|d| Some((pictures.plugin_for(&d.info)?.id().to_string(), d)))
+            .collect();
+        // Brand, name, id and first view of each.
+        let mut all: Vec<[String; 4]> = pictures
+            .store
+            .catalog
+            .plugins
+            .iter()
+            .filter(|p| !p.manifest.controls.is_empty())
+            .filter_map(|p| {
+                let m = &p.manifest;
+                let view = m.views.first()?.id.clone();
+                Some([m.brand.clone(), m.name.clone(), m.id.clone(), view])
+            })
+            .collect();
+        all.sort();
+        if all.is_empty() {
+            crate::app::empty_state(ui, icon::IMAGES, &i18n.tr("gallery-none"));
+            return;
+        }
+        let open = self.gallery_open.clone();
+        if let Some([brand, name, id, _]) = all.iter().find(|p| Some(&p[2]) == open.as_ref()) {
+            self.gallery_device(ui, i18n, &format!("{brand} {name}"), id, connected.get(id));
+            return;
+        }
+
+        ui.label(RichText::new(i18n.tr("gallery-hint")).weak());
+        ui.add_space(style::SPACE_S);
+        egui::ScrollArea::vertical()
+            .auto_shrink(false)
+            .show(ui, |ui| {
+                for brand in all.chunk_by(|a, b| a[0] == b[0]) {
+                    ui.heading(&brand[0][0]);
+                    ui.horizontal_wrapped(|ui| {
+                        ui.spacing_mut().item_spacing = Vec2::splat(style::SPACE_S);
+                        for [_, name, id, view] in brand {
+                            let on = connected.contains_key(id);
+                            if self.tile(ui, i18n, name, id, view, on).clicked() {
+                                self.gallery_open = Some(id.clone());
+                                self.picture_side.clear();
+                            }
+                        }
+                    });
+                    ui.add_space(style::SPACE_L);
+                }
+            });
+    }
+
+    /// One controller of the overview: its picture, its name and whether it is connected.
+    fn tile(
+        &mut self,
+        ui: &mut egui::Ui,
+        i18n: &I18n,
+        name: &str,
+        id: &str,
+        view: &str,
+        connected: bool,
+    ) -> egui::Response {
+        let (rect, response) = ui.allocate_exact_size(TILE, Sense::click());
+        response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, name));
+        if !ui.is_rect_visible(rect) {
+            return response;
+        }
+        let visuals = ui.style().interact(&response);
+        ui.painter().rect(
+            rect,
+            6.0,
+            visuals.weak_bg_fill,
+            visuals.bg_stroke,
+            egui::StrokeKind::Inside,
+        );
+        let line = |bottom: f32, text: &str, color| {
+            ui.painter().text(
+                Pos2::new(rect.center().x, rect.bottom() - bottom),
+                Align2::CENTER_CENTER,
+                text,
+                egui::TextStyle::Body.resolve(ui.style()),
+                color,
+            );
+        };
+        line(34.0, name, ui.visuals().strong_text_color());
+        if connected {
+            line(15.0, &i18n.tr("gallery-connected"), style::accent(ui));
+        }
+        let room = Rect::from_min_max(rect.min, rect.max - Vec2::new(0.0, 48.0)).shrink(8.0);
+        let picture = self
+            .pictures
+            .as_mut()
+            .and_then(|p| p.picture(ui.ctx(), id, view));
+        if let Some((texture, size)) = picture {
+            let size = size * (room.size() / size).min_elem();
+            egui::Image::new(&texture).paint_at(ui, Rect::from_center_size(room.center(), size));
+        }
+        response.on_hover_cursor(egui::CursorIcon::PointingHand)
+    }
+
+    /// One controller: its picture with every control's input.
+    fn gallery_device(
+        &mut self,
+        ui: &mut egui::Ui,
+        i18n: &I18n,
+        title: &str,
+        id: &str,
+        connected: Option<&&DeviceState>,
+    ) {
+        ui.horizontal(|ui| {
+            if style::icon_button(ui, true, icon::ARROW_LEFT, &i18n.tr("gallery-back")).clicked() {
+                self.gallery_open = None;
+            }
+            ui.heading(title);
+            if connected.is_some() {
+                ui.colored_label(style::accent(ui), i18n.tr("gallery-connected"));
+            } else {
+                ui.label(RichText::new(i18n.tr("device-disconnected")).weak());
+            }
+        });
+        let pictures = self.pictures.get_or_insert_with(Default::default);
+        let Some(shown) = pictures.store.get(id).map(Pictured::of) else {
+            return;
+        };
+        // A controller not connected rests.
+        let resting = DeviceState::new(gob_input::DeviceInfo {
+            axes: (1..=8).collect(),
+            ..Default::default()
+        });
+        let device = connected.copied().unwrap_or(&resting);
+        let room = ui.available_height();
+        egui::ScrollArea::vertical()
+            .auto_shrink(false)
+            .show(ui, |ui| {
+                self.picture(ui, i18n, device, &shown, None, None, room);
+            });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use egui_kittest::Harness;
+    use egui_kittest::kittest::Queryable;
+
+    use super::*;
+
+    #[test]
+    fn every_controller_opens_connected_or_not() {
+        let g29 = DeviceState::new(gob_input::DeviceInfo {
+            guid: "76b33780-548b-11f1-8003-444553540000".into(),
+            name: "Logitech G29 Driving Force Racing Wheel".into(),
+            vendor_id: 0x046D,
+            product_id: 0xC24F,
+            axes: (1..=8).collect(),
+            buttons: 25,
+            ..Default::default()
+        });
+        let i18n = I18n::new(crate::LANGUAGES, None);
+        let mut h = Harness::builder()
+            .with_size(Vec2::new(1280.0, 900.0))
+            .with_accessibility_check(false)
+            .with_context_setup(|ctx| crate::style::install_fonts(ctx, false))
+            .build_ui_state(
+                move |ui, view: &mut DevicesView| {
+                    style::set_toolbar_labels(ui.ctx(), true);
+                    view.gallery(ui, &i18n, std::slice::from_ref(&g29));
+                },
+                DevicesView::default(),
+            );
+        h.run_steps(3);
+        h.get_by_label("X56 Stick");
+        h.get_by_label("G29 Driving Force").click();
+        h.run_steps(3);
+        h.get_by_label("Connected");
+        h.get_by_label("Steering wheel");
+        h.get_by_label_contains("All controllers").click();
+        h.run_steps(3);
+        h.get_by_label("Extreme 3D Pro").click();
+        h.run_steps(3);
+        h.get_by_label("Not connected");
+        h.get_by_label("POV");
+    }
+}

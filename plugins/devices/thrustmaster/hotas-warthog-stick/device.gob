@@ -1,0 +1,98 @@
+# Thrustmaster HOTAS Warthog stick (the throttle is a device of its own).
+id = "thrustmaster-hotas-warthog-stick"
+name = "HOTAS Warthog Stick"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0x0402
+
+[[match]]
+vid = 0x044F
+name = "Joystick - HOTAS Warthog"
+
+[[view]]
+id = "main"
+name = "Behind"
+image = "views/main.png"
+
+[[view]]
+id = "side"
+name = "Side"
+image = "views/side.png"
+
+[[control]]
+id = "fire"
+name = "Fire button"
+kind = "button"
+at = [291, 32]
+side = "left"
+
+[[control]]
+id = "tms"
+name = "TMS"
+kind = "hat"
+at = [296, 95]
+side = "left"
+
+[[control]]
+id = "cms"
+name = "CMS"
+kind = "hat"
+parts = ["up", "right", "down", "left", "push"]
+at = [267, 211]
+side = "left"
+
+[[control]]
+id = "hat_trim"
+name = "Trim hat"
+kind = "hat"
+at = [378, 35]
+side = "right"
+
+[[control]]
+id = "dms"
+name = "DMS"
+kind = "hat"
+at = [373, 108]
+side = "right"
+
+[[control]]
+id = "mode_button"
+name = "Mode button"
+kind = "button"
+at = [417, 108]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+at = [350, 330]
+side = "right"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "trigger"
+view = "side"
+at = [402, 205]
+side = "left"
+
+[[control]]
+id = "pinkie_lever"
+name = "Pinkie lever"
+kind = "button"
+view = "side"
+at = [407, 410]
+side = "left"
+
+[[control]]
+id = "pinkie"
+name = "Pinkie button"
+kind = "button"
+view = "side"
+at = [487, 427]
+side = "right"

@@ -1,0 +1,153 @@
+# Thrustmaster T.Flight Hotas One with its switch on PC.
+id = "thrustmaster-t-flight-hotas-one"
+name = "T.Flight Hotas One"
+brand = "Thrustmaster"
+credit = "Product images (c) Thrustmaster"
+version = "1"
+
+[[match]]
+vid = 0x044F
+pid = 0xB68D
+
+[[match]]
+vid = 0x044F
+name = "T.Flight Hotas One"
+
+[[view]]
+id = "main"
+name = "HOTAS"
+image = "views/main.png"
+
+[[control]]
+id = "throttle"
+name = "Throttle"
+kind = "axis"
+at = [137, 310]
+side = "left"
+
+[[control]]
+id = "rocker"
+name = "Rocker"
+kind = "axis"
+at = [190, 220]
+side = "left"
+
+[[control]]
+id = "button_5"
+name = "Button 5"
+kind = "button"
+at = [299, 242]
+side = "left"
+
+[[control]]
+id = "button_6"
+name = "Button 6"
+kind = "button"
+at = [300, 265]
+side = "left"
+
+[[control]]
+id = "button_7"
+name = "Button 7"
+kind = "button"
+at = [297, 288]
+side = "left"
+
+[[control]]
+id = "button_8"
+name = "Button 8"
+kind = "button"
+at = [279, 342]
+side = "left"
+
+[[control]]
+id = "button_9"
+name = "Button 9"
+kind = "button"
+at = [280, 170]
+side = "left"
+
+[[control]]
+id = "button_10"
+name = "Button 10"
+kind = "button"
+at = [255, 185]
+side = "left"
+
+[[control]]
+id = "button_13"
+name = "Button 13"
+kind = "button"
+at = [417, 544]
+side = "left"
+
+[[control]]
+id = "button_14"
+name = "Button 14"
+kind = "button"
+at = [467, 522]
+side = "left"
+
+[[control]]
+id = "button_15"
+name = "Button 15"
+kind = "button"
+at = [433, 502]
+side = "left"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "button"
+at = [505, 150]
+side = "right"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [553, 103]
+side = "right"
+
+[[control]]
+id = "button_2"
+name = "Button 2"
+kind = "button"
+at = [585, 85]
+side = "right"
+
+[[control]]
+id = "button_4"
+name = "Button 4"
+kind = "button"
+at = [635, 88]
+side = "right"
+
+[[control]]
+id = "button_3"
+name = "Button 3"
+kind = "button"
+at = [655, 70]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [572, 230]
+side = "right"
+
+[[control]]
+id = "button_11"
+name = "Button 11"
+kind = "button"
+at = [575, 442]
+side = "right"
+
+[[control]]
+id = "button_12"
+name = "Button 12"
+kind = "button"
+at = [652, 408]
+side = "right"

@@ -1,0 +1,3 @@
+toe_left = "axis:x"
+rudder = "axis:rz"
+toe_right = "axis:y"

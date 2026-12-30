@@ -1,10 +1,9 @@
 # Logitech G (formerly Saitek) X52 Professional: stick and throttle, one device.
-# Picture only: the controls are placed in the Input viewer ("Edit mapping").
 id = "logitech-x52-pro"
 name = "X52 Professional H.O.T.A.S."
 brand = "Logitech"
 credit = "Product images (c) Logitech"
-version = "1"
+version = "2"
 
 [[match]]
 vid = 0x06A3
@@ -38,3 +37,175 @@ name = "X52 Pro"
 id = "main"
 name = "HOTAS"
 image = "views/main.png"
+
+[[control]]
+id = "throttle"
+name = "Throttle"
+kind = "axis"
+at = [130, 240]
+side = "left"
+
+[[control]]
+id = "button_e"
+name = "E"
+kind = "stick"
+parts = ["twist", "push"]
+at = [291, 151]
+side = "left"
+
+[[control]]
+id = "button_d"
+name = "D"
+kind = "button"
+at = [291, 193]
+side = "left"
+
+[[control]]
+id = "button_i"
+name = "i"
+kind = "stick"
+parts = ["twist", "push"]
+at = [290, 246]
+side = "left"
+
+[[control]]
+id = "slider"
+name = "Slider"
+kind = "axis"
+at = [245, 205]
+side = "left"
+
+[[control]]
+id = "hat_throttle"
+name = "Throttle hat"
+kind = "hat"
+at = [250, 160]
+side = "left"
+
+[[control]]
+id = "mouse_button"
+name = "Mouse button"
+kind = "button"
+at = [248, 252]
+side = "left"
+
+[[control]]
+id = "scroll_wheel"
+name = "Scroll wheel"
+kind = "switch"
+parts = ["up", "down", "push"]
+at = [190, 190]
+side = "left"
+
+[[control]]
+id = "function"
+name = "Function"
+kind = "button"
+at = [152, 440]
+side = "left"
+
+[[control]]
+id = "hat_thumb"
+name = "Thumb hat"
+kind = "hat"
+at = [485, 72]
+side = "left"
+
+[[control]]
+id = "button_c"
+name = "C"
+kind = "button"
+at = [500, 108]
+side = "left"
+
+[[control]]
+id = "fire"
+name = "Fire button"
+kind = "button"
+at = [527, 68]
+side = "right"
+
+[[control]]
+id = "button_a"
+name = "A"
+kind = "button"
+at = [555, 79]
+side = "right"
+
+[[control]]
+id = "button_b"
+name = "B"
+kind = "button"
+at = [547, 111]
+side = "right"
+
+[[control]]
+id = "hat_view"
+name = "View hat"
+kind = "hat"
+at = [517, 126]
+side = "right"
+
+[[control]]
+id = "trigger"
+name = "Trigger"
+kind = "trigger"
+at = [560, 150]
+side = "right"
+
+[[control]]
+id = "pinkie"
+name = "Pinkie button"
+kind = "button"
+at = [555, 215]
+side = "right"
+
+[[control]]
+id = "mode_m1"
+name = "M1"
+kind = "button"
+at = [585, 62]
+side = "right"
+
+[[control]]
+id = "mode_m2"
+name = "M2"
+kind = "button"
+at = [589, 75]
+side = "right"
+
+[[control]]
+id = "mode_m3"
+name = "M3"
+kind = "button"
+at = [586, 88]
+side = "right"
+
+[[control]]
+id = "stick"
+name = "Stick"
+kind = "stick"
+parts = ["x", "y", "twist"]
+at = [500, 250]
+side = "right"
+
+[[control]]
+id = "t1_t2"
+name = "T1 / T2"
+kind = "switch"
+at = [377, 448]
+side = "left"
+
+[[control]]
+id = "t3_t4"
+name = "T3 / T4"
+kind = "switch"
+at = [417, 460]
+side = "right"
+
+[[control]]
+id = "t5_t6"
+name = "T5 / T6"
+kind = "switch"
+at = [455, 470]
+side = "right"

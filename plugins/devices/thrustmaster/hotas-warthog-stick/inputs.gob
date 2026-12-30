@@ -1,0 +1,32 @@
+fire = "button:2"
+hat_trim = "hat:1"
+mode_button = "button:5"
+pinkie_lever = "button:4"
+pinkie = "button:3"
+
+[tms]
+up = "button:7"
+right = "button:8"
+down = "button:9"
+left = "button:10"
+
+[cms]
+up = "button:15"
+right = "button:16"
+down = "button:17"
+left = "button:18"
+push = "button:19"
+
+[dms]
+up = "button:11"
+right = "button:12"
+down = "button:13"
+left = "button:14"
+
+[stick]
+x = "axis:x"
+y = "axis:y"
+
+[trigger]
+first = "button:1"
+second = "button:6"
