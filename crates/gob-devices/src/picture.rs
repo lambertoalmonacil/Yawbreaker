@@ -2,20 +2,22 @@
 //! SVG drawing.
 //! Hotspots are in the picture's own units: pixels of a photo, the viewBox of a drawing.
 
-use std::path::Path;
+use std::io::Read;
+use std::path::{Path, PathBuf};
 
 use crate::svg::{Palette, themed, view_box};
 
+/// Photos stay in their files until drawn: all plugins' together are tens of megabytes.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Picture {
-    /// PNG bytes and their size in pixels.
+    /// A PNG file and its size in pixels.
     Png {
-        bytes: Vec<u8>,
+        file: PathBuf,
         size: [u32; 2],
     },
-    /// JPEG bytes and their size in pixels (no transparency: shot on the page's background).
+    /// A JPEG file and its size in pixels (no transparency: shot on the page's background).
     Jpeg {
-        bytes: Vec<u8>,
+        file: PathBuf,
         size: [u32; 2],
     },
     Svg(String),
@@ -31,14 +33,19 @@ impl Picture {
             .unwrap_or_default();
         match extension.as_str() {
             "png" => {
-                let bytes = std::fs::read(path).map_err(|e| format!("{name}: {e}"))?;
-                let size = png_size(&bytes).ok_or_else(|| format!("{name}: not a PNG"))?;
-                Ok(Self::Png { bytes, size })
+                let mut start = Vec::new();
+                std::fs::File::open(path)
+                    .and_then(|f| f.take(24).read_to_end(&mut start))
+                    .map_err(|e| format!("{name}: {e}"))?;
+                let size = png_size(&start).ok_or_else(|| format!("{name}: not a PNG"))?;
+                let file = path.to_path_buf();
+                Ok(Self::Png { file, size })
             }
             "jpg" | "jpeg" => {
                 let bytes = std::fs::read(path).map_err(|e| format!("{name}: {e}"))?;
                 let size = jpeg_size(&bytes).ok_or_else(|| format!("{name}: not a JPEG"))?;
-                Ok(Self::Jpeg { bytes, size })
+                let file = path.to_path_buf();
+                Ok(Self::Jpeg { file, size })
             }
             "svg" => std::fs::read_to_string(path)
                 .map(Self::Svg)
@@ -60,27 +67,38 @@ impl Picture {
 
 impl Picture {
     /// The picture as SVG: a drawing themed, a photo embedded as an image.
-    pub fn as_svg(&self, palette: &Palette) -> String {
-        let (mime, bytes, [w, h]) = match self {
-            Self::Svg(svg) => return themed(svg, palette),
-            Self::Png { bytes, size } => ("image/png", bytes, size),
-            Self::Jpeg { bytes, size } => ("image/jpeg", bytes, size),
+    pub fn as_svg(&self, palette: &Palette) -> Result<String, String> {
+        let (mime, file, [w, h]) = match self {
+            Self::Svg(svg) => return Ok(themed(svg, palette)),
+            Self::Png { file, size } => ("image/png", file, size),
+            Self::Jpeg { file, size } => ("image/jpeg", file, size),
         };
-        format!(
+        Ok(format!(
             r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><image width="{w}" height="{h}" href="data:{mime};base64,{}"/></svg>"#,
-            base64(bytes)
-        )
+            base64(&read(file)?)
+        ))
     }
 
     /// Pixels to show: a photo at its own size, a drawing `scale` times its viewBox.
     pub fn rasterize(&self, palette: &Palette, scale: f32) -> Result<Rgba, String> {
-        let scale = if matches!(self, Self::Svg(_)) {
-            scale
-        } else {
-            1.0
+        let scale = match self {
+            Self::Svg(_) => scale,
+            Self::Jpeg { .. } => 1.0,
+            Self::Png { file, .. } => {
+                let pixmap = resvg::tiny_skia::Pixmap::decode_png(&read(file)?)
+                    .map_err(|e| format!("{}: {e}", file.display()))?;
+                return Ok(Rgba {
+                    size: [pixmap.width(), pixmap.height()],
+                    pixels: pixmap.take(),
+                });
+            }
         };
-        rasterize_svg(&self.as_svg(palette), scale, None)
+        rasterize_svg(&self.as_svg(palette)?, scale, None)
     }
+}
+
+fn read(file: &Path) -> Result<Vec<u8>, String> {
+    std::fs::read(file).map_err(|e| format!("{}: {e}", file.display()))
 }
 
 /// Premultiplied RGBA pixels, row by row.
@@ -91,6 +109,44 @@ pub struct Rgba {
 }
 
 impl Rgba {
+    /// Made smaller to fit in `room`, each pixel the average of those it stands for; a picture
+    /// that fits already stays as it is.
+    pub fn shrunk(self, room: [u32; 2]) -> Self {
+        let [w, h] = self.size.map(|n| n as usize);
+        let part = |i: usize| f64::from(room[i].max(1)) / f64::from(self.size[i].max(1));
+        let scale = part(0).min(part(1));
+        if scale >= 1.0 {
+            return self;
+        }
+        let small = |n: usize| ((n as f64 * scale).round() as usize).max(1);
+        let (sw, sh) = (small(w), small(h));
+        let span = |i: usize, n: usize, of: usize| {
+            let from = i * n / of;
+            from..((i + 1) * n / of).max(from + 1)
+        };
+        let mut pixels = Vec::with_capacity(sw * sh * 4);
+        for y in 0..sh {
+            for x in 0..sw {
+                let (across, down) = (span(x, w, sw), span(y, h, sh));
+                let count = (across.len() * down.len()) as u32;
+                let mut sum = [0u32; 4];
+                for row in down {
+                    let row = &self.pixels[(row * w + across.start) * 4..][..across.len() * 4];
+                    for p in row.as_chunks::<4>().0 {
+                        for (sum, c) in sum.iter_mut().zip(p) {
+                            *sum += u32::from(*c);
+                        }
+                    }
+                }
+                pixels.extend(sum.map(|s| ((s + count / 2) / count) as u8));
+            }
+        }
+        Self {
+            size: [sw as u32, sh as u32],
+            pixels,
+        }
+    }
+
     /// Windows shows what is behind a window through pixels that are (nearly) black in some
     /// cases (transparent windows, window captures): the darkest parts of a photo would show as
     /// specks. A floor a little above black keeps them dark and opaque.
@@ -109,7 +165,10 @@ impl Rgba {
 pub fn rasterize_svg(svg: &str, scale: f32, background: Option<[u8; 3]>) -> Result<Rgba, String> {
     use resvg::{tiny_skia, usvg};
     let mut options = usvg::Options::default();
-    options.fontdb_mut().load_system_fonts();
+    // Slow (every font of the system), and few drawings have texts.
+    if svg.contains("<text") {
+        options.fontdb_mut().load_system_fonts();
+    }
     let tree = usvg::Tree::from_str(svg, &options).map_err(|e| e.to_string())?;
     let size = tree
         .size()
@@ -206,6 +265,21 @@ mod tests {
         assert_eq!(rgba.pixels.len(), 20 * 40 * 4);
         assert_eq!(rgba.pixels[3], 255, "drawn opaque");
         assert_eq!(base64(b"Ma"), "TWE=");
+    }
+
+    #[test]
+    fn a_picture_shrinks_to_the_average_of_its_pixels() {
+        // 4x2: the left half white, the right half see-through.
+        let row = [[255u8; 8], [0; 8]].concat();
+        let picture = Rgba {
+            size: [4, 2],
+            pixels: [row.clone(), row].concat(),
+        };
+        let small = picture.clone().shrunk([2, 5]);
+        assert_eq!(small.size, [2, 1]);
+        assert_eq!(small.pixels, [[255; 4], [0; 4]].concat());
+        assert_eq!(picture.clone().shrunk([1, 1]).pixels, [128; 4]);
+        assert_eq!(picture.clone().shrunk([9, 9]), picture);
     }
 
     #[test]

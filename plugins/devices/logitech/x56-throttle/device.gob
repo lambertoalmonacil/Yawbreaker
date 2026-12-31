@@ -206,14 +206,14 @@ side = "right"
 id = "tgl_3"
 name = "TGL3"
 kind = "switch"
-at = [639, 310]
+at = [640, 303]
 side = "right"
 
 [[control]]
 id = "tgl_2"
 name = "TGL2"
 kind = "switch"
-at = [632, 342]
+at = [632, 346]
 side = "right"
 
 [[control]]

@@ -814,8 +814,8 @@ name = "X56 Stick"
 
 [[device.file]]
 path = "device.gob"
-size = 1830
-sha256 = "b97011dadfeb53688edfa160275522ea61ce5249ab76178b898af34ccd5de6da"
+size = 1903
+sha256 = "7a4f14d14c4854f20c472c41aa858ecca4071c87529acb1ede81c778022112e3"
 
 [[device.file]]
 path = "inputs.gob"
@@ -882,7 +882,7 @@ name = "X56 Throttle"
 [[device.file]]
 path = "device.gob"
 size = 3161
-sha256 = "e4714863dd3d1f6e7fae42b938648d4eb1103d6eed01c087f05d2d5403879475"
+sha256 = "fdfb67b36c37c1d2d7873d471c7843a973a7330648375f1382c9120ffc5fbe8d"
 
 [[device.file]]
 path = "inputs.gob"
@@ -1352,8 +1352,8 @@ sha256 = "2e9bfa97cde4071810594de40998b2176ad7071c1a0352697b00d3af56734e7e"
 
 [[device.file]]
 path = "views/main.png"
-size = 722317
-sha256 = "5f38cba50b745d62e8d039ce00ce380ab8969e9901dff54fa440bf9983071ac7"
+size = 680300
+sha256 = "f48fdc28dd63c5c66b816ebc44c6dd2afb85da710a1ea3c2def9c4b9a4d84e46"
 
 [[device]]
 id = "thrustmaster-sol-r-flightstick"

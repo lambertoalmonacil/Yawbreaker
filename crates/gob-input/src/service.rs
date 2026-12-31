@@ -26,6 +26,8 @@ pub const MAX_POLL_INTERVAL: Duration = Duration::from_millis(5);
 pub const DEFAULT_POLL_INTERVAL: Duration = Duration::from_millis(1);
 /// Largest [`crate::Calibration::jitter`]: 5 % of the travel.
 pub const MAX_JITTER: u16 = 50;
+/// Largest [`crate::Calibration::jump_ms`].
+pub const MAX_JUMP_MS: u16 = 100;
 /// Largest debounce time of [`InputService::set_debounce`].
 pub const MAX_DEBOUNCE_MS: u16 = 100;
 /// Largest shortest press of [`InputService::set_min_press`], and the one to suggest.
@@ -207,7 +209,7 @@ pub enum OscStatus {
 
 impl InputService {
     /// Starts polling in a background thread. `on_change` is called after every
-    /// change (e.g. to request a GUI repaint).
+    /// change that can be seen (e.g. to request a GUI repaint); events carry all of them.
     pub fn start(on_change: impl Fn() + Send + Sync + 'static) -> Self {
         let on_change = Arc::new(on_change);
         let calibrations: Arc<RwLock<Calibrations>> = Arc::default();
@@ -659,6 +661,8 @@ fn run(shared: &Shared, on_change: &dyn Fn()) {
         // Raw readings moved (sensor noise does that all the time): the snapshot follows for the
         // calibration page, which redraws on its own; nobody is woken for it.
         let mut raw_changed = false;
+        // Something a window can show changed.
+        let mut visible = false;
         // A device's layout changed: the snapshot is built anew.
         let mut relayout = std::mem::take(&mut reopened);
         for dev in &mut devices {
@@ -675,6 +679,7 @@ fn run(shared: &Shared, on_change: &dyn Fn()) {
                 if let Some(event) = filter.event(event, at) {
                     tx.send(event, at);
                     changed = true;
+                    visible = true;
                 }
             });
             if !read {
@@ -684,8 +689,14 @@ fn run(shared: &Shared, on_change: &dyn Fn()) {
             if filter.follow_layout(dev.state()) {
                 relayout = true;
                 changed = true;
+                visible = true;
             }
-            changed |= filter.update(dev.state(), at, &mut |event| tx.send(event, at));
+            let phantoms = filter.out.phantom_presses;
+            changed |= filter.update(dev.state(), at, &mut |event| {
+                visible |= !matches!(event, InputEvent::Axis { .. });
+                tx.send(event, at);
+            });
+            visible |= filter.visibly_moved() || filter.out.phantom_presses != phantoms;
             raw_changed |= dev.previous().raw != dev.state().raw;
         }
         if lost || relayout {
@@ -718,7 +729,7 @@ fn run(shared: &Shared, on_change: &dyn Fn()) {
                 *snapshot = devices.iter().map(|d| shown(&filters, d).clone()).collect();
             }
             drop(snapshot);
-            if changed {
+            if visible {
                 on_change();
             }
         }

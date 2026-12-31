@@ -23,6 +23,13 @@ pub(crate) struct ButtonTimes {
     pub min_press: u16,
 }
 
+/// An axis change this small (in -1..1 units) cannot be seen on screen: under a pixel of any gauge.
+const UNSEEN: f32 = 0.01;
+/// How far an axis goes between two readings for it to be a jump (in -1..1 units).
+const JUMP: f32 = 0.15;
+/// After a jump that counted, the axis is being moved fast: the next ones pass at once.
+const MOVING: Duration = Duration::from_millis(150);
+
 /// One device's filtered view.
 pub(crate) struct Filtered {
     /// What was sent last: changes are found against it, the snapshot shows it.
@@ -41,6 +48,13 @@ pub(crate) struct Filtered {
     down_since: Vec<Option<Instant>>,
     /// `out.phantom_presses` as last reported by [`Self::update`].
     phantoms_told: u32,
+    /// Per axis slot, how long a jump has to last; zero = every one counts.
+    jump: [Duration; AXIS_SLOTS],
+    /// Since when each axis has been away from what was sent, waiting to count.
+    away_since: [Option<Instant>; AXIS_SLOTS],
+    moving_until: [Option<Instant>; AXIS_SLOTS],
+    /// The axes as they were when [`Self::visibly_moved`] last said so.
+    seen: [f32; AXIS_SLOTS],
 }
 
 impl Filtered {
@@ -55,6 +69,10 @@ impl Filtered {
             min_press: Duration::ZERO,
             down_since: vec![None; state.buttons.len()],
             phantoms_told: 0,
+            jump: [Duration::ZERO; AXIS_SLOTS],
+            away_since: [None; AXIS_SLOTS],
+            moving_until: [None; AXIS_SLOTS],
+            seen: state.axes,
         }
     }
 
@@ -78,10 +96,11 @@ impl Filtered {
 
     /// Takes this device's jitter thresholds from `calibrations` and its button times.
     pub fn configure(&mut self, calibrations: &Calibrations, times: ButtonTimes) {
-        for (i, j) in self.jitter.iter_mut().enumerate() {
-            *j = calibrations
-                .get(&(self.out.info.guid.clone(), i as u8 + 1))
-                .map_or(0.0, |c| c.jitter_step());
+        for i in 0..AXIS_SLOTS {
+            let c = calibrations.get(&(self.out.info.guid.clone(), i as u8 + 1));
+            self.jitter[i] = c.map_or(0.0, |c| c.jitter_step());
+            let ms = c.map_or(0, |c| c.jump_ms.min(crate::MAX_JUMP_MS));
+            self.jump[i] = Duration::from_millis(ms.into());
         }
         self.debounce = Duration::from_millis(times.debounce.into());
         self.min_press = Duration::from_millis(times.min_press.into());
@@ -104,6 +123,23 @@ impl Filtered {
                 self.out.phantom_presses = self.out.phantom_presses.saturating_add(1);
             }
         }
+    }
+
+    /// Whether axis `i` reading `v` is a jump that has not lasted long enough to count.
+    fn false_jump(&mut self, i: usize, v: f32, at: Instant) -> bool {
+        if self.jump[i].is_zero() || (v - self.out.axes[i]).abs() < JUMP {
+            self.away_since[i] = None;
+            return false;
+        }
+        if !held(&self.moving_until[i], at) {
+            let since = *self.away_since[i].get_or_insert(at);
+            if at.duration_since(since) < self.jump[i] {
+                return true;
+            }
+        }
+        self.away_since[i] = None;
+        self.moving_until[i] = Some(at + MOVING);
+        false
     }
 
     /// Whether button `i` has been down long enough for its press to be sent.
@@ -166,6 +202,9 @@ impl Filtered {
         for &id in &state.info.axes {
             let i = usize::from(id) - 1;
             let (v, o) = (state.axes[i], self.out.axes[i]);
+            if self.false_jump(i, v, at) {
+                continue;
+            }
             let step = self.jitter[i];
             // The ends and the center always pass, so the axis reaches them.
             let passes = step <= 0.0 || (v - o).abs() >= step || v == 0.0 || v.abs() >= 1.0;
@@ -222,7 +261,20 @@ impl Filtered {
         changed
     }
 
-    /// When a held button or hat may change next, or a press gets long enough to be sent; `None`
+    /// Whether an axis moved far enough since the last time to be worth redrawing a window for:
+    /// the noise of a resting stick would keep it busy all the time.
+    pub fn visibly_moved(&mut self) -> bool {
+        let moved = self.out.axes.iter().zip(&self.seen).any(|(v, seen)| {
+            let end = *v == 0.0 || v.abs() >= 1.0;
+            (v - seen).abs() >= UNSEEN || end && v != seen
+        });
+        if moved {
+            self.seen = self.out.axes;
+        }
+        moved
+    }
+
+    /// When a held button or hat may change next, or a press or jump gets long enough; `None`
     /// when nothing is due.
     pub fn next_deadline(&self) -> Option<Instant> {
         let presses = self
@@ -233,12 +285,15 @@ impl Filtered {
             // After a hold the press follows with the hold's own deadline.
             .filter(|((_, sent), hold)| !self.min_press.is_zero() && !**sent && hold.is_none())
             .filter_map(|((since, _), _)| since.map(|s| s + self.min_press));
+        let jumps = self.away_since.iter().zip(&self.jump);
+        let jumps = jumps.filter_map(|(since, long)| since.map(|s| s + *long));
         self.buttons_held
             .iter()
             .chain(&self.hats_held)
             .flatten()
             .copied()
             .chain(presses)
+            .chain(jumps)
             .min()
     }
 

@@ -172,6 +172,10 @@ pub struct Settings {
     /// Icon buttons show a short name with their icons (key: see `nav_labels`).
     #[serde(rename = "icon_names")]
     pub toolbar_labels: bool,
+    /// The radar behind the pages.
+    pub radar: bool,
+    /// Moving decorations and egui's own animations.
+    pub animations: bool,
     pub device_layout: DeviceLayout,
     /// The Devices page edits buttons' actions in lanes (When / What) instead of the classic
     /// list. Off by default.
@@ -362,6 +366,9 @@ pub struct AxisCalibration {
     /// Jitter threshold, tenths of a percent of the travel; written only when set.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub jitter: u16,
+    /// How long a jump has to last to count, in milliseconds; written only when set.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub jump_ms: u16,
 }
 
 fn is_zero(v: &u16) -> bool {
@@ -377,6 +384,7 @@ impl From<gob_input::Calibration> for AxisCalibration {
             high: c.high,
             with_center: c.with_center,
             jitter: c.jitter,
+            jump_ms: c.jump_ms,
         }
     }
 }
@@ -390,6 +398,7 @@ impl From<AxisCalibration> for gob_input::Calibration {
             high: c.high,
             with_center: c.with_center,
             jitter: c.jitter,
+            jump_ms: c.jump_ms,
         }
     }
 }
@@ -422,8 +431,9 @@ impl Settings {
 
 /// The main window's size at the first start, in logical points.
 pub const DEFAULT_WINDOW_SIZE: [f32; 2] = [1240.0, 890.0];
-/// The main window's smallest size.
-pub const MIN_WINDOW_SIZE: [f32; 2] = [640.0, 400.0];
+/// The main window's smallest size: narrower, the Game page's buttons are cut (German needs the
+/// most room); larger would not fit a 1080p screen at 150 % (1280 x 672 without the taskbar).
+pub const MIN_WINDOW_SIZE: [f32; 2] = [1200.0, 640.0];
 
 impl Default for Settings {
     fn default() -> Self {
@@ -485,6 +495,8 @@ impl Default for Settings {
             window_maximized: false,
             nav_labels: true,
             toolbar_labels: true,
+            radar: true,
+            animations: true,
             device_layout: DeviceLayout::Both,
             lane_editor: false,
             calibration: BTreeMap::new(),

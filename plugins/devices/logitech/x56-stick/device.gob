@@ -61,6 +61,7 @@ id = "button_a"
 name = "A"
 kind = "button"
 at = [243, 32]
+glyph = [165, 10]
 side = "left"
 
 [[control]]
@@ -68,6 +69,7 @@ id = "pov"
 name = "POV"
 kind = "hat"
 at = [230, 70]
+glyph = [125, 85]
 side = "left"
 
 [[control]]
@@ -91,6 +93,7 @@ name = "C"
 kind = "stick"
 parts = ["x", "y", "push"]
 at = [201, 214]
+glyph = [125, 235]
 side = "left"
 
 [[control]]
@@ -113,6 +116,7 @@ id = "h1"
 name = "H1"
 kind = "hat"
 at = [283, 28]
+glyph = [395, 25]
 side = "right"
 
 [[control]]

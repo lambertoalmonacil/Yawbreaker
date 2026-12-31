@@ -206,3 +206,49 @@ fn an_ended_hold_leaves_no_deadline() {
     button(&mut f, true, t + Duration::from_millis(20));
     assert_eq!(f.next_deadline(), None);
 }
+
+#[test]
+fn a_trembling_axis_is_not_worth_a_redraw_until_it_adds_up() {
+    let (mut f, now) = (filtered(0, 0), Instant::now());
+    assert_eq!(axis(&mut f, 0.001, now).len(), 1, "still sent");
+    assert!(!f.visibly_moved());
+    axis(&mut f, 0.011, now);
+    assert!(f.visibly_moved(), "slow moves add up");
+    assert!(!f.visibly_moved());
+    axis(&mut f, 0.0, now);
+    assert!(f.visibly_moved(), "back at the center");
+}
+
+#[test]
+fn a_jump_that_comes_right_back_is_never_sent() {
+    let mut f = filtered(0, 0);
+    let mut cal = Calibrations::new();
+    let c = Calibration {
+        jump_ms: 20,
+        ..Default::default()
+    };
+    cal.insert(("dev".into(), 1), c);
+    f.configure(&cal, ButtonTimes::default());
+    let t = Instant::now();
+    let ms = |n| t + Duration::from_millis(n);
+    assert!(
+        axis(&mut f, -1.0, t).is_empty(),
+        "a false jump, even to the end"
+    );
+    assert_eq!(f.next_deadline(), Some(ms(20)));
+    assert!(
+        axis(&mut f, 0.0, ms(8)).is_empty(),
+        "back: nothing was sent"
+    );
+    assert_eq!(f.next_deadline(), None);
+    assert_eq!(
+        axis(&mut f, 0.1, ms(10)).len(),
+        1,
+        "small moves pass at once"
+    );
+    // A real one: late once, then followed without delay.
+    assert!(axis(&mut f, 0.6, ms(30)).is_empty());
+    assert_eq!(axis(&mut f, 0.7, ms(50)).len(), 1);
+    assert_eq!(axis(&mut f, 1.0, ms(60)).len(), 1);
+    assert_eq!(axis(&mut f, 0.0, ms(70)).len(), 1);
+}

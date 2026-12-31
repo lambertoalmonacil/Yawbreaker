@@ -20,6 +20,7 @@ use gob_core::lanes::Shape;
 pub(crate) mod assigned;
 mod gallery;
 mod picture;
+mod thumbs;
 
 const LIVE_WIDTH: f32 = 110.0;
 /// Axis change (of -1..1) that counts as using the axis, like pressing a button.
@@ -28,6 +29,8 @@ const AXIS_MOVE: f32 = 0.25;
 const NAME_WIDTH: f32 = 104.0;
 /// Room the list, the picture and the editor need side by side.
 const THREE_COLUMNS: f32 = 1750.0;
+/// Around the picture: the instrument plate's scale and screws.
+const PLATE_MARGIN: i8 = 20;
 
 /// The order inputs are listed in: axes, hats, then buttons.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -180,6 +183,8 @@ pub struct DevicesView {
     pictures: Option<crate::mapping::Mapper>,
     /// The controller opened on the Controllers page (plugin id).
     gallery_open: Option<String>,
+    gallery_search: String,
+    thumbs: thumbs::Thumbs,
     /// The lane editor's state: made when it is switched on, dropped when off.
     lanes: Option<Box<crate::lanes_view::LanesState>>,
 }
@@ -881,6 +886,7 @@ impl DevicesView {
             let Some(key) = selected else {
                 return;
             };
+            style::section(ui, &i18n.tr("section-actions"));
             let bound = rows.get(&key).copied().unwrap_or(Bound::None);
             let label = labels.get(&key).map(String::as_str);
             egui::ScrollArea::vertical()
@@ -919,6 +925,7 @@ impl DevicesView {
                     .resizable(true)
                     .default_size(456.0)
                     .min_size(300.0)
+                    .frame(style::column(ui))
                     .show(ui, |ui| {
                         picked = self.picture_editor_head(ui, i18n, shown, selected);
                         editor(self, ui, ops, &mut jump);
@@ -935,7 +942,9 @@ impl DevicesView {
                 .resizable(true)
                 .default_size(width)
                 .min_size(280.0)
+                .frame(style::column(ui))
                 .show(ui, |ui| {
+                    style::section(ui, &i18n.tr("section-inputs"));
                     self.list_tools(ui, i18n, profile, ops, tab, rows.is_empty());
                     egui::ScrollArea::vertical()
                         .auto_shrink(false)
@@ -1014,15 +1023,17 @@ impl DevicesView {
         }
         if let (Some(shown), Some(live)) = (&pictured, tab.live) {
             egui::CentralPanel::default()
-                .frame(egui::Frame::new().inner_margin(Margin::symmetric(4, 4)))
+                .frame(egui::Frame::new().inner_margin(PLATE_MARGIN))
                 .show(ui, |ui| {
+                    style::plate(ui, ui.max_rect().expand(f32::from(PLATE_MARGIN)));
                     if !list {
                         self.list_tools(ui, i18n, profile, ops, tab, false);
                     }
                     let room = ui.available_height();
-                    egui::ScrollArea::vertical()
-                        .auto_shrink(false)
-                        .show(ui, |ui| {
+                    style::steady_scroll(
+                        ui,
+                        egui::ScrollArea::vertical().auto_shrink(false),
+                        |ui| {
                             let clicked = self.picture(
                                 ui,
                                 i18n,
@@ -1033,7 +1044,8 @@ impl DevicesView {
                                 room,
                             );
                             picked = clicked.or(picked);
-                        });
+                        },
+                    );
                 });
             // A click on either opens the editor; the editor's own part buttons find it open.
             self.picture_editor |= picked.is_some();
@@ -1591,12 +1603,12 @@ impl DevicesView {
         let visuals = ui.visuals();
         let fill = if selected {
             // A light accent tint: the live bar's track uses faint_bg_color and must show.
-            style::accent(ui).gamma_multiply(0.08)
+            style::accent(ui).gamma_multiply(0.14)
         } else {
-            Color32::TRANSPARENT
+            visuals.faint_bg_color.gamma_multiply(0.6)
         };
         let stroke = if selected {
-            Stroke::new(1.5_f32, style::accent(ui))
+            Stroke::new(1.0_f32, style::accent(ui))
         } else {
             visuals.widgets.noninteractive.bg_stroke
         };
@@ -1614,8 +1626,13 @@ impl DevicesView {
         let response = egui::Frame::new()
             .fill(fill)
             .stroke(stroke)
-            .corner_radius(6)
-            .inner_margin(Margin::symmetric(8, 5))
+            .corner_radius(8)
+            .inner_margin(Margin {
+                left: 12,
+                right: 8,
+                top: 5,
+                bottom: 5,
+            })
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 ui.horizontal(|ui| {
@@ -1706,6 +1723,17 @@ impl DevicesView {
                 }
             })
             .response;
+        // The strip on the left tells the inputs with actions at a glance.
+        let strip = Rect::from_min_max(
+            response.rect.left_top() + Vec2::new(0.0, 8.0),
+            egui::pos2(response.rect.left() + 3.0, response.rect.bottom()),
+        );
+        let color = match bound {
+            Bound::Own(_) => style::accent(ui),
+            Bound::Inherited(_) => style::accent(ui).gamma_multiply(0.45),
+            Bound::None => ui.visuals().widgets.noninteractive.bg_stroke.color,
+        };
+        ui.painter().rect_filled(strip, 0.0, color);
         let response = ui.interact(
             response.rect,
             ui.scope_id().with(("card", tab.guid, key)),

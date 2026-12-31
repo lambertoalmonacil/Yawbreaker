@@ -223,10 +223,13 @@ impl VJoyConfig {
                 }
 
                 ui.label(i18n.tr("vjoy-axes"));
-                ui.horizontal_wrapped(|ui| {
-                    for (i, on) in edit.axes.iter_mut().enumerate() {
-                        ui.add(style::switch(on, i18n.tr(&format!("vjoy-axis-{}", i + 1))));
-                    }
+                // In a column, so that the grid's row grows with the wrapped lines.
+                ui.vertical(|ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        for (i, on) in edit.axes.iter_mut().enumerate() {
+                            ui.add(style::switch(on, i18n.tr(&format!("vjoy-axis-{}", i + 1))));
+                        }
+                    });
                 });
                 ui.end_row();
 

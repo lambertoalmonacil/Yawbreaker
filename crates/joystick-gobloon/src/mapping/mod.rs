@@ -24,7 +24,7 @@ pub mod download;
 mod panel;
 mod share;
 mod snap;
-mod store;
+pub(crate) mod store;
 #[cfg(test)]
 mod tests;
 
@@ -160,6 +160,7 @@ impl Mapper {
     /// Lets go of the pictures made for the screen; [`Self::picture`] makes them again.
     pub fn forget_pictures(&mut self) {
         self.textures.clear();
+        self.outlines.clear();
     }
 
     pub fn with(store: Store) -> Self {
@@ -751,6 +752,7 @@ impl Mapper {
             .resizable(true)
             .default_size(300.0)
             .min_size(240.0)
+            .frame(style::column(ui))
             .show(ui, |ui| self.panel(ui, i18n));
         self.canvas(ui, i18n);
         // Axes' tags go dark again after a moment.

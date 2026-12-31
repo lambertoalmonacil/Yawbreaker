@@ -58,7 +58,7 @@ fn main() {
             let svg = with_hotspots(
                 &plugin,
                 &view.id,
-                &plugin.pictures[&view.id].as_svg(&palette),
+                &plugin.pictures[&view.id].as_svg(&palette).expect("picture"),
             );
             let background = if light { [245, 246, 248] } else { [14, 15, 17] };
             let path = out.join(format!("{}-{}.png", plugin.id(), view.id));

@@ -76,6 +76,7 @@ impl Mapper {
         let picture = Rect::from_min_size(shown.min - extent.min.to_vec2() * scale, size * scale);
         let response = ui.allocate_rect(area, Sense::click_and_drag());
         self.layout.picture = Some((picture, scale));
+        style::plate(ui, area);
         let painter = ui.painter_at(area);
         painter.image(
             texture.id(),

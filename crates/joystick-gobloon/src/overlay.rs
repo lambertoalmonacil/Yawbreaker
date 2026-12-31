@@ -280,106 +280,111 @@ pub fn settings_tab(
     i18n: &I18n,
     settings: &mut Settings,
     overlay: &mut Overlay,
+    room: f32,
 ) -> bool {
     use crate::settings_view::section_title;
     use crate::style;
     let mut changed = false;
-    section_title(ui, icon::PICTURE_IN_PICTURE, &i18n.tr("settings-overlay"));
-    ui.label(RichText::new(i18n.tr("settings-overlay-hint")).weak());
-    ui.add_space(4.0);
-    changed |= ui
-        .add(style::switch(
-            &mut settings.overlay_on,
-            i18n.tr("settings-overlay-on"),
-        ))
-        .changed();
-    ui.horizontal(|ui| {
-        let keys: Vec<Key> = settings
-            .overlay_keys
-            .iter()
-            .map(|&c| key_from_code(c))
-            .collect();
-        let id = ui.scope_id().with("overlay-keys");
-        if let Some(new) = crate::key_capture::keys_field(ui, id, &keys, i18n) {
-            settings.overlay_keys = new.into_iter().map(key_code).collect();
-            changed = true;
-        }
-        ui.label(i18n.tr("settings-overlay-keys"));
-    });
-    ui.add_space(4.0);
-    let (glyph, key) = if overlay.calibrating {
-        (icon::CHECK, "settings-overlay-done")
-    } else {
-        (icon::ARROWS_OUT_CARDINAL, "settings-overlay-place")
-    };
-    let button = egui::Button::new(format!("{glyph}  {}", i18n.tr(key)));
-    if ui
-        .add(button)
-        .on_hover_text(i18n.tr("settings-overlay-place-tip"))
-        .clicked()
-    {
-        overlay.calibrating = !overlay.calibrating;
-        // The place is kept when it is done.
-        changed |= !overlay.calibrating;
-    }
-    if overlay.calibrating {
-        // Here, not on the overlay: it keeps the size it has while playing.
-        let hint = format!("{}  {}", icon::ARROWS_OUT_CARDINAL, i18n.tr("overlay-drag"));
-        ui.label(RichText::new(hint).weak());
-    }
-
-    ui.add_space(18.0);
-    section_title(ui, icon::LIST_CHECKS, &i18n.tr("settings-overlay-show"));
-    for (value, key) in [
-        (&mut settings.overlay_mode, "settings-overlay-mode"),
-        (&mut settings.overlay_action, "settings-overlay-action"),
-        (&mut settings.overlay_latency, "settings-overlay-latency"),
-        (&mut settings.overlay_usage, "settings-overlay-usage"),
-        (&mut settings.overlay_voice, "settings-overlay-voice"),
-        (&mut settings.overlay_commands, "settings-overlay-commands"),
-    ] {
-        changed |= ui.add(style::switch(value, i18n.tr(key))).changed();
-    }
-
-    ui.add_space(18.0);
-    section_title(ui, icon::PALETTE, &i18n.tr("settings-overlay-look"));
-    for (rgba, key) in [
-        (&mut settings.overlay_text_color, "settings-overlay-text"),
-        (
-            &mut settings.overlay_background,
-            "settings-overlay-background",
-        ),
-    ] {
+    let mut columns = style::Columns::new(ui, "overlay", room);
+    columns.add(ui, |ui| {
+        section_title(ui, icon::PICTURE_IN_PICTURE, &i18n.tr("settings-overlay"));
+        ui.label(RichText::new(i18n.tr("settings-overlay-hint")).weak());
+        ui.add_space(4.0);
+        changed |= ui
+            .add(style::switch(
+                &mut settings.overlay_on,
+                i18n.tr("settings-overlay-on"),
+            ))
+            .changed();
         ui.horizontal(|ui| {
-            let mut c = color(*rgba);
-            let r = egui::color_picker::color_edit_button_srgba(
-                ui,
-                &mut c,
-                egui::color_picker::Alpha::OnlyBlend,
-            );
-            if r.changed() {
-                *rgba = c.to_srgba_unmultiplied();
+            let keys: Vec<Key> = settings
+                .overlay_keys
+                .iter()
+                .map(|&c| key_from_code(c))
+                .collect();
+            let id = ui.scope_id().with("overlay-keys");
+            if let Some(new) = crate::key_capture::keys_field(ui, id, &keys, i18n) {
+                settings.overlay_keys = new.into_iter().map(key_code).collect();
                 changed = true;
             }
-            ui.label(i18n.tr(key));
+            ui.label(i18n.tr("settings-overlay-keys"));
         });
-    }
-    ui.horizontal(|ui| {
-        let mut size = settings.overlay_font_size.round().clamp(8.0, 72.0) as u16;
-        if style::slider(ui, &mut size, 8..=72, 1.0, " pt").changed() {
-            settings.overlay_font_size = f32::from(size);
-            changed = true;
+        ui.add_space(4.0);
+        let (glyph, key) = if overlay.calibrating {
+            (icon::CHECK, "settings-overlay-done")
+        } else {
+            (icon::ARROWS_OUT_CARDINAL, "settings-overlay-place")
+        };
+        let button = egui::Button::new(format!("{glyph}  {}", i18n.tr(key)));
+        if ui
+            .add(button)
+            .on_hover_text(i18n.tr("settings-overlay-place-tip"))
+            .clicked()
+        {
+            overlay.calibrating = !overlay.calibrating;
+            // The place is kept when it is done.
+            changed |= !overlay.calibrating;
         }
-        ui.label(i18n.tr("settings-overlay-size"));
-    });
-    ui.horizontal(|ui| {
-        let mut percent = (settings.overlay_opacity.clamp(0.1, 1.0) * 100.0).round() as u16;
-        if style::slider(ui, &mut percent, 10..=100, 1.0, " %").changed() {
-            settings.overlay_opacity = f32::from(percent) / 100.0;
-            changed = true;
+        if overlay.calibrating {
+            // Here, not on the overlay: it keeps the size it has while playing.
+            let hint = format!("{}  {}", icon::ARROWS_OUT_CARDINAL, i18n.tr("overlay-drag"));
+            ui.label(RichText::new(hint).weak());
         }
-        ui.label(i18n.tr("settings-overlay-opacity"));
     });
+    columns.add(ui, |ui| {
+        section_title(ui, icon::LIST_CHECKS, &i18n.tr("settings-overlay-show"));
+        for (value, key) in [
+            (&mut settings.overlay_mode, "settings-overlay-mode"),
+            (&mut settings.overlay_action, "settings-overlay-action"),
+            (&mut settings.overlay_latency, "settings-overlay-latency"),
+            (&mut settings.overlay_usage, "settings-overlay-usage"),
+            (&mut settings.overlay_voice, "settings-overlay-voice"),
+            (&mut settings.overlay_commands, "settings-overlay-commands"),
+        ] {
+            changed |= ui.add(style::switch(value, i18n.tr(key))).changed();
+        }
+    });
+    columns.add(ui, |ui| {
+        section_title(ui, icon::PALETTE, &i18n.tr("settings-overlay-look"));
+        for (rgba, key) in [
+            (&mut settings.overlay_text_color, "settings-overlay-text"),
+            (
+                &mut settings.overlay_background,
+                "settings-overlay-background",
+            ),
+        ] {
+            ui.horizontal(|ui| {
+                let mut c = color(*rgba);
+                let r = egui::color_picker::color_edit_button_srgba(
+                    ui,
+                    &mut c,
+                    egui::color_picker::Alpha::OnlyBlend,
+                );
+                if r.changed() {
+                    *rgba = c.to_srgba_unmultiplied();
+                    changed = true;
+                }
+                ui.label(i18n.tr(key));
+            });
+        }
+        ui.horizontal(|ui| {
+            let mut size = settings.overlay_font_size.round().clamp(8.0, 72.0) as u16;
+            if style::slider(ui, &mut size, 8..=72, 1.0, " pt").changed() {
+                settings.overlay_font_size = f32::from(size);
+                changed = true;
+            }
+            ui.label(i18n.tr("settings-overlay-size"));
+        });
+        ui.horizontal(|ui| {
+            let mut percent = (settings.overlay_opacity.clamp(0.1, 1.0) * 100.0).round() as u16;
+            if style::slider(ui, &mut percent, 10..=100, 1.0, " %").changed() {
+                settings.overlay_opacity = f32::from(percent) / 100.0;
+                changed = true;
+            }
+            ui.label(i18n.tr("settings-overlay-opacity"));
+        });
+    });
+    columns.end(ui);
     changed
 }
 

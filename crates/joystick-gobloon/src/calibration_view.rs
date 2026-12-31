@@ -17,6 +17,8 @@ const RAW_MIN: i32 = -32768;
 const RAW_MAX: i32 = 32767;
 /// What the switches start at: 1 % of the travel, 20 ms.
 const DEFAULT_JITTER: u16 = 10;
+/// Milliseconds to begin with: an X-56 mini-stick reports false jumps of up to 40 ms.
+const DEFAULT_JUMP: u16 = 60;
 const DEFAULT_DEBOUNCE_MS: u16 = 20;
 /// Recentering watches the resting device this long.
 const REST_TIME: Duration = Duration::from_secs(1);
@@ -555,6 +557,27 @@ fn axis_block(
             let r = ui.add_enabled_ui(on, |ui| style::slider(ui, &mut pct, 0.1..=max, 0.1, " %"));
             if r.inner.on_hover_text(&tip).changed() {
                 cal.jitter = (pct * 10.0).round() as u16;
+            }
+        });
+        // How long a sudden jump has to last to count.
+        ui.horizontal(|ui| {
+            let tip = i18n.tr("calibration-jump-tip");
+            ui.label(RichText::new(icon::LIGHTNING).size(style::ICON_SIZE))
+                .on_hover_text(&tip);
+            let mut on = cal.jump_ms > 0;
+            if ui
+                .add(style::switch(&mut on, i18n.tr("calibration-jump")))
+                .on_hover_text(&tip)
+                .changed()
+            {
+                cal.jump_ms = if on { DEFAULT_JUMP } else { 0 };
+            }
+            let mut ms = if on { cal.jump_ms } else { DEFAULT_JUMP };
+            ui.spacing_mut().slider_width = 200.0;
+            let max = gob_input::MAX_JUMP_MS;
+            let r = ui.add_enabled_ui(on, |ui| style::slider(ui, &mut ms, 5..=max, 1.0, " ms"));
+            if r.inner.on_hover_text(&tip).changed() {
+                cal.jump_ms = ms;
             }
         });
     });

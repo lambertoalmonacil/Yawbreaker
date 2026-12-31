@@ -340,6 +340,31 @@ pub fn tag(
     fitted(painter, at, label, TAG * 2.0 - 4.0, ink);
 }
 
+/// Height of one part of a switch, in screen points.
+const CELL: f32 = 17.0;
+
+/// A switch: its positions one under the other, each with its button's number (or nothing).
+fn switch(painter: &egui::Painter, pal: &Pal, at: Pos2, parts: &[PadPart], strong: bool) {
+    let height = CELL * parts.len() as f32;
+    let rect = Rect::from_center_size(at, Vec2::new(TAG * 2.0 + 4.0, height));
+    if parts.iter().any(|p| p.part == Part::Lit) {
+        painter.rect_filled(rect.expand(6.0), 10.0, pal.accent.gamma_multiply(0.45));
+    }
+    painter.rect_filled(rect, 6.0, pal.fill);
+    for (n, p) in parts.iter().enumerate() {
+        let min = rect.min + Vec2::new(0.0, CELL * n as f32);
+        let cell = Rect::from_min_size(min, Vec2::new(rect.width(), CELL)).shrink(1.0);
+        let (fill, edge, ink) = pal.part(p.part, false);
+        let stroke = Stroke::new(1.2, edge);
+        painter.rect(cell, 5.0, fill, stroke, egui::StrokeKind::Inside);
+        fitted(painter, cell.center(), &p.label, cell.width() - 4.0, ink);
+    }
+    if strong {
+        let ring = Stroke::new(2.0, pal.strong);
+        painter.rect_stroke(rect, 6.0, ring, egui::StrokeKind::Outside);
+    }
+}
+
 /// `text` centered at `at`, smaller when it is wider than `room`.
 fn fitted(painter: &egui::Painter, at: Pos2, text: &str, room: f32, ink: Color32) {
     let wide = painter
@@ -450,7 +475,7 @@ pub fn reach(c: &Control) -> f32 {
     match c.kind {
         Kind::Hat | Kind::Stick => RADIUS,
         Kind::Axis => GAUGE.y / 2.0,
-        _ => TAG + 2.0,
+        _ => (CELL * c.parts().len() as f32 / 2.0).max(TAG) + 2.0,
     }
 }
 
@@ -533,11 +558,37 @@ pub fn control(
                 strong,
                 pal,
             );
+            // A wheel does not tilt: its push's number in the middle.
+            let push = inputs.get(&c.id, "push");
+            if let (None, None, Some(Input::Button(b))) = (x, y, push) {
+                let (fill, edge, ink) = pal.part(state(push), false);
+                painter.circle_filled(at, RADIUS - 11.0, pal.fill);
+                painter.circle(at, MIDDLE + 3.0, fill, Stroke::new(1.2, edge));
+                fitted(painter, at, &number(b), MIDDLE * 2.0, ink);
+            }
         }
         Kind::Axis => {
             let input = inputs.get(&c.id, "");
             // The gauge shows the axis itself: no number of its own.
             gauge(painter, at, value(input), state(input), strong, pal);
+        }
+        _ if badge.is_none() && c.parts().len() > 1 => {
+            let parts: Vec<PadPart> = c
+                .parts()
+                .iter()
+                .map(|p| {
+                    let input = inputs.get(&c.id, p);
+                    let label = match input {
+                        Some(Input::Button(b)) => number(b),
+                        _ => String::new(),
+                    };
+                    PadPart {
+                        part: state(input),
+                        label,
+                    }
+                })
+                .collect();
+            switch(painter, pal, at, &parts, strong);
         }
         _ => {
             let own: Vec<Input> = c
@@ -584,5 +635,30 @@ mod tests {
             control("hat", Some([120.0, 40.0])),
         ];
         assert_eq!(room(&both), RADIUS + 4.0);
+    }
+
+    #[test]
+    fn a_switch_shows_the_number_of_every_position() {
+        let inputs: Inputs = toml::from_str("[c]\nup = \"button:6\"\ndown = \"button:7\"").unwrap();
+        let asked = std::cell::RefCell::new(Vec::new());
+        egui::__run_test_ui(|ui| {
+            asked.borrow_mut().clear();
+            super::control(
+                ui.painter(),
+                &Pal::new(ui.visuals(), Color32::GREEN),
+                &control("switch", None),
+                &inputs,
+                Pos2::new(50.0, 50.0),
+                None,
+                false,
+                None,
+                &|_| Live::default(),
+                &|n| {
+                    asked.borrow_mut().push(n);
+                    n.to_string()
+                },
+            );
+        });
+        assert_eq!(*asked.borrow(), [6, 7]);
     }
 }

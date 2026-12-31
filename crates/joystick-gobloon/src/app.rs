@@ -5,6 +5,7 @@ use gob_i18n::I18n;
 
 use crate::activation::{Activation, Job};
 use crate::apps_view::AppsView;
+use crate::cockpit;
 use crate::devices_view::DevicesView;
 use crate::hidhide_view::HidHideView;
 use crate::platform::Process;
@@ -481,6 +482,7 @@ impl JoystickGobloonApp {
                     virtual_devices: true,
                 });
             }
+            Ok("game-window") => app.game_window = true,
             Ok("viewer-window") => {
                 app.page = Page::Viewer;
                 app.viewer_window = true;
@@ -1928,9 +1930,14 @@ impl JoystickGobloonApp {
             let assigned = self.assigned_outputs(&devices);
             let (viewer, i18n) = (&mut self.viewer_view, &self.i18n);
             let title = i18n.tr("nav-viewer");
-            let attach = detached_window(ctx, "input-viewer", &title, BIG_WINDOW, |ui| {
-                viewer.show(ui, i18n, &devices, &assigned, true)
-            });
+            let attach = detached_window(
+                ctx,
+                "input-viewer",
+                &title,
+                BIG_WINDOW,
+                SMALL_WINDOW,
+                |ui| viewer.show(ui, i18n, &devices, &assigned, true),
+            );
             if attach {
                 self.viewer_window = false;
             }
@@ -1940,10 +1947,11 @@ impl JoystickGobloonApp {
             let settings = &self.settings;
             let title = i18n.tr("nav-calibration");
             let mut out = crate::calibration_view::Output::default();
-            let attach = detached_window(ctx, "calibration", &title, BIG_WINDOW, |ui| {
-                out = view.show(ui, i18n, &devices, saved, settings, true);
-                out.toggle_window
-            });
+            let attach =
+                detached_window(ctx, "calibration", &title, BIG_WINDOW, SMALL_WINDOW, |ui| {
+                    out = view.show(ui, i18n, &devices, saved, settings, true);
+                    out.toggle_window
+                });
             self.apply_calibration(out);
             if attach {
                 self.calibration_window = false;
@@ -1970,7 +1978,7 @@ impl JoystickGobloonApp {
                         mode: &mode,
                         folders: &self.settings.game_folders,
                     };
-                    detached_window(ctx, "game", &title, BIG_WINDOW, |ui| {
+                    detached_window(ctx, "game", &title, BIG_WINDOW, GAME_MIN, |ui| {
                         let out = view.show(ui, i18n, &game_ctx, &mut ops, true);
                         status = status.take().or(out.status);
                         folder = folder.take().or(out.add_folder);
@@ -1995,10 +2003,11 @@ impl JoystickGobloonApp {
             let (view, i18n, settings) = (&mut self.hidhide_view, &self.i18n, &mut self.settings);
             let title = i18n.tr("nav-hidhide");
             let mut changed = false;
-            let close = detached_window(ctx, "hidhide", &title, [720.0, 420.0], |ui| {
-                changed |= view.show(ui, i18n, settings);
-                false
-            });
+            let close =
+                detached_window(ctx, "hidhide", &title, [720.0, 420.0], SMALL_WINDOW, |ui| {
+                    changed |= view.show(ui, i18n, settings);
+                    false
+                });
             if changed {
                 self.settings.save();
             }
@@ -2269,62 +2278,83 @@ impl JoystickGobloonApp {
         ),
     ];
 
-    /// The rail's width: its icons, and with labels on the widest label beside them.
-    fn nav_width(&self, ui: &egui::Ui) -> f32 {
-        let inner = if self.settings.nav_labels {
-            let labels: Vec<String> = Self::NAV_PAGES
-                .iter()
-                .map(|(_, _, label, _)| self.i18n.tr(label))
-                .collect();
-            let labels: Vec<&str> = labels.iter().map(String::as_str).collect();
-            style::nav_width(ui, &labels)
-        } else {
-            style::NAV_ICON_COLUMN
-        };
-        // The panel's margins, 8 on each side.
-        inner + 16.0
-    }
-
-    fn nav_rail(&mut self, ui: &mut egui::Ui) {
-        let open = self.settings.nav_labels;
-        let item = |this: &mut Self,
-                    ui: &mut egui::Ui,
-                    (page, glyph, label, tip): (Page, &str, &str, &str)| {
-            // Collapsed, the tooltip says more than the one-word label.
-            let label = this.i18n.tr(if open { label } else { tip });
-            let selected = this.page == page;
-            let response = if glyph.is_empty() {
-                // The Game page has its own drawn icon: the icon font has none like it.
-                style::game_nav_item(ui, selected, &label, open)
-            } else {
-                style::nav_item(ui, selected, glyph, &label, open)
-            };
-            let more = this.i18n.tr(tip);
-            let response = if open && more != label {
-                response.on_hover_text(more)
-            } else {
-                response
-            };
-            if response.clicked() {
-                this.page = page;
-            }
-        };
-        let (top, settings) = Self::NAV_PAGES.split_at(Self::NAV_PAGES.len() - 1);
-        // The logo is in the window title bar; the rail starts with the pages.
-        ui.add_space(8.0);
-        for &entry in top {
-            item(self, ui, entry);
-        }
-        ui.with_layout(Layout::bottom_up(Align::Min), |ui| {
-            ui.add_space(8.0);
+    /// The page menu across the window, under the header.
+    fn page_menu(&mut self, ui: &mut egui::Ui) {
+        let names = self.settings.nav_labels;
+        let entries: Vec<cockpit::MenuEntry> = Self::NAV_PAGES
+            .iter()
+            .map(|&(page, glyph, label, tip)| cockpit::MenuEntry {
+                glyph,
+                label: self.i18n.tr(label),
+                tip: format!(
+                    "{}\n{}",
+                    self.i18n.tr(tip),
+                    self.i18n.tr(&label.replace("nav-label", "help-page"))
+                ),
+                selected: self.page == page,
+            })
+            .collect();
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             let tip = self
                 .i18n
-                .tr(if open { "nav-collapse" } else { "nav-expand" });
-            if style::nav_expander(ui, open, &tip).clicked() {
-                self.settings.nav_labels = !open;
+                .tr(if names { "nav-collapse" } else { "nav-expand" });
+            if cockpit::menu_expander(ui, names, &tip).clicked() {
+                self.settings.nav_labels = !names;
                 self.settings.save();
             }
-            item(self, ui, settings[0]);
+            ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                if let Some(i) = cockpit::menu(ui, &entries, names, style::game_icon) {
+                    self.page = Self::NAV_PAGES[i].0;
+                }
+            });
+        });
+    }
+
+    /// The bar on top of every page: the program, the profile open, and on the right device
+    /// hiding and the big button that activates the profile.
+    fn header(&mut self, ui: &mut egui::Ui) {
+        style::set_toolbar_labels(ui.ctx(), self.settings.toolbar_labels);
+        let loaded = self.profile.is_some();
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            let active = self.activation.is_active();
+            let (glyph, label, tip) = if active {
+                (icon::STOP, "tb-stop", "action-deactivate")
+            } else {
+                (icon::PLAY, "tb-activate", "action-activate")
+            };
+            let (label, tip) = (self.i18n.tr(label), self.i18n.tr(tip));
+            let toggle = style::ToolbarItem::new(glyph, &label, &tip)
+                .enabled(loaded)
+                .selected(active)
+                .main()
+                .show(ui);
+            cockpit::flash(ui, toggle.rect);
+            if toggle.clicked() {
+                self.toggle_runner(ui.ctx());
+            }
+            // Device hiding configuration (its own window); on/off is in the status bar.
+            let open = self.hidhide_window;
+            let (label, tip) = (self.i18n.tr("tb-hiding"), self.i18n.tr("nav-hidhide"));
+            if style::ToolbarItem::new(icon::EYE_SLASH, &label, &tip)
+                .selected(open)
+                .show(ui)
+                .clicked()
+            {
+                self.hidhide_window = !open;
+            }
+            ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                ui.add(egui::Image::new(&self.logo).fit_to_exact_size(Vec2::splat(26.0)));
+                cockpit::title(ui, crate::APP_NAME);
+                if let Some(p) = &self.profile {
+                    ui.separator();
+                    let mut name = p.file_name();
+                    if p.dirty {
+                        name.push('*');
+                    }
+                    let text = RichText::new(name).color(style::accent(ui));
+                    ui.add(egui::Label::new(text).truncate());
+                }
+            });
         });
     }
 
@@ -2420,61 +2450,38 @@ impl JoystickGobloonApp {
         }
     }
 
-    /// Main toolbar: always shown, above every page. On the left the actions of the page shown,
-    /// on the right what every page has: device hiding and activating the profile.
+    /// Whether the page shown has buttons in the bar under the page menu. Calibration has nothing
+    /// to add or remove; the Game page and the viewer keep their buttons with them, as both can
+    /// move into their own window.
+    fn has_tools(&self) -> bool {
+        match self.page {
+            Page::Devices | Page::Apps | Page::VJoy => true,
+            Page::Scripts => self.profile.is_some(),
+            // In its own window the viewer keeps its buttons there.
+            Page::Viewer => !self.viewer_window,
+            Page::Gallery | Page::Calibration | Page::Game | Page::Settings => false,
+        }
+    }
+
+    /// The buttons of the page shown.
     fn toolbar(&mut self, ui: &mut egui::Ui) {
-        style::set_toolbar_labels(ui.ctx(), self.settings.toolbar_labels);
-        let loaded = self.profile.is_some();
-        let row = Vec2::new(ui.available_width(), style::toolbar_height(ui.ctx()) + 8.0);
-        ui.allocate_ui_with_layout(row, Layout::left_to_right(Align::Center), |ui| {
-            match self.page {
-                Page::Devices => self.profile_tools(ui),
-                Page::Apps => self.apps_view.toolbar(ui, &self.i18n, &self.settings),
-                Page::VJoy => {
-                    let locked = self.activation.is_active();
-                    self.vjoy_view.toolbar(ui, &self.i18n, locked);
-                }
-                // In its own window the viewer keeps its buttons there.
-                Page::Viewer if !self.viewer_window => self.viewer_view.toolbar(ui, &self.i18n),
-                Page::Scripts => {
-                    if let Some(p) = &self.profile {
-                        let mut ops = Vec::new();
-                        self.scripts_view
-                            .toolbar(ui, &self.i18n, &p.profile, &mut ops);
-                        self.apply_ops(ops);
-                    }
-                }
-                // Calibration has nothing to add or remove; the Game page and the viewer keep
-                // their buttons with them, as both can move into their own window.
-                Page::Viewer | Page::Gallery | Page::Calibration | Page::Game | Page::Settings => {}
+        ui.horizontal_centered(|ui| match self.page {
+            Page::Devices => self.profile_tools(ui),
+            Page::Apps => self.apps_view.toolbar(ui, &self.i18n, &self.settings),
+            Page::VJoy => {
+                let locked = self.activation.is_active();
+                self.vjoy_view.toolbar(ui, &self.i18n, locked);
             }
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                let active = self.activation.is_active();
-                let (glyph, label, tip) = if active {
-                    (icon::STOP, "tb-stop", "action-deactivate")
-                } else {
-                    (icon::PLAY, "tb-activate", "action-activate")
-                };
-                let (label, tip) = (self.i18n.tr(label), self.i18n.tr(tip));
-                let toggle = style::ToolbarItem::new(glyph, &label, &tip)
-                    .enabled(loaded)
-                    .selected(active)
-                    .show(ui);
-                if toggle.clicked() {
-                    self.toggle_runner(ui.ctx());
+            Page::Viewer => self.viewer_view.toolbar(ui, &self.i18n),
+            Page::Scripts => {
+                if let Some(p) = &self.profile {
+                    let mut ops = Vec::new();
+                    self.scripts_view
+                        .toolbar(ui, &self.i18n, &p.profile, &mut ops);
+                    self.apply_ops(ops);
                 }
-                ui.separator();
-                // Device hiding configuration (its own window); on/off is in the status bar.
-                let open = self.hidhide_window;
-                let (label, tip) = (self.i18n.tr("tb-hiding"), self.i18n.tr("nav-hidhide"));
-                if style::ToolbarItem::new(icon::EYE_SLASH, &label, &tip)
-                    .selected(open)
-                    .show(ui)
-                    .clicked()
-                {
-                    self.hidhide_window = !open;
-                }
-            });
+            }
+            Page::Gallery | Page::Calibration | Page::Game | Page::Settings => {}
         });
     }
 
@@ -3310,25 +3317,64 @@ impl eframe::App for JoystickGobloonApp {
         if self.main_window.is_some_and(crate::platform::in_tray) {
             return;
         }
-        let nav_width = self.nav_width(root);
-        egui::Panel::left("nav")
-            .resizable(false)
-            .exact_size(nav_width)
-            .show(root, |ui| self.nav_rail(ui));
-        let margin = egui::Margin {
-            left: 16,
-            right: 16,
-            top: 4,
-            bottom: 4,
+        const SIDES: f32 = 28.0;
+        let bar = |id: &'static str, height: f32| {
+            egui::Panel::top(id)
+                .resizable(false)
+                .exact_size(height)
+                .show_separator_line(false)
+                .frame(
+                    egui::Frame::new()
+                        .fill(ctx.global_style().visuals.panel_fill)
+                        .inner_margin(egui::Margin::symmetric(SIDES as i8, 0)),
+                )
         };
-        egui::Panel::top("toolbar")
-            .frame(egui::Frame::side_top_panel(&ctx.global_style()).inner_margin(margin))
-            .show(root, |ui| self.toolbar(ui));
+        let whole = |ui: &egui::Ui| ui.max_rect().expand2(Vec2::new(SIDES, 0.0));
+        bar("header", cockpit::HEADER_HEIGHT).show(root, |ui| {
+            cockpit::bar(ui, whole(ui), false);
+            cockpit::bar_screws(ui, whole(ui));
+            self.header(ui);
+        });
+        bar("menu", cockpit::MENU_HEIGHT).show(root, |ui| {
+            cockpit::bar(ui, whole(ui), false);
+            self.page_menu(ui);
+        });
+        if self.has_tools() {
+            bar("toolbar", cockpit::TOOL_HEIGHT + 8.0).show(root, |ui| {
+                cockpit::bar(ui, whole(ui), false);
+                self.toolbar(ui);
+            });
+        }
 
         let cloak = self.hidhide_view.cloak(self.settings.hidhide_gaming_only);
         let mut switch_cloak = None;
-        egui::Panel::bottom("status").show(root, |ui| {
-            ui.horizontal(|ui| {
+        let status_bar = egui::Panel::bottom("status")
+            .resizable(false)
+            .exact_size(28.0)
+            .show_separator_line(false)
+            .frame(
+                egui::Frame::new()
+                    .fill(ctx.global_style().visuals.panel_fill)
+                    .inner_margin(egui::Margin::symmetric(SIDES as i8, 0)),
+            );
+        status_bar.show(root, |ui| {
+            cockpit::bar(ui, whole(ui), true);
+            cockpit::bar_screws(ui, whole(ui));
+            ui.horizontal_centered(|ui| {
+                let active = self.activation.is_active();
+                cockpit::lamp(ui, active);
+                let state = self.i18n.tr(if active {
+                    "title-active"
+                } else {
+                    "title-inactive"
+                });
+                let text = RichText::new(state.to_uppercase()).size(12.0);
+                ui.label(if active {
+                    text.color(style::accent(ui))
+                } else {
+                    text
+                });
+                ui.separator();
                 // Device hiding indicator: green crossed eye while on. A click asks before
                 // switching it, a double click switches it at once.
                 if let Some(on) = cloak {
@@ -3370,7 +3416,7 @@ impl eframe::App for JoystickGobloonApp {
                             .color(style::accent(ui)),
                     );
                     ui.label(RichText::new(format!("{}  {mode}", icon::STACK)).size(12.0))
-                        .on_hover_text(self.i18n.tr("label-mode"));
+                        .on_hover_text(crate::glossary::explain(ctx, &self.i18n.tr("label-mode")));
                     if let Some(voice) = status.voice.as_ref().filter(|_| self.settings.voice_on) {
                         ui.separator();
                         crate::voice_view::status_icon(ui, &self.i18n, voice);
@@ -3404,6 +3450,22 @@ impl eframe::App for JoystickGobloonApp {
                     // Woken only when nothing else redrew the window in the meantime.
                     ctx.request_repaint_after(crate::usage::EVERY);
                 }
+                let controllers = self.input.devices();
+                let count = controllers.iter().filter(|d| !d.info.is_own()).count();
+                ui.label(RichText::new(format!("{}  {count}", icon::JOYSTICK)).size(12.0))
+                    .on_hover_text(
+                        self.i18n
+                            .trf("status-controllers", &[("count", count.into())]),
+                    );
+                ui.separator();
+                if let Some(caps) = self.vjoy_view.capabilities() {
+                    let mark = RichText::new(icon::CHECK_CIRCLE).size(12.0);
+                    ui.label(mark.color(style::accent(ui)));
+                    ui.label(RichText::new(caps.name).size(12.0)).on_hover_text(
+                        crate::glossary::explain(ctx, &self.i18n.tr("vjoy-enabled")),
+                    );
+                    ui.separator();
+                }
                 ui.label(RichText::new(&self.status).size(12.0).weak());
             });
         });
@@ -3429,10 +3491,28 @@ impl eframe::App for JoystickGobloonApp {
         if self.page != Page::Settings {
             self.voice_panel.hide();
         }
+        crate::glossary::update(ctx, &self.i18n);
+        let mode = self.activation.status().map(|s| s.mode);
+        let devices = self.input.devices().into_iter();
+        let show = cockpit::Now {
+            radar: self.settings.radar,
+            animations: self.settings.animations,
+            running: self.activation.is_active(),
+            page: self.page as usize,
+            mode: mode.as_deref(),
+            controllers: devices
+                .filter(|d| !d.info.is_own())
+                .map(|d| (self.devices_view.controller_name(&d.info), d.info.guid))
+                .map(|(name, id)| (id, name))
+                .collect(),
+        };
+        cockpit::animate(ctx, &show);
         let frame = egui::Frame::central_panel(&ctx.global_style()).inner_margin(16);
-        egui::CentralPanel::default()
-            .frame(frame)
-            .show(root, |ui| match self.page {
+        egui::CentralPanel::default().frame(frame).show(root, |ui| {
+            cockpit::page(ui, ui.max_rect().expand(16.0));
+            cockpit::mode_banner(ui);
+            let ui = &mut cockpit::entering(ui);
+            match self.page {
                 Page::Devices => self.devices_page(ui),
                 Page::Gallery => {
                     let devices = self.input.devices();
@@ -3605,7 +3685,8 @@ impl eframe::App for JoystickGobloonApp {
                         self.apply_change(ctx, change);
                     }
                 }
-            });
+            }
+        });
 
         if self.wizard.is_some() {
             let devices = self.input.devices();
@@ -3691,6 +3772,10 @@ impl eframe::App for JoystickGobloonApp {
 
 /// Default size of a detached page window.
 const BIG_WINDOW: [f32; 2] = [1000.0, 700.0];
+/// Smallest size of a detached page window.
+const SMALL_WINDOW: [f32; 2] = [480.0, 320.0];
+/// The Game page's: narrower, its buttons are cut (German needs the most room).
+const GAME_MIN: [f32; 2] = [1000.0, 600.0];
 
 /// Shows `content` in its own native window (egui viewport) titled "<app> | <title>".
 /// Returns true when it should close or go back into the main window (its button or closing it).
@@ -3699,6 +3784,7 @@ fn detached_window(
     id: &str,
     title: &str,
     size: [f32; 2],
+    min: [f32; 2],
     mut content: impl FnMut(&mut egui::Ui) -> bool,
 ) -> bool {
     let viewport = egui::ViewportId::from_hash_of(id);
@@ -3715,7 +3801,7 @@ fn detached_window(
     let mut builder = egui::ViewportBuilder::default()
         .with_title(format!("{} | {title}", crate::APP_NAME))
         .with_inner_size(size)
-        .with_min_inner_size([480.0, 320.0]);
+        .with_min_inner_size(min);
     if let Some(pos) = pos {
         builder = builder.with_position(pos);
     }
@@ -3725,6 +3811,8 @@ fn detached_window(
     let mut attach = false;
     ctx.show_viewport_immediate(viewport, builder, |ctx, _class| {
         egui::CentralPanel::default().show(ctx, |ui| {
+            let whole = ui.ctx().content_rect();
+            cockpit::page(ui, whole);
             attach |= content(ui);
         });
         attach |= ctx.input(|i| i.viewport().close_requested());

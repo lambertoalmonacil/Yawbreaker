@@ -18,7 +18,8 @@ pub use hid_buttons::{HidButton, HidRule, buttons_for, match_score};
 pub use platform::{Nodes, Opener, controller_nodes, held_keys, key_held, set_opener};
 pub use service::{
     Calibrations, DEFAULT_MIN_PRESS_MS, DEFAULT_POLL_INTERVAL, InputHandle, InputService,
-    MAX_DEBOUNCE_MS, MAX_JITTER, MAX_MIN_PRESS_MS, MAX_POLL_INTERVAL, MIN_POLL_INTERVAL, OscStatus,
+    MAX_DEBOUNCE_MS, MAX_JITTER, MAX_JUMP_MS, MAX_MIN_PRESS_MS, MAX_POLL_INTERVAL,
+    MIN_POLL_INTERVAL, OscStatus,
 };
 
 /// Keeps keyboard keys (set 1 scan code, extended) and mouse buttons (ids as in
@@ -103,6 +104,9 @@ pub struct Calibration {
     /// Jitter threshold in tenths of a percent of the axis travel: smaller changes are
     /// ignored, for worn potentiometers (0 = off, at most [`MAX_JITTER`]).
     pub jitter: u16,
+    /// A sudden jump counts only once the axis stayed away this many milliseconds, for sticks
+    /// that report false ones (0 = off, at most [`MAX_JUMP_MS`]).
+    pub jump_ms: u16,
 }
 
 impl Default for Calibration {
@@ -115,6 +119,7 @@ impl Default for Calibration {
             high: 32767,
             with_center: true,
             jitter: 0,
+            jump_ms: 0,
         }
     }
 }
@@ -269,6 +274,7 @@ mod tests {
             high: 30000,
             with_center: true,
             jitter: 0,
+            jump_ms: 0,
         };
         assert_eq!(c.apply(0), 0.0);
         assert_eq!(c.apply(500), 0.0, "inside the center band");

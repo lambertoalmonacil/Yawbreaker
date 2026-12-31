@@ -121,23 +121,36 @@ pub fn show(
     if *tab != SettingsTab::Overlay {
         attached.overlay.calibrating = false;
     }
-    match tab {
+    let room = ui.available_height();
+    let area = egui::ScrollArea::vertical()
+        .id_salt(("settings", *tab as u8))
+        .auto_shrink(false);
+    style::steady_scroll(ui, area, |ui| match tab {
         SettingsTab::Appearance => {
-            let change = appearance(ui, i18n, settings);
-            ui.add_space(18.0);
-            tray_section(ui, i18n, settings, attached.tray_missing).or(change)
+            let mut columns = style::Columns::new(ui, "appearance", room);
+            let change = columns.add(ui, |ui| appearance(ui, i18n, settings));
+            let tray = columns.add(ui, |ui| {
+                tray_section(ui, i18n, settings, attached.tray_missing)
+            });
+            columns.end(ui);
+            tray.or(change)
         }
         SettingsTab::General => {
-            let change = general(ui, i18n, settings, updater, attached.polls_devices);
-            attached.system_part.section(ui, i18n);
+            let mut columns = style::Columns::new(ui, "general", room);
+            let polls = attached.polls_devices;
+            let change = general(ui, &mut columns, i18n, settings, updater, polls);
+            columns.add(ui, |ui| attached.system_part.section(ui, i18n));
+            columns.end(ui);
             change
         }
         SettingsTab::Voice => attached
             .voice
-            .show(ui, i18n, settings)
+            .show(ui, i18n, settings, room)
             .then_some(Change::Voice),
-        SettingsTab::Overlay => crate::overlay::settings_tab(ui, i18n, settings, attached.overlay)
-            .then_some(Change::Overlay),
+        SettingsTab::Overlay => {
+            crate::overlay::settings_tab(ui, i18n, settings, attached.overlay, room)
+                .then_some(Change::Overlay)
+        }
         SettingsTab::Panels => panels(ui, i18n, settings, &attached.osc),
         SettingsTab::Lighting => lighting(ui, i18n, settings, attached.led_devices),
         SettingsTab::About => {
@@ -146,7 +159,7 @@ pub fn show(
             }
             None
         }
-    }
+    })
 }
 
 /// Panels tab: receiving OSC (touch panels, Bitfocus Companion for Stream Deck and the like).
@@ -337,199 +350,222 @@ pub(crate) fn section_title(ui: &mut egui::Ui, glyph: &str, title: &str) {
 /// `polls_devices`: some controller is read at the poll interval (else its slider is off).
 fn general(
     ui: &mut egui::Ui,
+    columns: &mut style::Columns,
     i18n: &I18n,
     settings: &mut Settings,
     updater: &mut crate::update::Updater,
     polls_devices: bool,
 ) -> Option<Change> {
-    section_title(ui, icon::POWER, &i18n.tr("settings-group-startup"));
-    let autostart = ui.add(style::switch(
-        &mut settings.start_with_windows,
-        i18n.tr("settings-autostart"),
-    ));
-    let reopen = ui.add(style::switch(
-        &mut settings.reopen_last,
-        i18n.tr("settings-reopen-last"),
-    ));
-    // Only a reopened profile can be activated on startup.
-    let activate = ui.add_enabled(
-        settings.reopen_last,
-        style::switch(
-            &mut settings.activate_on_start,
-            i18n.tr("settings-activate-on-start"),
-        ),
-    );
-    let program_starts = ui.add(style::switch(
-        &mut settings.program_starts_profile,
-        i18n.tr("settings-program-starts-profile"),
-    ));
-    let updates = crate::update::enabled().then(|| {
-        let switch = ui.add(style::switch(
-            &mut settings.check_updates,
-            i18n.tr("settings-check-updates"),
+    let (autostart, reopen, activate, program_starts, updates) = columns.add(ui, |ui| {
+        section_title(ui, icon::POWER, &i18n.tr("settings-group-startup"));
+        let autostart = ui.add(style::switch(
+            &mut settings.start_with_windows,
+            i18n.tr("settings-autostart"),
         ));
-        ui.horizontal(|ui| updater.ui(ui, i18n, settings.update_channel));
-        switch
-    });
-
-    ui.add_space(18.0);
-    section_title(ui, icon::JOYSTICK, &i18n.tr("settings-group-devices"));
-    let input_events = ui
-        .add(style::switch(
-            &mut settings.input_events,
-            i18n.tr("settings-input-events"),
-        ))
-        .on_hover_text(i18n.tr("settings-input-events-tip"));
-    let (min, max) = (
-        gob_input::MIN_POLL_INTERVAL.as_millis() as u8,
-        gob_input::MAX_POLL_INTERVAL.as_millis() as u8,
-    );
-    let poll = ui
-        .add_enabled_ui(polls_devices, |ui| {
-            ui.horizontal(|ui| {
-                let r = style::slider(ui, &mut settings.poll_interval_ms, min..=max, 1.0, " ms");
-                ui.label(i18n.tr("settings-poll-interval"));
-                r
-            })
-            .inner
-        })
-        .inner
-        .on_hover_text(i18n.tr("settings-poll-interval-tip"))
-        .on_disabled_hover_text(i18n.tr("settings-poll-interval-unused"));
-    // Only where hiding has a program list to put Joystick Gobloon on.
-    let see_hidden = gob_hide::capabilities().app_list.then(|| {
-        ui.add(style::switch(
-            &mut settings.hidhide_whitelist_self,
-            i18n.tr("settings-see-hidden"),
-        ))
-        .on_hover_text(i18n.tr("settings-see-hidden-tip"))
-    });
-    let auto_hide = ui
-        .add(style::switch(
-            &mut settings.auto_hide,
-            i18n.tr("settings-auto-hide"),
-        ))
-        .on_hover_text(i18n.tr("settings-auto-hide-tip"));
-
-    ui.add_space(18.0);
-    section_title(ui, icon::PENCIL_SIMPLE, &i18n.tr("settings-group-editor"));
-    let focus = ui
-        .add(style::switch(
-            &mut settings.focus_used_input,
-            i18n.tr("settings-focus-input"),
-        ))
-        .on_hover_text(i18n.tr("settings-focus-input-tip"));
-    let focus_modifiers = ui
-        .add_enabled(
-            settings.focus_used_input,
+        let reopen = ui.add(style::switch(
+            &mut settings.reopen_last,
+            i18n.tr("settings-reopen-last"),
+        ));
+        // Only a reopened profile can be activated on startup.
+        let activate = ui.add_enabled(
+            settings.reopen_last,
             style::switch(
-                &mut settings.focus_skips_modifiers,
-                i18n.tr("settings-focus-skip-modifiers"),
+                &mut settings.activate_on_start,
+                i18n.tr("settings-activate-on-start"),
             ),
-        )
-        .on_hover_text(i18n.tr("settings-focus-skip-modifiers-tip"));
-    let curves = ui
-        .add(style::switch(
-            &mut settings.monotonic_curves,
-            i18n.tr("settings-monotonic-curves"),
-        ))
-        .on_hover_text(i18n.tr("settings-monotonic-curves-tip"));
-    let curve_invert = ui
-        .add(style::switch(
-            &mut settings.curve_right_click_invert,
-            i18n.tr("settings-curve-right-click-invert"),
-        ))
-        .on_hover_text(i18n.tr("settings-curve-right-click-invert-tip"));
-    let gremlin = ui
-        .add(style::switch(
-            &mut settings.warn_gremlin_format,
-            i18n.tr("settings-warn-gremlin"),
-        ))
-        .on_hover_text(i18n.tr("settings-warn-gremlin-tip"));
-
-    ui.add_space(18.0);
-    section_title(
-        ui,
-        icon::KEYBOARD,
-        &i18n.tr("settings-group-profile-shortcut"),
-    );
-    let profile_shortcut = ui
-        .add(style::switch(
-            &mut settings.profile_shortcut,
-            i18n.tr("settings-profile-shortcut"),
-        ))
-        .on_hover_text(i18n.tr("settings-profile-shortcut-tip"));
-    let mut profile_shortcut_keys = false;
-    ui.add_enabled_ui(settings.profile_shortcut, |ui| {
-        ui.horizontal(|ui| {
-            let keys: Vec<gob_core::Key> = settings
-                .profile_shortcut_keys
-                .iter()
-                .map(|&c| crate::overlay::key_from_code(c))
-                .collect();
-            let id = ui.scope_id().with("profile-shortcut-keys");
-            if let Some(new) = crate::key_capture::keys_field(ui, id, &keys, i18n) {
-                settings.profile_shortcut_keys =
-                    new.into_iter().map(crate::overlay::key_code).collect();
-                profile_shortcut_keys = true;
-            }
-            ui.label(i18n.tr("settings-profile-shortcut-keys"));
+        );
+        let program_starts = ui.add(style::switch(
+            &mut settings.program_starts_profile,
+            i18n.tr("settings-program-starts-profile"),
+        ));
+        let updates = crate::update::enabled().then(|| {
+            let switch = ui.add(style::switch(
+                &mut settings.check_updates,
+                i18n.tr("settings-check-updates"),
+            ));
+            ui.horizontal(|ui| updater.ui(ui, i18n, settings.update_channel));
+            switch
         });
+
+        (autostart, reopen, activate, program_starts, updates)
     });
 
-    ui.add_space(18.0);
-    section_title(ui, icon::COFFEE, &i18n.tr("settings-group-keep-alive"));
-    let keep_alive = ui
-        .add(style::switch(
-            &mut settings.keep_alive,
-            i18n.tr("settings-keep-alive"),
-        ))
-        .on_hover_text(i18n.tr("settings-keep-alive-tip"));
-    let mut keep_alive_keys = false;
-    ui.add_enabled_ui(settings.keep_alive, |ui| {
-        ui.horizontal(|ui| {
-            let keys: Vec<gob_core::Key> = settings
-                .keep_alive_keys
-                .iter()
-                .map(|&c| crate::overlay::key_from_code(c))
-                .collect();
-            let id = ui.scope_id().with("keep-alive-keys");
-            if let Some(new) = crate::key_capture::keys_field(ui, id, &keys, i18n) {
-                settings.keep_alive_keys = new.into_iter().map(crate::overlay::key_code).collect();
-                keep_alive_keys = true;
-            }
-            ui.label(i18n.tr("settings-keep-alive-keys"));
-        });
-    });
-    let keep_alive_every = ui
-        .add_enabled_ui(settings.keep_alive, |ui| {
-            ui.horizontal(|ui| {
-                let r = ui.add(
-                    style::Spin::new(&mut settings.keep_alive_secs)
-                        .range(crate::keep_alive::MIN_SECS..=crate::keep_alive::MAX_SECS),
-                );
-                ui.label(i18n.tr("settings-keep-alive-every"));
-                r
+    let (input_events, poll, see_hidden, auto_hide) = columns.add(ui, |ui| {
+        section_title(ui, icon::JOYSTICK, &i18n.tr("settings-group-devices"));
+        let input_events = ui
+            .add(style::switch(
+                &mut settings.input_events,
+                i18n.tr("settings-input-events"),
+            ))
+            .on_hover_text(i18n.tr("settings-input-events-tip"));
+        let (min, max) = (
+            gob_input::MIN_POLL_INTERVAL.as_millis() as u8,
+            gob_input::MAX_POLL_INTERVAL.as_millis() as u8,
+        );
+        let poll = ui
+            .add_enabled_ui(polls_devices, |ui| {
+                ui.horizontal(|ui| {
+                    let r =
+                        style::slider(ui, &mut settings.poll_interval_ms, min..=max, 1.0, " ms");
+                    ui.label(i18n.tr("settings-poll-interval"));
+                    r
+                })
+                .inner
             })
             .inner
-        })
-        .inner
-        .on_hover_text(i18n.tr("settings-keep-alive-every-tip"));
-    let keep_alive_front = crate::platform::window_switching().then(|| {
-        ui.add_enabled_ui(settings.keep_alive, |ui| {
+            .on_hover_text(i18n.tr("settings-poll-interval-tip"))
+            .on_disabled_hover_text(i18n.tr("settings-poll-interval-unused"));
+        // Only where hiding has a program list to put Joystick Gobloon on.
+        let see_hidden = gob_hide::capabilities().app_list.then(|| {
             ui.add(style::switch(
-                &mut settings.keep_alive_front,
-                i18n.tr("settings-keep-alive-front"),
+                &mut settings.hidhide_whitelist_self,
+                i18n.tr("settings-see-hidden"),
             ))
-        })
-        .inner
-        .on_hover_text(i18n.tr("settings-keep-alive-front-tip"))
+            .on_hover_text(i18n.tr("settings-see-hidden-tip"))
+        });
+        let auto_hide = ui
+            .add(style::switch(
+                &mut settings.auto_hide,
+                i18n.tr("settings-auto-hide"),
+            ))
+            .on_hover_text(i18n.tr("settings-auto-hide-tip"));
+
+        (input_events, poll, see_hidden, auto_hide)
     });
 
-    ui.add_space(18.0);
-    section_title(ui, icon::FILE_TEXT, &i18n.tr("settings-group-log"));
-    let log_level = ui
-        .horizontal(|ui| {
+    let (focus, focus_modifiers, curves, curve_invert, gremlin) = columns.add(ui, |ui| {
+        section_title(ui, icon::PENCIL_SIMPLE, &i18n.tr("settings-group-editor"));
+        let focus = ui
+            .add(style::switch(
+                &mut settings.focus_used_input,
+                i18n.tr("settings-focus-input"),
+            ))
+            .on_hover_text(i18n.tr("settings-focus-input-tip"));
+        let focus_modifiers = ui
+            .add_enabled(
+                settings.focus_used_input,
+                style::switch(
+                    &mut settings.focus_skips_modifiers,
+                    i18n.tr("settings-focus-skip-modifiers"),
+                ),
+            )
+            .on_hover_text(i18n.tr("settings-focus-skip-modifiers-tip"));
+        let curves = ui
+            .add(style::switch(
+                &mut settings.monotonic_curves,
+                i18n.tr("settings-monotonic-curves"),
+            ))
+            .on_hover_text(i18n.tr("settings-monotonic-curves-tip"));
+        let curve_invert = ui
+            .add(style::switch(
+                &mut settings.curve_right_click_invert,
+                i18n.tr("settings-curve-right-click-invert"),
+            ))
+            .on_hover_text(i18n.tr("settings-curve-right-click-invert-tip"));
+        let gremlin = ui
+            .add(style::switch(
+                &mut settings.warn_gremlin_format,
+                i18n.tr("settings-warn-gremlin"),
+            ))
+            .on_hover_text(i18n.tr("settings-warn-gremlin-tip"));
+
+        (focus, focus_modifiers, curves, curve_invert, gremlin)
+    });
+
+    let (profile_shortcut, profile_shortcut_keys) = columns.add(ui, |ui| {
+        section_title(
+            ui,
+            icon::KEYBOARD,
+            &i18n.tr("settings-group-profile-shortcut"),
+        );
+        let profile_shortcut = ui
+            .add(style::switch(
+                &mut settings.profile_shortcut,
+                i18n.tr("settings-profile-shortcut"),
+            ))
+            .on_hover_text(i18n.tr("settings-profile-shortcut-tip"));
+        let mut profile_shortcut_keys = false;
+        ui.add_enabled_ui(settings.profile_shortcut, |ui| {
+            ui.horizontal(|ui| {
+                let keys: Vec<gob_core::Key> = settings
+                    .profile_shortcut_keys
+                    .iter()
+                    .map(|&c| crate::overlay::key_from_code(c))
+                    .collect();
+                let id = ui.scope_id().with("profile-shortcut-keys");
+                if let Some(new) = crate::key_capture::keys_field(ui, id, &keys, i18n) {
+                    settings.profile_shortcut_keys =
+                        new.into_iter().map(crate::overlay::key_code).collect();
+                    profile_shortcut_keys = true;
+                }
+                ui.label(i18n.tr("settings-profile-shortcut-keys"));
+            });
+        });
+
+        (profile_shortcut, profile_shortcut_keys)
+    });
+
+    let (keep_alive, keep_alive_keys, keep_alive_every, keep_alive_front) = columns.add(ui, |ui| {
+        section_title(ui, icon::COFFEE, &i18n.tr("settings-group-keep-alive"));
+        let keep_alive = ui
+            .add(style::switch(
+                &mut settings.keep_alive,
+                i18n.tr("settings-keep-alive"),
+            ))
+            .on_hover_text(i18n.tr("settings-keep-alive-tip"));
+        let mut keep_alive_keys = false;
+        ui.add_enabled_ui(settings.keep_alive, |ui| {
+            ui.horizontal(|ui| {
+                let keys: Vec<gob_core::Key> = settings
+                    .keep_alive_keys
+                    .iter()
+                    .map(|&c| crate::overlay::key_from_code(c))
+                    .collect();
+                let id = ui.scope_id().with("keep-alive-keys");
+                if let Some(new) = crate::key_capture::keys_field(ui, id, &keys, i18n) {
+                    settings.keep_alive_keys =
+                        new.into_iter().map(crate::overlay::key_code).collect();
+                    keep_alive_keys = true;
+                }
+                ui.label(i18n.tr("settings-keep-alive-keys"));
+            });
+        });
+        let keep_alive_every = ui
+            .add_enabled_ui(settings.keep_alive, |ui| {
+                ui.horizontal(|ui| {
+                    let r = ui.add(
+                        style::Spin::new(&mut settings.keep_alive_secs)
+                            .range(crate::keep_alive::MIN_SECS..=crate::keep_alive::MAX_SECS),
+                    );
+                    ui.label(i18n.tr("settings-keep-alive-every"));
+                    r
+                })
+                .inner
+            })
+            .inner
+            .on_hover_text(i18n.tr("settings-keep-alive-every-tip"));
+        let keep_alive_front = crate::platform::window_switching().then(|| {
+            ui.add_enabled_ui(settings.keep_alive, |ui| {
+                ui.add(style::switch(
+                    &mut settings.keep_alive_front,
+                    i18n.tr("settings-keep-alive-front"),
+                ))
+            })
+            .inner
+            .on_hover_text(i18n.tr("settings-keep-alive-front-tip"))
+        });
+
+        (
+            keep_alive,
+            keep_alive_keys,
+            keep_alive_every,
+            keep_alive_front,
+        )
+    });
+
+    let log_level = columns.add(ui, |ui| {
+        section_title(ui, icon::FILE_TEXT, &i18n.tr("settings-group-log"));
+        ui.horizontal(|ui| {
             let levels = [
                 (LogLevel::All, "settings-log-all"),
                 (LogLevel::Important, "settings-log-important"),
@@ -560,7 +596,8 @@ fn general(
                 .on_hover_text(i18n.tr("settings-log-level-tip"));
             changed
         })
-        .inner;
+        .inner
+    });
     if log_level {
         crate::logfile::set_level(settings.log_level);
     }
@@ -651,6 +688,7 @@ fn tray_section(
 
 fn appearance(ui: &mut egui::Ui, i18n: &I18n, settings: &mut Settings) -> Option<Change> {
     let mut change = None;
+    let mut changed = false;
     ui.horizontal(|ui| {
         for (theme, glyph, key) in [
             (Theme::Light, icon::SUN, "theme-light"),
@@ -731,6 +769,19 @@ fn appearance(ui: &mut egui::Ui, i18n: &I18n, settings: &mut Settings) -> Option
         ))
         .on_hover_text(i18n.tr("settings-lane-editor-tip"));
     if lanes.changed() {
+        settings.save();
+    }
+    for (value, key) in [
+        (&mut settings.radar, "settings-radar"),
+        (&mut settings.animations, "settings-animations"),
+    ] {
+        ui.add_space(12.0);
+        changed |= ui
+            .add(style::switch(value, i18n.tr(key)))
+            .on_hover_text(i18n.tr(&format!("{key}-tip")))
+            .changed();
+    }
+    if changed {
         settings.save();
     }
     change

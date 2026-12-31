@@ -254,6 +254,7 @@ impl AppsView {
                     OTHER_ROW,
                     &other,
                     false,
+                    false,
                     &known,
                     other_modes,
                     i18n,
@@ -281,6 +282,8 @@ impl AppsView {
                         egui::Color32::TRANSPARENT
                     };
                     let is_own = own.as_deref().is_some_and(|o| same_path(o, &app.path));
+                    // Off the list, it would not see the hidden controllers itself.
+                    let keep = is_own && hiding && settings.hidhide_whitelist_self && !self.inverse;
                     let modes = app
                         .profile
                         .as_ref()
@@ -300,7 +303,9 @@ impl AppsView {
                                 } else {
                                     (icon::EYE_CLOSED, i18n.tr("apps-blind"))
                                 };
-                                if style::icon_button(ui, true, glyph, &tip).clicked() {
+                                let r = style::icon_button(ui, !(keep && sees), glyph, &tip)
+                                    .on_disabled_hover_text(i18n.tr("apps-own-keep"));
+                                if r.clicked() {
                                     edit = Some(Edit::Hiding(app.path.clone(), !listed));
                                 }
                             } else if hides_from_all {
@@ -316,7 +321,7 @@ impl AppsView {
                                 )
                                 .on_hover_text(i18n.tr("apps-blind-all"));
                             }
-                            row(ui, i, app, is_own, &known, modes, i18n, &mut edit);
+                            row(ui, i, app, is_own, keep, &known, modes, i18n, &mut edit);
                         });
                     });
                     if is_running {
@@ -516,6 +521,7 @@ fn row(
     i: usize,
     app: &AppEntry,
     own: bool,
+    keep: bool,
     known: &[PathBuf],
     modes: &[String],
     i18n: &I18n,
@@ -575,7 +581,10 @@ fn row(
         if other {
             // Where the remove button of the other rows is.
             ui.add_space(h + ui.spacing().item_spacing.x);
-        } else if style::icon_button(ui, true, icon::TRASH, &i18n.tr("apps-remove")).clicked() {
+        } else if style::icon_button(ui, !keep, icon::TRASH, &i18n.tr("apps-remove"))
+            .on_disabled_hover_text(i18n.tr("apps-own-keep"))
+            .clicked()
+        {
             *edit = Some(Edit::Remove(path.to_path_buf()));
         }
         ui.add_enabled_ui(app.profile.is_some() && !modes.is_empty(), |ui| {
@@ -655,5 +664,38 @@ fn program_dialog() -> rfd::FileDialog {
         dialog
     } else {
         dialog.add_filter(extensions.join(", "), extensions)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use egui_kittest::Harness;
+    use egui_kittest::kittest::Queryable;
+
+    use super::*;
+
+    /// Off the list, Yawbreaker would lose sight of the hidden controllers.
+    #[test]
+    fn the_program_cannot_take_itself_off_the_list() {
+        for keep in [true, false] {
+            let i18n = I18n::new(crate::LANGUAGES, None);
+            let label = icon::TRASH;
+            let app = AppEntry::new("Yawbreaker.exe".into());
+            let mut h = Harness::builder()
+                .with_size(Vec2::new(1000.0, 60.0))
+                .with_accessibility_check(false)
+                .with_context_setup(|ctx| crate::style::install_fonts(ctx, false))
+                .build_ui_state(
+                    move |ui, edit: &mut Option<Edit>| {
+                        style::set_toolbar_labels(ui.ctx(), true);
+                        ui.horizontal(|ui| row(ui, 0, &app, true, keep, &[], &[], &i18n, edit));
+                    },
+                    None,
+                );
+            h.run_steps(2);
+            h.get_by_label_contains(label).click();
+            h.run_steps(2);
+            assert_eq!(h.state().is_none(), keep);
+        }
     }
 }

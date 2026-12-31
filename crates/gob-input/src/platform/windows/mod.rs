@@ -53,7 +53,14 @@ pub(crate) struct Platform {
     arrivals: std::cell::OnceCell<Option<arrival::Arrivals>>,
     /// The last device notification, see [`ARRIVAL_WINDOW`].
     arrived: std::cell::Cell<Option<std::time::Instant>>,
+    /// When [`arrival::controllers`] last told something else.
+    changed: std::cell::Cell<Option<std::time::Instant>>,
+    /// What it told at the last enumeration, and what that found.
+    last: RefCell<(Vec<String>, Vec<Attached>)>,
 }
+
+/// A controller's id and how to open it.
+type Attached = (String, (String, DIDEVICEINSTANCEW));
 
 impl Drop for Platform {
     fn drop(&mut self) {
@@ -91,6 +98,8 @@ impl super::Backend for Platform {
             timer,
             arrivals: std::cell::OnceCell::new(),
             arrived: std::cell::Cell::new(None),
+            changed: std::cell::Cell::new(None),
+            last: RefCell::default(),
         })
     }
 
@@ -111,6 +120,24 @@ impl super::Backend for Platform {
     }
 
     fn attached(&self) -> Vec<(String, Self::Found)> {
+        // Enumerating asks every controller something, and an X-56 answers with one false
+        // reading of an axis: it is left in peace unless a controller came or went lately
+        // (mouse lighting and the like come and go all the time).
+        // shortcut: a controller HidHide stops hiding while another one is read is found when
+        // any controller comes or goes; watch HidHide's state if that is missed.
+        let present = arrival::controllers();
+        let same = self.last.borrow().0 == present;
+        if !same {
+            self.changed.set(Some(std::time::Instant::now()));
+        }
+        let lately = |t: std::time::Instant| t.elapsed() < ARRIVAL_WINDOW;
+        if same && !present.is_empty() && !self.changed.get().is_some_and(lately) {
+            let last = self.last.borrow();
+            let real = |(_, (_, inst)): &Attached| inst.guidProduct.data1 & 0xFFFF != 0x1234;
+            if last.1.iter().any(real) {
+                return last.1.clone();
+            }
+        }
         let mut serials = self.serials.borrow_mut();
         let found: Vec<_> = self
             .di
@@ -135,11 +162,13 @@ impl super::Backend for Platform {
                 (system.clone(), key.clone())
             })
             .collect();
-        crate::identity::resolve(&keyed)
+        let attached: Vec<Attached> = crate::identity::resolve(&keyed)
             .into_iter()
             .zip(found)
             .map(|(id, (_, inst))| (id.clone(), (id, inst)))
-            .collect()
+            .collect();
+        *self.last.borrow_mut() = (present, attached.clone());
+        attached
     }
 
     fn open(

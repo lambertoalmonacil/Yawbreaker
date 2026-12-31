@@ -336,6 +336,8 @@ fn show_cards(
         };
         painter.line(vec![Pos2::new(edge, y), Pos2::new(bend, y), spot], line);
         let quiet = (strong, visuals.extreme_bg_color);
+        let pressed = c.parts.iter().any(|p| p.on && p.value.is_none());
+        crate::cockpit::ripple(ui, &painter, id.with("ripple"), spot, 7.0, pressed);
         paint_spot(&painter, spot, &c.parts, accent, quiet);
         let (fill, stroke) = if hot || c.selected {
             let strength = if lit { 0.2 } else { 0.08 };
@@ -594,7 +596,9 @@ impl DevicesView {
 
     /// The page is not shown: its pictures leave the memory.
     pub fn release_pictures(&mut self) {
-        self.pictures = None;
+        if let Some(pictures) = &mut self.pictures {
+            pictures.forget_pictures();
+        }
     }
 
     /// The input's note, else its actions in short.

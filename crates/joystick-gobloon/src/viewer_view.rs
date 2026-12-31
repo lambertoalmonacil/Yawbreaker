@@ -268,6 +268,7 @@ impl ViewerView {
         egui::Panel::left("viewer-devices")
             .resizable(true)
             .default_size(230.0)
+            .frame(style::column(ui))
             .show(ui, |ui| {
                 egui::ScrollArea::vertical().show(ui, |ui| {
                     for d in devices {
@@ -351,56 +352,50 @@ impl ViewerView {
 
         let now = self.now();
         let mut edit = None;
-        egui::ScrollArea::vertical()
-            .auto_shrink(false)
-            .show(ui, |ui| {
-                for d in devices {
-                    let shown = self.shown.get(&d.info.guid).copied().unwrap_or_default();
-                    let name = d.info.name.trim();
-                    let names = Names::of(i18n, &d.info, assigned.get(&d.info.guid));
-                    if shown.picture
-                        && let Some(mapped) = mapped.get(&d.info.guid)
-                    {
-                        let title = format!("{name} · {}", i18n.tr("viewer-picture"));
-                        let (edit_it, export_it) = section_with(ui, &title, |ui| {
-                            // The two icons belong together: next to each other.
-                            ui.spacing_mut().item_spacing.x = 0.0;
-                            let edit = style::icon_button(
-                                ui,
-                                true,
-                                icon::PENCIL_SIMPLE,
-                                &i18n.tr("map-edit"),
-                            )
-                            .clicked();
-                            let export =
-                                style::icon_button(ui, true, icon::EXPORT, &i18n.tr("map-export"))
-                                    .clicked();
-                            (edit, export)
-                        });
-                        if edit_it {
-                            edit = Some((d.info.guid.clone(), mapped.id.clone()));
-                        }
-                        if export_it {
-                            self.mapper.export_file(&mapped.id);
-                        }
-                        self.picture(ui, d, mapped, &names);
+        style::steady_scroll(ui, egui::ScrollArea::vertical().auto_shrink(false), |ui| {
+            for d in devices {
+                let shown = self.shown.get(&d.info.guid).copied().unwrap_or_default();
+                let name = d.info.name.trim();
+                let names = Names::of(i18n, &d.info, assigned.get(&d.info.guid));
+                if shown.picture
+                    && let Some(mapped) = mapped.get(&d.info.guid)
+                {
+                    let title = format!("{name} · {}", i18n.tr("viewer-picture"));
+                    let (edit_it, export_it) = section_with(ui, &title, |ui| {
+                        // The two icons belong together: next to each other.
+                        ui.spacing_mut().item_spacing.x = 0.0;
+                        let edit =
+                            style::icon_button(ui, true, icon::PENCIL_SIMPLE, &i18n.tr("map-edit"))
+                                .clicked();
+                        let export =
+                            style::icon_button(ui, true, icon::EXPORT, &i18n.tr("map-export"))
+                                .clicked();
+                        (edit, export)
+                    });
+                    if edit_it {
+                        edit = Some((d.info.guid.clone(), mapped.id.clone()));
                     }
-                    if shown.history && !d.info.axes.is_empty() {
-                        section(ui, &format!("{name} · {}", i18n.tr("viewer-history")));
-                        let samples = self.history.get(&d.info.guid);
-                        history_graph(ui, &names, d, samples, now);
+                    if export_it {
+                        self.mapper.export_file(&mapped.id);
                     }
-                    if shown.current && !d.info.axes.is_empty() {
-                        section(ui, &format!("{name} · {}", i18n.tr("viewer-current")));
-                        current_axes(ui, &names, d);
-                    }
-                    if shown.buttons && (d.info.buttons > 0 || d.info.hats > 0) {
-                        section(ui, &format!("{name} · {}", i18n.tr("viewer-buttons")));
-                        let (buttons, hats) = self.lit_state(d);
-                        buttons_and_hats(ui, &names, &buttons, &hats);
-                    }
+                    self.picture(ui, d, mapped, &names);
                 }
-            });
+                if shown.history && !d.info.axes.is_empty() {
+                    section(ui, &format!("{name} · {}", i18n.tr("viewer-history")));
+                    let samples = self.history.get(&d.info.guid);
+                    history_graph(ui, &names, d, samples, now);
+                }
+                if shown.current && !d.info.axes.is_empty() {
+                    section(ui, &format!("{name} · {}", i18n.tr("viewer-current")));
+                    current_axes(ui, &names, d);
+                }
+                if shown.buttons && (d.info.buttons > 0 || d.info.hats > 0) {
+                    section(ui, &format!("{name} · {}", i18n.tr("viewer-buttons")));
+                    let (buttons, hats) = self.lit_state(d);
+                    buttons_and_hats(ui, &names, &buttons, &hats);
+                }
+            }
+        });
         if let Some((guid, id)) = edit {
             self.mapper.edit(&guid, &id);
         }
@@ -473,6 +468,7 @@ impl ViewerView {
             let shown = Rect::from_center_size(rect.center(), extent.size() * scale);
             let origin = shown.min - extent.min.to_vec2() * scale;
             let picture = Rect::from_min_size(origin, size * scale);
+            style::plate(ui, rect);
             let painter = ui.painter_at(rect);
             painter.image(
                 texture.id(),
@@ -497,6 +493,13 @@ impl ViewerView {
             }
             for c in on_view() {
                 let strong = hovered.as_deref() == Some(c.id.as_str());
+                let pressed = c.parts().iter().any(|part| {
+                    let input = mapped.inputs.get(&c.id, part);
+                    input.is_some_and(|i| !matches!(i, gob_devices::Input::Axis(_)) && live(i).lit)
+                });
+                let id = egui::Id::unique(("ripple", &d.info.guid, view, &c.id));
+                let reach = gob_devices::draw::reach(c);
+                crate::cockpit::ripple(ui, &painter, id, to_screen(c.drawn()), reach, pressed);
                 gob_devices::draw::control(
                     &painter,
                     &pal,
@@ -524,10 +527,23 @@ impl ViewerView {
                     };
                     under.extend(text.filter(|t| !t.is_empty() && !under.contains(t)));
                 }
+                let mut under = under.join(" ");
+                // Nor has the push of a stick that tilts.
+                if c.kind == gob_devices::Kind::Stick
+                    && ["x", "y"]
+                        .iter()
+                        .any(|p| mapped.inputs.get(&c.id, p).is_some())
+                    && let Some(gob_devices::Input::Button(n)) = mapped.inputs.get(&c.id, "push")
+                    && let Some(text) = names.sends(InputType::Button, n.into())
+                    && !text.is_empty()
+                {
+                    let gap = if under.is_empty() { "" } else { "  " };
+                    under += &format!("{gap}{} {text}", icon::RADIO_BUTTON);
+                }
                 if !under.is_empty() {
                     let at =
                         to_screen(c.drawn()) + Vec2::new(0.0, gob_devices::draw::reach(c) + 9.0);
-                    gob_devices::draw::caption(&painter, &pal, at, &under.join(" "));
+                    gob_devices::draw::caption(&painter, &pal, at, &under);
                 }
             }
             if let Some(c) = hovered

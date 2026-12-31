@@ -162,7 +162,6 @@ impl SystemPartView {
                 i18n.trf("system-status-current", &[("version", version.into())])
             }
         };
-        ui.add_space(18.0);
         ui.label(RichText::new(format!("{}  System Gobloon", icon::SHIELD_CHECK)).strong());
         ui.add_space(4.0);
         ui.label(RichText::new(i18n.tr("system-about")).weak());

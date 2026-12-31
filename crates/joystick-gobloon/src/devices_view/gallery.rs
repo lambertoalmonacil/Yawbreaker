@@ -21,10 +21,33 @@ fn same_tile(a: &[String; 4], b: &[String; 4]) -> bool {
     version(&a[1]).0 == version(&b[1]).0
 }
 
+/// Whether every word of `search` is in the brand or name; case, dots, dashes and spaces inside a
+/// name do not matter ("t16000m" finds "T.16000M").
+fn found(search: &str, brand: &str, name: &str) -> bool {
+    let plain = |s: &str| -> String {
+        s.chars()
+            .filter(|c| c.is_alphanumeric())
+            .flat_map(char::to_lowercase)
+            .collect()
+    };
+    let whole = plain(&format!("{brand}{name}"));
+    search
+        .split_whitespace()
+        .all(|word| whole.contains(&plain(word)))
+}
+
 impl DevicesView {
+    /// The controller's name from its picture ("X56 Stick"), else the one it reports.
+    pub fn controller_name(&mut self, info: &gob_input::DeviceInfo) -> String {
+        let pictures = self.pictures.get_or_insert_with(Default::default);
+        let plugin = pictures.plugin_for(info);
+        plugin.map_or(&info.name, |p| &p.manifest.name).clone()
+    }
+
     pub fn gallery(&mut self, ui: &mut egui::Ui, i18n: &I18n, devices: &[DeviceState]) {
         let pictures = self.pictures.get_or_insert_with(Default::default);
         pictures.update(devices);
+        self.thumbs.update(ui.ctx());
         let connected: HashMap<String, &DeviceState> = devices
             .iter()
             .filter_map(|d| Some((pictures.plugin_for(&d.info)?.id().to_string(), d)))
@@ -60,33 +83,47 @@ impl DevicesView {
             return;
         }
 
+        ui.horizontal(|ui| {
+            style::search_field(
+                ui,
+                &mut self.gallery_search,
+                &i18n.tr("gallery-search"),
+                &i18n.tr("search-clear"),
+                280.0,
+            );
+            ui.add_space(style::SPACE_M);
+            ui.label(RichText::new(i18n.tr("gallery-hint")).weak());
+        });
+        ui.add_space(style::SPACE_S);
+        all.retain(|[brand, name, ..]| found(&self.gallery_search, brand, name));
+        if all.is_empty() {
+            crate::app::empty_state(ui, icon::MAGNIFYING_GLASS, &i18n.tr("gallery-not-found"));
+            return;
+        }
+
         // The brand with the most controllers first, by name when they have as many.
         let mut brands: Vec<_> = all.chunk_by(|a, b| a[0] == b[0]).collect();
         brands.sort_by_key(|b| std::cmp::Reverse(b.chunk_by(same_tile).count()));
 
-        ui.label(RichText::new(i18n.tr("gallery-hint")).weak());
-        ui.add_space(style::SPACE_S);
-        egui::ScrollArea::vertical()
-            .auto_shrink(false)
-            .show(ui, |ui| {
-                for brand in brands {
-                    ui.heading(&brand[0][0]);
-                    ui.horizontal_wrapped(|ui| {
-                        ui.spacing_mut().item_spacing = Vec2::splat(style::SPACE_S);
-                        for same in brand.chunk_by(same_tile) {
-                            let plugged = same.iter().find(|p| connected.contains_key(&p[2]));
-                            let [_, name, id, view] = plugged.unwrap_or(&same[0]);
-                            let name = version(name).0;
-                            let on = plugged.is_some();
-                            if self.tile(ui, i18n, name, id, view, on).clicked() {
-                                self.gallery_open = Some(id.clone());
-                                self.picture_side.clear();
-                            }
+        style::steady_scroll(ui, egui::ScrollArea::vertical().auto_shrink(false), |ui| {
+            for brand in brands {
+                ui.heading(&brand[0][0]);
+                ui.horizontal_wrapped(|ui| {
+                    ui.spacing_mut().item_spacing = Vec2::splat(style::SPACE_S);
+                    for same in brand.chunk_by(same_tile) {
+                        let plugged = same.iter().find(|p| connected.contains_key(&p[2]));
+                        let [_, name, id, view] = plugged.unwrap_or(&same[0]);
+                        let name = version(name).0;
+                        let on = plugged.is_some();
+                        if self.tile(ui, i18n, name, id, view, on).clicked() {
+                            self.gallery_open = Some(id.clone());
+                            self.picture_side.clear();
                         }
-                    });
-                    ui.add_space(style::SPACE_L);
-                }
-            });
+                    }
+                });
+                ui.add_space(style::SPACE_L);
+            }
+        });
     }
 
     /// One controller of the overview: its picture, its name and whether it is connected.
@@ -126,11 +163,13 @@ impl DevicesView {
             line(15.0, &i18n.tr("gallery-connected"), style::accent(ui));
         }
         let room = Rect::from_min_max(rect.min, rect.max - Vec2::new(0.0, 48.0)).shrink(8.0);
-        let picture = self
-            .pictures
-            .as_mut()
-            .and_then(|p| p.picture(ui.ctx(), id, view));
-        if let Some((texture, size)) = picture {
+        let pixels = room.size() * ui.ctx().pixels_per_point();
+        let pixels = [pixels.x as u32, pixels.y as u32];
+        let plugin = self.pictures.as_ref().and_then(|p| p.store.get(id));
+        let picture = plugin.and_then(|p| p.pictures.get(view));
+        let thumb = picture.and_then(|p| self.thumbs.get(ui.ctx(), id, p, pixels));
+        if let Some(texture) = thumb {
+            let size = texture.size_vec2();
             let size = size * (room.size() / size).min_elem();
             egui::Image::new(&texture).paint_at(ui, Rect::from_center_size(room.center(), size));
         }
@@ -174,11 +213,9 @@ impl DevicesView {
         });
         let device = connected.copied().unwrap_or(&resting);
         let room = ui.available_height();
-        egui::ScrollArea::vertical()
-            .auto_shrink(false)
-            .show(ui, |ui| {
-                self.picture(ui, i18n, device, &shown, None, None, room);
-            });
+        style::steady_scroll(ui, egui::ScrollArea::vertical().auto_shrink(false), |ui| {
+            self.picture(ui, i18n, device, &shown, None, None, room);
+        });
     }
 }
 
@@ -239,5 +276,19 @@ mod tests {
         h.get_by_label("Xbox").click();
         h.run_steps(3);
         assert!(h.query_by_label("Triangle").is_none());
+        h.get_by_label_contains("All controllers").click();
+        for (search, there, gone) in [
+            ("thrustmaster", "T.16000M", "X56 Stick"),
+            ("T16000m", "T.16000M", "HOTAS Cougar"),
+            ("logitech g29", "G29 Driving Force", "X56 Stick"),
+        ] {
+            h.state_mut().gallery_search = search.into();
+            h.run_steps(3);
+            h.get_by_label(there);
+            assert!(h.query_by_label(gone).is_none(), "{search}");
+        }
+        h.state_mut().gallery_search = "nothing like it".into();
+        h.run_steps(3);
+        h.get_by_label_contains("No controller matches");
     }
 }

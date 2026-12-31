@@ -4,6 +4,10 @@
 
 use eframe::egui::{self, Color32, RichText, Vec2};
 pub use gob_ui::*;
+// Yawbreaker's own look stands in for gob-ui's widgets of the same name.
+pub use crate::cockpit::{
+    ToolbarItem, column, plate, section, steady_scroll, switch, toolbar_menu,
+};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::settings::Theme;
@@ -36,10 +40,12 @@ pub fn install_fonts(ctx: &egui::Context, cjk: bool) {
 
 fn set_fonts(ctx: &egui::Context, cjk: bool) {
     let mut fonts = egui::FontDefinitions::default();
+    crate::cockpit::add_fonts(&mut fonts);
     add_icon_font(&mut fonts);
     if cjk {
         add_cjk_fallbacks(&mut fonts);
     }
+    crate::cockpit::add_bold_family(&mut fonts);
     ctx.set_fonts(fonts);
 }
 
@@ -80,6 +86,7 @@ pub fn short_name(tooltip: &str) -> Option<&str> {
 pub fn icon_button(ui: &mut egui::Ui, enabled: bool, glyph: &str, tooltip: &str) -> egui::Response {
     let arrow = [icon::CARET_UP, icon::CARET_DOWN, icon::CARET_RIGHT].contains(&glyph);
     let name = short_name(tooltip).filter(|_| !arrow && toolbar_labels(ui.ctx()));
+    let tooltip = &crate::glossary::explain(ui.ctx(), tooltip);
     let Some(name) = name else {
         return gob_ui::icon_button(ui, enabled, glyph, tooltip);
     };
@@ -98,6 +105,7 @@ pub fn icon_toggle(
 ) -> egui::Response {
     let arrow = (0..8).any(|i| crate::devices_view::hat_glyph(Some(i * 4500)) == glyph);
     let name = short_name(tooltip).filter(|_| !arrow && toolbar_labels(ui.ctx()));
+    let tooltip = &crate::glossary::explain(ui.ctx(), tooltip);
     let Some(name) = name else {
         return gob_ui::icon_toggle(ui, selected, glyph, tooltip);
     };
@@ -183,6 +191,7 @@ pub fn apply(ctx: &egui::Context, theme: Theme, accent: Option<[u8; 3]>) {
         Theme::System => egui::ThemePreference::System,
     };
     gob_ui::apply(ctx, &palettes(accent), preference);
+    crate::cockpit::restyle(ctx);
 }
 
 /// The palettes with `accent` as the dark theme's accent and a darker shade of it as the light
@@ -260,7 +269,10 @@ pub fn output_button(
             button = button.fill(fill);
         }
     }
+    // The size is given: three digits must fit in it, or a grid's columns drift apart.
+    let padding = std::mem::replace(&mut ui.spacing_mut().button_padding.x, 2.0);
     let r = ui.add_sized(size, button);
+    ui.spacing_mut().button_padding.x = padding;
     if let (Some((_, ink)), true) = (colors, count > 1) {
         ui.painter().text(
             r.rect.right_top() + Vec2::new(-3.0, 1.0),
@@ -285,27 +297,9 @@ pub fn eye(ui: &egui::Ui, hidden: bool, active: bool) -> (&'static str, Color32)
     (glyph, color)
 }
 
-/// The rail button of the Game bindings page: a gamepad wired to three contacts, drawn here
-/// because the icon font has nothing like it. Sized and coloured like a [`nav_item`].
-pub fn game_nav_item(
-    ui: &mut egui::Ui,
-    selected: bool,
-    label: &str,
-    expanded: bool,
-) -> egui::Response {
-    let response = nav_item(ui, selected, "", label, expanded);
-    let color = nav_color(ui, &response, selected);
-    game_icon(
-        ui.painter(),
-        nav_icon_center(response.rect),
-        LARGE_ICON_SIZE + 4.0,
-        color,
-    );
-    response
-}
-
-/// The Game bindings icon, `size` wide and high around `center`.
-fn game_icon(painter: &egui::Painter, center: egui::Pos2, size: f32, color: Color32) {
+/// The Game bindings icon, `size` wide and high around `center`: a gamepad wired to three
+/// contacts, drawn here because the icon font has nothing like it.
+pub fn game_icon(painter: &egui::Painter, center: egui::Pos2, size: f32, color: Color32) {
     use egui::{Pos2, Rect, Stroke};
     // Drawn on a 24 x 24 grid.
     let unit = size / 24.0;
@@ -338,6 +332,99 @@ fn game_icon(painter: &egui::Painter, center: egui::Pos2, size: f32, color: Colo
     );
 }
 
+/// Parts of a page one under the other; those that do not fit the height go to the next column.
+/// The page still belongs in a scroll area: a small window may not have room for all of them.
+pub struct Columns {
+    area: egui::Rect,
+    id: egui::Id,
+    width: f32,
+    /// Which column each part goes to, from the heights they had in the last frame.
+    places: Vec<usize>,
+    /// How far down each column is filled.
+    filled: Vec<f32>,
+    heights: Vec<f32>,
+    before: Vec<f32>,
+}
+
+impl Columns {
+    const MIN_WIDTH: f32 = 480.0;
+    const GAP: f32 = 28.0;
+    const BETWEEN: f32 = 18.0;
+
+    /// `room`: the height that is in sight.
+    pub fn new(ui: &egui::Ui, salt: &str, room: f32) -> Self {
+        let area = ui.available_rect_before_wrap();
+        let id = ui.scope_id().with(("columns", salt));
+        let count = (((area.width() + Self::GAP) / (Self::MIN_WIDTH + Self::GAP)) as usize).max(1);
+        let before: Vec<f32> = ui.data(|d| d.get_temp(id)).unwrap_or_default();
+        Self {
+            area,
+            id,
+            width: (area.width() + Self::GAP) / count as f32 - Self::GAP,
+            places: place(&before, room, count, Self::BETWEEN),
+            filled: vec![0.0; count],
+            heights: Vec::new(),
+            before,
+        }
+    }
+
+    pub fn add<R>(&mut self, ui: &mut egui::Ui, part: impl FnOnce(&mut egui::Ui) -> R) -> R {
+        let n = self.heights.len();
+        let column = self.places.get(n).copied().unwrap_or(0);
+        let top = match self.filled[column] {
+            0.0 => 0.0,
+            filled => filled + Self::BETWEEN,
+        };
+        let at = self.area.min + Vec2::new(column as f32 * (self.width + Self::GAP), top);
+        let rect = egui::Rect::from_min_size(at, Vec2::new(self.width, f32::INFINITY));
+        let inner = ui.scope_builder(
+            egui::UiBuilder::new()
+                .id_salt((self.id, n))
+                .max_rect(rect)
+                .layout(egui::Layout::top_down(egui::Align::Min)),
+            part,
+        );
+        let height = inner.response.rect.height().min(10_000.0);
+        if height > 0.0 {
+            self.filled[column] = top + height;
+        }
+        self.heights.push(height);
+        inner.inner
+    }
+
+    /// Call after the last part.
+    pub fn end(self, ui: &mut egui::Ui) {
+        if self.heights != self.before {
+            ui.data_mut(|d| d.insert_temp(self.id, self.heights));
+            ui.ctx().request_discard("columns: heights changed");
+        }
+    }
+}
+
+/// The column of each part: in order, the next one once a column is `room` high. When they are
+/// too many for the columns, all columns get longer, by as little as possible.
+fn place(heights: &[f32], room: f32, columns: usize, between: f32) -> Vec<usize> {
+    let mut limit = room.max(1.0);
+    loop {
+        let (mut column, mut filled) = (0, 0.0);
+        let places: Vec<usize> = heights
+            .iter()
+            .map(|h| {
+                if filled > 0.0 && filled + between + h > limit {
+                    column += 1;
+                    filled = 0.0;
+                }
+                filled += if filled > 0.0 { between + h } else { *h };
+                column
+            })
+            .collect();
+        if column < columns {
+            return places;
+        }
+        limit += 8.0;
+    }
+}
+
 #[cfg(test)]
 mod accent_tests {
     use super::*;
@@ -367,5 +454,19 @@ mod accent_tests {
         assert_eq!(p.dark.accent, Color32::from_rgb(200, 100, 50));
         assert_eq!(p.light.accent, Color32::from_rgb(160, 80, 40));
         assert_eq!(p.dark.panel, PALETTES.dark.panel);
+    }
+}
+
+#[cfg(test)]
+mod columns_tests {
+    use super::place;
+
+    #[test]
+    fn parts_go_to_the_next_column_only_when_they_do_not_fit() {
+        assert_eq!(place(&[100.0, 100.0], 300.0, 3, 10.0), [0, 0]);
+        assert_eq!(place(&[100.0, 100.0, 50.0], 205.0, 3, 10.0), [0, 1, 1]);
+        // Too much for the window: longer columns, none left out.
+        assert_eq!(place(&[100.0; 4], 50.0, 2, 10.0), [0, 0, 1, 1]);
+        assert_eq!(place(&[900.0], 50.0, 1, 10.0), [0]);
     }
 }

@@ -217,29 +217,36 @@ impl VoicePanel {
 
     /// The Voice tab; true when voice settings changed (or a model was installed or removed).
     /// A slider counts once it is let go, not on every step of a drag.
-    pub fn show(&mut self, ui: &mut egui::Ui, i18n: &I18n, settings: &mut Settings) -> bool {
+    pub fn show(
+        &mut self,
+        ui: &mut egui::Ui,
+        i18n: &I18n,
+        settings: &mut Settings,
+        room: f32,
+    ) -> bool {
         let mut changed = self.poll_download(ui.ctx());
         if changed {
             self.disk.get_mut().found.clear();
         }
+        let mut columns = style::Columns::new(ui, "voice", room);
         // Off: no speech model is loaded and its options wait; text to speech stays.
-        let on = ui.add(style::switch(
-            &mut settings.voice_on,
-            i18n.tr("settings-voice-on"),
-        ));
-        if on.changed() {
-            self.hide();
-            changed = true;
-        }
-        on.on_hover_text(i18n.tr("settings-voice-on-tip"));
-        ui.add_space(18.0);
+        columns.add(ui, |ui| {
+            let on = ui.add(style::switch(
+                &mut settings.voice_on,
+                i18n.tr("settings-voice-on"),
+            ));
+            if on.changed() {
+                self.hide();
+                changed = true;
+            }
+            on.on_hover_text(i18n.tr("settings-voice-on-tip"));
+        });
         if settings.voice_on {
-            changed |= self.model_section(ui, i18n, settings);
-            ui.add_space(18.0);
-            changed |= self.microphone_section(ui, i18n, settings);
-            ui.add_space(18.0);
+            changed |= columns.add(ui, |ui| self.model_section(ui, i18n, settings));
+            changed |= columns.add(ui, |ui| self.microphone_section(ui, i18n, settings));
         }
-        changed |= self.natural_section(ui, i18n, settings);
+        changed |= columns.add(ui, |ui| self.natural_section(ui, i18n, settings));
+        columns.end(ui);
         if changed {
             // Something was installed or removed (or a setting changed): look again.
             self.disk.get_mut().found.clear();

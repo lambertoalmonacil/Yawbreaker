@@ -22,10 +22,11 @@ pub(super) struct DeviceTab {
 }
 
 impl DeviceTab {
-    /// Lets go of the device plugins and their pictures (tens of megabytes); they load again
-    /// when the tab is shown.
+    /// Lets go of the pictures (tens of megabytes); they load again when the tab is shown.
     pub(super) fn release(&mut self) {
-        self.pictures = None;
+        if let Some(pictures) = &mut self.pictures {
+            pictures.forget_pictures();
+        }
     }
 }
 
@@ -284,10 +285,12 @@ impl GameView {
         let pal = gob_devices::draw::Pal::new(ui.visuals(), style::accent(ui));
         ui.ctx()
             .request_repaint_after(std::time::Duration::from_millis(33));
-        egui::ScrollArea::vertical()
-            .id_salt("game-device")
-            .auto_shrink(false)
-            .show(ui, |ui| {
+        style::steady_scroll(
+            ui,
+            egui::ScrollArea::vertical()
+                .id_salt("game-device")
+                .auto_shrink(false),
+            |ui| {
                 let r = style::DevicePicture::new(
                     ("game-device", &shown.id, &tab.view),
                     egui::Image::new(&texture),
@@ -367,7 +370,8 @@ impl GameView {
                         &|n| n.to_string(),
                     );
                 }
-            });
+            },
+        );
     }
 }
 

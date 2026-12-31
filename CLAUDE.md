@@ -230,10 +230,14 @@ branch (16.x) - read it for behavior. Work on ONE crate per session.
   (via `style::`): change a control's look there (gobloon-common-ui), never per call site; new generic widgets go there too.
   Dialogs: `style::modal` + `dialog_title` + `dialog_buttons` (24 px margin, primary first, Cancel last).
   On/off options are toggle switches (`style::switch`), never checkboxes.
-  Layout: left icon nav rail; all options live in settings_view.rs under horizontal tabs.
-  The top toolbar is always visible, on every page. The left rail is always visible and holds only pages
+  Look: Yawbreaker's own aircraft cockpit, cockpit.rs: `CutCorners` cuts the corners of every rounded box as it leaves
+  for the screen, B612 font (assets/fonts), radar background with the emblem, screws; its `ToolbarItem`, `switch`,
+  `section`, `plate` and `column` are used via `style::` (the first two instead of gob-ui's).
+  Layout: header (name, profile, hiding, activate), page menu across the window, the page's tools under it, status bar
+  (lamp, memory, CPU, controllers, vJoy); all options live in settings_view.rs under horizontal tabs.
+  The header and the page menu are always visible, on every page. The menu holds only pages
   shown inside the main window (some may detach into their own window as an option). Features that live
-  in their own window (e.g. HidHide device hiding) get a button in the top toolbar only, never in the rail;
+  in their own window (e.g. HidHide device hiding) get a button in the header only, never in the menu;
   their window is a normal app window, or modal when it affects how the program works.
 - All user-visible strings go through i18n keys; add every key to all lang/*.ftl (en, ru, de, es, fr, ko, zh;
   the app's test calls `gob_i18n::check_complete`). Product names (Joystick Gobloon, vJoy, HidHide, Joystick Gremlin) stay untranslated.
