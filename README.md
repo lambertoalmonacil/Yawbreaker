@@ -18,8 +18,8 @@ What it changes:
 - **Controllers page**: pictures of flight and racing controllers with their buttons and axes marked.
 - It adds itself to HidHide's allowed programs only when *Settings > See hidden devices* is switched on.
 
-**¿Falta tu mando? / Is your controller missing?**
-[Pídelo aquí / Request it here](https://github.com/lambertoalmonacil/Yawbreaker/issues/new?template=0-controller-request.yml) ·
+**Is your controller missing?**
+[Request it here](https://github.com/lambertoalmonacil/Yawbreaker/issues/new?template=0-controller-request.yml) ·
 [Peticiones / Requests](https://github.com/lambertoalmonacil/Yawbreaker/issues?q=is%3Aissue+label%3A%22controller+request%22)
 
 Profiles keep Joystick Gobloon's file format, so both programs open them.
