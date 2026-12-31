@@ -18,7 +18,8 @@ pub const MENU_HEIGHT: f32 = 34.0;
 pub const TOOL_HEIGHT: f32 = 30.0;
 
 /// B612, the font made for cockpit screens, in front of egui's own (which keep the letters it
-/// lacks), and its bold cut as a family of its own.
+/// lacks), and its bold cut as a family of its own. Our copy of its files has no characters in
+/// the private use area: they stood in the place of the icon font's.
 pub fn add_fonts(fonts: &mut egui::FontDefinitions) {
     let mut add = |name: &str, bytes: &'static [u8]| {
         let data = std::sync::Arc::new(egui::FontData::from_static(bytes));
@@ -1628,5 +1629,38 @@ mod tests {
         h.run_steps(8);
         let widths = widths.borrow();
         assert!(widths.iter().all(|w| *w == widths[0]), "{widths:?}");
+    }
+
+    #[test]
+    fn the_text_font_hides_no_icon() {
+        let ctx = egui::Context::default();
+        let mut fonts = egui::FontDefinitions::empty();
+        fonts.families.insert(FontFamily::Proportional, Vec::new());
+        crate::style::add_icon_font(&mut fonts);
+        add_fonts(&mut fonts);
+        add_bold_family(&mut fonts);
+        let icons = FontFamily::Name("icons".into());
+        fonts
+            .families
+            .insert(icons.clone(), vec!["phosphor".into()]);
+        ctx.set_fonts(fonts);
+        ctx.run_ui(Default::default(), |_| {})
+            .textures_delta
+            .clear();
+        let icon = FontId::new(100.0, icons);
+        ctx.fonts_mut(|f| {
+            for c in ('\u{E000}'..='\u{F8FF}')
+                .filter(|&c| f.has_glyph(&icon, c))
+                .collect::<Vec<_>>()
+            {
+                let width = f.glyph_width(&icon, c);
+                assert_eq!(
+                    f.glyph_width(&FontId::proportional(100.0), c),
+                    width,
+                    "{c:?}"
+                );
+                assert_eq!(f.glyph_width(&bold(100.0), c), width, "bold {c:?}");
+            }
+        });
     }
 }
