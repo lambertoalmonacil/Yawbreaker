@@ -1774,3 +1774,11 @@ wizard-pad-throttle = Xbox 手柄：油门
 wizard-pad-about = 适用于只支持 Xbox 手柄的游戏，例如《皇牌空战 8》。摇杆负责飞行，扭转为 LB 和 RB，油门为 RT 和 LT（加速和减速），第二个摇杆为镜头，苦力帽为方向键。没有位置的输入保持空闲。请在启动游戏前点击“激活”。
 wizard-pad-reverse = 反转油门
 wizard-pad-reverse-tip = 如果向前推油门反而减速，请打开
+
+# Ready profiles in the new profile wizard.
+ready-title = 现成配置
+ready-hint = 针对您的游戏和控制器，作为虚拟 Xbox 手柄使用。它会作为新配置打开：点击“激活”之前不会运行，保存之前不会写入文件。
+ready-open = 打开
+ready-tested = 已在游戏中测试
+ready-untested = 未测试：请先检查
+wizard-own = 或自己创建

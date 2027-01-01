@@ -1793,3 +1793,11 @@ wizard-pad-throttle = Xbox-Controller: Schubregler
 wizard-pad-about = Für Spiele, die nur einen Xbox-Controller annehmen, wie Ace Combat 8. Der Stick fliegt, seine Drehung ist LB und RB, der Schubregler ist RT und LT (Gas und Bremse), ein zweiter Stick ist die Kamera und der Hat das Steuerkreuz. Was keinen Platz hat, bleibt frei. Drücke Aktivieren, bevor du das Spiel startest.
 wizard-pad-reverse = Schubregler umkehren
 wizard-pad-reverse-tip = Einschalten, wenn nach vorn geschobener Schub bremst
+
+# Ready profiles in the new profile wizard.
+ready-title = Fertige Profile
+ready-hint = Für dein Spiel und deinen Controller, als virtueller Xbox-Controller. Es öffnet sich als neues Profil: Nichts läuft, bevor du Aktivieren drückst, und nichts wird gespeichert, bevor du es speicherst.
+ready-open = Öffnen
+ready-tested = Im Spiel getestet
+ready-untested = Nicht getestet: erst prüfen
+wizard-own = Oder mach dein eigenes

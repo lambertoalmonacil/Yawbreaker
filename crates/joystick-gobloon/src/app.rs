@@ -3836,12 +3836,17 @@ impl eframe::App for JoystickGobloonApp {
             let vjoy = self.vjoy_view.device_list();
             let pads = self.vjoy_view.gamepad_list().0 > 0;
             let mut open = true;
-            let plan = self
+            let choice = self
                 .wizard
                 .as_mut()
                 .and_then(|w| w.show(ctx, &self.i18n, &devices, &vjoy, pads, &mut open));
-            if let Some(plan) = plan {
-                self.create_from_wizard(plan);
+            if let Some(choice) = choice {
+                match choice {
+                    crate::wizard_view::Choice::Map(plan) => self.create_from_wizard(plan),
+                    crate::wizard_view::Choice::Ready(ready) => {
+                        self.open_unsaved(ready.profile(&devices), ready.name());
+                    }
+                }
                 open = false;
             }
             if !open {

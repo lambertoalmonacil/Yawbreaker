@@ -1793,3 +1793,11 @@ wizard-pad-throttle = Xbox controller: throttle
 wizard-pad-about = For games that only take an Xbox controller, such as Ace Combat 8. The stick flies, its twist is LB and RB, the throttle is RT and LT (gas and brake), a second stick is the camera and the hat is the d-pad. Inputs without a place stay free. Press Activate before you start the game.
 wizard-pad-reverse = Reverse the throttle
 wizard-pad-reverse-tip = Turn it on if pushing the throttle forward brakes
+
+# Ready profiles in the new profile wizard.
+ready-title = Ready profiles
+ready-hint = For your game and controller, as a virtual Xbox controller. It opens as a new profile: nothing runs until you press Activate, and nothing is saved until you save it.
+ready-open = Open
+ready-tested = Tested in the game
+ready-untested = Not tested: check it first
+wizard-own = Or make your own

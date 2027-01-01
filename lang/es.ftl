@@ -1793,3 +1793,11 @@ wizard-pad-throttle = Mando de Xbox: acelerador
 wizard-pad-about = Para juegos que solo aceptan un mando de Xbox, como Ace Combat 8. La palanca pilota, su giro es LB y RB, el acelerador es RT y LT (gas y freno), una segunda palanca es la cámara y la seta es la cruceta. Lo que no tiene sitio queda libre. Pulsa Activar antes de abrir el juego.
 wizard-pad-reverse = Invertir el acelerador
 wizard-pad-reverse-tip = Actívalo si al empujar el acelerador hacia delante se frena
+
+# Ready profiles in the new profile wizard.
+ready-title = Perfiles listos
+ready-hint = Para tu juego y tu mando, como mando de Xbox virtual. Se abre como perfil nuevo: nada funciona hasta que pulses Activar y nada se guarda hasta que lo guardes.
+ready-open = Abrir
+ready-tested = Probado en el juego
+ready-untested = Sin probar: compruébalo antes
+wizard-own = O haz el tuyo

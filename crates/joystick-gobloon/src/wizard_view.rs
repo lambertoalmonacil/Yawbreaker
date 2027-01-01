@@ -1,7 +1,8 @@
 //! New profile wizard, one screen: a name and which virtual joystick each attached controller
 //! maps to; "Create" automaps every input (gob-core's `automap`). Controllers sharing a virtual
 //! joystick fill it in list order. Or a controller is the stick or the throttle of a virtual Xbox
-//! controller (`automap_gamepad`), for games that take no joystick.
+//! controller (`automap_gamepad`), for games that take no joystick. Above it, ready
+//! profiles (`ready_profiles`).
 
 use eframe::egui::{self, RichText};
 use gob_core::{InputLayout, PadRole};
@@ -22,6 +23,12 @@ pub struct Wizard {
 enum Target {
     Vjoy(u32),
     Pad(PadRole),
+}
+
+/// What the user chose.
+pub enum Choice {
+    Map(Plan),
+    Ready(&'static crate::ready_profiles::ReadyProfile),
 }
 
 /// What "Create" asks for: the profile name, and each controller with its vJoy device or its
@@ -49,7 +56,7 @@ pub struct Mapping {
     pub to: InputLayout,
 }
 
-fn layout_of(d: &DeviceState) -> InputLayout {
+pub fn layout_of(d: &DeviceState) -> InputLayout {
     InputLayout {
         axes: d.info.axes.clone(),
         buttons: d.info.buttons as u32,
@@ -87,7 +94,7 @@ impl Wizard {
         }
     }
 
-    /// Shows the wizard; `Some` when "Create" was clicked. `open` turns false on Cancel. `pads`:
+    /// Shows the wizard; `Some` when "Create" was clicked or a ready profile opened. `open` turns false on Cancel. `pads`:
     /// this system has virtual gamepads.
     pub fn show(
         &mut self,
@@ -97,7 +104,7 @@ impl Wizard {
         vjoy: &[gob_virtual::DeviceInfo],
         pads: bool,
         open: &mut bool,
-    ) -> Option<Plan> {
+    ) -> Option<Choice> {
         let physical: Vec<&DeviceState> = devices.iter().filter(|d| !d.info.is_own()).collect();
         // New controllers get the next vJoy device nobody has yet; unplugged ones drop out.
         self.targets
@@ -112,10 +119,24 @@ impl Wizard {
             }
         }
 
-        let mut plan = None;
+        let mut choice = None;
         style::modal(ctx, "wizard").show(ctx, |ui| {
             ui.set_width(640.0);
             style::dialog_title(ui, Some((icon::MAGIC_WAND, None)), &i18n.tr("wizard-title"));
+            if pads {
+                style::section(ui, &i18n.tr("ready-title"));
+                ui.label(RichText::new(i18n.tr("ready-hint")).weak());
+                // The rest of the dialog needs about this much of a small window.
+                let room = (ctx.content_rect().height() - 440.0).max(96.0);
+                egui::ScrollArea::vertical()
+                    .id_salt("ready-profiles")
+                    .max_height(room)
+                    .show(ui, |ui| {
+                        choice = crate::ready_profiles::show(ui, i18n, devices).map(Choice::Ready);
+                    });
+                ui.add_space(style::SPACE_M);
+                style::section(ui, &i18n.tr("wizard-own"));
+            }
             ui.label(i18n.tr("wizard-name"));
             let r = ui.add(
                 style::text_field(&mut self.name)
@@ -127,9 +148,11 @@ impl Wizard {
                 r.request_focus();
             }
             ui.add_space(style::SPACE_M);
-            plan = self.devices(ui, i18n, &physical, vjoy, pads, open);
+            if let Some(plan) = self.devices(ui, i18n, &physical, vjoy, pads, open) {
+                choice = Some(Choice::Map(plan));
+            }
         });
-        plan
+        choice
     }
 
     fn devices(
@@ -353,7 +376,7 @@ mod tests {
             .with_accessibility_check(false)
             .with_context_setup(|ctx| crate::style::install_fonts(ctx, false))
             .build_ui_state(
-                move |ui, (wizard, got): &mut (Wizard, Option<Plan>)| {
+                move |ui, (wizard, got): &mut (Wizard, Option<Choice>)| {
                     let plan = wizard.show(ui.ctx(), &i18n, &devices, &[], true, &mut true);
                     if plan.is_some() {
                         *got = plan;
@@ -365,7 +388,9 @@ mod tests {
         h.get_by_label_contains("Reverse the throttle");
         h.get_by_label("Create").click_accesskit();
         h.run_steps(3);
-        let plan = h.state().1.as_ref().expect("a plan");
+        let Some(Choice::Map(plan)) = &h.state().1 else {
+            panic!("no plan");
+        };
         assert!(plan.maps.is_empty() && !plan.reverse);
         let pads: Vec<_> = plan.pads.iter().map(|p| (&*p.device, p.role)).collect();
         assert_eq!(pads, [("s", PadRole::Stick)]);

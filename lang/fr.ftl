@@ -1793,3 +1793,11 @@ wizard-pad-throttle = Manette Xbox : gaz
 wizard-pad-about = Pour les jeux qui n’acceptent qu’une manette Xbox, comme Ace Combat 8. Le manche pilote, sa rotation est LB et RB, les gaz sont RT et LT (gaz et frein), un second stick est la caméra et le chapeau est la croix. Ce qui n’a pas de place reste libre. Appuyez sur Activer avant de lancer le jeu.
 wizard-pad-reverse = Inverser les gaz
 wizard-pad-reverse-tip = À activer si pousser les gaz vers l’avant freine
+
+# Ready profiles in the new profile wizard.
+ready-title = Profils prêts
+ready-hint = Pour votre jeu et votre manette, en manette Xbox virtuelle. Il s’ouvre comme nouveau profil : rien ne fonctionne avant d’appuyer sur Activer, rien n’est enregistré avant que vous l’enregistriez.
+ready-open = Ouvrir
+ready-tested = Testé dans le jeu
+ready-untested = Non testé : vérifiez d’abord
+wizard-own = Ou faites le vôtre

@@ -36,6 +36,7 @@ mod platform;
 mod profile_shortcut;
 mod profile_view;
 mod program_switch;
+mod ready_profiles;
 mod scripts_view;
 mod settings;
 mod settings_view;

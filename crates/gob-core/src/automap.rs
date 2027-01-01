@@ -160,6 +160,8 @@ const X56_BUTTONS: [(u32, &str); 8] = [
     (13, "back"),
 ];
 const X56_STICK: (u16, u16) = (0x0738, 0x2221);
+/// X52 and X52 Pro: their Rx and Ry are knobs, no second stick.
+const X52: [(u16, u16); 3] = [(0x06A3, 0x075C), (0x06A3, 0x0255), (0x06A3, 0x0762)];
 const X56_THROTTLE: (u16, u16) = (0x0738, 0xA221);
 
 /// A controller for [`Profile::automap_gamepad`]. `usb`: its vendor and product id.
@@ -173,11 +175,11 @@ pub struct PadSource<'a> {
 }
 
 impl PadSource<'_> {
-    /// Its throttle axis: a slider, else Z. Levers on X and Y are an X-56's.
+    /// Its throttle axis: Z, else a slider. Levers on X and Y are an X-56's.
     fn lever(&self) -> Option<u8> {
         let has = |a: &u8| self.from.axes.contains(a);
         match self.role {
-            PadRole::Stick => [7, 3].into_iter().find(has),
+            PadRole::Stick => [3, 7].into_iter().find(has),
             PadRole::Throttle if self.usb == X56_THROTTLE => Some(1),
             PadRole::Throttle => [3, 7, 1].into_iter().find(has),
         }
@@ -186,6 +188,7 @@ impl PadSource<'_> {
     /// The axes of its second stick.
     fn camera(&self) -> Option<[u8; 2]> {
         let camera = match self.role {
+            PadRole::Stick if X52.contains(&self.usb) => return None,
             PadRole::Stick => [4, 5],
             PadRole::Throttle if self.lever() == Some(1) => return None,
             PadRole::Throttle => [1, 2],

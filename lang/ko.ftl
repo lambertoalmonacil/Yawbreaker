@@ -1774,3 +1774,11 @@ wizard-pad-throttle = Xbox 컨트롤러: 스로틀
 wizard-pad-about = 에이스 컴뱃 8처럼 Xbox 컨트롤러만 지원하는 게임용입니다. 스틱으로 조종하고, 비틀기는 LB와 RB, 스로틀은 RT와 LT(가속과 감속), 두 번째 스틱은 카메라, 햇은 방향 패드입니다. 자리가 없는 입력은 비워 둡니다. 게임을 시작하기 전에 활성화를 누르세요.
 wizard-pad-reverse = 스로틀 반전
 wizard-pad-reverse-tip = 스로틀을 앞으로 밀 때 감속되면 켜세요
+
+# Ready profiles in the new profile wizard.
+ready-title = 준비된 프로필
+ready-hint = 게임과 컨트롤러에 맞춘 가상 Xbox 컨트롤러 프로필입니다. 새 프로필로 열립니다. 활성화를 누르기 전에는 아무것도 작동하지 않고, 저장하기 전에는 아무것도 저장되지 않습니다.
+ready-open = 열기
+ready-tested = 게임에서 확인됨
+ready-untested = 미확인: 먼저 확인하세요
+wizard-own = 또는 직접 만들기
