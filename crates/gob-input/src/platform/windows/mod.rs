@@ -1,10 +1,12 @@
 //! Windows: controllers through DirectInput 8 (ids = DirectInput instance GUIDs, like Gremlin),
 //! Xbox controllers through XInput under the same ids (`xinput.rs`), keyboard keys through a
-//! low-level hook, controller numbers through WinMM.
+//! low-level hook, controller numbers through WinMM. An X-56 throttle's values come from its raw
+//! reports (`throttle.rs`).
 
 mod arrival;
 mod dinput;
 pub(crate) mod keyboard;
+mod throttle;
 mod xinput;
 
 use std::cell::RefCell;
@@ -187,6 +189,14 @@ impl super::Backend for Platform {
     }
 
     fn wait(&self, devices: &[Controller], events: bool, poll: Duration, wake: Option<Duration>) {
+        // A doubtful press of a throttle that nothing confirmed yet.
+        let now = std::time::Instant::now();
+        let due = devices.iter().filter_map(|d| d.di.due());
+        let due = due.map(|at| at.saturating_duration_since(now)).min();
+        let wake = match (wake, due) {
+            (Some(w), Some(d)) => Some(w.min(d)),
+            (w, d) => w.or(d),
+        };
         let at_most = |d: Duration| wake.map_or(d, |w| w.min(d));
         if !events {
             std::thread::sleep(at_most(poll));
@@ -269,7 +279,7 @@ impl super::Device for Controller {
         match &mut self.pad {
             // DirectInput's state only while the XInput slot is not found yet.
             Some(pad) => pad.read(|| di.poll().then(|| di.state.clone())),
-            None if di.event().is_some() => di.read_buffered(emit),
+            None if di.event().is_some() || di.repaired() => di.read_buffered(emit),
             None => di.poll(),
         }
     }

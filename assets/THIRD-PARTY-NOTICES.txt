@@ -18,6 +18,10 @@ Silero VAD (finds the speech in a recording; the model silero_vad.onnx)
   MIT License - text below.
   https://github.com/snakers4/silero-vad
 
+x56-throttle-ghosting-fix (the repair of X-56 throttle reports, ported to Rust)
+  Copyright Lofwyr. GNU General Public License 2.0 or later, used here under version 3.
+  https://github.com/Lofwyr-ch/x56-throttle-ghosting-fix
+
 ==============================================================================
 Controller pictures (the devices folder)
 ==============================================================================

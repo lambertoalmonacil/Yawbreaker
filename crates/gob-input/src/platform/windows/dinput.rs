@@ -2,12 +2,13 @@
 
 use std::ffi::c_void;
 use std::mem::size_of;
+use std::time::Instant;
 
 use windows::Win32::Devices::HumanInterfaceDevice::{
     DI8DEVCLASS_GAMECTRL, DIDATAFORMAT, DIDEVCAPS, DIDEVICEINSTANCEW, DIDEVICEOBJECTDATA,
-    DIEDFL_ATTACHEDONLY, DIJOYSTATE2, DIPH_BYOFFSET, DIPH_DEVICE, DIPROPDWORD, DIPROPGUIDANDPATH,
-    DIPROPHEADER, DIPROPRANGE, DirectInput8Create, HidD_GetSerialNumberString, IDirectInput8W,
-    IDirectInputDevice8W,
+    DIEDFL_ATTACHEDONLY, DIJOYSTATE2, DIPH_BYOFFSET, DIPH_DEVICE, DIPROPCAL, DIPROPDWORD,
+    DIPROPGUIDANDPATH, DIPROPHEADER, DIPROPRANGE, DirectInput8Create, HidD_GetSerialNumberString,
+    IDirectInput8W, IDirectInputDevice8W,
 };
 use windows::Win32::Foundation::{CloseHandle, HANDLE};
 use windows::Win32::Storage::FileSystem::{
@@ -18,6 +19,7 @@ use windows::Win32::System::Threading::CreateEventW;
 use windows::core::{BOOL, GUID, HSTRING, Interface};
 
 use super::super::Buffered;
+use super::throttle::{Scale, Throttle};
 use super::{normalize_axis, pov_direction};
 use crate::{AXIS_SLOTS, Calibration, DeviceInfo, DeviceState};
 
@@ -26,6 +28,8 @@ const DIRECTINPUT_VERSION: u32 = 0x0800;
 const DIPROP_RANGE: *const GUID = std::ptr::without_provenance(4);
 /// `DIPROP_BUFFERSIZE` is `MAKEDIPROP(1)`.
 const DIPROP_BUFFERSIZE: *const GUID = std::ptr::without_provenance(1);
+/// `DIPROP_CALIBRATION` is `MAKEDIPROP(11)`.
+const DIPROP_CALIBRATION: *const GUID = std::ptr::without_provenance(11);
 /// `DIPROP_GUIDANDPATH` is `MAKEDIPROP(12)`.
 const DIPROP_GUIDANDPATH: *const GUID = std::ptr::without_provenance(12);
 /// Byte offsets of lX, lY, lZ, lRx, lRy, lRz, rglSlider[0], rglSlider[1] in DIJOYSTATE2.
@@ -61,6 +65,8 @@ pub struct Device {
     calibration: [Option<Calibration>; AXIS_SLOTS],
     /// Event mode: signaled by DirectInput when the device changes; its changes are buffered.
     event: Option<HANDLE>,
+    /// An X-56 throttle's repaired reports, which then give the values.
+    throttle: Option<Throttle>,
 }
 
 impl DirectInput {
@@ -191,6 +197,8 @@ impl DirectInput {
                 own: false,
                 unread_buttons: 0,
             };
+            let scales = std::array::from_fn(|i| scale(&dev, AXIS_OFFSETS[i]));
+            let throttle = Throttle::open(&info, scales);
             let state = DeviceState::new(info);
             Ok(Device {
                 dev,
@@ -198,6 +206,7 @@ impl DirectInput {
                 state,
                 calibration: [None; AXIS_SLOTS],
                 event,
+                throttle,
             })
         }
     }
@@ -224,6 +233,26 @@ fn buffered_event(dev: &IDirectInputDevice8W) -> Option<HANDLE> {
         return None;
     }
     Some(event)
+}
+
+/// How DirectInput scales the axis at `offset`.
+fn scale(dev: &IDirectInputDevice8W, offset: u32) -> Option<Scale> {
+    let mut prop = DIPROPCAL {
+        diph: DIPROPHEADER {
+            dwSize: size_of::<DIPROPCAL>() as u32,
+            dwHeaderSize: size_of::<DIPROPHEADER>() as u32,
+            dwObj: offset,
+            dwHow: DIPH_BYOFFSET,
+        },
+        ..Default::default()
+    };
+    // SAFETY: `prop` is a DIPROPCAL with its sizes set, as the property expects.
+    unsafe { dev.GetProperty(DIPROP_CALIBRATION, &mut prop.diph) }.ok()?;
+    Some(Scale {
+        min: prop.lMin,
+        center: prop.lCenter,
+        max: prop.lMax,
+    })
 }
 
 /// The device's HID interface path, empty when DirectInput does not know it.
@@ -261,9 +290,54 @@ impl Device {
         self.read_state()
     }
 
-    /// The event DirectInput signals on changes (event mode only).
+    /// The event signaled on changes (event mode only).
     pub fn event(&self) -> Option<HANDLE> {
-        self.event
+        let event = self.event?;
+        Some(self.throttle.as_ref().map_or(event, Throttle::event))
+    }
+
+    /// Its values come from repaired reports: read it with [`Device::read_buffered`].
+    pub fn repaired(&self) -> bool {
+        self.throttle.is_some()
+    }
+
+    /// When it has to be read again even without a change.
+    pub fn due(&self) -> Option<Instant> {
+        self.throttle.as_ref()?.due()
+    }
+
+    /// Takes the new reports of a throttle and sends its button changes in order. False while
+    /// DirectInput has to give the state: another device, or no report came yet.
+    fn read_reports(&mut self, emit: &mut dyn FnMut(Buffered)) -> bool {
+        let Some(throttle) = &mut self.throttle else {
+            return false;
+        };
+        let buttons = &mut self.state.buttons;
+        let read = throttle.read(Instant::now(), &mut |report| {
+            for (i, b) in buttons
+                .iter_mut()
+                .enumerate()
+                .take(crate::x56::BUTTON_COUNT)
+            {
+                let pressed = crate::x56::button(report, i + 1);
+                if *b != pressed {
+                    *b = pressed;
+                    emit(Buffered::Button {
+                        id: i as u16 + 1,
+                        pressed,
+                    });
+                }
+            }
+        });
+        if !read {
+            self.throttle = None;
+            return false;
+        }
+        let Some(values) = throttle.axes() else {
+            return false;
+        };
+        self.set_axes(values);
+        true
     }
 
     /// Event mode: sends every buffered button and hat change in order (a press shorter than
@@ -272,6 +346,14 @@ impl Device {
     /// Returns false when the device is gone.
     pub fn read_buffered(&mut self, emit: &mut dyn FnMut(Buffered)) -> bool {
         self.previous.copy_readings(&self.state);
+        if self.read_reports(emit) {
+            // Already sent: the diff must not send these again.
+            self.previous.buttons.clone_from(&self.state.buttons);
+            return true;
+        }
+        if self.event.is_none() {
+            return self.read_state();
+        }
         let mut data = [DIDEVICEOBJECTDATA::default(); 64];
         loop {
             let mut count = data.len() as u32;
@@ -364,6 +446,19 @@ impl Device {
             raw.rglSlider[0],
             raw.rglSlider[1],
         ];
+        self.set_axes(values);
+        let s = &mut self.state;
+        for (i, b) in s.buttons.iter_mut().enumerate() {
+            *b = raw.rgbButtons[i] & 0x80 != 0;
+        }
+        for (i, h) in s.hats.iter_mut().enumerate() {
+            *h = pov_direction(raw.rgdwPOV[i]);
+        }
+        true
+    }
+
+    /// Takes the axes' values, calibrated.
+    fn set_axes(&mut self, values: [i32; AXIS_SLOTS]) {
         let s = &mut self.state;
         for &id in &s.info.axes {
             let i = usize::from(id) - 1;
@@ -373,13 +468,6 @@ impl Device {
                 None => normalize_axis(values[i]),
             };
         }
-        for (i, b) in s.buttons.iter_mut().enumerate() {
-            *b = raw.rgbButtons[i] & 0x80 != 0;
-        }
-        for (i, h) in s.hats.iter_mut().enumerate() {
-            *h = pov_direction(raw.rgdwPOV[i]);
-        }
-        true
     }
 }
 

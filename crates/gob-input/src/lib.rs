@@ -11,6 +11,8 @@ mod hid_buttons;
 pub mod identity;
 mod platform;
 mod service;
+#[cfg_attr(not(windows), allow(dead_code))]
+mod x56;
 
 pub use hid_buttons::{HidButton, HidRule, buttons_for, match_score};
 /// Linux: device nodes of the controllers, for SystemGobloon; the keys the keyboards hold.
