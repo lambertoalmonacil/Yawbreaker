@@ -1767,3 +1767,10 @@ sheet-error = 无法保存速查表：{ $error }
 # A throttle whose readings are repaired, on the Calibration page.
 calibration-repaired = 修正已启用
 calibration-repaired-tip = 此油门可能会自己按下按键、移动轴。Yawbreaker 读取其原始数据并剔除错误数据。报告问题时请提及此提示
+
+# The wizard's Xbox controller.
+wizard-pad-stick = Xbox 手柄：摇杆
+wizard-pad-throttle = Xbox 手柄：油门
+wizard-pad-about = 适用于只支持 Xbox 手柄的游戏，例如《皇牌空战 8》。摇杆负责飞行，扭转为 LB 和 RB，油门为 RT 和 LT（加速和减速），第二个摇杆为镜头，苦力帽为方向键。没有位置的输入保持空闲。请在启动游戏前点击“激活”。
+wizard-pad-reverse = 反转油门
+wizard-pad-reverse-tip = 如果向前推油门反而减速，请打开

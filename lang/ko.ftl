@@ -1767,3 +1767,10 @@ sheet-error = 요약표를 저장할 수 없습니다: { $error }
 # A throttle whose readings are repaired, on the Calibration page.
 calibration-repaired = 보정 작동 중
 calibration-repaired-tip = 이 스로틀은 버튼이 저절로 눌리고 축이 저절로 움직일 수 있습니다. Yawbreaker가 원시 데이터를 읽어 잘못된 값을 걸러 냅니다. 문제를 신고할 때 이 표시가 있는지 알려 주세요
+
+# The wizard's Xbox controller.
+wizard-pad-stick = Xbox 컨트롤러: 스틱
+wizard-pad-throttle = Xbox 컨트롤러: 스로틀
+wizard-pad-about = 에이스 컴뱃 8처럼 Xbox 컨트롤러만 지원하는 게임용입니다. 스틱으로 조종하고, 비틀기는 LB와 RB, 스로틀은 RT와 LT(가속과 감속), 두 번째 스틱은 카메라, 햇은 방향 패드입니다. 자리가 없는 입력은 비워 둡니다. 게임을 시작하기 전에 활성화를 누르세요.
+wizard-pad-reverse = 스로틀 반전
+wizard-pad-reverse-tip = 스로틀을 앞으로 밀 때 감속되면 켜세요

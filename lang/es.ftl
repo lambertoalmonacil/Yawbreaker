@@ -1786,3 +1786,10 @@ sheet-error = No se ha podido guardar la chuleta: { $error }
 # A throttle whose readings are repaired, on the Calibration page.
 calibration-repaired = Reparación activa
 calibration-repaired-tip = Este acelerador puede pulsar botones y mover ejes solo. Yawbreaker lee sus datos sin procesar y descarta los falsos. Menciona este aviso si informas de un problema
+
+# The wizard's Xbox controller.
+wizard-pad-stick = Mando de Xbox: palanca
+wizard-pad-throttle = Mando de Xbox: acelerador
+wizard-pad-about = Para juegos que solo aceptan un mando de Xbox, como Ace Combat 8. La palanca pilota, su giro es LB y RB, el acelerador es RT y LT (gas y freno), una segunda palanca es la cámara y la seta es la cruceta. Lo que no tiene sitio queda libre. Pulsa Activar antes de abrir el juego.
+wizard-pad-reverse = Invertir el acelerador
+wizard-pad-reverse-tip = Actívalo si al empujar el acelerador hacia delante se frena

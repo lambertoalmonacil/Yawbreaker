@@ -1786,3 +1786,10 @@ sheet-error = The cheat sheet could not be saved: { $error }
 # A throttle whose readings are repaired, on the Calibration page.
 calibration-repaired = Repair active
 calibration-repaired-tip = This throttle can press buttons and move axes by itself. Yawbreaker reads its raw reports and leaves the false ones out. Mention this note if you report a problem
+
+# The wizard's Xbox controller.
+wizard-pad-stick = Xbox controller: stick
+wizard-pad-throttle = Xbox controller: throttle
+wizard-pad-about = For games that only take an Xbox controller, such as Ace Combat 8. The stick flies, its twist is LB and RB, the throttle is RT and LT (gas and brake), a second stick is the camera and the hat is the d-pad. Inputs without a place stay free. Press Activate before you start the game.
+wizard-pad-reverse = Reverse the throttle
+wizard-pad-reverse-tip = Turn it on if pushing the throttle forward brakes

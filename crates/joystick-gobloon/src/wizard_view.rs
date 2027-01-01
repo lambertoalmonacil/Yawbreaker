@@ -1,9 +1,10 @@
 //! New profile wizard, one screen: a name and which virtual joystick each attached controller
 //! maps to; "Create" automaps every input (gob-core's `automap`). Controllers sharing a virtual
-//! joystick fill it in list order.
+//! joystick fill it in list order. Or a controller is the stick or the throttle of a virtual Xbox
+//! controller (`automap_gamepad`), for games that take no joystick.
 
 use eframe::egui::{self, RichText};
-use gob_core::InputLayout;
+use gob_core::{InputLayout, PadRole};
 use gob_i18n::I18n;
 use gob_input::DeviceState;
 
@@ -11,14 +12,33 @@ use crate::style::{self, icon};
 
 pub struct Wizard {
     name: String,
-    /// Per attached controller (GUID): the vJoy device it maps to.
-    targets: Vec<(String, Option<u32>)>,
+    /// Per attached controller (GUID): what it maps to.
+    targets: Vec<(String, Option<Target>)>,
+    /// The throttle of the Xbox controller the other way round than usual for the controller.
+    reverse: bool,
 }
 
-/// What "Create" asks for: the profile name, and each controller with its vJoy device.
+#[derive(Clone, Copy, PartialEq)]
+enum Target {
+    Vjoy(u32),
+    Pad(PadRole),
+}
+
+/// What "Create" asks for: the profile name, and each controller with its vJoy device or its
+/// part of the Xbox controller.
 pub struct Plan {
     pub name: String,
     pub maps: Vec<Mapping>,
+    pub pads: Vec<PadMapping>,
+    pub reverse: bool,
+}
+
+pub struct PadMapping {
+    pub device: String,
+    pub device_name: String,
+    pub usb: (u16, u16),
+    pub from: InputLayout,
+    pub role: PadRole,
 }
 
 pub struct Mapping {
@@ -63,16 +83,19 @@ impl Wizard {
         Self {
             name: String::new(),
             targets: Vec::new(),
+            reverse: false,
         }
     }
 
-    /// Shows the wizard; `Some` when "Create" was clicked. `open` turns false on Cancel.
+    /// Shows the wizard; `Some` when "Create" was clicked. `open` turns false on Cancel. `pads`:
+    /// this system has virtual gamepads.
     pub fn show(
         &mut self,
         ctx: &egui::Context,
         i18n: &I18n,
         devices: &[DeviceState],
         vjoy: &[gob_virtual::DeviceInfo],
+        pads: bool,
         open: &mut bool,
     ) -> Option<Plan> {
         let physical: Vec<&DeviceState> = devices.iter().filter(|d| !d.info.is_own()).collect();
@@ -83,8 +106,8 @@ impl Wizard {
             if !self.targets.iter().any(|(g, _)| *g == d.info.guid) {
                 let free = vjoy
                     .iter()
-                    .map(|v| v.id)
-                    .find(|id| !self.targets.iter().any(|(_, t)| *t == Some(*id)));
+                    .map(|v| Target::Vjoy(v.id))
+                    .find(|v| !self.targets.iter().any(|(_, t)| *t == Some(*v)));
                 self.targets.push((d.info.guid.clone(), free));
             }
         }
@@ -104,7 +127,7 @@ impl Wizard {
                 r.request_focus();
             }
             ui.add_space(style::SPACE_M);
-            plan = self.devices(ui, i18n, &physical, vjoy, open);
+            plan = self.devices(ui, i18n, &physical, vjoy, pads, open);
         });
         plan
     }
@@ -115,6 +138,7 @@ impl Wizard {
         i18n: &I18n,
         physical: &[&DeviceState],
         vjoy: &[gob_virtual::DeviceInfo],
+        pads: bool,
         open: &mut bool,
     ) -> Option<Plan> {
         ui.label(i18n.tr("wizard-devices"));
@@ -126,6 +150,13 @@ impl Wizard {
             ui.colored_label(ui.visuals().warn_fg_color, i18n.tr("wizard-no-vjoy"));
         }
         let none = i18n.tr("wizard-none");
+        let pad_name = |role| {
+            let key = match role {
+                PadRole::Stick => "wizard-pad-stick",
+                PadRole::Throttle => "wizard-pad-throttle",
+            };
+            format!("{}  {}", icon::GAME_CONTROLLER, i18n.tr(key))
+        };
         let vjoy_name = |v: &gob_virtual::DeviceInfo| crate::vjoy_view::device_name(i18n, v);
         // What does not fit, per row: shown as ⚠ there and in words under the list.
         let mut warnings = Vec::new();
@@ -151,10 +182,12 @@ impl Wizard {
                     else {
                         continue;
                     };
-                    let chosen = target.and_then(|t| vjoy.iter().find(|v| v.id == t));
-                    let selected = chosen.map_or(none.clone(), |v| {
-                        format!("{}  {}", icon::JOYSTICK, vjoy_name(v))
-                    });
+                    let chosen = vjoy.iter().find(|v| *target == Some(Target::Vjoy(v.id)));
+                    let selected = match (chosen, *target) {
+                        (Some(v), _) => format!("{}  {}", icon::JOYSTICK, vjoy_name(v)),
+                        (None, Some(Target::Pad(role))) => pad_name(role),
+                        _ => none.clone(),
+                    };
                     ui.vertical(|ui| {
                         egui::ComboBox::from_id_salt(("wizard-target", &d.info.guid))
                             .selected_text(selected)
@@ -168,7 +201,13 @@ impl Wizard {
                                         vjoy_name(v),
                                         counts(&vjoy_layout(v))
                                     );
-                                    ui.selectable_value(target, Some(v.id), text);
+                                    ui.selectable_value(target, Some(Target::Vjoy(v.id)), text);
+                                }
+                                if pads {
+                                    for role in [PadRole::Stick, PadRole::Throttle] {
+                                        let pad = Some(Target::Pad(role));
+                                        ui.selectable_value(target, pad, pad_name(role));
+                                    }
                                 }
                             });
                         if let Some(v) = chosen {
@@ -211,6 +250,15 @@ impl Wizard {
                 format!("{}  {text}", icon::WARNING),
             );
         }
+        if (self.targets.iter()).any(|(_, t)| matches!(t, Some(Target::Pad(_)))) {
+            ui.add_space(style::SPACE_S);
+            ui.label(RichText::new(i18n.tr("wizard-pad-about")).weak());
+            ui.add(style::switch(
+                &mut self.reverse,
+                i18n.tr("wizard-pad-reverse"),
+            ))
+            .on_hover_text(i18n.tr("wizard-pad-reverse-tip"));
+        }
         let ready = !self.name.trim().is_empty() && self.targets.iter().any(|(_, t)| t.is_some());
         let buttons = [
             style::DialogButton::primary(i18n.tr("wizard-create")).enabled(ready),
@@ -228,7 +276,7 @@ impl Wizard {
                 .iter()
                 .filter_map(|d| {
                     let (_, t) = self.targets.iter().find(|(g, _)| *g == d.info.guid)?;
-                    let v = vjoy.iter().find(|v| Some(v.id) == *t)?;
+                    let v = vjoy.iter().find(|v| *t == Some(Target::Vjoy(v.id)))?;
                     Some(Mapping {
                         device: d.info.guid.clone(),
                         device_name: d.info.name.clone(),
@@ -238,6 +286,23 @@ impl Wizard {
                     })
                 })
                 .collect(),
+            pads: physical
+                .iter()
+                .filter_map(|d| {
+                    let (_, t) = self.targets.iter().find(|(g, _)| *g == d.info.guid)?;
+                    let Some(Target::Pad(role)) = *t else {
+                        return None;
+                    };
+                    Some(PadMapping {
+                        device: d.info.guid.clone(),
+                        device_name: d.info.name.clone(),
+                        usb: (d.info.vendor_id, d.info.product_id),
+                        from: layout_of(d),
+                        role,
+                    })
+                })
+                .collect(),
+            reverse: self.reverse,
         })
     }
 }
@@ -255,4 +320,54 @@ fn fewer(i18n: &I18n, missing: &InputLayout) -> String {
         parts.push(i18n.trf("wizard-hats", &[("n", missing.hats.into())]));
     }
     parts.join(", ")
+}
+
+#[cfg(test)]
+mod tests {
+    use egui_kittest::Harness;
+    use egui_kittest::kittest::Queryable;
+
+    use super::*;
+
+    #[test]
+    fn a_controller_can_be_part_of_an_xbox_controller_without_virtual_joysticks() {
+        let device = |guid: &str, name: &str| {
+            DeviceState::new(gob_input::DeviceInfo {
+                guid: guid.into(),
+                name: name.into(),
+                vendor_id: 0x0738,
+                product_id: 0x2221,
+                axes: vec![1, 2, 6],
+                buttons: 12,
+                hats: 1,
+                ..Default::default()
+            })
+        };
+        let devices = [device("s", "Stick"), device("o", "Other")];
+        let mut wizard = Wizard::new();
+        wizard.name = "Test".into();
+        wizard.targets = vec![("s".into(), Some(Target::Pad(PadRole::Stick)))];
+        let i18n = I18n::new(crate::LANGUAGES, None);
+        let mut h = Harness::builder()
+            .with_size(egui::vec2(960.0, 700.0))
+            .with_accessibility_check(false)
+            .with_context_setup(|ctx| crate::style::install_fonts(ctx, false))
+            .build_ui_state(
+                move |ui, (wizard, got): &mut (Wizard, Option<Plan>)| {
+                    let plan = wizard.show(ui.ctx(), &i18n, &devices, &[], true, &mut true);
+                    if plan.is_some() {
+                        *got = plan;
+                    }
+                },
+                (wizard, None),
+            );
+        h.run_steps(3);
+        h.get_by_label_contains("Reverse the throttle");
+        h.get_by_label("Create").click_accesskit();
+        h.run_steps(3);
+        let plan = h.state().1.as_ref().expect("a plan");
+        assert!(plan.maps.is_empty() && !plan.reverse);
+        let pads: Vec<_> = plan.pads.iter().map(|p| (&*p.device, p.role)).collect();
+        assert_eq!(pads, [("s", PadRole::Stick)]);
+    }
 }

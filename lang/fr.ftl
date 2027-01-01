@@ -1786,3 +1786,10 @@ sheet-error = L'aide-mémoire n'a pas pu être enregistré : { $error }
 # A throttle whose readings are repaired, on the Calibration page.
 calibration-repaired = Réparation active
 calibration-repaired-tip = Cette manette des gaz peut appuyer sur des boutons et bouger des axes toute seule. Yawbreaker lit ses données brutes et écarte les fausses. Mentionnez cette indication si vous signalez un problème
+
+# The wizard's Xbox controller.
+wizard-pad-stick = Manette Xbox : manche
+wizard-pad-throttle = Manette Xbox : gaz
+wizard-pad-about = Pour les jeux qui n’acceptent qu’une manette Xbox, comme Ace Combat 8. Le manche pilote, sa rotation est LB et RB, les gaz sont RT et LT (gaz et frein), un second stick est la caméra et le chapeau est la croix. Ce qui n’a pas de place reste libre. Appuyez sur Activer avant de lancer le jeu.
+wizard-pad-reverse = Inverser les gaz
+wizard-pad-reverse-tip = À activer si pousser les gaz vers l’avant freine

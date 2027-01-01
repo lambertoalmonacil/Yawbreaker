@@ -32,7 +32,7 @@ pub use action::{
     MacroPart, MacroRepeat, MacroStep, MergeOp, MouseAction, MouseButton, PRESS_PATTERN, Property,
     SUPPORTED_KINDS, SendMode, format_color, macro_parts, parse_color,
 };
-pub use automap::Layout as InputLayout;
+pub use automap::{Layout as InputLayout, PadRole, PadSource};
 pub use button_axis::{AxisMotion, AxisOutput, BUTTON_AXIS, ButtonAxis, DecreaseInput};
 pub use cards::{CardSide, PictureCard};
 pub use combos::{COMBO_INPUT_TYPE, KeyCombo, MAX_COMBO_KEYS, is_combo_binding};

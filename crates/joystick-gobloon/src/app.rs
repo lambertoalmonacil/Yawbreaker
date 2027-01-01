@@ -1886,6 +1886,16 @@ impl JoystickGobloonApp {
                 missing.hats
             );
         }
+        let pads: Vec<gob_core::PadSource> = (plan.pads.iter())
+            .map(|m| gob_core::PadSource {
+                device: &m.device,
+                name: &m.device_name,
+                usb: m.usb,
+                from: &m.from,
+                role: m.role,
+            })
+            .collect();
+        (loaded.profile).automap_gamepad(&pads, 1, plan.reverse, "Default");
         loaded.name = Some(plan.name.clone());
         loaded.refresh();
         self.status = self
@@ -3824,11 +3834,12 @@ impl eframe::App for JoystickGobloonApp {
         if self.wizard.is_some() {
             let devices = self.input.devices();
             let vjoy = self.vjoy_view.device_list();
+            let pads = self.vjoy_view.gamepad_list().0 > 0;
             let mut open = true;
             let plan = self
                 .wizard
                 .as_mut()
-                .and_then(|w| w.show(ctx, &self.i18n, &devices, &vjoy, &mut open));
+                .and_then(|w| w.show(ctx, &self.i18n, &devices, &vjoy, pads, &mut open));
             if let Some(plan) = plan {
                 self.create_from_wizard(plan);
                 open = false;

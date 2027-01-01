@@ -133,3 +133,140 @@ fn controllers_sharing_a_joystick_fill_it_in_order() {
     assert_eq!(dry_missing, missing);
     assert_eq!(dry, used);
 }
+
+fn pad_source<'a>(
+    name: &'a str,
+    usb: (u16, u16),
+    role: PadRole,
+    from: &'a Layout,
+) -> PadSource<'a> {
+    PadSource {
+        device: name,
+        name,
+        usb,
+        from,
+        role,
+    }
+}
+
+/// Every control of gamepad 1 and the inputs that write it: "device kind id".
+fn on_pad(p: &Profile) -> Vec<(String, Vec<String>)> {
+    let mut all: Vec<_> = p
+        .output_usage(None)
+        .into_iter()
+        .filter_map(|(out, inputs)| match out {
+            VirtualOutput::Gamepad {
+                gamepad: 1,
+                control,
+            } => {
+                let inputs = inputs
+                    .iter()
+                    .map(|u| &p.inputs[u.binding])
+                    .map(|i| format!("{} {} {}", i.device_id, i.input_type, i.input_id))
+                    .collect();
+                Some((control, inputs))
+            }
+            _ => None,
+        })
+        .collect();
+    all.sort();
+    all
+}
+
+#[test]
+fn an_x56_becomes_the_gamepad_it_was_played_with() {
+    let stick = Layout {
+        axes: vec![1, 2, 4, 5, 6],
+        buttons: 17,
+        hats: 1,
+    };
+    let throttle = Layout {
+        axes: (1..=8).collect(),
+        buttons: 36,
+        hats: 0,
+    };
+    let mut p = Profile::default();
+    let sources = [
+        pad_source("s", X56_STICK, PadRole::Stick, &stick),
+        pad_source("t", X56_THROTTLE, PadRole::Throttle, &throttle),
+    ];
+    p.automap_gamepad(&sources, 1, false, "Default");
+    let expected = [
+        ("a", "s button 1"),
+        ("b", "s button 2"),
+        ("back", "s button 13"),
+        ("dpad", "s hat 1"),
+        ("lb", "s axis 6"),
+        ("left-x", "s axis 1"),
+        ("left-y", "s axis 2"),
+        ("ls", "s button 6"),
+        ("lt", "t axis 1"),
+        ("rb", "s axis 6"),
+        ("right-x", "s axis 4"),
+        ("right-y", "s axis 5"),
+        ("rs", "s button 4"),
+        ("rt", "t axis 1"),
+        ("start", "s button 11"),
+        ("x", "s button 5"),
+        ("y", "s button 3"),
+    ]
+    .map(|(c, i)| (c.to_string(), vec![i.to_string()]));
+    assert_eq!(on_pad(&p), expected);
+    let split = |p: &Profile| {
+        let split = p.library.iter().find_map(|a| match a.kind() {
+            crate::ActionKind::SplitAxis {
+                split,
+                lower,
+                upper,
+            } => Some((split, lower[0].to_string(), upper[0].to_string())),
+            _ => None,
+        });
+        let (at, lower, upper) = split.expect("a split");
+        let control = |id: &str| {
+            let action = p.library.iter().find(|a| a.id == id).expect("action");
+            match crate::profile::virtual_output(action) {
+                Some(VirtualOutput::Gamepad { control, .. }) => control,
+                other => panic!("{other:?}"),
+            }
+        };
+        (at, control(&lower), control(&upper))
+    };
+    assert_eq!(split(&p), (-0.24, "lt".into(), "rt".into()));
+    // The other way round.
+    let mut p = Profile::default();
+    p.automap_gamepad(&sources, 1, true, "Default");
+    assert_eq!(split(&p), (0.24, "rt".into(), "lt".into()));
+}
+
+#[test]
+fn a_lone_stick_uses_its_slider_and_a_throttle_goes_before_it() {
+    let stick = Layout {
+        axes: vec![1, 2, 6, 7],
+        buttons: 4,
+        hats: 1,
+    };
+    let twcs = Layout {
+        axes: vec![1, 2, 3, 6, 8],
+        buttons: 14,
+        hats: 1,
+    };
+    let stick = pad_source("s", (0x044F, 0xB10A), PadRole::Stick, &stick);
+    let of = |p: &Profile, control: &str| {
+        let all = on_pad(p);
+        let found = all.iter().find(|(c, _)| c == control);
+        found.map(|(_, inputs)| inputs.join(", "))
+    };
+    let mut p = Profile::default();
+    p.automap_gamepad(&[stick], 1, false, "Default");
+    assert_eq!(of(&p, "rt").as_deref(), Some("s axis 7"));
+    assert_eq!(of(&p, "x").as_deref(), Some("s button 4"));
+    assert_eq!(of(&p, "start"), None, "it has no button 7");
+    assert_eq!(of(&p, "right-x"), None);
+
+    let mut p = Profile::default();
+    let throttle = pad_source("t", (0x044F, 0xB687), PadRole::Throttle, &twcs);
+    p.automap_gamepad(&[stick, throttle], 1, false, "Default");
+    assert_eq!(of(&p, "rt").as_deref(), Some("t axis 3"));
+    assert_eq!(of(&p, "right-x").as_deref(), Some("t axis 1"));
+    assert_eq!(of(&p, "left-x").as_deref(), Some("s axis 1"));
+}

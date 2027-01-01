@@ -1786,3 +1786,10 @@ sheet-error = Der Spickzettel konnte nicht gespeichert werden: { $error }
 # A throttle whose readings are repaired, on the Calibration page.
 calibration-repaired = Reparatur aktiv
 calibration-repaired-tip = Dieser Schubregler kann von selbst Tasten drücken und Achsen bewegen. Yawbreaker liest seine Rohdaten und lässt die falschen weg. Erwähne diesen Hinweis, wenn du ein Problem meldest
+
+# The wizard's Xbox controller.
+wizard-pad-stick = Xbox-Controller: Stick
+wizard-pad-throttle = Xbox-Controller: Schubregler
+wizard-pad-about = Für Spiele, die nur einen Xbox-Controller annehmen, wie Ace Combat 8. Der Stick fliegt, seine Drehung ist LB und RB, der Schubregler ist RT und LT (Gas und Bremse), ein zweiter Stick ist die Kamera und der Hat das Steuerkreuz. Was keinen Platz hat, bleibt frei. Drücke Aktivieren, bevor du das Spiel startest.
+wizard-pad-reverse = Schubregler umkehren
+wizard-pad-reverse-tip = Einschalten, wenn nach vorn geschobener Schub bremst

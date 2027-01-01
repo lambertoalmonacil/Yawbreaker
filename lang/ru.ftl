@@ -1791,3 +1791,10 @@ sheet-error = Не удалось сохранить шпаргалку: { $erro
 # A throttle whose readings are repaired, on the Calibration page.
 calibration-repaired = Исправление включено
 calibration-repaired-tip = Этот РУД может сам нажимать кнопки и двигать оси. Yawbreaker читает его исходные данные и отбрасывает ложные. Упомяните эту отметку, если сообщаете о проблеме
+
+# The wizard's Xbox controller.
+wizard-pad-stick = Геймпад Xbox: ручка
+wizard-pad-throttle = Геймпад Xbox: РУД
+wizard-pad-about = Для игр, которые принимают только геймпад Xbox, например Ace Combat 8. Ручка управляет самолётом, её поворот — LB и RB, РУД — RT и LT (газ и тормоз), второй стик — камера, хатка — крестовина. Чему нет места, остаётся свободным. Нажмите «Активировать» до запуска игры.
+wizard-pad-reverse = Перевернуть РУД
+wizard-pad-reverse-tip = Включите, если при движении РУД вперёд самолёт тормозит
