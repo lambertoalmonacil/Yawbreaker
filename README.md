@@ -34,6 +34,7 @@ controller.
 
 - **Shows your controller.** Pictures of about 80 sticks, throttles, pedals, panels and wheels with their controls marked.
 - **Ignores phantom presses.** *Calibration* counts button presses too short for a finger and can filter them out.
+- **Repairs the X-56 throttle.** Removes the false presses and axis jumps some of them send while the left lever moves.
 - **Maps anything.** Response curves, modes, macros, short and long press, double tap, merged axes, keyboard and mouse.
 - **Hides the real stick**, so the game sees only the virtual one and nothing is pressed twice.
 - **Opens Joystick Gremlin profiles** (R14 and later), so you don't start from zero.
@@ -42,6 +43,8 @@ controller.
 - **Switches profile by itself** when a game comes to the front.
 - **Recenters** a stick that no longer rests in the middle, and keeps your setup when you change USB port if the
   controller has a serial number.
+- **Helps when a game does not see your controller**: checks the usual causes and offers fixes.
+- **Shares a profile** as a code to paste, and **prints a button sheet** (PDF) with your controller's picture.
 
 <p align="center">
   <img src="docs/images/3-controllers.png" width="49%" alt="The controller gallery">
@@ -94,7 +97,8 @@ cargo test --workspace
 [HidHide](https://github.com/nefarius/HidHide) by Benjamin Höglinger-Stelzer (Nefarius),
 [vJoy](https://github.com/shauleiz/vJoy) by Shaul Eizikovich (2.1.9.1 build by
 [Justin Shafer](https://github.com/jshafer817/vJoy)), [Joystick Gremlin](https://github.com/WhiteMagic/JoystickGremlin)
-by Lionel Ott and [tinyasr](https://github.com/dkaraush/tinyasr) by dkaraush. Product pictures belong to their
+by Lionel Ott, [x56-throttle-ghosting-fix](https://github.com/Lofwyr-ch/x56-throttle-ghosting-fix) by Lofwyr
+and [tinyasr](https://github.com/dkaraush/tinyasr) by dkaraush. Product pictures belong to their
 manufacturers. Yawbreaker is not affiliated with any of them.
 
 ## License

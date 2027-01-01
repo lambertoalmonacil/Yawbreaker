@@ -2642,8 +2642,10 @@ name = "joystick-gobloon"
 version = "0.6.0"
 dependencies = [
  "ashpd",
+ "base64 0.22.1",
  "eframe",
  "egui_kittest",
+ "flate2",
  "futures-util",
  "gob-core",
  "gob-devices",

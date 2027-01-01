@@ -979,7 +979,7 @@ fn mouse_glyph(button: MouseButton) -> Option<&'static str> {
     }
 }
 
-fn chip_text(step: &MacroStep, i18n: &gob_i18n::I18n) -> String {
+pub(crate) fn chip_text(step: &MacroStep, i18n: &gob_i18n::I18n) -> String {
     let glyph = step_icon(step);
     let arrow = |d: Option<u16>| hat_glyph(d);
     match step {

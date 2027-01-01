@@ -126,3 +126,22 @@ fn aliases_profile_devices_by_name() {
         "a21805a0-a616-11f0-8006-444553540000"
     );
 }
+
+#[test]
+fn a_profile_from_another_pc_takes_the_attached_controllers() {
+    let xml = include_str!("../../../../tests/fixtures/sample_x56.xml");
+    let mut profile = gob_gremlin::from_str(xml).expect("reads");
+    let throttle = live("here", "Saitek Pro Flight X-56 Rhino Throttle");
+    use_attached(&mut profile, &[throttle]);
+    let on = |guid: &str| {
+        profile
+            .inputs
+            .iter()
+            .filter(|i| i.device_id == guid)
+            .count()
+    };
+    assert!(on("here") > 40);
+    assert_eq!(on("00000000-0000-4000-8000-000000000002"), 0);
+    // The stick is not attached: it waits.
+    assert!(on("00000000-0000-4000-8000-000000000001") > 10);
+}

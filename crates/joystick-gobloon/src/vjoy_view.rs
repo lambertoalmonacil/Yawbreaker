@@ -134,6 +134,16 @@ impl VJoyView {
         self.vjoy.as_ref().ok().map(|v| v.capabilities())
     }
 
+    /// Why there are no virtual devices: an i18n key.
+    pub fn missing(&self) -> Option<&'static str> {
+        self.vjoy.as_ref().err().map(|(key, _)| *key)
+    }
+
+    /// Whether the backend is switched on.
+    pub fn enabled(&self) -> bool {
+        self.vjoy.as_ref().is_ok_and(|v| v.enabled())
+    }
+
     /// The stored configuration of the devices (may still be loading).
     pub fn configs(&self) -> &[DeviceConfig] {
         &self.config.configs

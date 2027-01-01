@@ -279,5 +279,14 @@ pub fn auto_aliases(profile: &Profile, devices: &[DeviceState]) -> HashMap<Strin
     aliases
 }
 
+/// A profile made on another PC takes the attached controllers that have its controllers' names.
+pub fn use_attached(profile: &mut Profile, devices: &[DeviceState]) {
+    for (old, new) in auto_aliases(profile, devices) {
+        let attached = devices.iter().find(|d| d.info.guid == new);
+        let name = attached.map_or("", |d| d.info.name.trim());
+        profile.substitute_device(&old, &new, name);
+    }
+}
+
 #[cfg(test)]
 mod tests;

@@ -201,11 +201,16 @@ impl DevicesView {
             } else {
                 ui.label(RichText::new(i18n.tr("device-disconnected")).weak());
             }
+            self.correction_button(ui, i18n, id);
         });
         let pictures = self.pictures.get_or_insert_with(Default::default);
         let Some(shown) = pictures.store.get(id).map(Pictured::of) else {
             return;
         };
+        if self.correction.as_ref().is_some_and(|c| c.is_for(id)) {
+            self.correct(ui, i18n, title, &shown, connected.copied());
+            return;
+        }
         // A controller not connected rests.
         let resting = DeviceState::new(gob_input::DeviceInfo {
             axes: (1..=8).collect(),
@@ -229,7 +234,7 @@ mod tests {
     #[test]
     fn every_controller_opens_connected_or_not() {
         let g29 = DeviceState::new(gob_input::DeviceInfo {
-            guid: "76b33780-548b-11f1-8003-444553540000".into(),
+            guid: "00000000-0000-4000-8000-000000000002".into(),
             name: "Logitech G29 Driving Force Racing Wheel".into(),
             vendor_id: 0x046D,
             product_id: 0xC24F,

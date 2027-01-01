@@ -137,6 +137,11 @@ pub(crate) trait Desktop {
         None
     }
 
+    /// Whether process `pid` runs with administrator rights; `None` when the system does not tell
+    /// or has no such thing.
+    fn elevated(_pid: u32) -> Option<bool> {
+        None
+    }
     /// The program in the foreground (its window has the focus); `None` when there is none or
     /// the system does not tell.
     fn foreground_program() -> Option<Program>;
@@ -443,6 +448,10 @@ impl Process {
 
 pub(crate) fn wait_for_process(pid: u32, timeout: Duration) {
     Current::wait_for_process(pid, timeout);
+}
+
+pub(crate) fn elevated(pid: u32) -> Option<bool> {
+    Current::elevated(pid)
 }
 
 pub(crate) fn foreground_program() -> Option<Program> {

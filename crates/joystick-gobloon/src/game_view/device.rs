@@ -86,6 +86,105 @@ struct Shown {
     credit: Option<String>,
 }
 
+/// What the profile's inputs drive in the game, worked out once for all controls.
+struct Driven<'a> {
+    ctx: &'a Context<'a>,
+    catalog: &'a Catalog,
+    drives: HashMap<GameOutput, Vec<(&'a str, Option<Press>)>>,
+    aliases: HashMap<String, String>,
+    usage: Usage,
+}
+
+impl<'a> Driven<'a> {
+    fn of(ctx: &'a Context<'a>, catalog: &'a Catalog, state: &'a State) -> Self {
+        // What each output drives in the game, presses apart: what the game has after the next
+        // export, or while the profile holds no bindings for it, what the game has now.
+        let held = state
+            .all()
+            .any(|(_, list)| list.iter().any(|b| b.mark.profile()));
+        let mut drives: HashMap<GameOutput, Vec<(&str, Option<Press>)>> = HashMap::new();
+        for (action, bindings) in state.all() {
+            for b in bindings.iter().filter(|b| b.mark.in_effect() || !held) {
+                drives
+                    .entry(b.output.base().clone())
+                    .or_default()
+                    .push((action, b.output.press()));
+            }
+        }
+        for list in drives.values_mut() {
+            list.sort_unstable();
+            list.dedup();
+        }
+        Self {
+            ctx,
+            catalog,
+            drives,
+            aliases: crate::substitute_view::auto_aliases(ctx.profile, ctx.devices),
+            usage: Usage::of(ctx),
+        }
+    }
+
+    fn bindings(&self, p: &Pressed) -> Vec<usize> {
+        bindings_with(self.ctx, &self.aliases, p).1
+    }
+
+    /// The actions some of the profile's `bindings` for a pressed input drive.
+    fn actions(&self, i18n: &I18n, p: &Pressed, bindings: &[usize]) -> Vec<String> {
+        let name_of = |id: &str| {
+            self.catalog
+                .action(id)
+                .map_or_else(|| id.to_string(), |a| a.name.clone())
+        };
+        let mut names: Vec<String> = Vec::new();
+        for o in outputs_with(self.ctx, &self.usage, p, bindings) {
+            for (action, press) in self.drives.get(&o).into_iter().flatten() {
+                let name = match press {
+                    Some(press) => format!("{} ({})", name_of(action), press_name(i18n, *press)),
+                    None => name_of(action),
+                };
+                if !names.contains(&name) {
+                    names.push(name);
+                }
+            }
+        }
+        names
+    }
+
+    /// What `input` does, for the sheet to print: a line per mode, with the game's actions or
+    /// else what the profile does with it.
+    fn sheet_lines(&self, i18n: &I18n, device: &DeviceState, input: Input) -> Vec<String> {
+        let profile = self.ctx.profile;
+        let index = profile.action_index();
+        // The first mode goes without its name: the controller starts in it.
+        let base = profile.modes.first().map_or("", |m| m.name.as_str());
+        let p = pressed_of(device, input);
+        let mut lines = Vec::new();
+        for n in self.bindings(&p) {
+            let binding = &profile.inputs[n];
+            let mut says = self.actions(i18n, &p, &[n]);
+            if says.is_empty() {
+                let roots = binding.configs.iter();
+                let roots = roots.filter_map(|c| index.get(c.root_action.as_str()));
+                says = roots
+                    .filter_map(|root| {
+                        crate::devices_view::root_text(i18n, root, &index, &HashMap::new())
+                    })
+                    .collect();
+            }
+            if says.is_empty() {
+                continue;
+            }
+            let says = says.join(", ");
+            lines.push(if binding.mode == base {
+                says
+            } else {
+                format!("{}: {says}", binding.mode)
+            });
+        }
+        lines
+    }
+}
+
 impl GameView {
     pub(super) fn device_tab(
         &mut self,
@@ -96,6 +195,7 @@ impl GameView {
         state: &State,
         ops: &mut Vec<Op>,
     ) {
+        let game = self.plugin().map(|p| p.manifest.name.clone());
         let tab = &mut self.device;
         let pictures = tab.pictures.get_or_insert_with(Default::default);
         pictures.update(ctx.devices);
@@ -182,52 +282,22 @@ impl GameView {
             ui.add_space(style::SPACE_S);
         }
 
-        // What each output drives in the game, presses apart: what the game has after the next
-        // export, or while the profile holds no bindings for it, what the game has now.
-        let held = state
-            .all()
-            .any(|(_, list)| list.iter().any(|b| b.mark.profile()));
-        let mut drives: HashMap<GameOutput, Vec<(&str, Option<Press>)>> = HashMap::new();
-        for (action, bindings) in state.all() {
-            for b in bindings.iter().filter(|b| b.mark.in_effect() || !held) {
-                drives
-                    .entry(b.output.base().clone())
-                    .or_default()
-                    .push((action, b.output.press()));
-            }
-        }
-        for list in drives.values_mut() {
-            list.sort_unstable();
-            list.dedup();
-        }
-        let name_of = |id: &str| {
-            catalog
-                .action(id)
-                .map_or_else(|| id.to_string(), |a| a.name.clone())
-        };
-        // Worked out once per frame, not per control part.
-        let aliases = crate::substitute_view::auto_aliases(ctx.profile, ctx.devices);
-        let usage = Usage::of(ctx);
+        let driven = Driven::of(ctx, catalog, state);
         // The actions of one input of the controller.
         let actions_of = |input: Input| -> Vec<String> {
             let p = pressed_of(device, input);
-            let (_, bindings) = bindings_with(ctx, &aliases, &p);
-            let mut names: Vec<String> = Vec::new();
-            for o in outputs_with(ctx, &usage, &p, &bindings) {
-                for (action, press) in drives.get(&o).into_iter().flatten() {
-                    let name = match press {
-                        Some(press) => {
-                            format!("{} ({})", name_of(action), press_name(i18n, *press))
-                        }
-                        None => name_of(action),
-                    };
-                    if !names.contains(&name) {
-                        names.push(name);
-                    }
-                }
-            }
-            names
+            driven.actions(i18n, &p, &driven.bindings(&p))
         };
+        if crate::cheat_sheet::button(ui, i18n)
+            && let Some(plugin) = pictures.store.get(&shown.id)
+        {
+            let game = game.unwrap_or_default();
+            let title = format!("{game} - {}", plugin.manifest.name);
+            let says = |input| driven.sheet_lines(i18n, device, input);
+            if let Some(sheet) = crate::cheat_sheet::Sheet::new(i18n, plugin, &title, says) {
+                crate::cheat_sheet::save(ui.ctx(), sheet, &title);
+            }
+        }
         let live = |input: Input| gob_devices::draw::Live {
             lit: gob_devices::is_active(device, input),
             value: gob_devices::axis_value(device, input),
@@ -428,5 +498,52 @@ mod tests {
         assert_eq!(side(Some([-20.0, 100.0])), style::CalloutSide::Left);
         assert_eq!(side(Some([200.0, -10.0])), style::CalloutSide::Top);
         assert_eq!(side(Some([200.0, 320.0])), style::CalloutSide::Bottom);
+    }
+
+    /// `CHEAT_SHEET=<file>` keeps the PDF, to look at it.
+    #[test]
+    fn the_sheet_says_the_games_actions_and_the_modes() {
+        let xml = include_str!("../../../../tests/fixtures/sample_x56.xml");
+        let profile = gob_gremlin::from_str(xml).expect("profile");
+        let device = DeviceState::new(gob_input::DeviceInfo {
+            guid: "here".into(),
+            name: "Saitek Pro Flight X-56 Rhino Throttle".into(),
+            vendor_id: 0x0738,
+            product_id: 0xA221,
+            ..Default::default()
+        });
+        let ctx = Context {
+            profile: &profile,
+            profile_name: "",
+            devices: std::slice::from_ref(&device),
+            vjoy: &[],
+            sent: None,
+            mode: "M1",
+            folders: &[],
+        };
+        let folder = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../plugins/export/star-citizen"
+        );
+        let plugin = gob_export::Plugin::load(std::path::Path::new(folder)).expect("plugin");
+        let catalog = plugin.catalogs.pick(None).expect("catalog").0;
+        let state = State::build(profile.game_bindings("star-citizen"), None);
+        let driven = Driven::of(&ctx, catalog, &state);
+        let i18n = I18n::new(crate::LANGUAGES, None);
+        let lines = |button| driven.sheet_lines(&i18n, &device, Input::Button(button));
+        // Button 15 is vJoy button 15 in M1, and 55 in M2 and 95 in S1, which the game does not use.
+        let gear = lines(15);
+        assert_eq!(gear.len(), 3, "{gear:?}");
+        assert!(gear[0].contains("Landing"), "{gear:?}");
+        assert!(gear[1].starts_with("M2: ") && gear[2].starts_with("S1: "));
+        if let Some(file) = std::env::var_os("CHEAT_SHEET") {
+            let pictures = crate::mapping::Mapper::default();
+            let picture = pictures.plugin_for(&device.info).expect("picture");
+            let says = |input| driven.sheet_lines(&i18n, &device, input);
+            crate::cheat_sheet::Sheet::new(&i18n, picture, "Star Citizen - X56", says)
+                .expect("sheet")
+                .write_to(std::path::Path::new(&file))
+                .expect("writes");
+        }
     }
 }

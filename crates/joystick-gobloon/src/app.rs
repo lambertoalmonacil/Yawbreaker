@@ -48,6 +48,9 @@ pub struct JoystickGobloonApp {
     devices_view: DevicesView,
     substitute: Option<SubstituteDialog>,
     wizard: Option<crate::wizard_view::Wizard>,
+    share: Option<crate::share_view::ShareView>,
+    /// "Why doesn't my game see the controller?" while open.
+    game_check: Option<crate::game_check::GameCheck>,
     /// The Devices page banner started setting up the profile's virtual devices.
     virtual_setup: bool,
     vjoy_view: VJoyView,
@@ -269,6 +272,8 @@ enum Pending {
     /// A new profile through the wizard (`wizard_view`).
     Wizard,
     Open,
+    /// A profile received from somebody (`share_view`), with its name.
+    Shared(Box<gob_core::Profile>, String),
 }
 
 impl JoystickGobloonApp {
@@ -357,6 +362,8 @@ impl JoystickGobloonApp {
             devices_view: DevicesView::default(),
             substitute: None,
             wizard: None,
+            share: None,
+            game_check: None,
             virtual_setup: false,
             vjoy_view: VJoyView::new(),
             viewer_view: Default::default(),
@@ -471,6 +478,7 @@ impl JoystickGobloonApp {
             Ok("scripts") => app.page = Page::Scripts,
             Ok("game") => app.page = Page::Game,
             Ok("wizard") => app.wizard = Some(crate::wizard_view::Wizard::new()),
+            Ok("game-check") => app.open_game_check(),
             Ok("switch-unsaved") => app.ask_switch_unsaved = true,
             Ok("switch-stopped") => {
                 use crate::program_switch::DeviceChange;
@@ -1819,6 +1827,20 @@ impl JoystickGobloonApp {
         self.status = self.i18n.tr("status-new");
     }
 
+    /// `profile`, made elsewhere, as a new profile called `name`: not running, not saved yet.
+    fn open_unsaved(&mut self, mut profile: gob_core::Profile, name: String) {
+        crate::substitute_view::use_attached(&mut profile, &self.input.devices());
+        self.new_profile();
+        let Some(loaded) = &mut self.profile else {
+            return;
+        };
+        loaded.profile = profile;
+        loaded.name = Some(name.clone());
+        loaded.refresh();
+        style::note_text(&gob_gremlin::to_string(&loaded.profile));
+        self.status = self.i18n.trf("share-opened", &[("name", name.into())]);
+    }
+
     /// A new profile with every controller automapped onto the virtual joystick the wizard
     /// chose for it; controllers sharing one fill it in the wizard's order.
     fn create_from_wizard(&mut self, plan: crate::wizard_view::Plan) {
@@ -1911,6 +1933,7 @@ impl JoystickGobloonApp {
             }
             Pending::Wizard => self.wizard = Some(crate::wizard_view::Wizard::new()),
             Pending::Open => self.import_dialog(),
+            Pending::Shared(profile, name) => self.open_unsaved(*profile, name),
             Pending::Load(path) => {
                 self.open_profile(path, OpenAs::User);
                 if self.profile.is_some() && !self.activation.is_active() {
@@ -2342,6 +2365,9 @@ impl JoystickGobloonApp {
             {
                 self.hidhide_window = !open;
             }
+            if self.tool(ui, true, icon::STETHOSCOPE, "tb-check", "check-open") {
+                self.open_game_check();
+            }
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 ui.add(egui::Image::new(&self.logo).fit_to_exact_size(Vec2::splat(26.0)));
                 cockpit::title(ui, crate::APP_NAME);
@@ -2356,6 +2382,88 @@ impl JoystickGobloonApp {
                 }
             });
         });
+    }
+
+    fn open_game_check(&mut self) {
+        let apps = self.apps_view.apps().iter().filter(|a| !a.is_other());
+        let apps = apps.map(|a| a.path.clone());
+        self.game_check = Some(crate::game_check::GameCheck::new(apps));
+    }
+
+    /// "Why doesn't my game see the controller?": gives the window what the app knows and does
+    /// the fixes that are the app's.
+    fn show_game_check(&mut self, ctx: &egui::Context) {
+        use crate::game_check::{Driver, Fix, Known};
+        if self.game_check.is_none() {
+            return;
+        }
+        let devices = self.input.devices();
+        let active = self.activation.is_active();
+        let changes = self.virtual_changes();
+        let mut known = Known {
+            active,
+            auto_hide: self.settings.auto_hide,
+            ..Default::default()
+        };
+        if let Some(p) = &self.profile {
+            let wanted = crate::virtual_setup::wanted(&p.profile);
+            let aliases = crate::substitute_view::auto_aliases(&p.profile, &devices);
+            known.profile = true;
+            known.used = crate::auto_hide::used(&p.profile, &aliases, &devices);
+            known.missing = missing_devices(&p.profile, &devices)
+                .iter()
+                .filter(|d| !aliases.contains_key(&d.id.to_ascii_lowercase()))
+                .map(|d| d.name.trim().to_string())
+                .collect();
+            known.writes_virtual = !wanted.is_empty();
+            known.types_keys = crate::game_check::types_keys(&p.profile);
+            let busy = self.vjoy_view.device_list().iter().any(|d| {
+                d.status == gob_virtual::Status::Busy
+                    && wanted.joysticks.iter().any(|j| j.id == d.id)
+            });
+            known.driver = if self.vjoy_view.missing().is_some() {
+                Driver::Missing
+            } else if !self.vjoy_view.enabled() {
+                Driver::Off
+            } else if !changes.is_empty() {
+                Driver::Lacking
+            } else if busy && !active {
+                Driver::Busy
+            } else {
+                Driver::Ready
+            };
+        }
+        let mut open = true;
+        let fix =
+            (self.game_check.as_mut()).and_then(|c| c.show(ctx, &self.i18n, &known, &mut open));
+        match fix {
+            Some(Fix::OpenProfile) => {
+                open = false;
+                self.request(Pending::Open, ctx);
+            }
+            Some(Fix::MapControls) => {
+                open = false;
+                if let Some(p) = &self.profile {
+                    self.substitute = Some(SubstituteDialog::new(&p.profile, &devices));
+                }
+            }
+            Some(Fix::DriverOn) => self
+                .vjoy_view
+                .apply(vec![gob_virtual::Change::Enable(true)]),
+            Some(Fix::SetUpVirtual) => {
+                self.virtual_setup = true;
+                self.vjoy_view.apply(changes);
+            }
+            Some(Fix::Activate) => self.toggle_runner(ctx),
+            Some(_) => self.hidhide_view.reload(),
+            None => {}
+        }
+        if !open {
+            self.game_check = None;
+            // What it changed in the device hiding shows in the rest of the window.
+            self.hidhide_view.reload();
+            self.apps_view.reload();
+        }
     }
 
     /// "{app} | {profile file}[*] | {Active|Inactive}"; just the app name without a profile.
@@ -2525,6 +2633,9 @@ impl JoystickGobloonApp {
             "action-save-as",
         ) {
             self.save_as();
+        }
+        if self.tool(ui, true, icon::SHARE_NETWORK, "tb-share", "share-open") {
+            self.share = Some(crate::share_view::ShareView::new(self.profile.as_ref()));
         }
         ui.separator();
         let (can_undo, can_redo) = self
@@ -3704,6 +3815,29 @@ impl eframe::App for JoystickGobloonApp {
                 self.wizard = None;
             }
         }
+
+        match crate::cheat_sheet::done() {
+            None => {}
+            Some(Ok(file)) => {
+                let file = file.display().to_string();
+                self.status = self.i18n.trf("sheet-done", &[("file", file.into())]);
+            }
+            Some(Err(e)) => {
+                let text = self.i18n.trf("sheet-error", &[("error", e.into())]);
+                self.error(text);
+            }
+        }
+
+        match self.share.as_mut().and_then(|s| s.show(ctx, &self.i18n)) {
+            None => {}
+            Some(crate::share_view::Outcome::Close) => self.share = None,
+            Some(crate::share_view::Outcome::Open(profile, name)) => {
+                self.share = None;
+                self.request(Pending::Shared(profile, name), ctx);
+            }
+        }
+
+        self.show_game_check(ctx);
 
         if let Some(dialog) = &mut self.substitute {
             let mut open = true;

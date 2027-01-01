@@ -194,6 +194,10 @@ impl super::Desktop for Desktop {
         programs::process_started(pid)
     }
 
+    fn elevated(pid: u32) -> Option<bool> {
+        programs::elevated(pid)
+    }
+
     fn foreground_program() -> Option<super::Program> {
         programs::foreground_program()
     }

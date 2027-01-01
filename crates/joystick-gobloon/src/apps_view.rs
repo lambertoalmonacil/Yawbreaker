@@ -115,6 +115,11 @@ impl AppsView {
         Some(result.map_err(|e| e.to_string()))
     }
 
+    /// The application list was changed elsewhere: read it again when next shown.
+    pub fn reload(&mut self) {
+        self.loaded = false;
+    }
+
     /// Reads the application list; programs in it that are not on the page are added.
     fn refresh(&mut self) {
         self.loaded = true;
@@ -657,7 +662,7 @@ fn row(
 }
 
 /// File picker for programs, filtered to the platform's program files (Windows: `.exe`).
-fn program_dialog() -> rfd::FileDialog {
+pub(crate) fn program_dialog() -> rfd::FileDialog {
     let extensions = crate::platform::program_extensions();
     let dialog = rfd::FileDialog::new();
     if extensions.is_empty() {

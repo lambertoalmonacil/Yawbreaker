@@ -1,0 +1,6056 @@
+<?xml version="1.0" ?>
+<profile app="Gobloon" version="1">
+  <inputs>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>1</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000001</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>2</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000003</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>3</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000005</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>4</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000007</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>5</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000009</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>6</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000000b</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>7</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000000d</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>8</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000000f</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>9</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000011</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>10</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000013</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>11</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000015</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>12</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000017</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>13</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000019</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>14</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000001b</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>15</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000001d</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>16</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000001f</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>17</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000021</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>18</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000023</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>19</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000025</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>20</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000027</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>21</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000029</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>22</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000002b</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>23</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000002d</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>24</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000002f</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>25</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000031</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>26</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000033</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>27</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000035</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>28</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000037</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>29</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000039</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>30</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000003b</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>31</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000003d</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>32</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000003f</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>33</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000041</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>34</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000043</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>35</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000045</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>36</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000047</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>1</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000049</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>2</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000004b</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>3</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000004d</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>4</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000004f</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>5</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000051</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>6</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000053</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>7</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000055</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>8</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000057</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>9</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000059</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>10</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000005b</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>11</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000005d</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>12</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000005f</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>13</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000061</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>14</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000063</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>15</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000065</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>16</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000067</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>17</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000069</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>18</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000006b</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>19</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000006d</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>20</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000006f</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>21</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000071</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>22</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000073</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>23</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000075</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>24</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000077</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>25</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000079</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>26</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000007b</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>27</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000007d</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>28</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000007f</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>29</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000081</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>30</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000083</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>31</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000085</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>32</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000087</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>33</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000089</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>34</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000008b</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>35</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000008d</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>M2</mode>
+      <input-id>36</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000008f</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>1</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000091</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>2</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000093</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>3</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000095</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>4</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000097</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>5</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-000000000099</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>6</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000009b</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>7</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000009d</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>8</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-00000000009f</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>9</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000a1</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>10</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000a3</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>11</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000a5</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>12</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000a7</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>13</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000a9</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>14</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000ab</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>15</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000ad</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>16</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000af</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>17</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000b1</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>18</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000b3</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>19</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000b5</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>20</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000b7</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>21</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000b9</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>22</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000bb</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>23</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000bd</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>24</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000bf</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>25</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000c1</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>26</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000c3</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>27</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000c5</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>28</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000c7</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>29</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000c9</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>30</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000cb</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>31</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000cd</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>32</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000cf</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>33</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000d1</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>34</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000d3</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>35</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000d5</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <input-type>button</input-type>
+      <mode>S1</mode>
+      <input-id>36</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000d7</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>1</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000d9</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>2</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000db</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>3</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000dd</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>4</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000df</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>5</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000e1</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>6</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000e3</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>7</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000e5</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>8</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000e7</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>9</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000e9</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>10</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000eb</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>11</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000ed</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>12</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000ef</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>13</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000f1</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+    <input>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <input-type>button</input-type>
+      <mode>M1</mode>
+      <input-id>14</input-id>
+      <action-configuration>
+        <root-action>00000000-0000-4000-9000-0000000000f3</root-action>
+        <behavior>button</behavior>
+      </action-configuration>
+    </input>
+  </inputs>
+  <settings>
+    <startup-mode>Use Heuristic</startup-mode>
+    <macro-default-delay>0.05</macro-default-delay>
+  </settings>
+  <logical-device />
+  <library>
+    <action id="00000000-0000-4000-9000-000000000002" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>1</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000001" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000002</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000004" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>2</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000003" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000004</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000006" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>3</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000005" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000006</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000008" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>4</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000007" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000008</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000000a" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>5</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000009" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000000a</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000000c" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>6</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000000b" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000000c</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000000e" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>7</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000000d" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000000e</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000010" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>8</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000000f" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000010</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000012" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>9</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000011" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000012</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000014" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>10</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000013" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000014</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000016" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>11</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000015" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000016</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000018" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>12</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000017" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000018</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000001a" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>13</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000019" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000001a</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000001c" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>14</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000001b" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000001c</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000001e" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>15</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000001d" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000001e</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000020" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>16</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000001f" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000020</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000022" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>17</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000021" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000022</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000024" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>18</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000023" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000024</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000026" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>19</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000025" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000026</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000028" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>20</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000027" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000028</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000002a" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>21</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000029" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000002a</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000002c" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>22</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000002b" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000002c</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000002e" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>23</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000002d" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000002e</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000030" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>24</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000002f" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000030</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000032" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>25</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000031" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000032</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000034" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>26</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000033" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000034</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000036" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>27</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000035" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000036</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000038" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>28</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000037" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000038</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000003a" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>29</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000039" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000003a</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000003c" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>30</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000003b" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000003c</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000003e" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>31</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000003d" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000003e</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000040" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>32</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000003f" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000040</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000042" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>33</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000041" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000042</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000044" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>34</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000043" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000044</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000046" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>35</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000045" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000046</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000048" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>36</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000047" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000048</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000004a" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>41</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000049" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000004a</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000004c" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>42</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000004b" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000004c</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000004e" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>43</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000004d" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000004e</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000050" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>44</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000004f" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000050</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000052" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>45</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000051" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000052</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000054" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>46</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000053" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000054</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000056" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>47</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000055" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000056</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000058" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>48</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000057" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000058</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000005a" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>49</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000059" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000005a</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000005c" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>50</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000005b" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000005c</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000005e" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>51</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000005d" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000005e</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000060" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>52</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000005f" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000060</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000062" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>53</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000061" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000062</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000064" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>54</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000063" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000064</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000066" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>55</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000065" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000066</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000068" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>56</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000067" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000068</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000006a" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>57</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000069" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000006a</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000006c" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>58</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000006b" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000006c</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000006e" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>59</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000006d" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000006e</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000070" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>60</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000006f" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000070</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000072" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>61</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000071" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000072</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000074" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>62</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000073" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000074</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000076" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>63</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000075" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000076</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000078" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>64</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000077" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000078</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000007a" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>65</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000079" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000007a</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000007c" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>66</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000007b" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000007c</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000007e" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>67</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000007d" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000007e</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000080" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>68</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000007f" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000080</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000082" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>69</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000081" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000082</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000084" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>70</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000083" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000084</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000086" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>71</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000085" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000086</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000088" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>72</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000087" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000088</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000008a" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>73</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000089" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000008a</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000008c" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>74</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000008b" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000008c</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000008e" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>75</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000008d" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000008e</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000090" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>76</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000008f" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000090</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000092" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>81</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000091" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000092</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000094" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>82</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000093" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000094</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000096" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>83</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000095" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000096</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000098" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>84</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000097" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-000000000098</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000009a" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>85</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-000000000099" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000009a</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000009c" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>86</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000009b" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000009c</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000009e" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>87</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000009d" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-00000000009e</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000a0" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>88</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-00000000009f" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000a0</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000a2" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>89</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000a1" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000a2</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000a4" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>90</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000a3" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000a4</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000a6" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>91</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000a5" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000a6</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000a8" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>92</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000a7" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000a8</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000aa" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>93</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000a9" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000aa</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ac" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>94</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ab" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000ac</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ae" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>95</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ad" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000ae</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000b0" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>96</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000af" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000b0</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000b2" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>97</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000b1" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000b2</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000b4" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>98</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000b3" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000b4</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000b6" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>99</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000b5" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000b6</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000b8" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>100</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000b7" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000b8</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ba" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>101</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000b9" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000ba</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000bc" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>102</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000bb" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000bc</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000be" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>103</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000bd" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000be</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000c0" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>104</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000bf" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000c0</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000c2" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>105</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000c1" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000c2</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000c4" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>106</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000c3" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000c4</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000c6" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>107</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000c5" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000c6</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000c8" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>108</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000c7" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000c8</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ca" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>109</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000c9" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000ca</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000cc" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>110</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000cb" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000cc</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ce" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>111</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000cd" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000ce</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000d0" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>112</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000cf" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000d0</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000d2" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>113</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000d1" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000d2</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000d4" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>114</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000d3" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000d4</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000d6" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>115</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000d5" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000d6</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000d8" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>1</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>116</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000d7" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000d8</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000da" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>1</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000d9" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000da</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000dc" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>2</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000db" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000dc</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000de" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>3</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000dd" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000de</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000e0" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>4</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000df" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000e0</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000e2" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>5</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000e1" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000e2</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000e4" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>6</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000e3" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000e4</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000e6" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>7</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000e5" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000e6</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000e8" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>8</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000e7" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000e8</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ea" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>9</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000e9" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000ea</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ec" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>10</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000eb" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000ec</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ee" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>11</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ed" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000ee</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000f0" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>12</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000ef" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000f0</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000f2" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>13</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000f1" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000f2</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000f4" type="map-to-vjoy">
+      <property type="int">
+        <name>vjoy-device-id</name>
+        <value>2</value>
+      </property>
+      <property type="int">
+        <name>vjoy-input-id</name>
+        <value>14</value>
+      </property>
+      <property type="input_type">
+        <name>vjoy-input-type</name>
+        <value>button</value>
+      </property>
+      <property type="bool">
+        <name>button-inverted</name>
+        <value>False</value>
+      </property>
+      <property type="string">
+        <name>action-label</name>
+        <value>Map to vJoy</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+    <action id="00000000-0000-4000-9000-0000000000f3" type="root">
+      <actions>
+        <action-id>00000000-0000-4000-9000-0000000000f4</action-id>
+      </actions>
+      <property type="string">
+        <name>action-label</name>
+        <value>Root</value>
+      </property>
+      <property type="activation-mode">
+        <name>activation-mode</name>
+        <value>both</value>
+      </property>
+    </action>
+  </library>
+  <modes>
+    <mode>M1</mode>
+    <mode parent="M1">M2</mode>
+    <mode parent="M1">S1</mode>
+  </modes>
+  <devices>
+    <device>
+      <device-id>00000000-0000-4000-8000-000000000001</device-id>
+      <device-name>Saitek Pro Flight X-56 Rhino Stick</device-name>
+    </device>
+    <device>
+      <device-id>00000000-0000-4000-8000-000000000002</device-id>
+      <device-name>Saitek Pro Flight X-56 Rhino Throttle</device-name>
+    </device>
+  </devices>
+  <game-bindings>
+    <game id="star-citizen" target="">
+      <device output="vjoy:1" game-device="js1" />
+      <device output="vjoy:2" game-device="js2" />
+      <bind action="spaceship_general/v_close_all_doors" output="vjoy:1:button:7" />
+      <bind action="spaceship_general/v_cooler_throttle_down" output="vjoy:1:button:3" />
+      <bind action="spaceship_general/v_cooler_throttle_up" output="vjoy:1:button:2" />
+      <bind action="spaceship_general/v_flightready" output="vjoy:1:button:4" />
+      <bind action="spaceship_general/v_lock_all_doors" output="vjoy:1:button:9" />
+      <bind action="spaceship_general/v_lock_all_ports" output="vjoy:1:button:12" />
+      <bind action="spaceship_general/v_open_all_doors" output="vjoy:1:button:6" />
+      <bind action="spaceship_general/v_self_destruct" output="vjoy:1:button:1" />
+      <bind action="spaceship_general/v_toggle_all_doorlocks" output="vjoy:1:button:8" />
+      <bind action="spaceship_general/v_toggle_all_doors" output="vjoy:1:button:5" />
+      <bind action="spaceship_general/v_toggle_all_portlocks" output="vjoy:1:button:11" />
+      <bind action="spaceship_general/v_unlock_all_doors" output="vjoy:1:button:10" />
+      <bind action="spaceship_general/v_unlock_all_ports" output="vjoy:1:button:13" />
+      <bind action="spaceship_movement/v_pitch_down" output="vjoy:1:button:36" />
+      <bind action="spaceship_movement/v_pitch_up" output="vjoy:1:button:35" />
+      <bind action="spaceship_movement/v_toggle_landing_system" output="vjoy:1:button:15" />
+      <bind action="spaceship_view/v_ads_cycle_tracking" output="vjoy:1:button:34" />
+      <bind action="spaceship_view/v_ads_hold" output="vjoy:1:button:31" />
+      <bind action="spaceship_view/v_ads_stable_max_zoom_hold" output="vjoy:1:button:33" />
+      <bind action="spaceship_view/v_ads_toggle" output="vjoy:1:button:32" />
+      <bind action="spaceship_view/v_view_cycle_fwd" output="vjoy:1:button:21" />
+      <bind action="spaceship_view/v_view_dynamic_zoom_abs" output="vjoy:1:button:29" />
+      <bind action="spaceship_view/v_view_dynamic_zoom_abs_toggle" output="vjoy:1:button:30" />
+      <bind action="spaceship_view/v_view_dynamic_zoom_rel" output="vjoy:1:button:26" />
+      <bind action="spaceship_view/v_view_dynamic_zoom_rel_in" output="vjoy:1:button:27" />
+      <bind action="spaceship_view/v_view_dynamic_zoom_rel_out" output="vjoy:1:button:28" />
+      <bind action="spaceship_view/v_view_freelook_mode" output="vjoy:1:button:25" />
+      <bind action="spaceship_view/v_view_mode" output="vjoy:1:button:22" />
+      <bind action="spaceship_view/v_view_pitch" output="vjoy:1:button:20" />
+      <bind action="spaceship_view/v_view_pitch_down" output="vjoy:1:button:19" />
+      <bind action="spaceship_view/v_view_pitch_up" output="vjoy:1:button:18" />
+      <bind action="spaceship_view/v_view_yaw" output="vjoy:1:button:17" />
+      <bind action="spaceship_view/v_view_yaw_left" output="vjoy:1:button:14" />
+      <bind action="spaceship_view/v_view_yaw_right" output="vjoy:1:button:16" />
+      <bind action="spaceship_view/v_view_zoom_in" output="vjoy:1:button:23" />
+      <bind action="spaceship_view/v_view_zoom_out" output="vjoy:1:button:24" />
+    </game>
+  </game-bindings>
+  <scripts>
+    <script id="00000000-0000-4000-9000-0000000000f5" language="lua">
+      <property type="string">
+        <name>name</name>
+        <value>Sample script</value>
+      </property>
+      <code>log("sample")</code>
+    </script>
+  </scripts>
+</profile>

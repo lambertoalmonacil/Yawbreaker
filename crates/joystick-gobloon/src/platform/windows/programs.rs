@@ -37,6 +37,39 @@ fn process_path(pid: u32) -> Option<PathBuf> {
     }
 }
 
+/// Whether process `pid` runs with administrator rights. Windows keeps the token of such a process
+/// from one without them: refused counts as yes.
+pub(super) fn elevated(pid: u32) -> Option<bool> {
+    use windows::Win32::Foundation::{E_ACCESSDENIED, HANDLE};
+    use windows::Win32::Security::{
+        GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation,
+    };
+    use windows::Win32::System::Threading::OpenProcessToken;
+    // SAFETY: both handles are checked and closed; the result is written into a local of the size
+    // passed in.
+    unsafe {
+        let process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?;
+        let mut token = HANDLE::default();
+        let opened = OpenProcessToken(process, TOKEN_QUERY, &mut token);
+        let _ = CloseHandle(process);
+        if let Err(e) = opened {
+            return (e.code() == E_ACCESSDENIED).then_some(true);
+        }
+        let mut elevation = TOKEN_ELEVATION::default();
+        let mut len = 0;
+        let read = GetTokenInformation(
+            token,
+            TokenElevation,
+            Some((&raw mut elevation).cast()),
+            size_of::<TOKEN_ELEVATION>() as u32,
+            &mut len,
+        );
+        let _ = CloseHandle(token);
+        read.ok()?;
+        Some(elevation.TokenIsElevated != 0)
+    }
+}
+
 fn window_program(window: HWND) -> Option<Program> {
     let mut pid = 0;
     // SAFETY: plain query of a window handle; `pid` is a valid out pointer.
@@ -185,6 +218,7 @@ mod tests {
     fn this_process_has_its_program_file() {
         let path = process_path(std::process::id()).unwrap();
         assert_eq!(path, std::env::current_exe().unwrap());
+        assert!(elevated(std::process::id()).is_some());
     }
 
     /// By hand: `cargo test -p joystick-gobloon programs -- --ignored --nocapture` prints the

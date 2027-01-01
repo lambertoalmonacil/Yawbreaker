@@ -8,7 +8,7 @@ use crate::settings::{LedDefault, LogLevel, Settings, Theme};
 use crate::style::{self, icon};
 
 /// Joystick Gobloon, the program Yawbreaker is made from; so are the author and the donations.
-const REPO_URL: &str = "https://github.com/lambertoalmonacil/Yawbreaker";
+pub const REPO_URL: &str = "https://github.com/lambertoalmonacil/Yawbreaker";
 const DONATE_URL: &str = "https://www.paypal.com/paypalme/h0userus";
 /// The author's name is not translated.
 const AUTHOR: &str = "Denis Ibragimov";

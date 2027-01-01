@@ -84,17 +84,22 @@ fn cross(a: (Vec2, Vec2), b: (Vec2, Vec2)) -> bool {
 }
 
 /// Where the cards go beside a photo.
-struct Room {
-    height: f32,
+pub(crate) struct Room {
+    pub height: f32,
     /// Where the lines of the left and the right cards bend.
-    bends: [f32; 2],
+    pub bends: [f32; 2],
     /// From a card's top to its line.
-    title: f32,
+    pub title: f32,
 }
 
 /// The column (0 = left) and the top of every card, so that no lines cross where that can be:
 /// from the columns asked for, cards change places or columns while it gets better.
-fn arrange(spots: &[Vec2], heights: &[f32], left: &[bool], room: &Room) -> Vec<(usize, f32)> {
+pub(crate) fn arrange(
+    spots: &[Vec2],
+    heights: &[f32],
+    left: &[bool],
+    room: &Room,
+) -> Vec<(usize, f32)> {
     let tops = |column: &[usize]| {
         let wants: Vec<(f32, f32)> = column
             .iter()
@@ -493,11 +498,11 @@ type Bindings<'a> = (
 
 /// What the picture needs of the controller's device plugin.
 pub(super) struct Pictured {
-    id: String,
+    pub(super) id: String,
     /// Id and name of each.
     views: Vec<(String, String)>,
-    controls: Vec<Control>,
-    inputs: Inputs,
+    pub(super) controls: Vec<Control>,
+    pub(super) inputs: Inputs,
     credit: Option<String>,
 }
 
@@ -545,7 +550,7 @@ impl Pictured {
     }
 
     /// The view a picture opens on: the one picked, else the first.
-    fn view<'a>(&'a self, picked: &'a str) -> &'a str {
+    pub(super) fn view<'a>(&'a self, picked: &'a str) -> &'a str {
         let mut ids = self.views.iter().map(|(id, _)| id.as_str());
         ids.clone()
             .find(|id| *id == picked)
@@ -564,9 +569,17 @@ impl Pictured {
     }
 }
 
+/// A view's name ("Front"), translated when it is a common one.
+pub(crate) fn view_name(i18n: &I18n, name: &str) -> String {
+    let key = format!("view-{}", name.to_lowercase());
+    Some(i18n.tr(&key))
+        .filter(|l| *l != key)
+        .unwrap_or_else(|| name.to_string())
+}
+
 /// A control's name: translated when it is a common one ("Trigger",
 /// "Button 7"), else as on the device.
-fn control_name(i18n: &I18n, c: &Control) -> String {
+pub(crate) fn control_name(i18n: &I18n, c: &Control) -> String {
     let key = format!("control-{}", c.id);
     let name = i18n.tr(&key);
     if name != key {
@@ -579,6 +592,24 @@ fn control_name(i18n: &I18n, c: &Control) -> String {
     numbered("Button ", "vjoy-button-n")
         .or_else(|| numbered("Hat ", "vjoy-hat-n"))
         .unwrap_or_else(|| c.name.clone())
+}
+
+/// What the binding with action `root` does in short: its note, else its actions.
+pub(crate) fn root_text(
+    i18n: &I18n,
+    root: &Action,
+    index: &HashMap<&str, &Action>,
+    vjoy_names: &HashMap<u32, String>,
+) -> Option<String> {
+    description(root).or_else(|| {
+        let names: Vec<String> = root
+            .child_ids()
+            .into_iter()
+            .filter_map(|id| index.get(id))
+            .map(|a| short_chip(&chip_text(i18n, a, vjoy_names)).to_string())
+            .collect();
+        (!names.is_empty()).then(|| names.join(" + "))
+    })
 }
 
 impl DevicesView {
@@ -608,16 +639,46 @@ impl DevicesView {
         bound: Bound,
         index: &HashMap<&str, &Action>,
     ) -> Option<String> {
-        let root = bound.root(index)?;
-        description(root).or_else(|| {
-            let names: Vec<String> = root
-                .child_ids()
-                .into_iter()
-                .filter_map(|id| index.get(id))
-                .map(|a| short_chip(&chip_text(i18n, a, &self.vjoy_names)).to_string())
-                .collect();
-            (!names.is_empty()).then(|| names.join(" + "))
-        })
+        root_text(i18n, bound.root(index)?, index, &self.vjoy_names)
+    }
+
+    /// Makes a sheet to print of picture `id`: what each control does in the mode shown.
+    fn print(
+        &self,
+        ui: &egui::Ui,
+        i18n: &I18n,
+        id: &str,
+        rows: &std::collections::BTreeMap<Key, Bound>,
+        index: &HashMap<&str, &Action>,
+    ) {
+        let Some(plugin) = self.pictures.as_ref().and_then(|p| p.store.get(id)) else {
+            return;
+        };
+        let mut title = format!("{} {}", plugin.manifest.brand, plugin.manifest.name);
+        if let Some(mode) = self.mode.as_deref().filter(|m| *m != "Default") {
+            title += &format!(" ({mode})");
+        }
+        let sheet = crate::cheat_sheet::Sheet::new(i18n, plugin, &title, |input| {
+            let bound = rows.get(&key_of(input)).copied().unwrap_or(Bound::None);
+            self.input_text(i18n, bound, index).into_iter().collect()
+        });
+        if let Some(sheet) = sheet {
+            crate::cheat_sheet::save(ui.ctx(), sheet, &title);
+        }
+    }
+
+    /// The sides of a controller with more than one picture.
+    pub(super) fn view_tabs(&mut self, ui: &mut egui::Ui, i18n: &I18n, shown: &Pictured) {
+        if shown.views.len() > 1 {
+            ui.horizontal(|ui| {
+                for (id, name) in &shown.views {
+                    let on = shown.view(&self.picture_side) == id;
+                    if ui.selectable_label(on, view_name(i18n, name)).clicked() {
+                        self.picture_side = id.clone();
+                    }
+                }
+            });
+        }
     }
 
     /// The picture with its cards, saying what each input does in the profile (`bound`: the inputs'
@@ -634,21 +695,14 @@ impl DevicesView {
         // Height to fit in.
         room: f32,
     ) -> Option<Key> {
-        if shown.views.len() > 1 {
-            ui.horizontal(|ui| {
-                for (id, name) in &shown.views {
-                    let key = format!("view-{}", name.to_lowercase());
-                    let label = Some(i18n.tr(&key)).filter(|l| *l != key);
-                    let on = shown.view(&self.picture_side) == id;
-                    if ui
-                        .selectable_label(on, label.as_ref().unwrap_or(name))
-                        .clicked()
-                    {
-                        self.picture_side = id.clone();
-                    }
-                }
-            });
-        }
+        ui.horizontal(|ui| {
+            self.view_tabs(ui, i18n, shown);
+            if let Some((rows, index)) = bound
+                && crate::cheat_sheet::button(ui, i18n)
+            {
+                self.print(ui, i18n, &shown.id, rows, index);
+            }
+        });
         let view = shown.view(&self.picture_side).to_string();
         let (texture, size) = self
             .pictures
@@ -778,7 +832,7 @@ mod tests {
 
     use super::*;
 
-    const GUID: &str = "76b33780-548b-11f1-8003-444553540000";
+    const GUID: &str = "00000000-0000-4000-8000-000000000002";
 
     struct App {
         view: DevicesView,

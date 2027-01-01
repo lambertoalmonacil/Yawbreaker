@@ -18,9 +18,11 @@ use crate::style::{self, icon};
 use gob_core::lanes::Shape;
 
 pub(crate) mod assigned;
+mod correction;
 mod gallery;
 mod picture;
 mod thumbs;
+pub(crate) use picture::{Room, arrange, control_name, root_text, view_name};
 
 const LIVE_WIDTH: f32 = 110.0;
 /// Axis change (of -1..1) that counts as using the axis, like pressing a button.
@@ -184,6 +186,8 @@ pub struct DevicesView {
     /// The controller opened on the Controllers page (plugin id).
     gallery_open: Option<String>,
     gallery_search: String,
+    /// The picture being corrected on the Controllers page.
+    correction: Option<correction::Correction>,
     thumbs: thumbs::Thumbs,
     /// The lane editor's state: made when it is switched on, dropped when off.
     lanes: Option<Box<crate::lanes_view::LanesState>>,
