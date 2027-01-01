@@ -1,149 +1,101 @@
 <p align="center">
-  <img src="assets/icon/Yawbreaker.svg" width="140" alt="Yawbreaker logo">
+  <img src="assets/icon/Yawbreaker.svg" width="120" alt="Yawbreaker logo">
 </p>
 
-# Yawbreaker Mapper
-
-Hides your sticks, creates virtual joysticks and maps one to the other, for Windows. Yawbreaker is a **modified
-version of [Joystick Gobloon](https://github.com/h0useRus/JoystickGobloon)** by Denis Ibragimov (changed since
-December 2026) under the same license, the [GNU GPL 3](LICENSE).
-
-What it changes:
-
-- **Phantom presses**: *Calibration* counts button presses too short for a finger and can ignore them.
-- **Same stick, any USB port**: a controller with a serial number keeps its profiles and calibration.
-- **Recenter**: makes the rest position the center, after asking.
-- Its own settings folder (`%APPDATA%\Yawbreaker`).
-- **Updates**: looks for a new version on every start and asks before installing it.
-- **Controllers page**: pictures of flight and racing controllers with their buttons and axes marked.
-- It adds itself to HidHide's allowed programs only when *Settings > See hidden devices* is switched on.
-
-**Is your controller missing?**
-[Request it here](https://github.com/lambertoalmonacil/Yawbreaker/issues/new?template=0-controller-request.yml) ·
-[Peticiones / Requests](https://github.com/lambertoalmonacil/Yawbreaker/issues?q=is%3Aissue+label%3A%22controller+request%22)
-
-Profiles keep Joystick Gobloon's file format, so both programs open them.
-
-Build: `cargo build --release` gives `target/release/Yawbreaker.exe`. The rest of this page is Joystick Gobloon's own.
-
----
-
-<h1 align="center">Joystick Gobloon</h1>
+<h1 align="center">Yawbreaker</h1>
 
 <p align="center">
-  <b>Device hiding, virtual joysticks and input mapping for Windows and Linux — in one app.</b>
+  <b>See every button of your HOTAS, map it, and hide the real stick from your games. One free app for Windows.</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/lambertoalmonacil/Yawbreaker/releases/latest"><b>Download</b></a> ·
+  <a href="#getting-started"><b>Getting started</b></a> ·
+  <a href="https://github.com/lambertoalmonacil/Yawbreaker/issues/new?template=0-controller-request.yml"><b>Request a controller</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/lambertoalmonacil/Yawbreaker/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/lambertoalmonacil/Yawbreaker?label=release"></a>
-  <a href="https://github.com/lambertoalmonacil/Yawbreaker/actions/workflows/release.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/lambertoalmonacil/Yawbreaker/release.yml?branch=main&label=CI"></a>
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4">
-  <img alt="Linux" src="https://img.shields.io/badge/Linux-AppImage-FCC624">
-  <a href="https://discord.gg/8cd9APqwG4"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
   <a href="LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-green"></a>
 </p>
 
 <p align="center">
-  <a href="https://h0userus.github.io/joystick-gobloon/"><b>Website</b></a> ·
-  <a href="https://github.com/lambertoalmonacil/Yawbreaker/releases/latest"><b>Download</b></a> ·
-  <a href="https://h0userus.github.io/joystick-gobloon/learn.html"><b>Documentation</b></a> ·
-  <a href="https://h0userus.github.io/joystick-gobloon/emulation.html"><b>Virtual devices and hiding</b></a> ·
-  <a href="https://discord.gg/8cd9APqwG4"><b>Discord</b></a>
+  <img src="docs/images/2-x56-throttle.png" width="860" alt="The Controllers page with a Logitech X-56 throttle: every button, switch and axis labelled on its picture">
 </p>
+
+## Why
+
+Flight stick setups often need three programs: one to hide the real stick, one to create a virtual one and one to map
+between them. Yawbreaker puts all three in one window and shows you which button is which on a picture of your
+controller.
+
+## What it does
+
+- **Shows your controller.** Pictures of about 80 sticks, throttles, pedals, panels and wheels with their controls marked.
+- **Ignores phantom presses.** *Calibration* counts button presses too short for a finger and can filter them out.
+- **Maps anything.** Response curves, modes, macros, short and long press, double tap, merged axes, keyboard and mouse.
+- **Hides the real stick**, so the game sees only the virtual one and nothing is pressed twice.
+- **Opens Joystick Gremlin profiles** (R14 and later), so you don't start from zero.
+- **Writes bindings into the game** for Star Citizen, DCS World, Elite Dangerous, MSFS 2020 / 2024, IL-2 Great
+  Battles, War Thunder and X4: Foundations, keeping a backup of the files it replaces.
+- **Switches profile by itself** when a game comes to the front.
+- **Recenters** a stick that no longer rests in the middle, and keeps your setup when you change USB port if the
+  controller has a serial number.
 
 <p align="center">
-  <img src="https://h0userus.github.io/joystick-gobloon/img/vjoy.png" width="860" alt="vJoy page: device tabs, the device editor and the output tester">
+  <img src="docs/images/3-controllers.png" width="49%" alt="The controller gallery">
+  <img src="docs/images/4-profile.png" width="49%" alt="The profile editor with a response curve">
 </p>
-
----
-
-HOTAS players usually run three tools side by side: [HidHide](https://github.com/nefarius/HidHide) to hide the
-physical sticks from games, [vJoy](https://github.com/jshafer817/vJoy) for virtual joysticks, and
-[Joystick Gremlin](https://github.com/WhiteMagic/JoystickGremlin) to map one to the other. **Joystick Gobloon**
-replaces all three user interfaces with one fast, native app written in Rust. It talks to the drivers directly,
-imports Joystick Gremlin profiles and keeps the workflow you know.
-
-## Features
-
-- **Opens Joystick Gremlin profiles** (R14 and later) without losing anything; **Map controls** matches a profile
-  made on another PC to your devices.
-- **Every Gremlin action** — map to vJoy, response curves, tempo, double tap, chain, macros, keyboard and mouse
-  output, merge and split axis, conditions, sounds, text to speech and more — plus modes, undo / redo.
-- **Axis from buttons** (throttle on two buttons, trim on an encoder, detents in steps) and button outputs that
-  hold, pulse, repeat or toggle.
-- **New profile wizard**: name the profile, pick the virtual joystick each stick maps to, and every axis, button
-  and hat is mapped at once.
-- **Modifiers and layers**: hold M1, M2 or both and the same button or axis does something else.
-- **Virtual joysticks and gamepads** configured right in the app; profiles remember the ones they use, and the
-  tester shows which outputs the profile uses and where two inputs fight over one.
-- **Device hiding** with one click on a stick's eye, so games see only the virtual devices.
-- **Game bindings**: read a game's joystick bindings and write the profile's straight into the game's own
-  settings files, with a backup ([supported games](https://h0userus.github.io/joystick-gobloon/game.html)).
-- **Device pictures**: your stick, throttle or pedals on screen with every control lighting up; pictures for VKB,
-  VIRPIL, Honeycomb, Logitech, MOZA and Thrustmaster controllers download with one click, or make your own from a photo
-  ([how](https://h0userus.github.io/joystick-gobloon/devices.html)).
-- **Profile per program**: the profile and mode switch by themselves when a game comes to the front.
-- **Game overlay**: mode, layer, the action just run, latency and voice status on top of the game.
-- **Voice commands**: hold a push-to-talk button and say a phrase; recognized offline on your PC
-  ([how](https://h0userus.github.io/joystick-gobloon/voice.html)).
-- **Stream Deck and touch panels**: keys and faders sent over OSC (Stream Deck through Bitfocus Companion) work
-  like joystick buttons and axes, and profiles can send the mode back to the keys
-  ([how](https://h0userus.github.io/joystick-gobloon/panels.html)).
-- **Lua scripts**: your own logic next to the actions, like Joystick Gremlin's user scripts, sandboxed
-  ([how](https://h0userus.github.io/joystick-gobloon/scripts.html)).
-- **Input viewer and calibration**, with a jitter filter for worn axes and debounce for bouncing buttons; tray
-  icon, light and dark theme that follow the system, seven languages.
-
-| | Windows 10 / 11 | Linux |
-| --- | --- | --- |
-| Package | Installer (with the drivers) or portable zip, self-updating | AppImage, self-updating |
-| Virtual devices | vJoy joysticks | uinput joysticks and Xbox-style gamepads |
-| Device hiding | HidHide, for every program | System Gobloon, for every program (or exclusive reading while the app runs) |
-
-Everything else — every action with a picture of its editor, Windows and Linux differences, the FAQ — is on the
-[website](https://h0userus.github.io/joystick-gobloon/).
 
 ## Getting started
 
-**Windows 10 / 11 (x64):** download the installer from the
-[latest release](https://github.com/lambertoalmonacil/Yawbreaker/releases/latest) (or the portable zip). It installs the
-signed **HidHide** and **vJoy 2.1.9.1** drivers when they are missing. Import your Joystick Gremlin profile (use
-**Map controls** on the Devices page if it was made on another PC) or start one with the **wizard** (the wand
-button), hide your sticks and press **Activate** (▶).
+1. Download `Yawbreaker-<version>-setup.exe` from the
+   [latest release](https://github.com/lambertoalmonacil/Yawbreaker/releases/latest). It installs the vJoy and HidHide
+   drivers if they are missing. There is also a portable zip.
+2. Open your Joystick Gremlin profile, or press **Wizard** to make a new one.
+3. Hide your sticks with the eye button and press **Activate**.
 
-**Linux (x86_64):** download `Yawbreaker-<version>-x86_64.AppImage`, make it executable (Properties →
-Executable as Program, or `chmod +x`) and start it. Click **Install** on the System Gobloon banner and enter your
-password once, then import your profile or use the wizard as above.
+The installer is **not signed**, so Windows SmartScreen may warn you: *More info → Run anyway*. Each file is built by
+GitHub Actions from the code in this repository.
 
-Code signing through SignPath is being set up ([code signing policy](docs/CODE_SIGNING.md)); until then Windows
-SmartScreen may warn on the first start: *More info → Run anyway*.
+There is also a Linux AppImage. Nobody has confirmed yet that it works on a real PC, so reports are welcome.
 
-> **Status:** 1.0 — stable. Bugs and ideas are welcome in [issues](https://github.com/lambertoalmonacil/Yawbreaker/issues)
-> and on [Discord](https://discord.gg/8cd9APqwG4).
+## What has been tested
+
+Only the **Logitech / Saitek X-56** has been tested on real hardware by the author. The other controllers were placed
+from public sources, so a button may be in the wrong spot.
+**If you own one, [tell me what is wrong](https://github.com/lambertoalmonacil/Yawbreaker/issues/new?template=1-bug.yml)**:
+it is the most useful thing you can do for the project.
+
+## Built on Joystick Gobloon
+
+Yawbreaker is a modified version of [Joystick Gobloon](https://github.com/h0useRus/JoystickGobloon) by Denis
+Ibragimov, changed since December 2026. The mapping engine, the game bindings and much more are their work. Its
+[documentation](https://h0userus.github.io/joystick-gobloon/learn.html) explains most of what you see here, and
+both programs open each other's profiles. Please report Yawbreaker problems
+[here](https://github.com/lambertoalmonacil/Yawbreaker/issues), not to Joystick Gobloon.
+
+Yawbreaker adds the Controllers page, the phantom press filter, recentering, keystroke recording for macros, profiles
+that survive a change of USB port and its own look.
 
 ## Building from source
-
-Rust is pinned in [`rust-toolchain.toml`](rust-toolchain.toml).
 
 ```sh
 cargo run -p joystick-gobloon        # debug build
 cargo test --workspace
 ```
 
-## Contributing
-
-Bug reports, ideas, controller pictures, translations and code are all welcome. The
-[contribution guide](.github/CONTRIBUTING.md) explains how, in a few minutes, and most of it needs no programming.
+`cargo build --release` gives `target/release/Yawbreaker.exe`. Rust is pinned in
+[`rust-toolchain.toml`](rust-toolchain.toml). See the [contribution guide](.github/CONTRIBUTING.md).
 
 ## Credits
 
-Built on [HidHide](https://github.com/nefarius/HidHide) by Benjamin Höglinger-Stelzer (Nefarius),
-[vJoy](https://github.com/shauleiz/vJoy) by Shaul Eizikovich (signed 2.1.9.1 build by
-[Justin Shafer](https://github.com/jshafer817/vJoy)) and
-[Joystick Gremlin](https://github.com/WhiteMagic/JoystickGremlin) by Lionel Ott.
-Voice commands are recognized by [tinyasr](https://github.com/dkaraush/tinyasr) by dkaraush.
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org)
-([code signing policy](docs/CODE_SIGNING.md)).
+[HidHide](https://github.com/nefarius/HidHide) by Benjamin Höglinger-Stelzer (Nefarius),
+[vJoy](https://github.com/shauleiz/vJoy) by Shaul Eizikovich (2.1.9.1 build by
+[Justin Shafer](https://github.com/jshafer817/vJoy)), [Joystick Gremlin](https://github.com/WhiteMagic/JoystickGremlin)
+by Lionel Ott and [tinyasr](https://github.com/dkaraush/tinyasr) by dkaraush. Product pictures belong to their
+manufacturers. Yawbreaker is not affiliated with any of them.
 
 ## License
 

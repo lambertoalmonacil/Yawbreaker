@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for taking the time! A few details help a lot to find the cause quickly.
-        Not sure it is a bug? Asking on [Discord](https://discord.gg/8cd9APqwG4) first is fine too.
+        Not sure it is a bug? Ask here anyway. A control in the wrong place on a picture counts too.
   - type: input
     id: version
     attributes:
