@@ -5,6 +5,7 @@ fn release(tag: &str, prerelease: bool) -> GhRelease {
         tag_name: tag.into(),
         prerelease,
         draft: false,
+        body: None,
         assets: vec![GhAsset {
             name: format!("Yawbreaker-{}-setup.exe", tag.trim_start_matches('v')),
             browser_download_url: String::new(),
@@ -81,12 +82,25 @@ fn channels_pick_the_newest_release_they_take() {
 }
 
 #[test]
+fn notes_are_what_is_new_without_how_to_install() {
+    let body = "## What's new\r\n\r\n- **Pads:** see [the page](https://x.y/z) [now]\r\n\r\n\
+                Start it first.\r\n\r\n## How to install\r\n\r\n- Download it\r\n";
+    assert_eq!(
+        notes(body),
+        ["- **Pads:** see the page [now]", "Start it first."]
+    );
+    assert_eq!(notes("Just a line"), ["Just a line"]);
+    assert!(notes("").is_empty());
+}
+
+#[test]
 fn a_new_version_found_on_start_asks_before_downloading() {
     use egui_kittest::kittest::Queryable;
     let i18n = I18n::new(crate::LANGUAGES, None);
     let found = || {
         State::Available(Release {
             version: Version::parse("99.0.0").unwrap(),
+            notes: notes("## What's new\n\n- A new thing"),
             asset: release("v99.0.0", false).assets.remove(0),
         })
     };
@@ -521,6 +535,7 @@ fn downloads_and_unpacks_a_release() {
     assert!(asset.digest.is_some(), "GitHub gives the digest");
     let release = Release {
         version: Version::parse("1.4.0").unwrap(),
+        notes: Vec::new(),
         asset,
     };
     let Prepared::Portable(dir) = prepare(&release).unwrap() else {

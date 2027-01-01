@@ -39,6 +39,9 @@ struct GhRelease {
     prerelease: bool,
     #[serde(default)]
     draft: bool,
+    /// The release notes, in Markdown.
+    #[serde(default)]
+    body: Option<String>,
     #[serde(default)]
     assets: Vec<GhAsset>,
 }
@@ -55,6 +58,8 @@ struct GhAsset {
 #[derive(Clone)]
 pub struct Release {
     pub version: Version,
+    /// What is new, a paragraph or list entry each; empty when GitHub did not tell.
+    notes: Vec<String>,
     asset: GhAsset,
 }
 
@@ -197,7 +202,7 @@ impl Updater {
         }
     }
 
-    /// The notice of a new version found on start: update now or later.
+    /// The notice of a new version: what is new in it, update now or later.
     pub fn dialog(&mut self, ctx: &egui::Context, i18n: &I18n) {
         let State::Available(release) = &self.state else {
             return;
@@ -212,6 +217,24 @@ impl Updater {
             let title = i18n.trf("update-available", &[("version", version.into())]);
             style::dialog_title(ui, Some((icon::GIFT, None)), &title);
             ui.label(i18n.trf("update-ask", &[("current", crate::VERSION.into())]));
+            ui.add_space(12.0);
+            ui.horizontal(|ui| {
+                if !release.notes.is_empty() {
+                    ui.strong(i18n.tr("update-notes"));
+                }
+                let page = format!("{PAGES}/tag/v{}", release.version);
+                ui.hyperlink_to(i18n.tr("update-notes-page"), &page)
+                    .on_hover_text(&page);
+            });
+            egui::ScrollArea::vertical()
+                // The buttons stay within a low window.
+                .max_height((ui.ctx().content_rect().height() - 320.0).clamp(60.0, 260.0))
+                .show(ui, |ui| {
+                    for line in &release.notes {
+                        ui.add_space(4.0);
+                        note_line(ui, line);
+                    }
+                });
             let install = format!("{}  {}", icon::DOWNLOAD_SIMPLE, i18n.tr("update-install"));
             let buttons = [
                 style::DialogButton::primary(install),
@@ -305,9 +328,62 @@ impl Updater {
             )
             .clicked()
         {
-            self.check(ui.ctx(), false, channel);
+            // Found one: the dialog tells what is new in it.
+            self.check(ui.ctx(), enabled(), channel);
         }
     }
+}
+
+/// What is new according to a release's notes: the part under their first heading (the next ones
+/// are about installing), links as their text.
+fn notes(body: &str) -> Vec<String> {
+    body.trim_start()
+        .lines()
+        .enumerate()
+        .take_while(|(i, l)| *i == 0 || !l.starts_with('#'))
+        .map(|(_, l)| l.trim())
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .map(without_links)
+        .collect()
+}
+
+/// `[text](address)` -> `text`.
+fn without_links(line: &str) -> String {
+    let mut out = String::new();
+    let mut rest = line;
+    while let Some((before, link)) = rest.split_once('[') {
+        out.push_str(before);
+        match link.split_once("](").map(|(t, l)| (t, l.split_once(')'))) {
+            Some((text, Some((_, after)))) => {
+                out.push_str(text);
+                rest = after;
+            }
+            _ => {
+                out.push('[');
+                rest = link;
+            }
+        }
+    }
+    out + rest
+}
+
+/// A line of [`notes`]: a list entry gets a bullet, `**text**` is strong.
+fn note_line(ui: &mut egui::Ui, line: &str) {
+    let text = match line.strip_prefix("- ") {
+        Some(entry) => format!("•  {entry}"),
+        None => line.to_string(),
+    };
+    let mut job = egui::text::LayoutJob::default();
+    for (i, part) in text.replace('`', "").split("**").enumerate() {
+        let color = if i % 2 == 1 {
+            ui.visuals().strong_text_color()
+        } else {
+            ui.visuals().text_color()
+        };
+        let font = egui::TextStyle::Body.resolve(ui.style());
+        job.append(part, 0.0, egui::TextFormat::simple(font, color));
+    }
+    ui.label(job);
 }
 
 /// The HTTP client for GitHub (updates, device plugins).
@@ -412,7 +488,11 @@ fn from_pages(
             name,
             digest: Some(format!("sha256:{digest}")),
         };
-        return Ok(Some(Release { version, asset }));
+        return Ok(Some(Release {
+            version,
+            notes: Vec::new(),
+            asset,
+        }));
     }
     Ok(None)
 }
@@ -479,10 +559,14 @@ fn newest(
             if asset.is_none() {
                 log::debug!("update: release {version} has no *{suffix} (yet)");
             }
-            Some((version, asset?))
+            Some(Release {
+                version,
+                notes: notes(&r.body.unwrap_or_default()),
+                asset: asset?,
+            })
         })
-        .max_by(|a, b| a.0.cmp(&b.0));
-    Ok(best.map(|(version, asset)| Release { version, asset }))
+        .max_by(|a, b| a.version.cmp(&b.version));
+    Ok(best)
 }
 
 /// Downloads (and for portable copies unpacks) the update into a temporary folder.
