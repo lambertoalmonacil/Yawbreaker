@@ -202,6 +202,7 @@ impl DevicesView {
                 ui.label(RichText::new(i18n.tr("device-disconnected")).weak());
             }
             self.correction_button(ui, i18n, id);
+            self.test_button(ui, i18n, id, connected.is_some());
         });
         let pictures = self.pictures.get_or_insert_with(Default::default);
         let Some(shown) = pictures.store.get(id).map(Pictured::of) else {
@@ -209,6 +210,10 @@ impl DevicesView {
         };
         if self.correction.as_ref().is_some_and(|c| c.is_for(id)) {
             self.correct(ui, i18n, title, &shown, connected.copied());
+            return;
+        }
+        if self.button_test.as_ref().is_some_and(|t| t.is_for(id)) {
+            self.test_buttons(ui, i18n, title, &shown, connected.copied());
             return;
         }
         // A controller not connected rests.

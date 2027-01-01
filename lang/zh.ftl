@@ -1782,3 +1782,21 @@ ready-open = 打开
 ready-tested = 已在游戏中测试
 ready-untested = 未测试：请先检查
 wizard-own = 或自己创建
+
+# Checking a controller against its picture.
+btest-start = 测试按键
+btest-start-tip = 按提示逐个按下控件：程序会检查它是否与图片一致
+btest-connect = 请连接控制器以进行测试。
+btest-title = 测试按键
+btest-progress = 第 { $n } 个，共 { $total } 个
+btest-press = 按下或移动：
+btest-latched = 图片上标记的那个。如果是已处于该位置的开关，请先拨开再拨回。如有正在运行的配置，请先停止。
+btest-other = 收到的是 { $got }，但图片上是 { $expected }。
+btest-other-yes = 是的，我按对了
+btest-other-no = 重试
+btest-nothing = 没有反应
+btest-skip = 跳过
+btest-back = 返回
+btest-finished = 完成。谢谢！
+btest-right = 与图片一致：{ $n }
+btest-private = 浏览器会打开一个已写好结果的 GitHub 页面。在您阅读并点击那里的按钮之前，不会发送任何内容（需要 GitHub 账号）。其中只包含控制器、其按键、您的备注和程序版本。

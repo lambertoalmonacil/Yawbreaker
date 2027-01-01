@@ -18,6 +18,7 @@ use crate::style::{self, icon};
 use gob_core::lanes::Shape;
 
 pub(crate) mod assigned;
+mod button_test;
 mod correction;
 mod gallery;
 mod picture;
@@ -188,6 +189,8 @@ pub struct DevicesView {
     gallery_search: String,
     /// The picture being corrected on the Controllers page.
     correction: Option<correction::Correction>,
+    /// The button test going on in the gallery.
+    button_test: Option<button_test::ButtonTest>,
     thumbs: thumbs::Thumbs,
     /// The lane editor's state: made when it is switched on, dropped when off.
     lanes: Option<Box<crate::lanes_view::LanesState>>,

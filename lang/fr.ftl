@@ -1801,3 +1801,21 @@ ready-open = Ouvrir
 ready-tested = Testé dans le jeu
 ready-untested = Non testé : vérifiez d’abord
 wizard-own = Ou faites le vôtre
+
+# Checking a controller against its picture.
+btest-start = Tester les boutons
+btest-start-tip = Appuyez sur chaque commande demandée : le programme vérifie que c’est celle de l’image
+btest-connect = Branchez la manette pour la tester.
+btest-title = Tester les boutons
+btest-progress = { $n } sur { $total }
+btest-press = Appuyez ou bougez :
+btest-latched = Celle marquée sur l’image. Si c’est un interrupteur déjà dans cette position, déplacez-le puis remettez-le. Arrêtez d’abord le profil actif.
+btest-other = { $got } est arrivé, mais l’image indique { $expected }.
+btest-other-yes = Oui, c’était la bonne commande
+btest-other-no = Réessayer
+btest-nothing = Rien ne se passe
+btest-skip = Passer
+btest-back = Retour
+btest-finished = Terminé. Merci !
+btest-right = Comme sur l’image : { $n }
+btest-private = Votre navigateur ouvre une page GitHub avec le résultat déjà écrit. Rien n’est envoyé avant que vous le lisiez et appuyiez sur le bouton là-bas (il faut un compte GitHub). Elle contient seulement la manette, ses boutons, votre note et la version du programme.

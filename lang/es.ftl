@@ -1801,3 +1801,21 @@ ready-open = Abrir
 ready-tested = Probado en el juego
 ready-untested = Sin probar: compruébalo antes
 wizard-own = O haz el tuyo
+
+# Checking a controller against its picture.
+btest-start = Probar los botones
+btest-start-tip = Pulsa cada control cuando se te pida: el programa comprueba que es el de la imagen
+btest-connect = Conecta el mando para probarlo.
+btest-title = Probar los botones
+btest-progress = { $n } de { $total }
+btest-press = Pulsa o mueve:
+btest-latched = El que está marcado en la imagen. Si es un interruptor que ya está en esa posición, quítalo y vuelve a ponerlo. Si hay un perfil activo, detenlo antes.
+btest-other = Ha llegado { $got }, pero la imagen dice { $expected }.
+btest-other-yes = Sí, he pulsado el correcto
+btest-other-no = Repetir
+btest-nothing = No pasa nada
+btest-skip = Saltar
+btest-back = Atrás
+btest-finished = Terminado. ¡Gracias!
+btest-right = Como en la imagen: { $n }
+btest-private = Se abre una página de GitHub en tu navegador con el resultado ya escrito. No se envía nada hasta que lo leas y pulses el botón allí (necesitas una cuenta de GitHub). Solo lleva el mando, sus botones, tu nota y la versión del programa.

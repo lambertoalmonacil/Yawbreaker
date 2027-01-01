@@ -15,6 +15,7 @@ body:
       options:
         - Share a picture I made
         - Fix a picture (wrong button, control in the wrong place)
+        - Report a button test (Yawbreaker fills it in)
     validations:
       required: true
   - type: input

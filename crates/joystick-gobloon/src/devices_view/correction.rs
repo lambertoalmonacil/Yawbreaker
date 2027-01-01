@@ -118,26 +118,30 @@ impl Correction {
         text + &format!("\nYawbreaker {}\n", crate::VERSION)
     }
 
-    /// The issue form filled in; `None` when it is too long for an address.
     fn url(&self, name: &str) -> Option<String> {
-        let fields = [
-            ("template", FORM.to_string()),
-            ("title", format!("[Picture] {name}")),
-            ("kind", FORM_KIND.to_string()),
-            ("name", name.to_string()),
-            ("files", self.report()),
-        ];
-        let query: Vec<String> = fields
-            .iter()
-            .map(|(key, value)| format!("{key}={}", encoded(value)))
-            .collect();
-        let url = format!(
-            "{}/issues/new?{}",
-            crate::settings_view::REPO_URL,
-            query.join("&")
-        );
-        (url.len() <= URL_MAX).then_some(url)
+        issue_url(FORM_KIND, name, self.report())
     }
+}
+
+/// The issue form filled in; `None` when it is too long for an address.
+pub(super) fn issue_url(kind: &str, name: &str, report: String) -> Option<String> {
+    let fields = [
+        ("template", FORM.to_string()),
+        ("title", format!("[Picture] {name}")),
+        ("kind", kind.to_string()),
+        ("name", name.to_string()),
+        ("files", report),
+    ];
+    let query: Vec<String> = fields
+        .iter()
+        .map(|(key, value)| format!("{key}={}", encoded(value)))
+        .collect();
+    let url = format!(
+        "{}/issues/new?{}",
+        crate::settings_view::REPO_URL,
+        query.join("&")
+    );
+    (url.len() <= URL_MAX).then_some(url)
 }
 
 fn place_of(c: &Control) -> (String, Spot) {
@@ -166,6 +170,7 @@ impl DevicesView {
             .on_hover_text(i18n.tr("correct-start-tip"))
             .clicked()
         {
+            self.button_test = None;
             self.correction = (!on).then(|| Correction::new(id));
         }
     }
@@ -205,6 +210,24 @@ impl DevicesView {
         self.correction = (!close).then_some(c);
     }
 
+    /// The bare picture `view` filling the room left: where it is, its scale and the area.
+    pub(super) fn photo(
+        &mut self,
+        ui: &mut egui::Ui,
+        shown: &Pictured,
+        view: &str,
+        sense: Sense,
+    ) -> Option<(Rect, f32, egui::Response)> {
+        let pictures = self.pictures.get_or_insert_with(Default::default);
+        let (texture, size) = pictures.picture(ui.ctx(), &shown.id, view)?;
+        let room = ui.available_size();
+        let scale = (room.x / size.x).min(room.y / size.y).max(0.05);
+        let (area, response) = ui.allocate_exact_size(room, sense);
+        let photo = Rect::from_center_size(area.center(), size * scale);
+        egui::Image::new(&texture).paint_at(ui, photo);
+        Some((photo, scale, response))
+    }
+
     fn correction_picture(
         &mut self,
         ui: &mut egui::Ui,
@@ -213,18 +236,12 @@ impl DevicesView {
         c: &mut Correction,
     ) {
         let view = shown.view(&self.picture_side).to_string();
-        let pictures = self.pictures.get_or_insert_with(Default::default);
-        let Some((texture, size)) = pictures.picture(ui.ctx(), &shown.id, &view) else {
+        let Some((photo, scale, response)) = self.photo(ui, shown, &view, Sense::click()) else {
             return;
         };
-        let room = ui.available_size();
-        let scale = (room.x / size.x).min(room.y / size.y).max(0.05);
-        let (area, response) = ui.allocate_exact_size(room, Sense::click());
         response.widget_info(|| {
             egui::WidgetInfo::labeled(egui::Role::Button, true, i18n.tr("correct-picture"))
         });
-        let photo = Rect::from_center_size(area.center(), size * scale);
-        egui::Image::new(&texture).paint_at(ui, photo);
         let on_screen = |at: [f32; 2]| photo.min + Vec2::from(at) * scale;
         let pointer = response.interact_pointer_pos().or(response.hover_pos());
         let near = pointer.and_then(|p| {
@@ -239,7 +256,7 @@ impl DevicesView {
         });
 
         let accent = style::accent(ui);
-        let painter = ui.painter_at(area);
+        let painter = ui.painter_at(response.rect);
         let (ink, back) = (
             ui.visuals().strong_text_color(),
             ui.visuals().extreme_bg_color.gamma_multiply(0.6),

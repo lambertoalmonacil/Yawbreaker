@@ -1782,3 +1782,21 @@ ready-open = 열기
 ready-tested = 게임에서 확인됨
 ready-untested = 미확인: 먼저 확인하세요
 wizard-own = 또는 직접 만들기
+
+# Checking a controller against its picture.
+btest-start = 버튼 테스트
+btest-start-tip = 요청할 때마다 해당 조작을 누르세요. 그림과 같은지 프로그램이 확인합니다
+btest-connect = 테스트하려면 컨트롤러를 연결하세요.
+btest-title = 버튼 테스트
+btest-progress = { $total }개 중 { $n }번째
+btest-press = 누르거나 움직이세요:
+btest-latched = 그림에 표시된 조작입니다. 이미 그 위치에 있는 스위치라면 다른 위치로 옮겼다가 되돌리세요. 실행 중인 프로필이 있으면 먼저 중지하세요.
+btest-other = { $got }이(가) 들어왔지만 그림에는 { $expected }(으)로 되어 있습니다.
+btest-other-yes = 네, 맞는 것을 눌렀습니다
+btest-other-no = 다시 시도
+btest-nothing = 반응 없음
+btest-skip = 건너뛰기
+btest-back = 뒤로
+btest-finished = 끝났습니다. 감사합니다!
+btest-right = 그림과 같음: { $n }
+btest-private = 결과가 작성된 GitHub 페이지가 브라우저에서 열립니다. 내용을 읽고 그곳에서 버튼을 누르기 전에는 아무것도 전송되지 않습니다(GitHub 계정 필요). 컨트롤러, 버튼, 메모, 프로그램 버전만 들어 있습니다.

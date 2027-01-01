@@ -1801,3 +1801,21 @@ ready-open = Open
 ready-tested = Tested in the game
 ready-untested = Not tested: check it first
 wizard-own = Or make your own
+
+# Checking a controller against its picture.
+btest-start = Test the buttons
+btest-start-tip = Press each control when asked: the program checks that it is the one on the picture
+btest-connect = Connect the controller to test it.
+btest-title = Test the buttons
+btest-progress = { $n } of { $total }
+btest-press = Press or move:
+btest-latched = The one marked on the picture. If it is a switch already in that position, move it away and back. Stop the profile first if one is running.
+btest-other = { $got } arrived, but the picture says { $expected }.
+btest-other-yes = Yes, I pressed the right one
+btest-other-no = Try again
+btest-nothing = Nothing happens
+btest-skip = Skip
+btest-back = Back
+btest-finished = Finished. Thank you!
+btest-right = As on the picture: { $n }
+btest-private = Your browser opens a GitHub page with the result already written. Nothing is sent until you read it and press the button there (you need a GitHub account). It holds only the controller, its buttons, your note and the program's version.

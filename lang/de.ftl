@@ -1801,3 +1801,21 @@ ready-open = Öffnen
 ready-tested = Im Spiel getestet
 ready-untested = Nicht getestet: erst prüfen
 wizard-own = Oder mach dein eigenes
+
+# Checking a controller against its picture.
+btest-start = Tasten testen
+btest-start-tip = Drücke jedes Bedienelement, wenn du gefragt wirst: Das Programm prüft, ob es das auf dem Bild ist
+btest-connect = Schließe den Controller an, um ihn zu testen.
+btest-title = Tasten testen
+btest-progress = { $n } von { $total }
+btest-press = Drücke oder bewege:
+btest-latched = Das auf dem Bild markierte. Ist es ein Schalter, der schon so steht, stelle ihn weg und wieder zurück. Halte zuerst ein laufendes Profil an.
+btest-other = { $got } kam an, aber auf dem Bild steht { $expected }.
+btest-other-yes = Ja, ich habe das richtige gedrückt
+btest-other-no = Noch einmal
+btest-nothing = Nichts passiert
+btest-skip = Überspringen
+btest-back = Zurück
+btest-finished = Fertig. Danke!
+btest-right = Wie auf dem Bild: { $n }
+btest-private = Dein Browser öffnet eine GitHub-Seite mit dem fertigen Ergebnis. Nichts wird gesendet, bevor du es liest und dort auf die Schaltfläche drückst (du brauchst ein GitHub-Konto). Es enthält nur den Controller, seine Tasten, deine Notiz und die Programmversion.
