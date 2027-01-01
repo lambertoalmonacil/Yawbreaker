@@ -5,7 +5,11 @@ edition.workspace = true
 license.workspace = true
 
 [target.'cfg(windows)'.dependencies]
+gob-core.workspace = true
+gob-vigem.workspace = true
 gob-vjoy.workspace = true
+serde.workspace = true
+toml.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gob-core.workspace = true
@@ -17,3 +21,6 @@ toml.workspace = true
 
 [target.'cfg(target_os = "linux")'.dev-dependencies]
 libc.workspace = true
+
+[target.'cfg(windows)'.dev-dependencies]
+gob-input.workspace = true

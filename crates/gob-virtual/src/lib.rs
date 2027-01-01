@@ -118,6 +118,17 @@ pub struct Capabilities {
     /// Devices exist all the time, not only while acquired (a profile runs or a test holds
     /// them): games see them from their start.
     pub persistent: bool,
+    /// The driver gamepads need besides the backend's own; they exist only while acquired.
+    /// `None`: no further one.
+    pub gamepad_driver: Option<GamepadDriver>,
+}
+
+/// A driver the user may have to install.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct GamepadDriver {
+    pub name: &'static str,
+    /// Its official download page.
+    pub url: &'static str,
 }
 
 /// No backend: nothing can be configured.
@@ -132,6 +143,7 @@ pub const NO_CAPABILITIES: Capabilities = Capabilities {
     needs_admin: false,
     custom_names: false,
     persistent: false,
+    gamepad_driver: None,
 };
 
 /// Vendor id of our virtual joysticks (vJoy's too).
@@ -314,7 +326,7 @@ pub trait Backend: Send + Sync {
     /// Applies a change; may ask the user for administrator rights and waits for that.
     /// Blocking: call it off the GUI thread.
     fn apply(&self, change: &Change) -> Result<Outcome, String>;
-    /// Every configured gamepad.
+    /// Every configured gamepad; `Status::Missing` while their driver is.
     fn gamepads(&self) -> Vec<GamepadInfo> {
         Vec::new()
     }
@@ -537,16 +549,16 @@ pub fn capabilities() -> Capabilities {
     return NO_CAPABILITIES;
 }
 
-/// How the input device named `device_name` maps to gamepad controls, when it is one of this
-/// backend's virtual gamepads.
-pub fn gamepad_inputs(device_name: &str) -> Option<GamepadInputs> {
+/// How the input device named `device_name` at `hid_path` maps to gamepad controls, when it is
+/// one of this backend's virtual gamepads.
+pub fn gamepad_inputs(device_name: &str, hid_path: &str) -> Option<GamepadInputs> {
+    let _ = (device_name, hid_path);
     #[cfg(target_os = "linux")]
     return linux::gamepad_inputs(device_name);
-    #[cfg(not(target_os = "linux"))]
-    {
-        let _ = device_name;
-        None
-    }
+    #[cfg(windows)]
+    return windows::gamepads::inputs(hid_path);
+    #[cfg(not(any(windows, target_os = "linux")))]
+    None
 }
 
 /// Which of `devices` (the backend's [`Backend::devices`]) the input device at `hid_path` is
@@ -580,7 +592,7 @@ pub fn set_data_dir(dir: &Path) {
     let _ = DATA_DIR.set(dir.to_path_buf());
 }
 
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+#[cfg_attr(not(any(windows, target_os = "linux")), allow(dead_code))]
 fn data_dir() -> Option<PathBuf> {
     DATA_DIR.get().cloned()
 }

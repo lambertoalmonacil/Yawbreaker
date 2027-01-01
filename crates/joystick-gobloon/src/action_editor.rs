@@ -1971,12 +1971,16 @@ impl Editor<'_> {
         ui.label(RichText::new(self.i18n.tr("voice-input-hint")).weak());
     }
 
-    /// Note under a gamepad output whose gamepad is not configured.
+    /// Note under a gamepad output whose gamepad is not configured, or cannot work.
     pub(crate) fn gamepad_missing(&self, ui: &mut egui::Ui, gamepad: u32) {
-        if !self.gamepads.iter().any(|g| g.id == gamepad) {
-            let text = self.i18n.trf("gamepad-missing", &[("n", gamepad.into())]);
-            ui.label(RichText::new(format!("{}  {text}", icon::WARNING)).weak());
-        }
+        let text = match self.gamepads.iter().find(|g| g.id == gamepad) {
+            None => self.i18n.trf("gamepad-missing", &[("n", gamepad.into())]),
+            Some(g) if g.status == gob_virtual::Status::Missing => {
+                self.i18n.tr("gamepad-no-driver")
+            }
+            Some(_) => return,
+        };
+        ui.label(RichText::new(format!("{}  {text}", icon::WARNING)).weak());
     }
 
     /// Configured gamepads; without any, every id the system can have.

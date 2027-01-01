@@ -956,10 +956,17 @@ fn split_axis_rescales_halves() {
     r.axis(5, 0.5);
     r.axis(5, -1.0);
     r.axis(5, -0.5);
-    // Upper half 0..1 -> -1..1; lower half -1..0 -> 1..-1.
+    // Upper half 0..1 -> -1..1; lower half -1..0 -> 1..-1. The half the axis is not in rests
+    // at -1 first.
     assert_eq!(
         r.take(),
-        [Out::Axis(2, 0.0), Out::Axis(2, 1.0), Out::Axis(2, 0.0)]
+        [
+            Out::Axis(2, -1.0),
+            Out::Axis(2, 0.0),
+            Out::Axis(2, -1.0),
+            Out::Axis(2, 1.0),
+            Out::Axis(2, 0.0)
+        ]
     );
 }
 
@@ -1581,6 +1588,94 @@ fn map_to_gamepad() {
             Out::PadDpad(1, None),
         ]
     );
+}
+
+/// A stick and throttle as one gamepad: the throttle split at 38 % of its travel into RT above
+/// and LT below, the rudder on LB and RB. At the split and after any jump only one trigger is
+/// pulled at most.
+#[test]
+fn hotas_on_a_gamepad() {
+    let pad = |id: &str, control: &str| {
+        act(
+            id,
+            "map-to-gamepad",
+            &format!(
+                "{}{}{}",
+                prop("int", "gamepad-id", "1"),
+                prop("string", "control", control),
+                prop("bool", "inverted", "False"),
+            ),
+        )
+    };
+    let range = |low: &str, high: &str| {
+        format!(
+            "<virtual-button><lower-limit>{low}</lower-limit><upper-limit>{high}</upper-limit>\
+             <axis-button-direction>anywhere</axis-button-direction></virtual-button>"
+        )
+    };
+    let split = act(
+        "split",
+        "split-axis",
+        &format!(
+            "{}<lower-actions><action-id>lt</action-id></lower-actions>\
+             <upper-actions><action-id>rt</action-id></upper-actions>",
+            prop("float", "split-value", "-0.24")
+        ),
+    );
+    let xml = format!(
+        r#"<profile app="Gobloon" version="1"><inputs>{}</inputs><settings/><library>{}</library>
+        <modes><mode>Default</mode></modes></profile>"#,
+        [
+            input("axis", 1, "Default", "r1", ""),
+            input("axis", 2, "Default", "r2", &range("-1.0", "-0.4")),
+            input("axis", 3, "Default", "r3", &range("0.4", "1.0")),
+        ]
+        .concat(),
+        [
+            root("r1", &["split"]),
+            root("r2", &["lb"]),
+            root("r3", &["rb"]),
+            split,
+            pad("lt", "lt"),
+            pad("rt", "rt"),
+            pad("lb", "lb"),
+            pad("rb", "rb"),
+        ]
+        .concat()
+    );
+    let p = gob_gremlin::from_str(&xml).unwrap();
+    let mut e = Engine::new(&p, &HashMap::new());
+    let mut out = Recorder::default();
+    let mut state = HashMap::from([("lt", 0.0), ("rt", 0.0), ("lb", 0.0), ("rb", 0.0)]);
+    let mut at = |axis: u32, v: f32| {
+        e.process(
+            &InputKey::new(DEV, InputKind::Axis, axis),
+            Value::Axis(v),
+            Instant::now(),
+            &mut out,
+        );
+        for o in out.0.drain(..) {
+            let Out::Pad(1, control, value) = o else {
+                panic!("{o:?}")
+            };
+            state.insert(control, value);
+        }
+        ["lt", "rt", "lb", "rb"].map(|c| state[c])
+    };
+    assert_eq!(at(1, -0.24), [0.0; 4], "at the split: neither");
+    assert_eq!(at(1, 1.0), [0.0, 1.0, 0.0, 0.0], "full throttle");
+    assert_eq!(
+        at(1, -1.0),
+        [1.0, 0.0, 0.0, 0.0],
+        "slammed shut: only the brake"
+    );
+    assert_eq!(at(1, 0.38), [0.0, 0.5, 0.0, 0.0]);
+    assert_eq!(at(1, -0.24), [0.0; 4]);
+    // The rudder's two bumpers.
+    assert_eq!(at(2, -0.5), [0.0, 0.0, 1.0, 0.0]);
+    assert_eq!(at(2, 0.0), [0.0; 4]);
+    assert_eq!(at(3, 0.5), [0.0, 0.0, 0.0, 1.0]);
+    assert_eq!(at(3, 0.0), [0.0; 4]);
 }
 
 /// Macro gamepad steps: a button, a trigger (clamped to 0..1) and the d-pad, 50 ms apart.

@@ -43,6 +43,8 @@ controller.
 - **Switches profile by itself** when a game comes to the front.
 - **Recenters** a stick that no longer rests in the middle, and keeps your setup when you change USB port if the
   controller has a serial number.
+- **Virtual Xbox controllers**, for games that do not accept joysticks. On Windows they need the free ViGEmBus
+  driver, which the installer offers; its makers no longer update it.
 - **Helps when a game does not see your controller**: checks the usual causes and offers fixes.
 - **Shares a profile** as a code to paste, and **prints a button sheet** (PDF) with your controller's picture.
 
@@ -94,7 +96,7 @@ cargo test --workspace
 
 ## Credits
 
-[HidHide](https://github.com/nefarius/HidHide) by Benjamin Höglinger-Stelzer (Nefarius),
+[HidHide](https://github.com/nefarius/HidHide) and [ViGEmBus](https://github.com/nefarius/ViGEmBus) by Benjamin Höglinger-Stelzer (Nefarius),
 [vJoy](https://github.com/shauleiz/vJoy) by Shaul Eizikovich (2.1.9.1 build by
 [Justin Shafer](https://github.com/jshafer817/vJoy)), [Joystick Gremlin](https://github.com/WhiteMagic/JoystickGremlin)
 by Lionel Ott, [x56-throttle-ghosting-fix](https://github.com/Lofwyr-ch/x56-throttle-ghosting-fix) by Lofwyr

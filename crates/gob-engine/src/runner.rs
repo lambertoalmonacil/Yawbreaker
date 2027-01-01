@@ -751,6 +751,12 @@ fn acquire(
     }
     for id in engine.gamepads() {
         if let Entry::Vacant(e) = out.gamepads.entry(id) {
+            // Adding one only notes it down, so a profile just gets the gamepads it writes to.
+            if !virtual_devices.gamepads().iter().any(|g| g.id == id) {
+                virtual_devices
+                    .apply(&gob_virtual::Change::AddGamepad(id))
+                    .map_err(|e| format!("gamepad {id}: {e}"))?;
+            }
             let pad = virtual_devices
                 .acquire_gamepad(id)
                 .map_err(|e| format!("gamepad {id}: {e}"))?;

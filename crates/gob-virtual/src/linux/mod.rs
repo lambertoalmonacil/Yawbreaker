@@ -49,6 +49,7 @@ pub const CAPABILITIES: Capabilities = Capabilities {
     custom_names: true,
     // Made on acquire, gone on release (SystemGobloon keeps them: `service.rs`).
     persistent: false,
+    gamepad_driver: None,
 };
 const GAMEPAD_PREFIX: &str = "GameGob ";
 const CONFIG_FILE: &str = "virtual.gob";

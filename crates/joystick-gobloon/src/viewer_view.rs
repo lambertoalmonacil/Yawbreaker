@@ -690,7 +690,9 @@ impl<'a> Names<'a> {
     fn of(i18n: &'a I18n, info: &DeviceInfo, assigned: Option<&'a Assigned>) -> Self {
         Self {
             i18n,
-            pad: gob_virtual::gamepad_inputs(&info.name),
+            pad: (info.is_own())
+                .then(|| gob_virtual::gamepad_inputs(&info.name, &info.hid_path))
+                .flatten(),
             assigned,
         }
     }

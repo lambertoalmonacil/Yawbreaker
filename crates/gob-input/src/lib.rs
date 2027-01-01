@@ -77,8 +77,8 @@ pub struct DeviceInfo {
     /// gob-lighting's LED control (same path there, compare ignoring case).
     pub hid_path: String,
     /// Set by the backend for Joystick Gobloon's own devices that cannot be told by their ids:
-    /// on Linux the uinput devices at a `phys` starting with "joystick-gobloon/" (a gamepad has
-    /// a real Xbox controller's ids).
+    /// on Linux the uinput devices at a `phys` starting with "joystick-gobloon/", on Windows
+    /// the gamepads gob-vigem holds (a gamepad has a real Xbox controller's ids).
     pub own: bool,
     /// Buttons the device has but the system does not pass on without further access (Linux:
     /// the kernel gives evdev at most 80 buttons; the rest need read access to the raw HID

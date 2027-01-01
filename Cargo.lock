@@ -2137,6 +2137,7 @@ version = "0.6.0"
 dependencies = [
  "gob-osc",
  "gob-uinput",
+ "gob-vigem",
  "libc",
  "log",
  "vigem-client",
@@ -2190,12 +2191,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "gob-vigem"
+version = "0.6.0"
+dependencies = [
+ "log",
+ "vigem-client",
+ "windows",
+]
+
+[[package]]
 name = "gob-virtual"
 version = "0.6.0"
 dependencies = [
  "gob-core",
+ "gob-input",
  "gob-system",
  "gob-uinput",
+ "gob-vigem",
  "gob-vjoy",
  "libc",
  "log",

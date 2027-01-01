@@ -1,5 +1,8 @@
 //! Windows backend: vJoy through gob-vjoy (its driver directly; configuration through the
-//! registry, applied by an elevated copy of the program).
+//! registry, applied by an elevated copy of the program); gamepads through ViGEmBus
+//! (gamepads.rs). Either driver is enough.
+
+pub mod gamepads;
 
 use std::sync::Arc;
 
@@ -16,16 +19,29 @@ pub const CAPABILITIES: Capabilities = Capabilities {
     effects: &vconfig::EFFECTS,
     switchable: true,
     needs_admin: true,
-    // vJoy has no gamepads; XInput ones need a driver of their own.
-    max_gamepads: 0,
+    max_gamepads: gamepads::MAX,
     // One name and product id for every vJoy device, set by its driver.
     custom_names: false,
     persistent: true,
+    // vJoy has no gamepads.
+    gamepad_driver: Some(gamepads::DRIVER),
+};
+
+/// Without vJoy: gamepads only.
+const GAMEPADS_ONLY: Capabilities = Capabilities {
+    name: gamepads::DRIVER.name,
+    max_gamepads: gamepads::MAX,
+    gamepad_driver: Some(gamepads::DRIVER),
+    persistent: true,
+    ..crate::NO_CAPABILITIES
 };
 
 pub fn load() -> Result<Arc<dyn Backend>, Error> {
-    let vjoy = gob_vjoy::VJoy::load().map_err(error)?;
-    Ok(Arc::new(VJoy(vjoy)))
+    match gob_vjoy::VJoy::load() {
+        Ok(vjoy) => Ok(Arc::new(Drivers(Some(vjoy)))),
+        Err(_) if gob_vigem::installed() => Ok(Arc::new(Drivers(None))),
+        Err(e) => Err(error(e)),
+    }
 }
 
 pub fn admin_entry(args: &[String]) -> Option<i32> {
@@ -50,34 +66,45 @@ pub fn joystick_of_input(hid_path: &str, devices: &[DeviceInfo]) -> Option<u32> 
     ids.get(n.checked_sub(1)?).copied()
 }
 
-struct VJoy(Arc<gob_vjoy::VJoy>);
+/// vJoy, when it is installed; the gamepads need nothing kept here.
+struct Drivers(Option<Arc<gob_vjoy::VJoy>>);
 
-impl Backend for VJoy {
+impl Backend for Drivers {
     fn capabilities(&self) -> Capabilities {
-        CAPABILITIES
+        match self.0 {
+            Some(_) => CAPABILITIES,
+            None => GAMEPADS_ONLY,
+        }
     }
 
     fn enabled(&self) -> bool {
-        self.0.enabled()
+        self.0.as_ref().is_none_or(|v| v.enabled())
     }
 
     fn version(&self) -> String {
-        self.0.version()
+        self.0.as_ref().map(|v| v.version()).unwrap_or_default()
     }
 
     fn status(&self, id: u32) -> Status {
-        status(self.0.status(id))
+        (self.0.as_ref()).map_or(Status::Missing, |v| status(v.status(id)))
     }
 
     fn devices(&self) -> Vec<DeviceInfo> {
-        self.0.devices().into_iter().map(info).collect()
+        let devices = self.0.as_ref().map(|v| v.devices()).unwrap_or_default();
+        devices.into_iter().map(info).collect()
     }
 
     fn acquire(&self, id: u32) -> Result<Box<dyn crate::Device>, Error> {
-        Ok(Box::new(Device(self.0.acquire(id).map_err(error)?)))
+        let Some(vjoy) = &self.0 else {
+            return Err(Error::NotInstalled("vJoy driver not found".into()));
+        };
+        Ok(Box::new(Device(vjoy.acquire(id).map_err(error)?)))
     }
 
     fn read_config(&self) -> Result<Vec<DeviceConfig>, String> {
+        if self.0.is_none() {
+            return Ok(Vec::new());
+        }
         let configs = gob_vjoy::descriptor::read_registry()?;
         Ok(configs.into_iter().map(from_vjoy).collect())
     }
@@ -89,13 +116,21 @@ impl Backend for VJoy {
             Change::Delete(id) => vconfigure::Change::Delete(*id),
             Change::Enable(on) => vconfigure::Change::Enable(*on),
             Change::AddGamepad(_) | Change::DeleteGamepad(_) => {
-                return Err("vJoy has no gamepads".into());
+                return gamepads::apply(change).map(|()| Outcome::Done);
             }
         };
         match vconfigure::run_elevated(&exe, &change)? {
             vconfigure::Outcome::Done => Ok(Outcome::Done),
             vconfigure::Outcome::RebootNeeded => Ok(Outcome::RebootNeeded),
         }
+    }
+
+    fn gamepads(&self) -> Vec<crate::GamepadInfo> {
+        gamepads::list()
+    }
+
+    fn acquire_gamepad(&self, id: u32) -> Result<Box<dyn crate::Gamepad>, Error> {
+        gamepads::acquire(id)
     }
 }
 

@@ -51,9 +51,8 @@ fn dinput_state_in_our_layout() {
     assert_eq!(hat, Some(18000));
 }
 
-/// A simulated XInput: per slot the packet number, the pad and its ids.
-#[derive(Default)]
-struct Sim(Mutex<[Option<Slot>; 4]>);
+/// A simulated XInput: per slot the packet number, the pad and its ids; then our own gamepads.
+struct Sim(Mutex<[Option<Slot>; 4]>, Mutex<Option<Vec<(u32, u32)>>>);
 
 /// Packet number, pad, ids.
 type Slot = (u32, Gamepad, (u16, u16));
@@ -81,6 +80,9 @@ impl Runtime for Sim {
     }
     fn ids(&self, slot: u32) -> Option<(u16, u16)> {
         self.0.lock().unwrap()[slot as usize].map(|(_, _, ids)| ids)
+    }
+    fn own(&self) -> Option<Vec<(u32, u32)>> {
+        self.1.lock().unwrap().clone()
     }
 }
 
@@ -116,17 +118,17 @@ fn pressed(pad: &Pad) -> Vec<usize> {
 
 #[test]
 fn simulated_pads_find_their_slots() {
-    let sim = Arc::new(Sim::default());
+    let sim = Arc::new(Sim(Mutex::default(), Mutex::new(Some(Vec::new()))));
     let taken = Arc::<Mutex<HashSet<u32>>>::default();
     sim.plug(0, XBOX_360);
     sim.plug(2, XBOX_ONE);
-    let one = Pad::new(sim.clone(), taken.clone(), &info("one", XBOX_ONE));
-    let other = Pad::new(sim.clone(), taken.clone(), &info("360", XBOX_360));
+    let one = Pad::new(sim.clone(), taken.clone(), &info("one", XBOX_ONE), None);
+    let other = Pad::new(sim.clone(), taken.clone(), &info("360", XBOX_360), None);
     assert_eq!(one.slot(), Some(2), "by its ids, not the first slot");
     assert_eq!(other.slot(), Some(0));
     assert_eq!(one.state.info.axes, AXES, "our layout");
     assert_eq!((one.state.info.buttons, one.state.info.hats), (BUTTONS, 1));
-    let third = Pad::new(sim.clone(), taken.clone(), &info("3rd", XBOX_ONE));
+    let third = Pad::new(sim.clone(), taken.clone(), &info("3rd", XBOX_ONE), None);
     assert_eq!(third.slot(), None, "both slots are taken");
     drop(other);
     assert_eq!(
@@ -136,12 +138,27 @@ fn simulated_pads_find_their_slots() {
     );
 }
 
+/// A real Xbox 360 controller beside our own virtual one: the same ids, never the same slot.
+#[test]
+fn our_gamepad_and_a_real_one_keep_apart() {
+    let sim = Arc::new(Sim(Mutex::default(), Mutex::new(None)));
+    let taken = Arc::<Mutex<HashSet<u32>>>::default();
+    sim.plug(0, XBOX_360);
+    sim.plug(1, XBOX_360);
+    let pad = |name, own| Pad::new(sim.clone(), taken.clone(), &info(name, XBOX_360), own);
+    assert_eq!(pad("real", None).slot(), None, "ours has no known slot yet");
+    *sim.1.lock().unwrap() = Some(vec![(7, 0)]);
+    let real = pad("real", None);
+    let ours = pad("ours", Some(7));
+    assert_eq!((real.slot(), ours.slot()), (Some(1), Some(0)));
+}
+
 #[test]
 fn simulated_pad_reads_reports() {
-    let sim = Arc::new(Sim::default());
+    let sim = Arc::new(Sim(Mutex::default(), Mutex::new(Some(Vec::new()))));
     let taken = Arc::<Mutex<HashSet<u32>>>::default();
     sim.plug(1, XBOX_ONE);
-    let mut pad = Pad::new(sim.clone(), taken.clone(), &info("pad", XBOX_ONE));
+    let mut pad = Pad::new(sim.clone(), taken.clone(), &info("pad", XBOX_ONE), None);
     let no_dinput = || panic!("a paired pad does not read DirectInput");
 
     sim.press(1, 0x1000 | 0x0400, 255);
@@ -165,9 +182,9 @@ fn simulated_pad_reads_reports() {
 
 #[test]
 fn simulated_unplug_falls_back_and_pairs_again() {
-    let sim = Arc::new(Sim::default());
+    let sim = Arc::new(Sim(Mutex::default(), Mutex::new(Some(Vec::new()))));
     let taken = Arc::<Mutex<HashSet<u32>>>::default();
-    let mut pad = Pad::new(sim.clone(), taken.clone(), &info("pad", XBOX_ONE));
+    let mut pad = Pad::new(sim.clone(), taken.clone(), &info("pad", XBOX_ONE), None);
     assert_eq!(pad.slot(), None, "no XInput slot yet");
     assert!(pad.read(dinput_b));
     assert_eq!(pressed(&pad), [2], "read through DirectInput meanwhile");

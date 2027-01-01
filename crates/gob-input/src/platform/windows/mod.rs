@@ -179,12 +179,15 @@ impl super::Backend for Platform {
         events: bool,
         _: &[crate::HidRule],
     ) -> Option<Controller> {
-        let di = self.di.open(id, inst, events).ok()?;
+        let mut di = self.di.open(id, inst, events).ok()?;
+        // Our own virtual gamepad has a real one's ids.
+        let own = gob_vigem::own_serial(&di.state.info.hid_path);
+        di.state.info.own = own.is_some();
         let pad = self
             .xinput
             .as_ref()
             .filter(|_| xinput::is_xinput_path(&di.state.info.hid_path))
-            .map(|x| xinput::Pad::new(x.clone() as _, self.slots.clone(), &di.state.info));
+            .map(|x| xinput::Pad::new(x.clone() as _, self.slots.clone(), &di.state.info, own));
         Some(Controller { di, pad })
     }
 

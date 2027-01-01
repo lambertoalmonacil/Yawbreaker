@@ -191,6 +191,18 @@ jobs:
           $got = (Get-FileHash "$dir\$name" -Algorithm SHA256).Hash
           if ($got -ne $hash) { Write-Error "$name hash $got, expected $hash"; exit 1 }
 
+      # The last ViGEmBus (signed, retired): offered by the installer for virtual Xbox controllers.
+      - name: ViGEmBus installer
+        shell: pwsh
+        run: |
+          $name = "ViGEmBus_1.22.0_x64_x86_arm64.exe"
+          $hash = "89220A7865076B342892F98865F3499FB7C4CFD673159E89D352C360FD014C6A"
+          $dir = "target\installer\deps"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Invoke-WebRequest "https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/$name" -OutFile "$dir\$name"
+          $got = (Get-FileHash "$dir\$name" -Algorithm SHA256).Hash
+          if ($got -ne $hash) { Write-Error "$name hash $got, expected $hash"; exit 1 }
+
       # Game export plugins (plugins/export/<game>) go into export/ next to the app, without
       # their dev folders (tools that build the action lists).
       - name: Game export plugins

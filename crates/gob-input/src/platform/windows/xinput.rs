@@ -100,6 +100,8 @@ pub trait Runtime: Send + Sync {
     fn state(&self, slot: u32) -> Option<(u32, Gamepad)>;
     /// Vendor and product id of the controller in `slot`, where the runtime tells them.
     fn ids(&self, slot: u32) -> Option<(u16, u16)>;
+    /// Serials and slots of our own virtual gamepads; `None` while one's slot is not known yet.
+    fn own(&self) -> Option<Vec<(u32, u32)>>;
 }
 
 /// `xinput1_4.dll`, loaded once and kept for the process.
@@ -155,6 +157,10 @@ impl Runtime for XInput {
         // SAFETY: `caps` is the struct XInputGetCapabilitiesEx fills.
         (unsafe { get(1, slot, 0, &mut caps) } == ERROR_SUCCESS)
             .then_some((caps.vendor, caps.product))
+    }
+
+    fn own(&self) -> Option<Vec<(u32, u32)>> {
+        gob_vigem::slots()
     }
 }
 
@@ -243,6 +249,8 @@ pub struct Pad {
     /// Slots read by open controllers, shared by all of them.
     taken: Arc<Mutex<HashSet<u32>>>,
     ids: (u16, u16),
+    /// The serial of one of our own virtual gamepads.
+    own: Option<u32>,
     slot: Option<u32>,
     packet: Option<u32>,
     next_pairing: Instant,
@@ -256,12 +264,14 @@ impl Pad {
         xinput: Arc<dyn Runtime>,
         taken: Arc<Mutex<HashSet<u32>>>,
         info: &DeviceInfo,
+        own: Option<u32>,
     ) -> Self {
         let state = DeviceState::new(layout(info));
         let mut pad = Self {
             xinput,
             taken,
             ids: (info.vendor_id, info.product_id),
+            own,
             slot: None,
             packet: None,
             next_pairing: Instant::now(),
@@ -288,9 +298,14 @@ impl Pad {
     /// Looks for this controller's slot among the free connected ones.
     fn pair(&mut self) {
         self.next_pairing = Instant::now() + PAIR_RETRY;
+        // A virtual gamepad and a real one look the same by their ids: each takes only its slot.
+        let Some(own) = self.xinput.own() else {
+            return;
+        };
         let mut taken = self.taken.lock().unwrap_or_else(|e| e.into_inner());
         let free: Vec<(u32, Option<(u16, u16)>)> = (0..SLOTS)
             .filter(|s| !taken.contains(s))
+            .filter(|&s| own.iter().find(|(_, slot)| *slot == s).map(|o| o.0) == self.own)
             .filter(|&s| self.xinput.state(s).is_some())
             .map(|s| (s, self.xinput.ids(s)))
             .collect();

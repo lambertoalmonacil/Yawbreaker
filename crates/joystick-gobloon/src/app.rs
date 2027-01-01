@@ -1169,6 +1169,23 @@ impl JoystickGobloonApp {
         }
     }
 
+    /// Why a profile did not start, with what to do about it when that is known.
+    fn activation_error(&mut self, error: String) -> String {
+        let used = (self.profile.as_ref())
+            .map(|p| crate::virtual_setup::wanted(&p.profile).gamepads)
+            .unwrap_or_default();
+        let (_, pads) = self.vjoy_view.gamepad_list();
+        let no_driver =
+            (pads.iter()).any(|g| g.status == gob_virtual::Status::Missing && used.contains(&g.id));
+        let error = if no_driver {
+            log::error!("starting the profile: {error}");
+            self.i18n.tr("gamepad-no-driver")
+        } else {
+            error
+        };
+        self.i18n.trf("activate-error", &[("error", error.into())])
+    }
+
     /// Results of starts and reloads the activation thread finished.
     fn activation_done(&mut self) {
         while let Some(done) = self.activation.take_done() {
@@ -1188,14 +1205,14 @@ impl JoystickGobloonApp {
                 (Job::Program, Err(e)) => {
                     self.started_by = None;
                     log::error!("starting the profile of a program: {e}");
-                    let text = self.i18n.trf("activate-error", &[("error", e.into())]);
+                    let text = self.activation_error(e);
                     self.error(text);
                 }
                 (_, Ok(())) => self.status = self.i18n.tr("status-active"),
                 // A reload that failed because the profile was stopped meanwhile.
                 (Job::Edit, Err(_)) if !self.activation.is_active() => {}
                 (_, Err(e)) => {
-                    let text = self.i18n.trf("activate-error", &[("error", e.into())]);
+                    let text = self.activation_error(e);
                     self.error(text);
                 }
             }
@@ -2421,7 +2438,12 @@ impl JoystickGobloonApp {
                 d.status == gob_virtual::Status::Busy
                     && wanted.joysticks.iter().any(|j| j.id == d.id)
             });
-            known.driver = if self.vjoy_view.missing().is_some() {
+            let no_sticks = self.vjoy_view.capabilities().map(|c| c.max_devices) == Some(0);
+            let no_pads = (self.vjoy_view.gamepad_list().1.iter()).any(|g| {
+                g.status == gob_virtual::Status::Missing && wanted.gamepads.contains(&g.id)
+            });
+            let lacks = no_pads || no_sticks && !wanted.joysticks.is_empty();
+            known.driver = if self.vjoy_view.missing().is_some() || lacks {
                 Driver::Missing
             } else if !self.vjoy_view.enabled() {
                 Driver::Off

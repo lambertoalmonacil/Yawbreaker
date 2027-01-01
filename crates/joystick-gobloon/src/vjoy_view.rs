@@ -185,7 +185,13 @@ impl VJoyView {
             Ok(v) => v.clone(),
             Err((key, e)) => {
                 crate::app::empty_state(ui, icon::WARNING, &i18n.tr(key));
-                ui.vertical_centered(|ui| ui.label(RichText::new(e.as_str()).small().weak()));
+                ui.vertical_centered(|ui| {
+                    ui.label(RichText::new(e.as_str()).small().weak());
+                    if let Some(driver) = gob_virtual::capabilities().gamepad_driver {
+                        ui.add_space(8.0);
+                        driver_missing(ui, i18n, driver);
+                    }
+                });
                 return;
             }
         };
@@ -229,6 +235,10 @@ impl VJoyView {
         self.config.message(ui);
         if !caps.persistent {
             ui.label(RichText::new(i18n.tr("vjoy-not-persistent")).weak());
+        }
+        // Only the gamepads' driver is there.
+        if caps.max_devices == 0 {
+            ui.label(RichText::new(i18n.tr("vjoy-missing")).weak());
         }
         ui.separator();
 
@@ -467,13 +477,15 @@ impl VJoyView {
         } else {
             i18n.tr("vjoy-add")
         };
-        let label = i18n.tr("tb-add");
-        let r = style::ToolbarItem::new(icon::JOYSTICK, &label, &tip)
-            .badge(icon::PLUS)
-            .enabled(can)
-            .show(ui);
-        if let (true, Some(id)) = (r.clicked(), free) {
-            self.add(id);
+        if vjoy.capabilities().max_devices > 0 {
+            let label = i18n.tr("tb-add");
+            let r = style::ToolbarItem::new(icon::JOYSTICK, &label, &tip)
+                .badge(icon::PLUS)
+                .enabled(can)
+                .show(ui);
+            if let (true, Some(id)) = (r.clicked(), free) {
+                self.add(id);
+            }
         }
         if max_pads > 0 {
             let free = (1..=max_pads).find(|id| !self.gamepads.iter().any(|g| g.id == *id));
@@ -550,6 +562,14 @@ impl VJoyView {
             self.release();
             self.pad_test = Some(PadTester::new(id));
         }
+        if let Some(driver) = vjoy.capabilities().gamepad_driver {
+            let status = self.gamepads.iter().find(|g| g.id == id).map(|g| g.status);
+            if status == Some(Status::Missing) {
+                driver_missing(ui, i18n, driver);
+                return;
+            }
+            ui.label(RichText::new(i18n.tr("gamepad-while-running")).weak());
+        }
         let held = self.pad_test.as_ref().is_some_and(|t| t.device.is_some());
         let can = !locked && !self.config.busy();
         ui.horizontal(|ui| {
@@ -619,6 +639,21 @@ impl VJoyView {
             }
         }
         self.refreshed = None;
+    }
+}
+
+/// Says that virtual gamepads need `driver`, with a button to its official page.
+fn driver_missing(ui: &mut egui::Ui, i18n: &I18n, driver: gob_virtual::GamepadDriver) {
+    let name = [("driver", driver.name.into())];
+    ui.label(format!(
+        "{}  {}",
+        icon::WARNING,
+        i18n.trf("gamepad-driver-missing", &name)
+    ));
+    let get = i18n.trf("gamepad-driver-get", &name);
+    let button = ui.button(format!("{}  {get}", icon::DOWNLOAD_SIMPLE));
+    if button.on_hover_text(driver.url).clicked() {
+        ui.ctx().open_url(egui::OpenUrl::new_tab(driver.url));
     }
 }
 

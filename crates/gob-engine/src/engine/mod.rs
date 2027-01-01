@@ -807,7 +807,8 @@ pub struct Engine {
     compiled_lights: Vec<Light>,
     /// The description of the last binding whose input was pressed and had one.
     last_action: Option<Arc<str>>,
-    /// The zone each axis-zones action's axis was in last.
+    /// The zone each axis-zones action's axis was in last;
+    /// also the half of a split axis.
     zone_last: HashMap<NodeId, usize>,
     /// The layer the held modifiers choose, kept when a modifier changes (read every pass).
     layer_now: Layer,
@@ -2538,11 +2539,20 @@ impl Engine {
                 ref upper,
             } => {
                 if let Value::Axis(v) = *value {
-                    let (scaled, nodes) = if v < split {
-                        (-axis_interpolation(v, -1.0, split), lower)
+                    let side = usize::from(v >= split);
+                    let (scaled, nodes, other) = if side == 0 {
+                        (-axis_interpolation(v, -1.0, split), lower, upper)
                     } else {
-                        (axis_interpolation(v, split, 1.0), upper)
+                        (axis_interpolation(v, split, 1.0), upper, lower)
                     };
+                    // The half the axis is not in rests, where it is at the split: a fast move
+                    // across would leave its output (a brake trigger) where it was.
+                    if self.zone_last.insert(node, side) != Some(side) {
+                        let mut rest = Value::Axis(-1.0);
+                        for &n in other {
+                            self.run(n, src, &mut rest, now, out, depth + 1);
+                        }
+                    }
                     *value = Value::Axis(scaled);
                     for &n in nodes {
                         self.run(n, src, value, now, out, depth + 1);
