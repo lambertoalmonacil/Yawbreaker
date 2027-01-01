@@ -1,27 +1,27 @@
-# Contributing to Joystick Gobloon
+# Contributing to Yawbreaker
 
-Thanks for wanting to help! Joystick Gobloon is made for players, and most of what makes it better comes from
+Thanks for wanting to help! Yawbreaker is made for players, and most of what makes it better comes from
 players: a bug report with a log, a picture of a controller, a translation, a game's bindings file, or code.
 You don't need to be a programmer for most of it.
 
-**Quick links:** [Website and docs](https://h0userus.github.io/joystick-gobloon/) ·
-[Discord](https://discord.gg/8cd9APqwG4) · [Issues](https://github.com/h0useRus/JoystickGobloon/issues) ·
-[Discussions](https://github.com/h0useRus/JoystickGobloon/discussions)
+**Quick links:** [Issues](https://github.com/lambertoalmonacil/Yawbreaker/issues) · [Documentation](https://h0userus.github.io/joystick-gobloon/learn.html)
+(Joystick Gobloon's, which Yawbreaker is based on; most of it applies here)
+
+Please send Yawbreaker problems here, not to Joystick Gobloon.
 
 ## Ways to help
 
 | You'd like to… | Do this |
 | --- | --- |
-| Ask how something works | [Discord](https://discord.gg/8cd9APqwG4) is the fastest; the [docs](https://h0userus.github.io/joystick-gobloon/learn.html) may already have it |
-| Report a bug | [New issue → Something doesn't work](https://github.com/h0useRus/JoystickGobloon/issues/new/choose); attach the log |
-| Suggest a feature | [New issue → Idea](https://github.com/h0useRus/JoystickGobloon/issues/new/choose), or a discussion if it needs talking through |
-| Add your controller's picture | Make it in the app ([how](https://h0userus.github.io/joystick-gobloon/devices.html)), then share the `.zip` in a [Device picture](https://github.com/h0useRus/JoystickGobloon/issues/new/choose) issue |
-| Help with a game's bindings | Attach the game's bindings file in a [Game bindings](https://github.com/h0useRus/JoystickGobloon/issues/new/choose) issue |
+| Ask how something works | Open an [issue](https://github.com/lambertoalmonacil/Yawbreaker/issues/new/choose); the [docs](https://h0userus.github.io/joystick-gobloon/learn.html) may already have it |
+| Report a bug | [New issue → Something doesn't work](https://github.com/lambertoalmonacil/Yawbreaker/issues/new/choose); attach the log |
+| Suggest a feature | [New issue → Idea](https://github.com/lambertoalmonacil/Yawbreaker/issues/new/choose) |
+| Add your controller's picture | Make it in the app ([how](https://h0userus.github.io/joystick-gobloon/devices.html)), then share the `.zip` in a [Device picture](https://github.com/lambertoalmonacil/Yawbreaker/issues/new/choose) issue |
+| Say a button is in the wrong place | [New issue → Something doesn't work](https://github.com/lambertoalmonacil/Yawbreaker/issues/new/choose), with the controller and the button |
+| Ask for a missing controller | [Request a controller](https://github.com/lambertoalmonacil/Yawbreaker/issues/new?template=0-controller-request.yml) |
+| Help with a game's bindings | Attach the game's bindings file in a [Game bindings](https://github.com/lambertoalmonacil/Yawbreaker/issues/new/choose) issue |
 | Translate | See [Translations](#translations) below |
 | Write code | Read on |
-
-Alpha builds come out on every change, so a fix usually reaches you within a day. To try them: Settings → About →
-update channel **Alpha**.
 
 ## A good bug report
 
@@ -44,20 +44,19 @@ lines in an issue if Git is not your thing.
 
 A new language: copy `en.ftl` to `<code>.ftl` (e.g. `pl.ftl`), translate the text after each `=`, and keep the
 keys and `{ $placeholders }` as they are. To try it without building, put a `lang` folder with your file next to
-`Yawbreaker.exe` and pick it in Settings. Product names (Joystick Gobloon, vJoy, HidHide, Joystick Gremlin)
+`Yawbreaker.exe` and pick it in Settings. Product names (Yawbreaker, Joystick Gobloon, vJoy, HidHide, Joystick Gremlin)
 stay untranslated.
 
 ## Code
 
 ### Getting started
 
-Joystick Gobloon is written in Rust with [egui](https://github.com/emilk/egui). The Rust version is pinned in
+Yawbreaker is written in Rust with [egui](https://github.com/emilk/egui). The Rust version is pinned in
 [`rust-toolchain.toml`](../rust-toolchain.toml); `rustup` installs it on the first build.
 
 ```sh
-git clone https://github.com/h0useRus/JoystickGobloon
+git clone https://github.com/lambertoalmonacil/Yawbreaker
 cd Yawbreaker
-git switch dev
 cargo run -p joystick-gobloon
 ```
 
@@ -87,7 +86,7 @@ The workspace is split into crates by job; each library crate describes itself a
 | `gob-script`, `gob-voice`, `gob-osc` | Lua scripts, voice commands, Stream Deck and panels over OSC |
 | `system-gobloon`, `gob-system` | System Gobloon, the Linux service, and the protocol it speaks |
 
-Joystick Gremlin is the reference for how actions behave: when in doubt, Joystick Gobloon does what Gremlin does.
+Joystick Gremlin is the reference for how actions behave: when in doubt, Yawbreaker does what Gremlin does.
 
 ### How we write it
 
@@ -124,19 +123,18 @@ CI does the same on Windows and Linux for every pull request, so if you only hav
 
 ### Branches, commits, releases
 
-- Work happens on **`dev`**. Branch off `dev` and open the pull request into `dev`. `main` only receives
-  releases.
+- Branch off `main` and open the pull request into `main`. The *Release request* check fails there unless the pull
+  request is a release: ignore it.
 - **Commit messages** follow [Conventional Commits](https://www.conventionalcommits.org/):
   `type(scope): summary`, with the crate as the scope, e.g. `fix(gob-engine): curve applied before the vJoy output`.
   Types: `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `chore`, `style`, `revert`. CI checks
   this, because the version comes from the commits: `feat` makes a minor release, everything else a patch.
   No need to bump any version by hand.
 - Add `Fixes #123` at the end of the message when the commit fixes an issue; it closes when the fix is released.
-- Every merge into `dev` publishes an alpha build. A release is a pull request from `dev` into `main`, made by the
-  maintainer, with release notes written for players.
+- The maintainer makes the releases.
 
 Small fixes can go straight into a pull request. For bigger changes (a new action, a new page, a change to the
-profile format), please open an issue or discussion first, so we can agree on the way before you spend an evening
+profile format), please open an issue first, so we can agree on the way before you spend an evening
 on it.
 
 ## Device pictures and game plugins in Git
@@ -157,5 +155,6 @@ Harassment or insults are not tolerated; the maintainer may remove them and bloc
 
 ## Security
 
-Found a security problem (for example in System Gobloon, which runs as root on Linux)? Please don't open a public
-issue: use [Report a vulnerability](https://github.com/h0useRus/JoystickGobloon/security/advisories/new) instead.
+Found a security problem (for example in System Gobloon, which runs as root on Linux)? Please don't post the details
+in public: open an [issue](https://github.com/lambertoalmonacil/Yawbreaker/issues/new/choose) that says only that you found one, and we'll agree on a private way
+to share it.
