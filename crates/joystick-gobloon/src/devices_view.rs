@@ -138,6 +138,10 @@ pub struct DevicesView {
     pub voice_on: bool,
     /// Panels (OSC) are on (Settings), filled by the app: off, the OSC tab is gone.
     pub osc_on: bool,
+    /// Everything is shown, not only what the simple mode has (`simple`).
+    pub advanced: bool,
+    /// Asked for something only the advanced mode shows.
+    pub want_advanced: bool,
     /// Where a macro's recording reads keys and clicks, filled by the app.
     pub recording: Option<gob_input::InputHandle>,
     /// Layer shown per (device tab, input).
@@ -405,6 +409,7 @@ impl DevicesView {
             _ => true,
         });
         if let Some(id) = open {
+            self.want_advanced = !self.advanced;
             self.show_input(gob_core::VOICE_GUID, (Kind::Voice, id));
         }
     }
@@ -495,7 +500,7 @@ impl DevicesView {
             }
             // Voice commands and panels only while switched on (their inputs stay in the
             // profile and do nothing).
-            if self.voice_on {
+            if self.voice_on && self.advanced {
                 tabs.push(Tab {
                     guid: gob_core::VOICE_GUID,
                     name: &voice_name,
@@ -504,7 +509,7 @@ impl DevicesView {
                     logical: false,
                 });
             }
-            if self.osc_on {
+            if self.osc_on && self.advanced {
                 tabs.push(Tab {
                     guid: gob_core::OSC_GUID,
                     name: &osc_name,
@@ -513,20 +518,22 @@ impl DevicesView {
                     logical: false,
                 });
             }
-            tabs.push(Tab {
-                guid: gob_core::EVENTS_GUID,
-                name: &events_name,
-                live: None,
-                alias: None,
-                logical: false,
-            });
-            tabs.push(Tab {
-                guid: gob_core::LOGICAL_DEVICE_GUID,
-                name: &logical_name,
-                live: logical.as_ref(),
-                alias: None,
-                logical: true,
-            });
+            if self.advanced {
+                tabs.push(Tab {
+                    guid: gob_core::EVENTS_GUID,
+                    name: &events_name,
+                    live: None,
+                    alias: None,
+                    logical: false,
+                });
+                tabs.push(Tab {
+                    guid: gob_core::LOGICAL_DEVICE_GUID,
+                    name: &logical_name,
+                    live: logical.as_ref(),
+                    alias: None,
+                    logical: true,
+                });
+            }
         }
         // Debug builds: JOYSTICK_GOBLOON_TAB=keyboard | mouse | voice | events | logical opens that tab
         // at start (screenshots).
@@ -548,6 +555,7 @@ impl DevicesView {
         // A message from a known OSC address shows its input, like a pressed button (a
         // button's release does not).
         if let (Some((address, value)), Some(p)) = (self.osc.used.take(), profile)
+            && self.advanced
             && let Some(input) = p.profile.osc_input_at(&address)
             && !(input.kind == gob_core::OscKind::Button
                 && value.is_some_and(|v| !gob_core::osc_pressed(v)))
@@ -606,27 +614,39 @@ impl DevicesView {
                         None => RichText::new(&m.name),
                     };
                     let shown = p.profile.modes.iter().find(|m| &m.name == mode);
-                    egui::ComboBox::from_id_salt("mode")
-                        .selected_text(shown.map_or_else(|| RichText::new(mode.as_str()), text))
-                        .show_ui(ui, |ui| {
-                            for m in &p.profile.modes {
-                                ui.selectable_value(mode, m.name.clone(), text(m));
-                            }
-                        });
-                    if style::icon_button(ui, true, icon::STACK, &i18n.tr("modes-edit")).clicked() {
+                    // The simple mode still shows what each mode's inputs do.
+                    if self.advanced || p.profile.modes.len() > 1 {
+                        egui::ComboBox::from_id_salt("mode")
+                            .selected_text(shown.map_or_else(|| RichText::new(mode.as_str()), text))
+                            .show_ui(ui, |ui| {
+                                for m in &p.profile.modes {
+                                    ui.selectable_value(mode, m.name.clone(), text(m));
+                                }
+                            });
+                    }
+                    if self.advanced
+                        && style::icon_button(ui, true, icon::STACK, &i18n.tr("modes-edit"))
+                            .clicked()
+                    {
                         self.open_modes = true;
                     }
-                    ui.separator();
+                    if self.advanced || p.profile.modes.len() > 1 {
+                        ui.separator();
+                    }
                     // The modifiers, lit while their button is held (right to left: last first),
                     // after the button that edits them.
                     for m in p.profile.modifiers.iter().rev() {
                         modifier_chip(ui, i18n, m, &tabs);
                     }
                     let tip = i18n.tr("modifiers-edit");
-                    if style::icon_button(ui, true, icon::ARROW_FAT_LINE_UP, &tip).clicked() {
+                    if self.advanced
+                        && style::icon_button(ui, true, icon::ARROW_FAT_LINE_UP, &tip).clicked()
+                    {
                         self.open_modifiers = true;
                     }
-                    ui.separator();
+                    if self.advanced || !p.profile.modifiers.is_empty() {
+                        ui.separator();
+                    }
                 }
                 let tabs_layout = Layout::left_to_right(Align::Center).with_main_wrap(true);
                 ui.with_layout(tabs_layout, |ui| {
@@ -2149,6 +2169,7 @@ impl DevicesView {
                     experimental: self.experimental,
                     voice_on: self.voice_on,
                     osc_on: self.osc_on,
+                    advanced: self.advanced,
                     monotonic_curves: self.monotonic_curves,
                     curve_right_click_invert: self.curve_right_click_invert,
                     curve_presets: &self.curve_presets,
@@ -2328,6 +2349,7 @@ impl DevicesView {
                                 experimental: self.experimental,
                                 voice_on: self.voice_on,
                                 osc_on: self.osc_on,
+                                advanced: self.advanced,
                                 monotonic_curves: self.monotonic_curves,
                                 curve_right_click_invert: self.curve_right_click_invert,
                                 curve_presets: &self.curve_presets,
@@ -2376,6 +2398,7 @@ impl DevicesView {
                     experimental: self.experimental,
                     voice_on: self.voice_on,
                     osc_on: self.osc_on,
+                    advanced: self.advanced,
                     monotonic_curves: self.monotonic_curves,
                     curve_right_click_invert: self.curve_right_click_invert,
                     curve_presets: &self.curve_presets,

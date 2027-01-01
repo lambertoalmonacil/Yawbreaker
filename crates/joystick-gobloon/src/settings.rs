@@ -56,6 +56,9 @@ pub enum UpdateChannel {
 #[derive(Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
+    /// Everything is shown; off = the simple mode (`simple`). On for settings written before there
+    /// was a choice, off for somebody new (`JoystickGobloonApp::new`).
+    pub advanced: bool,
     pub theme: Theme,
     /// Accent color (RGB) the user picked; `None` = Joystick Gobloon's green.
     pub accent: Option<[u8; 3]>,
@@ -438,6 +441,7 @@ pub const MIN_WINDOW_SIZE: [f32; 2] = [1200.0, 640.0];
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            advanced: true,
             theme: Theme::default(),
             accent: None,
             language: gob_i18n::DEFAULT_LANG.into(),

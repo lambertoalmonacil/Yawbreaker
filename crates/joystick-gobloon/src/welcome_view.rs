@@ -46,6 +46,8 @@ enum Step {
     Creating(Instant),
     Starting,
     Test,
+    /// Simple or advanced, the last question; `true`: only to look at the controller.
+    Mode(bool),
     Failed(String),
 }
 
@@ -119,6 +121,8 @@ pub struct Welcome {
     received: bool,
     /// The driver of virtual Xbox controllers answers.
     gamepads: bool,
+    /// The program's mode picked last: everything is shown.
+    pub advanced: bool,
 }
 
 /// The installer's answers and this page's: the drivers a goal needs are the same in both
@@ -191,7 +195,7 @@ fn basic(name: String, used: &[&DeviceState], xbox: bool, vjoy: &[DeviceInfo], m
 }
 
 impl Welcome {
-    pub fn new(gamepads: bool) -> Self {
+    pub fn new(gamepads: bool, advanced: bool) -> Self {
         Self {
             step: Step::Controller,
             seen: HashMap::new(),
@@ -203,6 +207,7 @@ impl Welcome {
             first: HashMap::new(),
             received: false,
             gamepads,
+            advanced,
         }
     }
 
@@ -230,12 +235,12 @@ impl Welcome {
     }
 
     pub fn testing(&self) -> bool {
-        self.step == Step::Test
+        matches!(self.step, Step::Test | Step::Mode(false))
     }
 
     /// Something was changed that an end on the way must put back.
     fn under_way(&self) -> bool {
-        matches!(self.step, Step::Creating(_) | Step::Starting | Step::Test)
+        matches!(self.step, Step::Creating(_) | Step::Starting) || self.testing()
     }
 
     /// The user wants it set up.
@@ -260,7 +265,7 @@ impl Welcome {
             }
             (Event::Made(Err(e)), Step::Creating(_))
             | (Event::Started(Err(e)), Step::Starting)
-            | (Event::Stopped(e), Step::Test) => e,
+            | (Event::Stopped(e), Step::Test | Step::Mode(false)) => e,
             // Something else's result, or one that comes after the user cancelled.
             _ => return None,
         };
@@ -320,6 +325,7 @@ impl Welcome {
                 Step::Game => 2,
                 Step::Prepare | Step::Creating(_) | Step::Starting | Step::Failed(_) => 3,
                 Step::Test => 4,
+                Step::Mode(_) => 5,
             };
             ui.label(RichText::new(i18n.trf("welcome-step", &[("n", n.into())])).weak());
             ui.add_space(style::SPACE_S);
@@ -329,6 +335,7 @@ impl Welcome {
                 Step::Prepare => self.summary(ui, i18n, seen),
                 Step::Creating(_) | Step::Starting => self.working(ui, i18n),
                 Step::Test => self.test(ui, i18n, seen),
+                Step::Mode(look) => self.mode(ui, i18n, look),
                 Step::Failed(why) => self.failed(ui, i18n, &why),
             };
         });
@@ -338,7 +345,7 @@ impl Welcome {
     }
 
     /// Debug builds: a later step for screenshot checks (`JOYSTICK_GOBLOON_TAB` = welcome-game |
-    /// welcome-joystick | welcome-xbox | welcome-test), once the controllers are there.
+    /// welcome-joystick | welcome-xbox | welcome-test | welcome-mode), once the controllers are there.
     #[cfg(debug_assertions)]
     fn open_at_step(&mut self, i18n: &I18n, seen: &Seen) {
         if self.step != Step::Controller || self.used(seen.devices).is_empty() {
@@ -349,6 +356,7 @@ impl Welcome {
             Ok("welcome-joystick") => self.choose(Goal::Joystick, i18n, seen),
             Ok("welcome-xbox") => self.choose(Goal::Xbox, i18n, seen),
             Ok("welcome-test") => self.step = Step::Test,
+            Ok("welcome-mode") => self.step = Step::Mode(false),
             _ => {}
         }
     }
@@ -454,7 +462,7 @@ impl Welcome {
             } else {
                 "welcome-ready-untested"
             });
-            if choice(ui, icon::STAR, p.game(), &hint) {
+            if choice(ui, icon::STAR, p.game(), &hint, false) {
                 picked = Some(Goal::Ready(n));
             }
         }
@@ -462,7 +470,13 @@ impl Welcome {
             (Goal::Joystick, icon::AIRPLANE_TILT, "welcome-simulator"),
             (Goal::Xbox, icon::GAME_CONTROLLER, "welcome-xbox"),
         ] {
-            if choice(ui, glyph, &i18n.tr(key), &i18n.tr(&format!("{key}-hint"))) {
+            if choice(
+                ui,
+                glyph,
+                &i18n.tr(key),
+                &i18n.tr(&format!("{key}-hint")),
+                false,
+            ) {
                 picked = Some(goal);
             }
         }
@@ -471,9 +485,10 @@ impl Welcome {
             icon::EYE,
             &i18n.tr("welcome-look"),
             &i18n.tr("welcome-look-hint"),
+            false,
         );
         if look {
-            return Some(Do::Look);
+            self.step = Step::Mode(true);
         }
         let buttons = [
             style::DialogButton::secondary(i18n.tr("welcome-back")),
@@ -668,14 +683,45 @@ impl Welcome {
             return Some(Do::Check);
         }
         let buttons = [
-            style::DialogButton::primary(i18n.tr("welcome-finish")),
+            style::DialogButton::primary(i18n.tr("welcome-next")),
             style::DialogButton::secondary(i18n.tr("welcome-undo")),
         ];
         match style::dialog_buttons(ui, &buttons) {
-            Some(0) => Some(Do::Finish),
-            Some(_) => self.cancel(),
-            None => None,
+            Some(0) => self.step = Step::Mode(false),
+            Some(_) => return self.cancel(),
+            None => {}
         }
+        None
+    }
+
+    /// The last question: how much of the program to show.
+    fn mode(&mut self, ui: &mut egui::Ui, i18n: &I18n, look: bool) -> Option<Do> {
+        style::section(ui, &i18n.tr("welcome-mode"));
+        for (advanced, glyph, key) in [
+            (false, icon::JOYSTICK, "view-simple"),
+            (true, icon::SLIDERS_HORIZONTAL, "view-advanced"),
+        ] {
+            let hint = i18n.tr(&format!("{key}-hint"));
+            if choice(ui, glyph, &i18n.tr(key), &hint, self.advanced == advanced) {
+                self.advanced = advanced;
+            }
+        }
+        ui.label(i18n.tr("welcome-mode-change"));
+        let (done, wanted, back) = if look {
+            ("welcome-done", Do::Look, Step::Game)
+        } else {
+            ("welcome-finish", Do::Finish, Step::Test)
+        };
+        let buttons = [
+            style::DialogButton::primary(i18n.tr(done)),
+            style::DialogButton::secondary(i18n.tr("welcome-back")),
+        ];
+        match style::dialog_buttons(ui, &buttons) {
+            Some(0) => return Some(wanted),
+            Some(_) => self.step = back,
+            None => {}
+        }
+        None
     }
 
     fn failed(&mut self, ui: &mut egui::Ui, i18n: &I18n, why: &str) -> Option<Do> {
@@ -775,11 +821,11 @@ fn line(ui: &mut egui::Ui, glyph: &str, text: &str) {
     ui.label(format!("{glyph}  {text}"));
 }
 
-/// A wide button with a hint under its title.
-fn choice(ui: &mut egui::Ui, glyph: &str, title: &str, hint: &str) -> bool {
+/// A wide button with a hint under its title; `on`: it is the one picked.
+fn choice(ui: &mut egui::Ui, glyph: &str, title: &str, hint: &str, on: bool) -> bool {
     let button = ui.add_sized(
         [ui.available_width(), 40.0],
-        egui::Button::new(RichText::new(format!("{glyph}  {title}")).strong()),
+        egui::Button::new(RichText::new(format!("{glyph}  {title}")).strong()).selected(on),
     );
     ui.label(RichText::new(hint).weak());
     ui.add_space(style::SPACE_S);

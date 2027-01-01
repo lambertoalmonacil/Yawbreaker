@@ -292,7 +292,8 @@ impl JoystickGobloonApp {
         instance: Option<crate::platform::InstanceEvent>,
     ) -> Self {
         let known = crate::settings::exist();
-        let settings = Settings::load();
+        let mut settings = Settings::load();
+        settings.advanced &= known;
         let lang_dir = std::env::current_exe()
             .ok()
             .and_then(|p| p.parent().map(|d| d.join("lang")));
@@ -2320,12 +2321,55 @@ impl JoystickGobloonApp {
         ),
     ];
 
+    /// Shows everything or only the simple mode's part. Nothing else changes: what is edited
+    /// went into the profile already.
+    fn set_advanced(&mut self, advanced: bool) {
+        self.settings.advanced = advanced;
+        self.settings.save();
+        if !advanced && ADVANCED_PAGES.contains(&self.page) {
+            self.page = Page::Devices;
+        }
+    }
+
+    /// In the simple mode: what the profile uses that is not shown, and the way there.
+    fn advanced_banner(&mut self, ui: &mut egui::Ui) {
+        if self.settings.advanced {
+            return;
+        }
+        let names = (self.profile.as_ref())
+            .map(|p| crate::simple::in_use(&p.profile, &self.i18n).join(", "));
+        let Some(names) = names.filter(|n| !n.is_empty()) else {
+            return;
+        };
+        let banner = egui::Frame::new()
+            .fill(ui.visuals().faint_bg_color)
+            .corner_radius(8)
+            .inner_margin(8);
+        banner.show(ui, |ui| {
+            let row = Vec2::new(ui.available_width(), ui.spacing().interact_size.y);
+            ui.allocate_ui_with_layout(row, Layout::right_to_left(Align::Center), |ui| {
+                let see = format!("{}  {}", icon::EYE, self.i18n.tr("view-see"));
+                if ui.button(see).clicked() {
+                    self.set_advanced(true);
+                }
+                ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                    ui.label(RichText::new(icon::INFO).size(style::ICON_SIZE));
+                    let text = self.i18n.trf("view-in-use", &[("names", names.into())]);
+                    ui.add(egui::Label::new(text).truncate());
+                });
+            });
+        });
+        ui.add_space(4.0);
+    }
+
     /// The page menu across the window, under the header.
     fn page_menu(&mut self, ui: &mut egui::Ui) {
         let names = self.settings.nav_labels;
-        let entries: Vec<cockpit::MenuEntry> = Self::NAV_PAGES
-            .iter()
-            .map(|&(page, glyph, label, tip)| cockpit::MenuEntry {
+        let pages: Vec<_> = (Self::NAV_PAGES.iter())
+            .filter(|p| self.settings.advanced || !ADVANCED_PAGES.contains(&p.0))
+            .collect();
+        let entries: Vec<cockpit::MenuEntry> = (pages.iter())
+            .map(|&&(page, glyph, label, tip)| cockpit::MenuEntry {
                 glyph,
                 label: self.i18n.tr(label),
                 tip: format!(
@@ -2346,7 +2390,7 @@ impl JoystickGobloonApp {
             }
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 if let Some(i) = cockpit::menu(ui, &entries, names, style::game_icon) {
-                    self.page = Self::NAV_PAGES[i].0;
+                    self.page = pages[i].0;
                 }
             });
         });
@@ -2387,6 +2431,12 @@ impl JoystickGobloonApp {
             if self.tool(ui, true, icon::STETHOSCOPE, "tb-check", "check-open") {
                 self.open_game_check();
             }
+            ui.separator();
+            let clicked = crate::simple::switch(ui, &self.i18n, self.settings.advanced);
+            if let Some(advanced) = clicked {
+                self.set_advanced(advanced);
+            }
+            ui.separator();
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 ui.add(egui::Image::new(&self.logo).fit_to_exact_size(Vec2::splat(26.0)));
                 cockpit::title(ui, crate::APP_NAME);
@@ -2855,6 +2905,7 @@ impl JoystickGobloonApp {
             ui.add_space(4.0);
         }
         self.virtual_devices_banner(ui);
+        self.advanced_banner(ui);
         self.devices_view.logical = self.logical_device();
         self.devices_view.voice = self.activation.status().and_then(|s| s.voice);
         self.devices_view.osc.receiving = self.input.osc_status();
@@ -2896,6 +2947,7 @@ impl JoystickGobloonApp {
             self.devices_view.recording = Some(self.input.handle());
         }
         self.devices_view.osc_on = self.settings.osc_on;
+        self.devices_view.advanced = self.settings.advanced;
         self.devices_view.monotonic_curves = self.settings.monotonic_curves;
         self.devices_view.lane_editor = self.settings.lane_editor;
         self.devices_view.layout = self.settings.device_layout;
@@ -2962,6 +3014,9 @@ impl JoystickGobloonApp {
                 self.error(text);
             }
             None => {}
+        }
+        if std::mem::take(&mut self.devices_view.want_advanced) {
+            self.set_advanced(true);
         }
         if std::mem::take(&mut self.devices_view.open_modes) {
             self.show_modes = true;
@@ -3963,6 +4018,9 @@ impl eframe::App for JoystickGobloonApp {
         self.detached_windows(ctx);
     }
 }
+
+/// Pages only the advanced mode shows.
+const ADVANCED_PAGES: [Page; 2] = [Page::Apps, Page::Scripts];
 
 /// Default size of a detached page window.
 const BIG_WINDOW: [f32; 2] = [1000.0, 700.0];

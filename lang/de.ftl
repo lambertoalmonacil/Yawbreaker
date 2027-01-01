@@ -1822,7 +1822,7 @@ btest-private = Dein Browser öffnet eine GitHub-Seite mit dem fertigen Ergebnis
 
 # The welcome at the first start
 welcome-title = Willkommen bei Yawbreaker
-welcome-step = Schritt { $n } von 4
+welcome-step = Schritt { $n } von 5
 welcome-reopen = Willkommen erneut öffnen
 welcome-next = Weiter
 welcome-back = Zurück
@@ -1872,3 +1872,14 @@ welcome-failed = Einrichten nicht möglich
 welcome-stopped = Das Profil wurde gestoppt: Vielleicht wurde ein Controller getrennt.
 welcome-undone = Ihr Profil und Ihre Einstellungen sind wie vorher, Ihr Controller ist nicht verborgen. Ein erstellter virtueller Joystick bleibt: Sie können ihn auf der Seite Emulation entfernen.
 welcome-again = Erneut versuchen
+
+# Simple and advanced mode
+view-simple = Einfach
+view-advanced = Erweitert
+view-simple-hint = Das Wesentliche: deine Controller, was jede Taste macht, fertige Profile, Kalibrierung und Hilfe mit Spielen.
+view-advanced-hint = Alles: auch Makros, Modi, Bedingungen, Skripte, Sprache, Touch-Panels und Profilwechsel je nach Programm.
+view-in-use = Dieses Profil nutzt erweiterte Funktionen, die weiter funktionieren: { $names }
+view-see = Anzeigen
+welcome-mode = Wie viel möchtest du sehen?
+welcome-mode-change = Du kannst es jederzeit mit dem Schalter oben im Fenster ändern.
+welcome-done = Fertig

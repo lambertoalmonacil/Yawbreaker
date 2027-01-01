@@ -42,6 +42,7 @@ mod settings;
 mod settings_view;
 mod share;
 mod share_view;
+mod simple;
 mod style;
 mod substitute_view;
 mod system_part_view;

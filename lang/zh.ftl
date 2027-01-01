@@ -1803,7 +1803,7 @@ btest-private = 浏览器会打开一个已写好结果的 GitHub 页面。在�
 
 # The welcome at the first start
 welcome-title = 欢迎使用 Yawbreaker
-welcome-step = 第 { $n } 步，共 4 步
+welcome-step = 第 { $n } 步，共 5 步
 welcome-reopen = 再次打开欢迎向导
 welcome-next = 下一步
 welcome-back = 返回
@@ -1853,3 +1853,14 @@ welcome-failed = 无法完成准备
 welcome-stopped = 配置文件已停止：可能有控制器断开了连接。
 welcome-undone = 您的配置文件和设置与之前一样，控制器未被隐藏。已创建的虚拟摇杆会保留：可以在“模拟”页面删除。
 welcome-again = 重试
+
+# Simple and advanced mode
+view-simple = 简单
+view-advanced = 高级
+view-simple-hint = 基本功能：你的控制器、每个按键的作用、现成配置、校准和游戏帮助。
+view-advanced-hint = 全部功能：还有宏、模式、条件、脚本、语音、触控面板以及按程序切换配置。
+view-in-use = 此配置使用了高级功能，它们仍然有效：{ $names }
+view-see = 显示
+welcome-mode = 你想看到多少功能？
+welcome-mode-change = 随时可以用窗口顶部的开关更改。
+welcome-done = 完成

@@ -28,7 +28,10 @@ impl Before {
 
 impl JoystickGobloonApp {
     pub(super) fn open_welcome(&mut self) {
-        self.welcome = Some(Welcome::new(self.vjoy_view.gamepads_ready()));
+        self.welcome = Some(Welcome::new(
+            self.vjoy_view.gamepads_ready(),
+            self.settings.advanced,
+        ));
     }
 
     pub(super) fn show_welcome(&mut self, ctx: &egui::Context) {
@@ -106,6 +109,11 @@ impl JoystickGobloonApp {
     }
 
     fn do_for_welcome(&mut self, wanted: Do) {
+        if matches!(wanted, Do::Finish | Do::Look)
+            && let Some(advanced) = self.welcome.as_ref().map(|w| w.advanced)
+        {
+            self.set_advanced(advanced);
+        }
         match wanted {
             Do::Prepare => {
                 let Some(welcome) = &self.welcome else {

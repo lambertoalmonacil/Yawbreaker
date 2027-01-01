@@ -1803,7 +1803,7 @@ btest-private = 결과가 작성된 GitHub 페이지가 브라우저에서 열�
 
 # The welcome at the first start
 welcome-title = Yawbreaker에 오신 것을 환영합니다
-welcome-step = 4단계 중 { $n }단계
+welcome-step = 5단계 중 { $n }단계
 welcome-reopen = 환영 화면 다시 열기
 welcome-next = 다음
 welcome-back = 뒤로
@@ -1853,3 +1853,14 @@ welcome-failed = 준비하지 못했습니다
 welcome-stopped = 프로필이 중지되었습니다: 컨트롤러 연결이 끊겼을 수 있습니다.
 welcome-undone = 프로필과 설정은 이전과 같고 컨트롤러는 숨겨져 있지 않습니다. 만들어진 가상 조이스틱은 남습니다: 에뮬레이션 페이지에서 제거할 수 있습니다.
 welcome-again = 다시 시도
+
+# Simple and advanced mode
+view-simple = 간단히
+view-advanced = 고급
+view-simple-hint = 꼭 필요한 것: 컨트롤러, 각 버튼의 동작, 준비된 프로필, 보정, 게임 도움말.
+view-advanced-hint = 모두: 매크로, 모드, 조건, 스크립트, 음성, 터치 패널, 프로그램별 프로필 전환까지.
+view-in-use = 이 프로필은 고급 기능을 사용하며 계속 작동합니다: { $names }
+view-see = 보기
+welcome-mode = 얼마나 표시할까요?
+welcome-mode-change = 창 위쪽의 스위치로 언제든지 바꿀 수 있습니다.
+welcome-done = 마침

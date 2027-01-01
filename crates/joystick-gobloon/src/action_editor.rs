@@ -394,6 +394,8 @@ pub struct Editor<'a> {
     pub voice_on: bool,
     /// Panels (OSC) are on; off, send-osc cannot be added.
     pub osc_on: bool,
+    /// Every action is offered, not only the simple mode's.
+    pub advanced: bool,
     /// Curve edits keep a rising (or falling) curve from turning back.
     pub monotonic_curves: bool,
     /// A right click on empty space of the curve chart inverts the curve.
@@ -625,7 +627,7 @@ impl Editor<'_> {
                     ui.close();
                 }
             }
-            if self.behavior == InputType::Axis {
+            if self.behavior == InputType::Axis && self.advanced {
                 self.merge_menu(ui, make);
             }
             self.existing_menu(ui, parent, make);
@@ -648,6 +650,8 @@ impl Editor<'_> {
                 (experimental || !matches!(k, NewAction::LightLed { .. }))
                     && !((voice || !voice_on) && matches!(k, NewAction::VoiceInput))
                     && (osc_on || !matches!(k, NewAction::SendOsc))
+                    && (self.advanced
+                        || crate::simple::basic_action(&gob_core::Action::new(k).kind))
             })
             .collect()
     }
@@ -759,7 +763,7 @@ impl Editor<'_> {
                 }
             });
             // Merging with another axis picks that axis first.
-            if self.behavior == InputType::Axis {
+            if self.behavior == InputType::Axis && self.advanced {
                 ui.separator();
                 self.merge_menu(ui, &make);
             }
@@ -2602,6 +2606,7 @@ impl Editor<'_> {
             .library
             .iter()
             .filter(|a| a.kind != "root" && parent.is_none_or(|p| !self.profile.reaches(&a.id, p)))
+            .filter(|a| self.advanced || crate::simple::basic_action(&a.kind))
             .map(|a| (crate::profile_view::display_name(a), a))
             .collect();
         if candidates.is_empty() {

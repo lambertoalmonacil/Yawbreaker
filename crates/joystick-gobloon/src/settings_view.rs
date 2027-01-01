@@ -81,7 +81,13 @@ pub fn show(
 ) -> Option<Change> {
     // The language lists name each language in its own script.
     style::want_cjk();
-    if !settings.experimental && *tab == SettingsTab::Lighting {
+    let (experimental, advanced) = (settings.experimental, settings.advanced);
+    let shown = |tab| match tab {
+        SettingsTab::Lighting => experimental,
+        SettingsTab::Voice | SettingsTab::Overlay | SettingsTab::Panels => advanced,
+        _ => true,
+    };
+    if !shown(*tab) {
         *tab = SettingsTab::General;
     }
     ui.horizontal(|ui| {
@@ -106,7 +112,7 @@ pub fn show(
             (SettingsTab::Lighting, icon::LIGHTBULB, "settings-lighting"),
             (SettingsTab::About, icon::INFO, "settings-about"),
         ] {
-            if t == SettingsTab::Lighting && !settings.experimental {
+            if !shown(t) {
                 continue;
             }
             if style::tab(ui, *tab == t, glyph, &i18n.tr(key)).clicked() {

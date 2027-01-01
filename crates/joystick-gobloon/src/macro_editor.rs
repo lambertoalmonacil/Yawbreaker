@@ -1204,6 +1204,7 @@ mod tests {
                         experimental: false,
                         voice_on: false,
                         osc_on: false,
+                        advanced: true,
                         monotonic_curves: true,
                         curve_right_click_invert: false,
                         curve_presets: &[],

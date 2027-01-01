@@ -115,6 +115,13 @@ fn a_basic_profile_gives_each_controller_a_joystick_with_room() {
         .map(|c| describe(&i18n, c, &vjoy).1)
         .collect();
     assert_eq!(grows, [true, false]);
+    // Nothing of it is out of sight in the simple mode.
+    let own: Vec<DeviceState> = used.into_iter().cloned().collect();
+    let mut made: Vec<Profile> = PROFILES.iter().map(|p| p.profile(&own)).collect();
+    made.extend([plan.profile(), names(true, &used, &[]).0.profile()]);
+    for profile in &made {
+        assert!(crate::simple::in_use(profile, &i18n).is_empty());
+    }
 }
 
 #[test]
@@ -135,7 +142,7 @@ fn a_basic_xbox_controller_has_one_stick_and_one_throttle() {
 #[test]
 fn whatever_fails_or_is_cancelled_is_taken_back() {
     let at = |step: Step| {
-        let mut w = Welcome::new(true);
+        let mut w = Welcome::new(true, false);
         w.step = step;
         w
     };
@@ -151,6 +158,7 @@ fn whatever_fails_or_is_cancelled_is_taken_back() {
         (creating(), Event::Made(Err("no".into()))),
         (Step::Starting, Event::Started(Err("no".into()))),
         (Step::Test, Event::Stopped("no".into())),
+        (Step::Mode(false), Event::Stopped("no".into())),
     ] {
         let mut w = at(step);
         assert_eq!(w.event(event), Some(Do::Undo));
@@ -199,7 +207,7 @@ fn harness<'a>(devices: Vec<DeviceState>, caps: Option<Capabilities>) -> Harness
                 s.done.extend(wanted);
             },
             Shown {
-                welcome: Welcome::new(true),
+                welcome: Welcome::new(true, false),
                 devices,
                 changes: vec![Change::Set(DeviceConfig::new(1, &CAPS))],
                 done: Vec::new(),
@@ -227,6 +235,26 @@ fn from_the_controller_to_one_button() {
     assert!(h.state().done.is_empty());
     click(&mut h, "Set everything up");
     assert_eq!(h.state().done, [Do::Prepare]);
+}
+
+#[test]
+fn the_last_question_is_simple_or_advanced() {
+    for (step, done) in [(Step::Test, Do::Finish), (Step::Game, Do::Look)] {
+        let mut h = harness(vec![device("s", "Stick", 1, &[1, 2])], Some(CAPS));
+        h.state_mut().welcome.step = step.clone();
+        h.run_steps(3);
+        let next = if step == Step::Test {
+            "Next"
+        } else {
+            "I only want"
+        };
+        click(&mut h, next);
+        assert!(h.state().done.is_empty() && !h.state().welcome.advanced);
+        click(&mut h, "Advanced");
+        assert!(h.state().welcome.advanced);
+        click(&mut h, if step == Step::Test { "Save" } else { "Finish" });
+        assert_eq!(h.state().done, [done]);
+    }
 }
 
 #[test]
