@@ -73,6 +73,14 @@ from public sources, so a button may be in the wrong spot.
 **If you own one, [tell me what is wrong](https://github.com/lambertoalmonacil/Yawbreaker/issues/new?template=1-bug.yml)**:
 it is the most useful thing you can do for the project.
 
+## Known issues
+
+- **vJoy can crash Windows (blue screen) when a program opens every device on the PC.** The known case is searching the
+  whole disk from Git Bash, MSYS2 or Cygwin, for example with `find /`. The bug is in the vJoy driver, and the newest
+  signed version has it too, so Yawbreaker cannot avoid it. With vJoy installed, search inside a folder instead
+  (`find /c/Users`) and stay out of `/proc`. Playing with Yawbreaker does not cause it.
+- If you only use a virtual Xbox controller, you don't need vJoy: untick it in the installer.
+
 ## Built on Joystick Gobloon
 
 Yawbreaker is a modified version of [Joystick Gobloon](https://github.com/h0useRus/JoystickGobloon) by Denis
