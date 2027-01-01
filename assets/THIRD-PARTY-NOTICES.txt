@@ -29,6 +29,15 @@ vigem-client (talks to the ViGEmBus driver) by Casper, MIT License, text below:
 Drivers the Windows installer offers
 ==============================================================================
 
+vJoy 2.1.9.1 (virtual joysticks), MIT License - text below.
+  Copyright (c) 2017 Shaul Eizikovich
+  https://github.com/jshafer817/vJoy
+
+HidHide 1.5.230 (hides controllers from other programs), MIT License - text below.
+  Copyright (c) 2020 Eric Korff de Gidts
+  Copyright (c) 2021-2024 Benjamin Höglinger-Stelzer
+  https://github.com/nefarius/HidHide
+
 ViGEmBus 1.22.0 (virtual Xbox controllers), BSD 3-Clause License, text below:
   https://github.com/nefarius/ViGEmBus
 

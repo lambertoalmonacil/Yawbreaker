@@ -36,6 +36,8 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 Compression=lzma2
 SolidCompression=yes
+; The components are drivers, whose size says nothing to the user.
+ShowComponentSizes=no
 WizardStyle=modern
 ; Installs into Program Files and, when needed, the HidHide and vJoy drivers: asks for
 ; administrator rights.
@@ -57,96 +59,197 @@ Name: "zh"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
 Name: "ko"; MessagesFile: "compiler:Languages\Korean.isl"
 #endif
 
+[Messages]
+en.WizardSelectComponents=What do you need?
+en.SelectComponentsDesc=Setup installs only the drivers your choice needs and that are missing.
+en.SelectComponentsLabel2=Choose one line, or tick the drivers yourself. Each one installs without asking anything else.
+ru.WizardSelectComponents=Что вам нужно?
+ru.SelectComponentsDesc=Устанавливаются только те драйверы, которые нужны для вашего выбора и которых ещё нет.
+ru.SelectComponentsLabel2=Выберите строку или отметьте драйверы сами. Каждый устанавливается без дополнительных вопросов.
+de.WizardSelectComponents=Was brauchen Sie?
+de.SelectComponentsDesc=Es werden nur die Treiber installiert, die Ihre Auswahl braucht und die noch fehlen.
+de.SelectComponentsLabel2=Wählen Sie eine Zeile oder haken Sie die Treiber selbst an. Jeder wird ohne weitere Fragen installiert.
+es.WizardSelectComponents=¿Qué necesitas?
+es.SelectComponentsDesc=Solo se instalan los controladores que hacen falta para lo que elijas y que aún no tienes.
+es.SelectComponentsLabel2=Elige una línea o marca tú los controladores. Cada uno se instala sin preguntar nada más.
+fr.WizardSelectComponents=De quoi avez-vous besoin ?
+fr.SelectComponentsDesc=Seuls les pilotes nécessaires à votre choix et encore absents sont installés.
+fr.SelectComponentsLabel2=Choisissez une ligne ou cochez vous-même les pilotes. Chacun s’installe sans autre question.
+#ifdef HaveZh
+zh.WizardSelectComponents=您需要什么？
+zh.SelectComponentsDesc=只安装您的选择所需且尚未安装的驱动程序。
+zh.SelectComponentsLabel2=选择一行，或自行勾选驱动程序。每个驱动程序安装时都不会再询问。
+#endif
+#ifdef HaveKo
+ko.WizardSelectComponents=무엇이 필요합니까?
+ko.SelectComponentsDesc=선택에 필요하고 아직 없는 드라이버만 설치합니다.
+ko.SelectComponentsLabel2=한 줄을 선택하거나 드라이버를 직접 선택하십시오. 각 드라이버는 추가 질문 없이 설치됩니다.
+#endif
+
 [CustomMessages]
 en.DesktopIcon=Create a desktop shortcut
 ru.DesktopIcon=Создать ярлык на рабочем столе
-en.Drivers=Drivers:
-ru.Drivers=Драйверы:
-en.InstallHidHide=Install the HidHide driver (hides game controllers from other programs; a restart may be needed)
-ru.InstallHidHide=Установить драйвер HidHide (скрывает игровые устройства от других программ; может понадобиться перезагрузка)
 en.InstallingHidHide=Installing the HidHide driver...
 ru.InstallingHidHide=Установка драйвера HidHide...
 en.HidHideFailed=The HidHide driver was not installed (code %1). Device hiding will not work until HidHide is installed.
 ru.HidHideFailed=Драйвер HidHide не установлен (код %1). Скрытие устройств не будет работать, пока HidHide не установлен.
-en.InstallVJoy=Install the vJoy driver (virtual joysticks that profiles output to; a restart may be needed)
-ru.InstallVJoy=Установить драйвер vJoy (виртуальные джойстики для вывода профилей; может понадобиться перезагрузка)
 en.InstallingVJoy=Installing the vJoy driver...
 ru.InstallingVJoy=Установка драйвера vJoy...
 en.VJoyFailed=The vJoy driver was not installed (code %1). Profiles cannot output to virtual joysticks until vJoy is installed.
-en.InstallViGEm=Install the ViGEmBus driver (virtual Xbox controllers, for games that do not accept joysticks; no longer updated by its makers)
 en.InstallingViGEm=Installing the ViGEmBus driver...
 en.ViGEmFailed=The ViGEmBus driver was not installed (code %1). Virtual Xbox controllers will not work until ViGEmBus is installed.
 ru.VJoyFailed=Драйвер vJoy не установлен (код %1). Профили не смогут выводить на виртуальные джойстики, пока vJoy не установлен.
-ru.InstallViGEm=Установить драйвер ViGEmBus (виртуальные геймпады Xbox для игр, которые не принимают джойстики; авторы его больше не обновляют)
 ru.InstallingViGEm=Установка драйвера ViGEmBus...
 ru.ViGEmFailed=Драйвер ViGEmBus не установлен (код %1). Виртуальные геймпады Xbox не будут работать, пока ViGEmBus не установлен.
 
 de.DesktopIcon=Verknüpfung auf dem Desktop erstellen
-de.Drivers=Treiber:
-de.InstallHidHide=HidHide-Treiber installieren (verbirgt Gamecontroller vor anderen Programmen; evtl. ist ein Neustart nötig)
 de.InstallingHidHide=HidHide-Treiber wird installiert...
 de.HidHideFailed=Der HidHide-Treiber wurde nicht installiert (Code %1). Geräte verbergen funktioniert erst, wenn HidHide installiert ist.
-de.InstallVJoy=vJoy-Treiber installieren (virtuelle Joysticks für die Ausgabe von Profilen; evtl. ist ein Neustart nötig)
 de.InstallingVJoy=vJoy-Treiber wird installiert...
 de.VJoyFailed=Der vJoy-Treiber wurde nicht installiert (Code %1). Profile können erst auf virtuelle Joysticks ausgeben, wenn vJoy installiert ist.
-de.InstallViGEm=ViGEmBus-Treiber installieren (virtuelle Xbox-Controller für Spiele, die keine Joysticks annehmen; wird von seinen Entwicklern nicht mehr aktualisiert)
 de.InstallingViGEm=ViGEmBus-Treiber wird installiert...
 de.ViGEmFailed=Der ViGEmBus-Treiber wurde nicht installiert (Code %1). Virtuelle Xbox-Controller funktionieren erst, wenn ViGEmBus installiert ist.
 es.DesktopIcon=Crear un acceso directo en el escritorio
-es.Drivers=Controladores:
-es.InstallHidHide=Instalar el controlador HidHide (oculta los mandos de juego a otros programas; puede requerir reiniciar)
 es.InstallingHidHide=Instalando el controlador HidHide...
 es.HidHideFailed=El controlador HidHide no se instaló (código %1). La ocultación de dispositivos no funcionará hasta que se instale HidHide.
-es.InstallVJoy=Instalar el controlador vJoy (joysticks virtuales a los que envían los perfiles; puede requerir reiniciar)
 es.InstallingVJoy=Instalando el controlador vJoy...
 es.VJoyFailed=El controlador vJoy no se instaló (código %1). Los perfiles no podrán enviar a joysticks virtuales hasta que se instale vJoy.
-es.InstallViGEm=Instalar el controlador ViGEmBus (mandos de Xbox virtuales, para juegos que no aceptan joysticks; sus autores ya no lo actualizan)
 es.InstallingViGEm=Instalando el controlador ViGEmBus...
 es.ViGEmFailed=El controlador ViGEmBus no se instaló (código %1). Los mandos de Xbox virtuales no funcionarán hasta que se instale ViGEmBus.
 fr.DesktopIcon=Créer un raccourci sur le Bureau
-fr.Drivers=Pilotes :
-fr.InstallHidHide=Installer le pilote HidHide (masque les manettes de jeu aux autres programmes ; un redémarrage peut être nécessaire)
 fr.InstallingHidHide=Installation du pilote HidHide...
 fr.HidHideFailed=Le pilote HidHide n’a pas été installé (code %1). Le masquage des périphériques ne fonctionnera pas tant que HidHide n’est pas installé.
-fr.InstallVJoy=Installer le pilote vJoy (joysticks virtuels vers lesquels les profils envoient ; un redémarrage peut être nécessaire)
 fr.InstallingVJoy=Installation du pilote vJoy...
 fr.VJoyFailed=Le pilote vJoy n’a pas été installé (code %1). Les profils ne pourront pas envoyer vers des joysticks virtuels tant que vJoy n’est pas installé.
-fr.InstallViGEm=Installer le pilote ViGEmBus (manettes Xbox virtuelles, pour les jeux qui n’acceptent pas les joysticks ; ses auteurs ne le mettent plus à jour)
 fr.InstallingViGEm=Installation du pilote ViGEmBus...
 fr.ViGEmFailed=Le pilote ViGEmBus n’a pas été installé (code %1). Les manettes Xbox virtuelles ne fonctionneront pas tant que ViGEmBus n’est pas installé.
+en.TypeJoystick=Virtual joystick, for simulators (recommended)
+en.TypeXbox=Virtual Xbox controller, for games that take no joystick
+en.TypeBoth=Both: virtual joystick and Xbox controller
+en.TypeView=Only see and test my controller (no drivers)
+en.TypeCustom=Choose the drivers myself
+en.DriverVJoy=vJoy, by Shaul Eizikovich: virtual joysticks
+en.DriverHidHide=HidHide, by Nefarius: hides the real controller from games
+en.DriverViGEm=ViGEmBus, by Nefarius: virtual Xbox controllers (no longer updated)
+en.Ready=Drivers that will be installed:
+en.ReadyNone=No drivers will be installed.
+en.DriverViGEmOld=ViGEmBus is signed and works, but its makers no longer update it.
+en.DriverLicense=Free software, MIT and BSD licenses: see THIRD-PARTY-NOTICES.txt in the program's folder.
+en.DriverAfter=The rest of Yawbreaker is installed. Run this setup again to retry.
+ru.TypeJoystick=Виртуальный джойстик, для симуляторов (рекомендуется)
+ru.TypeXbox=Виртуальный геймпад Xbox, для игр без поддержки джойстиков
+ru.TypeBoth=И то и другое: виртуальный джойстик и геймпад Xbox
+ru.TypeView=Только смотреть и проверять моё устройство (без драйверов)
+ru.TypeCustom=Выбрать драйверы самостоятельно
+ru.DriverVJoy=vJoy, автор Shaul Eizikovich: виртуальные джойстики
+ru.DriverHidHide=HidHide, автор Nefarius: скрывает настоящее устройство от игр
+ru.DriverViGEm=ViGEmBus, автор Nefarius: виртуальные геймпады Xbox (больше не обновляется)
+ru.Ready=Будут установлены драйверы:
+ru.ReadyNone=Драйверы не устанавливаются.
+ru.DriverViGEmOld=ViGEmBus подписан и работает, но авторы его больше не обновляют.
+ru.DriverLicense=Свободные программы, лицензии MIT и BSD: см. THIRD-PARTY-NOTICES.txt в папке программы.
+ru.DriverAfter=Остальная часть Yawbreaker установлена. Чтобы повторить, запустите установку ещё раз.
+de.TypeJoystick=Virtueller Joystick, für Simulatoren (empfohlen)
+de.TypeXbox=Virtueller Xbox-Controller, für Spiele ohne Joystick-Unterstützung
+de.TypeBoth=Beides: virtueller Joystick und Xbox-Controller
+de.TypeView=Nur meinen Controller ansehen und testen (keine Treiber)
+de.TypeCustom=Treiber selbst auswählen
+de.DriverVJoy=vJoy von Shaul Eizikovich: virtuelle Joysticks
+de.DriverHidHide=HidHide von Nefarius: verbirgt den echten Controller vor Spielen
+de.DriverViGEm=ViGEmBus von Nefarius: virtuelle Xbox-Controller (wird nicht mehr aktualisiert)
+de.Ready=Diese Treiber werden installiert:
+de.ReadyNone=Es werden keine Treiber installiert.
+de.DriverViGEmOld=ViGEmBus ist signiert und funktioniert, wird aber nicht mehr aktualisiert.
+de.DriverLicense=Freie Software, MIT- und BSD-Lizenz: siehe THIRD-PARTY-NOTICES.txt im Programmordner.
+de.DriverAfter=Der Rest von Yawbreaker ist installiert. Starten Sie dieses Setup erneut, um es noch einmal zu versuchen.
+es.TypeJoystick=Joystick virtual, para simuladores (recomendado)
+es.TypeXbox=Mando de Xbox virtual, para juegos que no aceptan joysticks
+es.TypeBoth=Los dos: joystick virtual y mando de Xbox
+es.TypeView=Solo ver y probar mi mando (sin controladores)
+es.TypeCustom=Elegir yo los controladores
+es.DriverVJoy=vJoy, de Shaul Eizikovich: joysticks virtuales
+es.DriverHidHide=HidHide, de Nefarius: oculta el mando real a los juegos
+es.DriverViGEm=ViGEmBus, de Nefarius: mandos de Xbox virtuales (ya no se actualiza)
+es.Ready=Controladores que se van a instalar:
+es.ReadyNone=No se instalará ningún controlador.
+es.DriverViGEmOld=ViGEmBus está firmado y funciona, pero sus autores ya no lo actualizan.
+es.DriverLicense=Software libre, licencias MIT y BSD: están en THIRD-PARTY-NOTICES.txt, en la carpeta del programa.
+es.DriverAfter=El resto de Yawbreaker queda instalado. Ejecuta otra vez este instalador para reintentarlo.
+fr.TypeJoystick=Joystick virtuel, pour les simulateurs (recommandé)
+fr.TypeXbox=Manette Xbox virtuelle, pour les jeux sans prise en charge des joysticks
+fr.TypeBoth=Les deux : joystick virtuel et manette Xbox
+fr.TypeView=Seulement voir et tester mon contrôleur (aucun pilote)
+fr.TypeCustom=Choisir moi-même les pilotes
+fr.DriverVJoy=vJoy, de Shaul Eizikovich : joysticks virtuels
+fr.DriverHidHide=HidHide, de Nefarius : masque le vrai contrôleur aux jeux
+fr.DriverViGEm=ViGEmBus, de Nefarius : manettes Xbox virtuelles (n’est plus mis à jour)
+fr.Ready=Pilotes qui seront installés :
+fr.ReadyNone=Aucun pilote ne sera installé.
+fr.DriverViGEmOld=ViGEmBus est signé et fonctionne, mais ses auteurs ne le mettent plus à jour.
+fr.DriverLicense=Logiciels libres, licences MIT et BSD : voir THIRD-PARTY-NOTICES.txt dans le dossier du programme.
+fr.DriverAfter=Le reste de Yawbreaker est installé. Relancez cette installation pour réessayer.
 #ifdef HaveZh
 zh.DesktopIcon=创建桌面快捷方式
-zh.Drivers=驱动程序：
-zh.InstallHidHide=安装 HidHide 驱动（对其他程序隐藏游戏控制器；可能需要重启）
 zh.InstallingHidHide=正在安装 HidHide 驱动...
 zh.HidHideFailed=HidHide 驱动未安装（代码 %1）。安装 HidHide 之前，设备隐藏将无法使用。
-zh.InstallVJoy=安装 vJoy 驱动（配置文件输出所用的虚拟摇杆；可能需要重启）
 zh.InstallingVJoy=正在安装 vJoy 驱动...
 zh.VJoyFailed=vJoy 驱动未安装（代码 %1）。安装 vJoy 之前，配置文件无法输出到虚拟摇杆。
-zh.InstallViGEm=安装 ViGEmBus 驱动（虚拟 Xbox 手柄，用于不支持摇杆的游戏；作者已不再更新）
 zh.InstallingViGEm=正在安装 ViGEmBus 驱动...
+zh.TypeJoystick=虚拟摇杆，用于模拟器（推荐）
+zh.TypeXbox=虚拟 Xbox 手柄，用于不支持摇杆的游戏
+zh.TypeBoth=两者都要：虚拟摇杆和 Xbox 手柄
+zh.TypeView=仅查看和测试我的控制器（不安装驱动）
+zh.TypeCustom=自行选择驱动程序
+zh.DriverVJoy=vJoy，作者 Shaul Eizikovich：虚拟摇杆
+zh.DriverHidHide=HidHide，作者 Nefarius：对游戏隐藏真实控制器
+zh.DriverViGEm=ViGEmBus，作者 Nefarius：虚拟 Xbox 手柄（已不再更新）
+zh.Ready=将安装以下驱动程序：
+zh.ReadyNone=不会安装任何驱动程序。
+zh.DriverViGEmOld=ViGEmBus 已签名且可用，但作者不再更新。
+zh.DriverLicense=自由软件，MIT 和 BSD 许可证：见程序文件夹中的 THIRD-PARTY-NOTICES.txt。
+zh.DriverAfter=Yawbreaker 的其余部分已安装。要重试，请再次运行本安装程序。
 zh.ViGEmFailed=ViGEmBus 驱动未安装（代码 %1）。安装 ViGEmBus 之前，虚拟 Xbox 手柄无法使用。
 #endif
 #ifdef HaveKo
 ko.DesktopIcon=바탕 화면 바로 가기 만들기
-ko.Drivers=드라이버:
-ko.InstallHidHide=HidHide 드라이버 설치 (다른 프로그램에서 게임 컨트롤러를 숨김; 다시 시작이 필요할 수 있음)
 ko.InstallingHidHide=HidHide 드라이버를 설치하는 중...
 ko.HidHideFailed=HidHide 드라이버가 설치되지 않았습니다(코드 %1). HidHide를 설치할 때까지 장치 숨기기가 작동하지 않습니다.
-ko.InstallVJoy=vJoy 드라이버 설치 (프로필이 출력하는 가상 조이스틱; 다시 시작이 필요할 수 있음)
 ko.InstallingVJoy=vJoy 드라이버를 설치하는 중...
 ko.VJoyFailed=vJoy 드라이버가 설치되지 않았습니다(코드 %1). vJoy를 설치할 때까지 프로필이 가상 조이스틱으로 출력할 수 없습니다.
-ko.InstallViGEm=ViGEmBus 드라이버 설치 (조이스틱을 지원하지 않는 게임용 가상 Xbox 컨트롤러; 제작자가 더 이상 업데이트하지 않음)
 ko.InstallingViGEm=ViGEmBus 드라이버를 설치하는 중...
+ko.TypeJoystick=가상 조이스틱, 시뮬레이터용 (권장)
+ko.TypeXbox=가상 Xbox 컨트롤러, 조이스틱을 지원하지 않는 게임용
+ko.TypeBoth=둘 다: 가상 조이스틱과 Xbox 컨트롤러
+ko.TypeView=내 컨트롤러 보기와 테스트만 (드라이버 없음)
+ko.TypeCustom=드라이버 직접 선택
+ko.DriverVJoy=vJoy, 제작 Shaul Eizikovich: 가상 조이스틱
+ko.DriverHidHide=HidHide, 제작 Nefarius: 게임에서 실제 컨트롤러를 숨김
+ko.DriverViGEm=ViGEmBus, 제작 Nefarius: 가상 Xbox 컨트롤러 (더 이상 업데이트되지 않음)
+ko.Ready=설치할 드라이버:
+ko.ReadyNone=드라이버를 설치하지 않습니다.
+ko.DriverViGEmOld=ViGEmBus는 서명되어 있고 작동하지만 제작자가 더 이상 업데이트하지 않습니다.
+ko.DriverLicense=자유 소프트웨어, MIT 및 BSD 라이선스: 프로그램 폴더의 THIRD-PARTY-NOTICES.txt를 참조하십시오.
+ko.DriverAfter=Yawbreaker의 나머지는 설치되었습니다. 다시 시도하려면 이 설치 프로그램을 다시 실행하십시오.
 ko.ViGEmFailed=ViGEmBus 드라이버가 설치되지 않았습니다(코드 %1). ViGEmBus를 설치할 때까지 가상 Xbox 컨트롤러가 작동하지 않습니다.
 #endif
 [Tasks]
 Name: "desktopicon"; Description: "{cm:DesktopIcon}"; Flags: unchecked
-; Offered (and ticked) only when the driver is missing.
-Name: "hidhide"; Description: "{cm:InstallHidHide}"; GroupDescription: "{cm:Drivers}"; Check: NeedHidHide
-Name: "vjoy"; Description: "{cm:InstallVJoy}"; GroupDescription: "{cm:Drivers}"; Check: NeedVJoy
-; Only for those who want it: most profiles do without.
-Name: "vigem"; Description: "{cm:InstallViGEm}"; GroupDescription: "{cm:Drivers}"; Check: NeedViGEm; Flags: unchecked
+
+; "What do you need?": each answer with the drivers it needs, one place for both the choice and
+; the drivers (a test in crates/joystick-gobloon/src/welcome reads these two tables). The first
+; is the default.
+[Types]
+Name: "joystick"; Description: "{cm:TypeJoystick}"
+Name: "xbox"; Description: "{cm:TypeXbox}"
+Name: "both"; Description: "{cm:TypeBoth}"
+Name: "view"; Description: "{cm:TypeView}"
+Name: "custom"; Description: "{cm:TypeCustom}"; Flags: iscustom
+
+; Only drivers that are missing are offered, and none during an update from the app.
+[Components]
+Name: "vjoy"; Description: "{cm:DriverVJoy}"; Types: joystick both; Check: NeedVJoy
+Name: "vigem"; Description: "{cm:DriverViGEm}"; Types: xbox both; Check: NeedViGEm
+Name: "hidhide"; Description: "{cm:DriverHidHide}"; Types: joystick xbox both; Check: NeedHidHide
 
 [Files]
 Source: "..\target\release\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
@@ -215,7 +318,7 @@ end;
 
 function NeedHidHide(): Boolean;
 begin
-  Result := not HidHideInstalled();
+  Result := not IsUpdate() and not HidHideInstalled();
 end;
 
 { The vJoy driver is installed (Yawbreaker talks to it directly, like gob-vjoy checks). }
@@ -227,64 +330,115 @@ end;
 
 function NeedVJoy(): Boolean;
 begin
-  Result := not VJoyInstalled();
+  Result := not IsUpdate() and not VJoyInstalled();
 end;
 
 function NeedViGEm(): Boolean;
 begin
-  Result := not RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\ViGEmBus');
+  Result := not IsUpdate() and not RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\ViGEmBus');
 end;
 
-{ Runs a signed HidHide or ViGEmBus installer (both made the same way) and waits; 3010/1641 mean
-  it wants a restart. Name: as in the custom messages. }
+{ Runs a signed driver installer without its own questions (the page before said which ones and by
+  whom) and tells its exit code; -1: it did not run. An error here leaves the program installed. }
+function RunDriver(Name, Setup, Params: String): Integer;
+var
+  Code: Integer;
+begin
+  Result := -1;
+  WizardForm.StatusLabel.Caption := CustomMessage('Installing' + Name);
+  try
+    ExtractTemporaryFile(Setup);
+    if Exec(ExpandConstant('{tmp}\') + Setup, Params, '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then
+      Result := Code;
+  except
+    Log(Name + ': ' + GetExceptionMessage);
+  end;
+  Log(Format('%s installer exit code: %d', [Name, Result]));
+  { 3010, 1641: it worked and wants a restart. }
+  if (Result = 3010) or (Result = 1641) then begin
+    RestartNeeded := True;
+    Result := 0;
+  end;
+end;
+
+procedure DriverFailed(Name: String; Code: Integer);
+begin
+  SuppressibleMsgBox(FmtMessage(CustomMessage(Name + 'Failed'), [IntToStr(Code)]) + #13#10#13#10
+    + CustomMessage('DriverAfter'), mbError, MB_OK, IDOK);
+end;
+
+{ HidHide and ViGEmBus are made the same way. }
 procedure InstallNefarius(Name, Setup: String);
 var
-  Params: String;
   Code: Integer;
 begin
-  WizardForm.StatusLabel.Caption := CustomMessage('Installing' + Name);
-  ExtractTemporaryFile(Setup);
-  Params := '';
-  if WizardSilent() then
-    Params := '/exenoui /qn /norestart';
-  if not Exec(ExpandConstant('{tmp}\') + Setup, Params, '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then
-    Code := -1;
-  Log(Format('%s installer exit code: %d', [Name, Code]));
-  if (Code = 3010) or (Code = 1641) then
-    RestartNeeded := True
-  else if (Code <> 0) and not WizardSilent() then
-    MsgBox(FmtMessage(CustomMessage(Name + 'Failed'), [IntToStr(Code)]), mbError, MB_OK);
+  Code := RunDriver(Name, Setup, '/exenoui /qn /norestart');
+  if Code <> 0 then
+    DriverFailed(Name, Code);
 end;
 
-{ Runs the signed vJoy installer (Inno Setup) and waits; it shows its own wizard unless this
-  setup runs silently. Afterwards the driver service tells whether it worked. }
-procedure InstallVJoy();
+{ vJoy's setup never tells that Windows wants a restart (it is an Inno Setup without one): the
+  driver is then installed but not running. }
+function VJoyRuns(): Boolean;
 var
-  Params: String;
   Code: Integer;
 begin
-  WizardForm.StatusLabel.Caption := CustomMessage('InstallingVJoy');
-  ExtractTemporaryFile('{#VJoySetup}');
-  Params := '/NORESTART';
-  if WizardSilent() then
-    Params := '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART';
-  if not Exec(ExpandConstant('{tmp}\{#VJoySetup}'), Params, '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then
-    Code := -1;
-  Log(Format('vJoy installer exit code: %d', [Code]));
-  if (Code <> 0) and not VJoyInstalled() and not WizardSilent() then
-    MsgBox(FmtMessage(CustomMessage('VJoyFailed'), [IntToStr(Code)]), mbError, MB_OK);
+  Result := Exec(ExpandConstant('{cmd}'), '/C sc query vjoy | find "RUNNING"', '', SW_HIDE, ewWaitUntilTerminated, Code)
+    and (Code = 0);
+end;
+
+procedure InstallVJoy();
+var
+  Code: Integer;
+begin
+  Code := RunDriver('VJoy', '{#VJoySetup}', '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /RESTARTEXITCODE=3010');
+  if not VJoyInstalled() then
+    DriverFailed('VJoy', Code)
+  else if not VJoyRuns() then
+    RestartNeeded := True;
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep <> ssPostInstall then
     Exit;
-  if WizardIsTaskSelected('hidhide') then
+  if WizardIsComponentSelected('hidhide') then
     InstallNefarius('HidHide', '{#HidHideSetup}');
-  if WizardIsTaskSelected('vjoy') then
+  if WizardIsComponentSelected('vjoy') then
     InstallVJoy();
-  if WizardIsTaskSelected('vigem') then
+  if WizardIsComponentSelected('vigem') then
     InstallNefarius('ViGEm', '{#ViGEmSetup}');
+end;
+
+{ Nothing to ask when every driver is there. }
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := (PageID = wpSelectComponents) and not (NeedVJoy() or NeedViGEm() or NeedHidHide());
+end;
+
+{ The last page before installing: which drivers, and by whom. }
+function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoTypeInfo,
+  MemoComponentsInfo, MemoGroupInfo, MemoTasksInfo: String): String;
+var
+  Drivers: String;
+begin
+  Drivers := '';
+  if WizardIsComponentSelected('vjoy') then
+    Drivers := Drivers + Space + CustomMessage('DriverVJoy') + NewLine;
+  if WizardIsComponentSelected('hidhide') then
+    Drivers := Drivers + Space + CustomMessage('DriverHidHide') + NewLine;
+  if WizardIsComponentSelected('vigem') then
+    Drivers := Drivers + Space + CustomMessage('DriverViGEm') + NewLine;
+  if Drivers = '' then
+    Result := CustomMessage('ReadyNone')
+  else begin
+    Result := CustomMessage('Ready') + NewLine + Drivers + NewLine + CustomMessage('DriverLicense');
+    if WizardIsComponentSelected('vigem') then
+      Result := Result + NewLine + CustomMessage('DriverViGEmOld');
+  end;
+  Result := Result + NewLine + NewLine + MemoDirInfo;
+  if MemoTasksInfo <> '' then
+    Result := Result + NewLine + NewLine + MemoTasksInfo;
 end;
 
 function NeedRestart(): Boolean;
