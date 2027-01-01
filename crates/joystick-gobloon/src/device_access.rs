@@ -167,7 +167,8 @@ impl KeyboardAccess {
 
 /// Device tab of a controller with buttons the system does not pass on
 /// ([`gob_input::DeviceInfo::unread_buttons`]): a banner letting the program read all of them
-/// (`platform::grant_all_buttons`).
+/// (`platform::grant_all_buttons`), or the same access for a throttle whose readings could be
+/// repaired with it ([`gob_input::DeviceInfo::unrepaired`]).
 #[derive(Default)]
 pub struct AllButtons {
     /// The running request and its device; the system is asking for the password.
@@ -190,7 +191,7 @@ impl AllButtons {
         if done.is_some() {
             self.job = None;
         }
-        if info.unread_buttons == 0 {
+        if info.unread_buttons == 0 && !info.unrepaired {
             return done;
         }
         let running = self
@@ -198,8 +199,13 @@ impl AllButtons {
             .as_ref()
             .is_some_and(|(guid, _)| *guid == info.guid);
         let shown = info.buttons;
+        let (banner_text, allow_text) = if info.unrepaired {
+            ("repair-banner", "repair-allow")
+        } else {
+            ("all-buttons-banner", "all-buttons-allow")
+        };
         let text = i18n.trf(
-            "all-buttons-banner",
+            banner_text,
             &[
                 ("device", info.name.trim().to_string().into()),
                 ("total", (shown + info.unread_buttons).into()),
@@ -214,7 +220,7 @@ impl AllButtons {
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new(icon::LOCK_KEY).size(style::ICON_SIZE));
                 ui.label(text);
-                let allow = format!("{}  {}", icon::SHIELD_CHECK, i18n.tr("all-buttons-allow"));
+                let allow = format!("{}  {}", icon::SHIELD_CHECK, i18n.tr(allow_text));
                 if ui
                     .add_enabled(self.job.is_none(), egui::Button::new(allow))
                     .clicked()

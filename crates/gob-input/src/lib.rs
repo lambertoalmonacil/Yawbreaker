@@ -11,7 +11,7 @@ mod hid_buttons;
 pub mod identity;
 mod platform;
 mod service;
-#[cfg_attr(not(windows), allow(dead_code))]
+#[cfg_attr(not(any(windows, target_os = "linux")), allow(dead_code))]
 mod x56;
 
 pub use hid_buttons::{HidButton, HidRule, buttons_for, match_score};
@@ -84,6 +84,9 @@ pub struct DeviceInfo {
     /// the kernel gives evdev at most 80 buttons; the rest need read access to the raw HID
     /// device). 0 when every button is read.
     pub unread_buttons: usize,
+    /// Its readings can be repaired (X-56 throttle), but the system does not let the program read
+    /// the raw HID device that needs (Linux).
+    pub unrepaired: bool,
 }
 
 impl DeviceInfo {

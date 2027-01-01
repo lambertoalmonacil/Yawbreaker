@@ -10,6 +10,7 @@
 mod evdev;
 mod hid;
 pub(crate) mod keyboard;
+mod throttle;
 
 use std::cell::Cell;
 use std::collections::BTreeMap;
@@ -21,6 +22,7 @@ use std::time::{Duration, Instant};
 use evdev::{
     ABS_CNT, Bits, Caps, EV_ABS, EV_KEY, EV_REL, EV_SYN, KEY_CNT, Node, SYN_DROPPED, SYN_REPORT,
 };
+use throttle::Throttle;
 
 use super::Buffered;
 use super::{format_guid, normalize_axis};
@@ -36,8 +38,8 @@ const MAX_HATS: usize = 4;
 /// one with fewer may be another collection of the same HID device, whose buttons it must not
 /// take.
 const EVDEV_MAX_BUTTONS: usize = 80;
-/// A device with buttons evdev does not pass on tries to open its raw HID node this often, so
-/// access granted while it is connected takes effect without replugging.
+/// A device with buttons evdev does not pass on, or to be repaired, tries to open its raw HID
+/// node this often, so access granted while it is connected takes effect without replugging.
 const RAW_RETRY: Duration = Duration::from_secs(2);
 
 const BTN_MOUSE: usize = 0x110;
@@ -160,7 +162,17 @@ impl super::Backend for Platform {
         }
         let mut fds = self.fds.borrow_mut();
         fds.clear();
-        let fds_of = |d: &Device| [Some(d.node.fd()), d.raw.as_ref().map(hid::Raw::fd)];
+        // A doubtful press of a throttle that nothing confirmed yet.
+        let now = Instant::now();
+        let due = devices.iter().filter_map(|d| d.throttle.as_ref()?.due());
+        let due = due.map(|at| at.saturating_duration_since(now)).min();
+        let fds_of = |d: &Device| {
+            [
+                Some(d.node.fd()),
+                d.raw.as_ref().map(hid::Raw::fd),
+                d.throttle.as_ref().map(Throttle::fd),
+            ]
+        };
         fds.extend(
             devices
                 .iter()
@@ -172,7 +184,9 @@ impl super::Backend for Platform {
                     revents: 0,
                 }),
         );
-        let timeout = at_most(EVENT_TIMEOUT).as_micros().div_ceil(1000) as i32;
+        let timeout = at_most(due.map_or(EVENT_TIMEOUT, |d| d.min(EVENT_TIMEOUT)))
+            .as_micros()
+            .div_ceil(1000) as i32;
         evdev::wait_readable(&mut fds, timeout);
     }
 }
@@ -636,6 +650,10 @@ pub(crate) struct Device {
     hid_buttons: Vec<HidButton>,
     /// The raw HID node could not be opened yet (no access): tried again every [`RAW_RETRY`].
     raw_pending: Option<(RawPlan, Instant)>,
+    /// An X-56 throttle's repaired reports, which then give buttons and axes.
+    throttle: Option<Throttle>,
+    /// They could not be opened yet (no access): tried again at this time.
+    throttle_pending: Option<Instant>,
 }
 
 /// Whether opening the raw HID node `path` went otherwise than last time: devices are opened
@@ -725,6 +743,7 @@ impl Device {
             unread_buttons: raw_pending
                 .as_ref()
                 .map_or(0, |(p, _)| p.count - codes.len()),
+            unrepaired: false,
         };
         let state = DeviceState::new(info);
         let mut dev = Self {
@@ -743,11 +762,59 @@ impl Device {
             raw: raw.map(|(r, _, _)| r),
             hid_buttons,
             raw_pending,
+            throttle: None,
+            throttle_pending: None,
         };
+        if throttle::is_throttle(&dev.state.info) && !dev.state.info.hid_path.is_empty() {
+            dev.open_throttle();
+        }
         dev.sync();
         dev.sync_raw();
         dev.previous.copy_readings(&dev.state);
         Ok(dev)
+    }
+
+    /// Opens the raw HID node of an X-56 throttle, or sets when to try again.
+    fn open_throttle(&mut self) {
+        let path = self.state.info.hid_path.clone();
+        let opened = Throttle::open(Path::new(&path));
+        if raw_changed(&path, opened.is_ok()) {
+            let name = &self.state.info.name;
+            match &opened {
+                Ok(_) => log::info!("{name}: repaired readings from {path}"),
+                Err(e) => log::warn!("{name}: not repaired, needs read access to {path}: {e}"),
+            }
+        }
+        self.state.info.unrepaired = opened.is_err();
+        self.throttle_pending = opened.is_err().then(|| Instant::now() + RAW_RETRY);
+        self.throttle = opened.ok();
+    }
+
+    /// Takes a throttle's new reports. False when the device is gone.
+    fn read_throttle(&mut self, emit: &mut dyn FnMut(Buffered)) -> bool {
+        if self.throttle_pending.is_some_and(|at| self.now >= at) {
+            self.open_throttle();
+        }
+        let Some(mut throttle) = self.throttle.take() else {
+            return true;
+        };
+        let read = throttle.read(self.now, &mut |report| {
+            for i in 0..crate::x56::BUTTON_COUNT {
+                self.set_button(i, crate::x56::button(report, i + 1), emit);
+            }
+            for (code, value) in throttle::axes(report).into_iter().enumerate() {
+                self.set_abs(code, value);
+            }
+        });
+        match read {
+            Ok(()) => self.throttle = Some(throttle),
+            Err(e) if e.kind() == io::ErrorKind::InvalidData => {
+                log::warn!("{}: unknown reports, not repaired", self.state.info.name);
+                self.sync();
+            }
+            Err(_) => return false,
+        }
+        true
     }
 
     /// Reads the whole current state through ioctls (at open and after lost events).
@@ -887,6 +954,9 @@ impl Device {
     }
 
     fn apply(&mut self, event: &evdev::Event, emit: &mut dyn FnMut(Buffered)) {
+        if self.throttle.as_ref().is_some_and(Throttle::started) {
+            return;
+        }
         let code = usize::from(event.code);
         match event.type_ {
             EV_SYN if event.code == SYN_DROPPED => self.dropped = true,
@@ -989,6 +1059,9 @@ impl super::Device for Device {
                 self.raw = Some(raw);
             }
             None => self.retry_raw(),
+        }
+        if !self.read_throttle(emit) {
+            return false;
         }
         let quiet = self.rel.idle(self.now);
         self.center_rel(quiet);

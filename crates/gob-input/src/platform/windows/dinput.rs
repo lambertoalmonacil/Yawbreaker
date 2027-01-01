@@ -196,6 +196,7 @@ impl DirectInput {
                 hid_path: hid_path(&dev),
                 own: false,
                 unread_buttons: 0,
+                unrepaired: false,
             };
             let scales = std::array::from_fn(|i| scale(&dev, AXIS_OFFSETS[i]));
             let throttle = Throttle::open(&info, scales);

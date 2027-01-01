@@ -225,3 +225,141 @@ fn extra_buttons_read_beside_evdev() {
         "on one of its own buttons"
     );
 }
+
+/// Stands in for a throttle's raw HID node: what is written comes out of the other end whole.
+fn raw_node() -> (std::fs::File, std::fs::File) {
+    use std::os::fd::FromRawFd;
+    let mut fds = [0; 2];
+    // SAFETY: `fds` holds the two descriptors `pipe2` makes; each gets one owner. `O_DIRECT`
+    // keeps every write apart, as hidraw keeps its reports.
+    unsafe {
+        let made = libc::pipe2(fds.as_mut_ptr(), libc::O_NONBLOCK | libc::O_DIRECT);
+        assert_eq!(made, 0);
+        (
+            std::fs::File::from_raw_fd(fds[0]),
+            std::fs::File::from_raw_fd(fds[1]),
+        )
+    }
+}
+
+/// The left lever at `left`, button 34 (mode M1) on, every other axis at its own value.
+fn report(left: u8) -> crate::x56::Report {
+    [left, 0, 0, 0, 0, 0, 0x20, 10, 20, 30, 40, 50, 60]
+}
+
+#[test]
+fn a_throttles_raw_reports_come_out_repaired() {
+    use std::io::Write;
+    let (read, mut write) = raw_node();
+    let mut throttle = Throttle::new(read);
+    let now = Instant::now();
+    let pressed = |t: &mut Throttle, at| {
+        let mut all = Vec::new();
+        let read = t.read(at, &mut |r| {
+            all.extend((1..=36).filter(|&b| crate::x56::button(r, b)));
+        });
+        all.sort_unstable();
+        all.dedup();
+        read.map(|()| all)
+    };
+    assert_eq!(pressed(&mut throttle, now).unwrap(), Vec::<usize>::new());
+    assert!(!throttle.started(), "evdev's values until a report comes");
+    // The second report holds a copy of the lever in the byte of buttons 13-20.
+    let mut ghost = report(0x54);
+    ghost[4] = 0x55;
+    for r in [report(0x50), ghost, report(0x58), report(0x5C)] {
+        write.write_all(&r).unwrap();
+    }
+    assert_eq!(pressed(&mut throttle, now).unwrap(), [34]);
+    assert!(throttle.started());
+    // Longer than its reports: another device.
+    write.write_all(&[0; 20]).unwrap();
+    let kind = pressed(&mut throttle, now).unwrap_err().kind();
+    assert_eq!(kind, io::ErrorKind::InvalidData);
+    drop(write);
+    let kind = pressed(&mut throttle, now).unwrap_err().kind();
+    assert_eq!(kind, io::ErrorKind::UnexpectedEof);
+}
+
+/// evdev and the raw reports say the same, so calibrations stay right; from the first report on
+/// only the repaired ones count, and evdev again when they are not what the repair knows.
+#[test]
+#[ignore = "needs /dev/uinput"]
+fn a_throttle_follows_its_raw_reports() {
+    use super::super::Device as _;
+    use std::io::Write;
+    let keys: Vec<u16> = (0x120..0x130).chain(0x2c0..0x2d4).collect();
+    let axes: Vec<gob_uinput::Axis> = (0..8)
+        .map(|code| gob_uinput::Axis {
+            code,
+            min: 0,
+            max: if code < 2 { 1023 } else { 255 },
+        })
+        .collect();
+    let made = gob_uinput::VirtualDevice::create(&gob_uinput::Spec {
+        name: "Test X-56 throttle",
+        bus: 3,
+        vendor: crate::x56::VENDOR,
+        product: crate::x56::PRODUCT,
+        keys: &keys,
+        axes: &axes,
+        ..Default::default()
+    })
+    .expect("uinput");
+    let end = Instant::now() + Duration::from_secs(5);
+    let path = loop {
+        match made.event_node() {
+            Ok(path) if path.exists() => break path,
+            node => assert!(Instant::now() < end, "{node:?}"),
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    };
+    let guid = "throttle".into();
+    let mut dev = Device::open(&Found { path, guid }, true, &[]).expect("opens");
+    assert!(throttle::is_throttle(&dev.state.info));
+    let mut sent = Vec::new();
+    let mut read = |dev: &mut Device| {
+        sent.clear();
+        let ok = dev.read(&mut |e| {
+            if let Buffered::Button { id, pressed } = e {
+                sent.push((id, pressed));
+            }
+        });
+        assert!(ok);
+        sent.clone()
+    };
+    let first = report(0x50);
+    let mut events: Vec<(u16, u16, i32)> = throttle::axes(&first)
+        .into_iter()
+        .enumerate()
+        .map(|(code, v)| (EV_ABS, code as u16, v))
+        .collect();
+    // Button 34: the 18th past the 16 joystick codes.
+    events.extend([(EV_KEY, 0x2d1, 1), (EV_SYN, SYN_REPORT, 0)]);
+    made.emit(&events).unwrap();
+    std::thread::sleep(Duration::from_millis(50));
+    assert_eq!(read(&mut dev), [(34, true)]);
+    let from_evdev = dev.state.raw;
+
+    let (node, mut write) = raw_node();
+    dev.throttle = Some(Throttle::new(node));
+    write.write_all(&first).unwrap();
+    assert_eq!(read(&mut dev), [], "the same state");
+    assert_eq!(dev.state.raw, from_evdev);
+    // A ghost evdev shows and the repair does not.
+    made.emit(&[(EV_KEY, 0x120, 1), (EV_SYN, SYN_REPORT, 0)])
+        .unwrap();
+    let mut ghost = report(0x54);
+    ghost[4] = 0x55;
+    write.write_all(&ghost).unwrap();
+    std::thread::sleep(Duration::from_millis(50));
+    assert_eq!(read(&mut dev), []);
+    // A real press.
+    let mut press = report(0x58);
+    press[3] = 0x01;
+    write.write_all(&press).unwrap();
+    assert_eq!(read(&mut dev), [(5, true)]);
+    write.write_all(&[0; 20]).unwrap();
+    read(&mut dev);
+    assert!(dev.throttle.is_none() && dev.state.buttons[0] && !dev.state.buttons[4]);
+}
