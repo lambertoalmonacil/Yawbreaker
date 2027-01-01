@@ -123,6 +123,19 @@ impl ReadyProfile {
         format!("{} - {}", self.game, self.controllers.replace(" / ", " "))
     }
 
+    pub fn game(&self) -> &'static str {
+        self.game
+    }
+
+    pub fn tested(&self) -> bool {
+        self.tested
+    }
+
+    /// All its controllers are attached.
+    pub fn fits(&self, devices: &[DeviceState]) -> bool {
+        self.attached(devices).iter().all(Option::is_some)
+    }
+
     /// The controllers attached for each part.
     fn attached<'a>(&self, devices: &'a [DeviceState]) -> Vec<Option<&'a DeviceState>> {
         let is = |d: &DeviceState, p: &Part| {
@@ -177,8 +190,7 @@ pub fn show(
     devices: &[DeviceState],
 ) -> Option<&'static ReadyProfile> {
     let mut picked = None;
-    let attached = |p: &ReadyProfile| p.attached(devices).iter().all(Option::is_some);
-    let mut list: Vec<_> = PROFILES.iter().map(|p| (p, attached(p))).collect();
+    let mut list: Vec<_> = PROFILES.iter().map(|p| (p, p.fits(devices))).collect();
     list.sort_by_key(|(_, attached)| !attached);
     for (p, attached) in list {
         ui.horizontal(|ui| {

@@ -115,6 +115,11 @@ impl HidHideView {
         *self = Self::new(self.ctx.clone());
     }
 
+    /// What hiding can do here; `None` when devices cannot be hidden.
+    pub fn capabilities(&self) -> Option<gob_hide::Capabilities> {
+        self.hh.as_ref().ok().map(|hh| hh.capabilities())
+    }
+
     /// Asks for the state; it arrives in a later frame.
     fn refresh(&mut self, gaming_only: bool) {
         self.loaded = true;

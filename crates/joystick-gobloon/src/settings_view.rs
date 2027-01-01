@@ -48,6 +48,8 @@ pub enum Change {
     Overlay,
     /// Panels (OSC) were switched on or off.
     Panels,
+    /// The welcome was asked for again.
+    Welcome,
 }
 
 /// What the attached controllers tell the settings pages.
@@ -356,7 +358,7 @@ fn general(
     updater: &mut crate::update::Updater,
     polls_devices: bool,
 ) -> Option<Change> {
-    let (autostart, reopen, activate, program_starts, updates) = columns.add(ui, |ui| {
+    let (autostart, reopen, activate, program_starts, updates, welcome) = columns.add(ui, |ui| {
         section_title(ui, icon::POWER, &i18n.tr("settings-group-startup"));
         let autostart = ui.add(style::switch(
             &mut settings.start_with_windows,
@@ -386,8 +388,17 @@ fn general(
             ui.horizontal(|ui| updater.ui(ui, i18n, settings.update_channel));
             switch
         });
+        let welcome = format!("{}  {}", icon::HAND_WAVING, i18n.tr("welcome-reopen"));
+        let welcome = ui.button(welcome).clicked();
 
-        (autostart, reopen, activate, program_starts, updates)
+        (
+            autostart,
+            reopen,
+            activate,
+            program_starts,
+            updates,
+            welcome,
+        )
     });
 
     let (input_events, poll, see_hidden, auto_hide) = columns.add(ui, |ui| {
@@ -629,6 +640,9 @@ fn general(
         || profile_shortcut_keys;
     if changed {
         settings.save();
+    }
+    if welcome {
+        return Some(Change::Welcome);
     }
     autostart
         .changed()

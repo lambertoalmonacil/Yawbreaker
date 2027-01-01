@@ -557,6 +557,12 @@ pub fn data_dir() -> Option<&'static Path> {
     .as_deref()
 }
 
+/// Whether the program was used here before: any of its files is there.
+pub fn exist() -> bool {
+    let files = ["settings.gob", "settings.toml", "apps.gob"];
+    data_dir().is_some_and(|dir| files.iter().any(|f| dir.join(f).is_file()))
+}
+
 /// Reads `name` from the data folder; defaults when it is missing or does not parse (logged).
 fn load_toml<T: Default + for<'de> Deserialize<'de>>(name: &str) -> T {
     let Some(path) = data_dir().map(|dir| dir.join(name)) else {

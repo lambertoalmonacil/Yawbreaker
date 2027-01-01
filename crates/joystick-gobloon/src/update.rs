@@ -25,7 +25,7 @@ const RECENT: &str =
 /// release's tag, `.atom` lists the newest releases (only 10, the API path reads 30: enough
 /// for an update, a build without this copy's file is rare), `/download/<tag>/<file>` serves
 /// an asset.
-const PAGES: &str = "https://github.com/lambertoalmonacil/Yawbreaker/releases";
+pub const PAGES: &str = "https://github.com/lambertoalmonacil/Yawbreaker/releases";
 /// The restarted copy waits for the old process (`--wait-pid <pid>`) before the
 /// single-instance check, which would otherwise hand over to the old window.
 pub const WAIT_PID: &str = "--wait-pid";

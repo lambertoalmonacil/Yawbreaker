@@ -129,6 +129,10 @@ impl Backend for Drivers {
         gamepads::list()
     }
 
+    fn gamepads_ready(&self) -> bool {
+        gob_vigem::installed()
+    }
+
     fn acquire_gamepad(&self, id: u32) -> Result<Box<dyn crate::Gamepad>, Error> {
         gamepads::acquire(id)
     }

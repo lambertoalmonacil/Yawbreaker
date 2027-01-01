@@ -330,6 +330,10 @@ pub trait Backend: Send + Sync {
     fn gamepads(&self) -> Vec<GamepadInfo> {
         Vec::new()
     }
+    /// Gamepads can be used now: the driver they need is there.
+    fn gamepads_ready(&self) -> bool {
+        self.capabilities().max_gamepads > 0
+    }
     /// Takes gamepad `id` until the returned handle is dropped (reset and released then).
     fn acquire_gamepad(&self, id: u32) -> Result<Box<dyn Gamepad>, Error> {
         let _ = id;

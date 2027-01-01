@@ -1,3 +1,5 @@
+mod welcome;
+
 use std::path::{Path, PathBuf};
 
 use eframe::egui::{self, Align, Layout, RichText, Vec2};
@@ -48,6 +50,10 @@ pub struct JoystickGobloonApp {
     devices_view: DevicesView,
     substitute: Option<SubstituteDialog>,
     wizard: Option<crate::wizard_view::Wizard>,
+    /// The welcome at the first start, or opened again.
+    welcome: Option<crate::welcome_view::Welcome>,
+    /// What the welcome puts back when it does not get to its end.
+    before_welcome: Option<welcome::Before>,
     share: Option<crate::share_view::ShareView>,
     /// "Why doesn't my game see the controller?" while open.
     game_check: Option<crate::game_check::GameCheck>,
@@ -271,6 +277,8 @@ enum Pending {
     Switching,
     /// A new profile through the wizard (`wizard_view`).
     Wizard,
+    /// The welcome again (`welcome_view`).
+    Welcome,
     Open,
     /// A profile received from somebody (`share_view`), with its name.
     Shared(Box<gob_core::Profile>, String),
@@ -283,6 +291,7 @@ impl JoystickGobloonApp {
         cc: &eframe::CreationContext<'_>,
         instance: Option<crate::platform::InstanceEvent>,
     ) -> Self {
+        let known = crate::settings::exist();
         let settings = Settings::load();
         let lang_dir = std::env::current_exe()
             .ok()
@@ -362,6 +371,8 @@ impl JoystickGobloonApp {
             devices_view: DevicesView::default(),
             substitute: None,
             wizard: None,
+            welcome: None,
+            before_welcome: None,
             share: None,
             game_check: None,
             virtual_setup: false,
@@ -478,6 +489,7 @@ impl JoystickGobloonApp {
             Ok("scripts") => app.page = Page::Scripts,
             Ok("game") => app.page = Page::Game,
             Ok("wizard") => app.wizard = Some(crate::wizard_view::Wizard::new()),
+            Ok("welcome") => app.open_welcome(),
             Ok("game-check") => app.open_game_check(),
             Ok("switch-unsaved") => app.ask_switch_unsaved = true,
             Ok("switch-stopped") => {
@@ -577,6 +589,9 @@ impl JoystickGobloonApp {
             let status = std::mem::take(&mut app.status);
             app.new_profile();
             app.status = status;
+        }
+        if crate::welcome_view::at_first_start(known, at_logon) {
+            app.open_welcome();
         }
         app
     }
@@ -1189,6 +1204,12 @@ impl JoystickGobloonApp {
     /// Results of starts and reloads the activation thread finished.
     fn activation_done(&mut self) {
         while let Some(done) = self.activation.take_done() {
+            if matches!(done.job, Job::Start) && self.welcome.as_ref().is_some_and(|w| w.starting())
+            {
+                let result = done.result.map_err(|e| self.activation_error(e));
+                self.welcome_event(crate::welcome_view::Event::Started(result));
+                continue;
+            }
             match (done.job, done.result) {
                 (Job::Switch, result) => self.switch_done(result),
                 (Job::Program, Ok(())) => {
@@ -1865,37 +1886,7 @@ impl JoystickGobloonApp {
         let Some(loaded) = &mut self.profile else {
             return;
         };
-        let mut used: std::collections::HashMap<u32, gob_core::InputLayout> =
-            std::collections::HashMap::new();
-        for m in &plan.maps {
-            let missing = loaded.profile.automap(
-                &m.device,
-                &m.device_name,
-                &m.from,
-                m.vjoy,
-                &m.to,
-                used.entry(m.vjoy).or_default(),
-                "Default",
-            );
-            log::info!(
-                "wizard: {} -> vJoy {}, unmapped: {} axes, {} buttons, {} hats",
-                m.device,
-                m.vjoy,
-                missing.axes.len(),
-                missing.buttons,
-                missing.hats
-            );
-        }
-        let pads: Vec<gob_core::PadSource> = (plan.pads.iter())
-            .map(|m| gob_core::PadSource {
-                device: &m.device,
-                name: &m.device_name,
-                usb: m.usb,
-                from: &m.from,
-                role: m.role,
-            })
-            .collect();
-        (loaded.profile).automap_gamepad(&pads, 1, plan.reverse, "Default");
+        loaded.profile = plan.profile();
         loaded.name = Some(plan.name.clone());
         loaded.refresh();
         self.status = self
@@ -1959,6 +1950,7 @@ impl JoystickGobloonApp {
                 }
             }
             Pending::Wizard => self.wizard = Some(crate::wizard_view::Wizard::new()),
+            Pending::Welcome => self.open_welcome(),
             Pending::Open => self.import_dialog(),
             Pending::Shared(profile, name) => self.open_unsaved(*profile, name),
             Pending::Load(path) => {
@@ -2557,7 +2549,18 @@ impl JoystickGobloonApp {
         self.activation.set_auto_hide(self.settings.auto_hide);
         if let Some(e) = self.activation.take_hide_error() {
             let text = self.i18n.trf("auto-hide-error", &[("error", e.into())]);
-            self.error(text);
+            match self
+                .welcome
+                .as_mut()
+                .filter(|_| self.before_welcome.is_some())
+            {
+                // Said there, beside what does work.
+                Some(welcome) => {
+                    log::error!("{text}");
+                    welcome.hide_error = Some(text);
+                }
+                None => self.error(text),
+            }
         }
     }
 
@@ -3062,6 +3065,10 @@ impl JoystickGobloonApp {
                 ctx.request_repaint_after(REST);
                 return;
             }
+            Change::Welcome => {
+                self.request(Pending::Welcome, ctx);
+                return;
+            }
             Change::Tray => self.update_tray(ctx),
             Change::Autostart(on) => {
                 if let Err(e) = crate::tray::autostart::set(on) {
@@ -3212,13 +3219,26 @@ impl eframe::App for JoystickGobloonApp {
         if let Some(ok) = self.vjoy_view.poll(&self.i18n)
             && std::mem::take(&mut self.virtual_setup)
         {
-            if ok {
+            // Also a change that worked and wants a restart says so.
+            let problem = self
+                .vjoy_view
+                .config_message()
+                .and_then(|m| m.clone().err());
+            if self
+                .welcome
+                .as_ref()
+                .is_some_and(|w| w.creating().is_some())
+            {
+                if let Some(e) = problem {
+                    self.welcome_event(crate::welcome_view::Event::Made(Err(e)));
+                }
+            } else if ok {
                 self.status = self.i18n.tr("virtual-setup-done");
-            } else if let Some(Err(e)) = self.vjoy_view.config_message() {
-                let text = e.clone();
+            } else if let Some(text) = problem {
                 self.error(text);
             }
         }
+        self.drive_welcome();
         if self.vjoy_view.busy() {
             ctx.request_repaint_after(std::time::Duration::from_millis(300));
         }
@@ -3853,6 +3873,8 @@ impl eframe::App for JoystickGobloonApp {
                 self.wizard = None;
             }
         }
+
+        self.show_welcome(ctx);
 
         match crate::cheat_sheet::done() {
             None => {}

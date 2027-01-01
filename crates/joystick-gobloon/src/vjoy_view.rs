@@ -144,6 +144,11 @@ impl VJoyView {
         self.vjoy.as_ref().is_ok_and(|v| v.enabled())
     }
 
+    /// Whether virtual gamepads can be used now (asks their driver: not every frame).
+    pub fn gamepads_ready(&self) -> bool {
+        self.vjoy.as_ref().is_ok_and(|v| v.gamepads_ready())
+    }
+
     /// The stored configuration of the devices (may still be loading).
     pub fn configs(&self) -> &[DeviceConfig] {
         &self.config.configs

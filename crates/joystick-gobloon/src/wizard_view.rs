@@ -48,6 +48,59 @@ pub struct PadMapping {
     pub role: PadRole,
 }
 
+impl PadMapping {
+    pub fn new(d: &DeviceState, role: PadRole) -> Self {
+        Self {
+            device: d.info.guid.clone(),
+            device_name: d.info.name.clone(),
+            usb: (d.info.vendor_id, d.info.product_id),
+            from: layout_of(d),
+            role,
+        }
+    }
+}
+
+impl Plan {
+    /// Every controller automapped onto its virtual joystick (those sharing one fill it in
+    /// order) or its part of the Xbox controller.
+    pub fn profile(&self) -> gob_core::Profile {
+        let mut profile = gob_core::Profile::default();
+        profile.set_startup_mode("Default");
+        let mut used: std::collections::HashMap<u32, InputLayout> =
+            std::collections::HashMap::new();
+        for m in &self.maps {
+            let missing = profile.automap(
+                &m.device,
+                &m.device_name,
+                &m.from,
+                m.vjoy,
+                &m.to,
+                used.entry(m.vjoy).or_default(),
+                "Default",
+            );
+            log::info!(
+                "wizard: {} -> vJoy {}, unmapped: {} axes, {} buttons, {} hats",
+                m.device,
+                m.vjoy,
+                missing.axes.len(),
+                missing.buttons,
+                missing.hats
+            );
+        }
+        let pads: Vec<gob_core::PadSource> = (self.pads.iter())
+            .map(|m| gob_core::PadSource {
+                device: &m.device,
+                name: &m.device_name,
+                usb: m.usb,
+                from: &m.from,
+                role: m.role,
+            })
+            .collect();
+        profile.automap_gamepad(&pads, 1, self.reverse, "Default");
+        profile
+    }
+}
+
 pub struct Mapping {
     pub device: String,
     pub device_name: String,
@@ -316,13 +369,7 @@ impl Wizard {
                     let Some(Target::Pad(role)) = *t else {
                         return None;
                     };
-                    Some(PadMapping {
-                        device: d.info.guid.clone(),
-                        device_name: d.info.name.clone(),
-                        usb: (d.info.vendor_id, d.info.product_id),
-                        from: layout_of(d),
-                        role,
-                    })
+                    Some(PadMapping::new(d, role))
                 })
                 .collect(),
             reverse: self.reverse,
