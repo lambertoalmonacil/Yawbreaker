@@ -1782,3 +1782,7 @@ sheet-make = Aide-mémoire à imprimer
 sheet-make-tip = Enregistre un PDF avec la photo de la manette et le rôle de chaque bouton, à imprimer ou à garder sur le téléphone.
 sheet-done = Aide-mémoire enregistré : { $file }
 sheet-error = L'aide-mémoire n'a pas pu être enregistré : { $error }
+
+# A throttle whose readings are repaired, on the Calibration page.
+calibration-repaired = Réparation active
+calibration-repaired-tip = Cette manette des gaz peut appuyer sur des boutons et bouger des axes toute seule. Yawbreaker lit ses données brutes et écarte les fausses. Mentionnez cette indication si vous signalez un problème

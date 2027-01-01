@@ -87,6 +87,8 @@ pub struct DeviceInfo {
     /// Its readings can be repaired (X-56 throttle), but the system does not let the program read
     /// the raw HID device that needs (Linux).
     pub unrepaired: bool,
+    /// Its readings are being repaired (X-56 throttle).
+    pub repaired: bool,
 }
 
 impl DeviceInfo {

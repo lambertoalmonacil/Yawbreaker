@@ -1763,3 +1763,7 @@ sheet-make = 인쇄용 요약표
 sheet-make-tip = 컨트롤러 그림과 각 버튼의 기능이 담긴 PDF를 저장합니다. 인쇄하거나 휴대폰에 보관하세요.
 sheet-done = 요약표 저장됨: { $file }
 sheet-error = 요약표를 저장할 수 없습니다: { $error }
+
+# A throttle whose readings are repaired, on the Calibration page.
+calibration-repaired = 보정 작동 중
+calibration-repaired-tip = 이 스로틀은 버튼이 저절로 눌리고 축이 저절로 움직일 수 있습니다. Yawbreaker가 원시 데이터를 읽어 잘못된 값을 걸러 냅니다. 문제를 신고할 때 이 표시가 있는지 알려 주세요

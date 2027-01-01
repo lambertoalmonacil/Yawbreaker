@@ -15,6 +15,15 @@ use crate::x56::{self, Repair, Report, SIZE};
 /// dial (`ABS_RUDDER`), the codes the kernel gives their HID usages.
 const AXIS_BYTES: [usize; 6] = [7, 8, 10, 9, 11, 12];
 
+/// The slot of an axis that [`super::axis_slots`] puts in `slot`: DirectInput gives this throttle's
+/// two wheels (RTY3 and RTY4) the other way round, and pictures and profiles go by its slots.
+pub fn slot(vendor_id: u16, product_id: u16, slot: usize) -> usize {
+    match slot {
+        6 | 7 if (vendor_id, product_id) == (x56::VENDOR, x56::PRODUCT) => 13 - slot,
+        _ => slot,
+    }
+}
+
 /// A throttle the repair knows.
 pub fn is_throttle(info: &DeviceInfo) -> bool {
     (info.vendor_id, info.product_id) == (x56::VENDOR, x56::PRODUCT)

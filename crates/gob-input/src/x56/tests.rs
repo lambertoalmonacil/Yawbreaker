@@ -105,6 +105,19 @@ fn an_axis_does_not_jump_but_follows_a_real_move() {
     assert_eq!(x56.good()[9], 0xE2);
 }
 
+/// From a recording on Linux: a pause right after the copy leaves it standing for 88 ms.
+#[test]
+fn a_copy_that_lasts_as_long_as_a_real_press_is_left_out() {
+    let t = Instant::now();
+    let mut x56 = Repair::new(at(0x0D, |_| ()), t);
+    x56.report(at(0x0C, |_| ()), t + ms(8));
+    x56.report(at(0x0A, |r| r[4] = 0x09), t + ms(16));
+    assert!(!x56.confirm(t + ms(100)));
+    assert_eq!(pressed(x56.good()), [34]);
+    x56.report(at(0x0A, |_| ()), t + ms(104));
+    assert_eq!(pressed(x56.good()), [34]);
+}
+
 /// Replays recordings (`phase;seconds;hex` lines) from the folder in `X56_CAPTURES`: what is
 /// left afterwards of bytes that equal the left lever for one or two reports.
 #[test]
@@ -164,6 +177,18 @@ fn recordings() {
             found
         };
         let (raw, sent) = (changes(&reports), changes(&out));
+        // In a recording without real presses nothing may come out.
+        for (what, changes) in [("raw", &raw), ("sent", &sent)] {
+            let presses = changes.iter().filter(|c| c.2).count();
+            let longest = (changes.iter().enumerate())
+                .filter(|(_, c)| c.2)
+                .filter_map(|(i, c)| {
+                    let up = changes[i..].iter().find(|u| u.1 == c.1 && !u.2)?;
+                    Some(up.0.duration_since(c.0))
+                })
+                .max();
+            println!("  {what}: {presses} presses, longest {longest:?}");
+        }
         if raw.len() == sent.len() {
             let late = raw.iter().zip(&sent).map(|(r, s)| s.0.duration_since(r.0));
             println!("  {} button changes, latest {:?}", raw.len(), late.max());

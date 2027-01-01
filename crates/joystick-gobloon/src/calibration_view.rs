@@ -195,6 +195,14 @@ impl CalibrationView {
             if switched || edited {
                 out.min_press = Some((guid.clone(), if on { ms } else { 0 }));
             }
+            if device.info.repaired {
+                ui.weak(format!(
+                    "{}  {}",
+                    icon::WRENCH,
+                    i18n.tr("calibration-repaired")
+                ))
+                .on_hover_text(i18n.tr("calibration-repaired-tip"));
+            }
             if device.phantom_presses > 0 {
                 let count = [("count", device.phantom_presses.into())];
                 if on {

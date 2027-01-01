@@ -124,6 +124,13 @@ fn axes_take_directinput_slots() {
 }
 
 #[test]
+fn an_x56_throttles_wheels_take_directinput_slots() {
+    let of = |slot| throttle::slot(crate::x56::VENDOR, crate::x56::PRODUCT, slot);
+    assert_eq!([5, 6, 7].map(of), [5, 7, 6]);
+    assert_eq!(throttle::slot(0x044F, 0x0404, 6), 6);
+}
+
+#[test]
 fn buttons_in_sdl_order() {
     let keys = Bits::of(&[BTN_TRIGGER_HAPPY, BTN_MISC, BTN_TRIGGER + 1, BTN_TRIGGER]);
     assert_eq!(

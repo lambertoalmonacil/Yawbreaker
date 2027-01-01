@@ -1782,3 +1782,7 @@ sheet-make = Spickzettel zum Drucken
 sheet-make-tip = Speichert ein PDF mit dem Bild des Controllers und dem, was jede Taste tut, zum Drucken oder fürs Handy.
 sheet-done = Spickzettel gespeichert: { $file }
 sheet-error = Der Spickzettel konnte nicht gespeichert werden: { $error }
+
+# A throttle whose readings are repaired, on the Calibration page.
+calibration-repaired = Reparatur aktiv
+calibration-repaired-tip = Dieser Schubregler kann von selbst Tasten drücken und Achsen bewegen. Yawbreaker liest seine Rohdaten und lässt die falschen weg. Erwähne diesen Hinweis, wenn du ein Problem meldest

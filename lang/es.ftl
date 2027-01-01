@@ -1782,3 +1782,7 @@ sheet-make = Chuleta para imprimir
 sheet-make-tip = Guarda un PDF con la foto del mando y lo que hace cada botón, para imprimirlo o tenerlo en el móvil.
 sheet-done = Chuleta guardada: { $file }
 sheet-error = No se ha podido guardar la chuleta: { $error }
+
+# A throttle whose readings are repaired, on the Calibration page.
+calibration-repaired = Reparación activa
+calibration-repaired-tip = Este acelerador puede pulsar botones y mover ejes solo. Yawbreaker lee sus datos sin procesar y descarta los falsos. Menciona este aviso si informas de un problema

@@ -1787,3 +1787,7 @@ sheet-make = Шпаргалка для печати
 sheet-make-tip = Сохраняет PDF с картинкой контроллера и назначением каждой кнопки: для печати или телефона.
 sheet-done = Шпаргалка сохранена: { $file }
 sheet-error = Не удалось сохранить шпаргалку: { $error }
+
+# A throttle whose readings are repaired, on the Calibration page.
+calibration-repaired = Исправление включено
+calibration-repaired-tip = Этот РУД может сам нажимать кнопки и двигать оси. Yawbreaker читает его исходные данные и отбрасывает ложные. Упомяните эту отметку, если сообщаете о проблеме

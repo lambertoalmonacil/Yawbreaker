@@ -673,8 +673,10 @@ impl Device {
         for (i, &c) in codes.iter().enumerate() {
             buttons[usize::from(c)] = i as u8;
         }
+        let [_, vendor_id, product_id, _] = node.id();
         let mut axes = [None; ABS_CNT];
         for (code, slot) in axis_slots(&caps.abs) {
+            let slot = throttle::slot(vendor_id, product_id, slot);
             if let Some((_, min, max)) = node.abs_info(code) {
                 axes[code] = Some(AxisMap { slot, min, max });
             }
@@ -690,7 +692,6 @@ impl Device {
                 }
             }
         }
-        let [_, vendor_id, product_id, _] = node.id();
         let mut slots: Vec<u8> = abs_slots
             .iter()
             .chain(&rel.slots().collect::<Vec<_>>())
@@ -744,6 +745,7 @@ impl Device {
                 .as_ref()
                 .map_or(0, |(p, _)| p.count - codes.len()),
             unrepaired: false,
+            repaired: false,
         };
         let state = DeviceState::new(info);
         let mut dev = Self {
@@ -786,6 +788,7 @@ impl Device {
             }
         }
         self.state.info.unrepaired = opened.is_err();
+        self.state.info.repaired = opened.is_ok();
         self.throttle_pending = opened.is_err().then(|| Instant::now() + RAW_RETRY);
         self.throttle = opened.ok();
     }
@@ -810,6 +813,7 @@ impl Device {
             Ok(()) => self.throttle = Some(throttle),
             Err(e) if e.kind() == io::ErrorKind::InvalidData => {
                 log::warn!("{}: unknown reports, not repaired", self.state.info.name);
+                self.state.info.repaired = false;
                 self.sync();
             }
             Err(_) => return false,

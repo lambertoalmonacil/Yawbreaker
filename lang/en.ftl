@@ -1782,3 +1782,7 @@ sheet-make = Cheat sheet to print
 sheet-make-tip = Saves a PDF with the controller's picture and what each button does, to print or keep on your phone.
 sheet-done = Cheat sheet saved: { $file }
 sheet-error = The cheat sheet could not be saved: { $error }
+
+# A throttle whose readings are repaired, on the Calibration page.
+calibration-repaired = Repair active
+calibration-repaired-tip = This throttle can press buttons and move axes by itself. Yawbreaker reads its raw reports and leaves the false ones out. Mention this note if you report a problem

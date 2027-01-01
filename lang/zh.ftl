@@ -1763,3 +1763,7 @@ sheet-make = 可打印速查表
 sheet-make-tip = 保存一个 PDF，包含控制器图片和每个按钮的作用，可打印或存到手机。
 sheet-done = 速查表已保存：{ $file }
 sheet-error = 无法保存速查表：{ $error }
+
+# A throttle whose readings are repaired, on the Calibration page.
+calibration-repaired = 修正已启用
+calibration-repaired-tip = 此油门可能会自己按下按键、移动轴。Yawbreaker 读取其原始数据并剔除错误数据。报告问题时请提及此提示

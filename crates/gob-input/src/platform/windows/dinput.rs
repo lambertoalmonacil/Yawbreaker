@@ -185,7 +185,7 @@ impl DirectInput {
             let _ = dev.Acquire();
 
             let product = inst.guidProduct.data1;
-            let info = DeviceInfo {
+            let mut info = DeviceInfo {
                 guid: id.to_string(),
                 name: wide_to_string(&inst.tszProductName),
                 vendor_id: (product & 0xFFFF) as u16,
@@ -197,9 +197,11 @@ impl DirectInput {
                 own: false,
                 unread_buttons: 0,
                 unrepaired: false,
+                repaired: false,
             };
             let scales = std::array::from_fn(|i| scale(&dev, AXIS_OFFSETS[i]));
             let throttle = Throttle::open(&info, scales);
+            info.repaired = throttle.is_some();
             let state = DeviceState::new(info);
             Ok(Device {
                 dev,
@@ -332,6 +334,7 @@ impl Device {
         });
         if !read {
             self.throttle = None;
+            self.state.info.repaired = false;
             return false;
         }
         let Some(values) = throttle.axes() else {
