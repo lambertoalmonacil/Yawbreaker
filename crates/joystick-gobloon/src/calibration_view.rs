@@ -594,6 +594,7 @@ fn axis_block(
 /// Horizontal bar filled to `t` (0..1); `range` marks the calibration on the raw scale.
 fn bar(ui: &mut egui::Ui, width: f32, t: f32, range: Option<&Calibration>, color: Color32) -> Rect {
     let (rect, _) = ui.allocate_exact_size(Vec2::new(width, 22.0), Sense::hover());
+    crate::tutorial::mark(ui, "@bar", rect);
     let painter = ui.painter();
     painter.rect_filled(rect, 4, ui.visuals().extreme_bg_color);
     let fill = Rect::from_min_max(

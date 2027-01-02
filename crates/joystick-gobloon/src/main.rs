@@ -47,6 +47,7 @@ mod style;
 mod substitute_view;
 mod system_part_view;
 mod tray;
+mod tutorial;
 mod update;
 mod usage;
 mod viewer_view;

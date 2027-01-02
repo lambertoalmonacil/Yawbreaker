@@ -13,7 +13,7 @@ const DONATE_URL: &str = "https://www.paypal.com/paypalme/h0userus";
 /// The author's name is not translated.
 const AUTHOR: &str = "Denis Ibragimov";
 
-#[derive(Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Clone, Copy, PartialEq, Eq, Default, Debug)]
 pub enum SettingsTab {
     #[default]
     Appearance,

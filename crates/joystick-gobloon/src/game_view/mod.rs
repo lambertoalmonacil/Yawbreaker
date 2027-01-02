@@ -776,7 +776,7 @@ impl GameView {
             .game_bindings(&game)
             .map(|g| g.devices.clone())
             .unwrap_or_default();
-        ui.horizontal_wrapped(|ui| {
+        let sticks = ui.horizontal_wrapped(|ui| {
             ui.label(RichText::new(icon::LINK).weak())
                 .on_hover_text(i18n.tr("game-devices"));
             let mut changed = None;
@@ -822,6 +822,7 @@ impl GameView {
                 ops.push(Op::GameDevices { game, devices });
             }
         });
+        crate::tutorial::mark(ui, "@game-sticks", sticks.response.rect);
     }
 
     /// Reads the bindings in the game (shown as "In the game"); `import` takes them into the

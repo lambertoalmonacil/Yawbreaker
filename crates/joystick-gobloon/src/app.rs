@@ -1,3 +1,4 @@
+mod tour;
 mod welcome;
 
 use std::path::{Path, PathBuf};
@@ -20,8 +21,8 @@ use crate::vjoy_view::VJoyView;
 
 const LOGO_PNG: &[u8] = include_bytes!("../../../assets/icon/Yawbreaker-256.png");
 
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Page {
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Page {
     Devices,
     Apps,
     VJoy,
@@ -52,6 +53,8 @@ pub struct JoystickGobloonApp {
     wizard: Option<crate::wizard_view::Wizard>,
     /// The welcome at the first start, or opened again.
     welcome: Option<crate::welcome_view::Welcome>,
+    /// The guided tour going on (`tutorial`).
+    tutorial: Option<crate::tutorial::Tutorial>,
     /// What the welcome puts back when it does not get to its end.
     before_welcome: Option<welcome::Before>,
     share: Option<crate::share_view::ShareView>,
@@ -373,6 +376,7 @@ impl JoystickGobloonApp {
             substitute: None,
             wizard: None,
             welcome: None,
+            tutorial: None,
             before_welcome: None,
             share: None,
             game_check: None,
@@ -491,6 +495,8 @@ impl JoystickGobloonApp {
             Ok("game") => app.page = Page::Game,
             Ok("wizard") => app.wizard = Some(crate::wizard_view::Wizard::new()),
             Ok("welcome") => app.open_welcome(),
+            // "tour-3-5" = the sixth step of the fourth tour; "tour-check" walks through all.
+            Ok(tour) if tour.starts_with("tour-") => app.debug_tour(tour),
             Ok("game-check") => app.open_game_check(),
             Ok("switch-unsaved") => app.ask_switch_unsaved = true,
             Ok("switch-stopped") => {
@@ -2364,7 +2370,7 @@ impl JoystickGobloonApp {
 
     /// The page menu across the window, under the header.
     fn page_menu(&mut self, ui: &mut egui::Ui) {
-        let names = self.settings.nav_labels;
+        let names = self.settings.nav_labels || crate::tutorial::running(ui.ctx());
         let pages: Vec<_> = (Self::NAV_PAGES.iter())
             .filter(|p| self.settings.advanced || !ADVANCED_PAGES.contains(&p.0))
             .collect();
@@ -2388,6 +2394,10 @@ impl JoystickGobloonApp {
                 self.settings.nav_labels = !names;
                 self.settings.save();
             }
+            let chosen = crate::tutorial::menu(ui, &self.i18n, self.page, self.settings.advanced);
+            if let Some(tour) = chosen {
+                self.start_tour(tour);
+            }
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 if let Some(i) = cockpit::menu(ui, &entries, names, style::game_icon) {
                     self.page = pages[i].0;
@@ -2399,7 +2409,9 @@ impl JoystickGobloonApp {
     /// The bar on top of every page: the program, the profile open, and on the right device
     /// hiding and the big button that activates the profile.
     fn header(&mut self, ui: &mut egui::Ui) {
-        style::set_toolbar_labels(ui.ctx(), self.settings.toolbar_labels);
+        // A tour talks about the buttons by their names.
+        let named = self.settings.toolbar_labels || crate::tutorial::running(ui.ctx());
+        style::set_toolbar_labels(ui.ctx(), named);
         let loaded = self.profile.is_some();
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             let active = self.activation.is_active();
@@ -3535,6 +3547,7 @@ impl eframe::App for JoystickGobloonApp {
         if self.main_window.is_some_and(crate::platform::in_tray) {
             return;
         }
+        let tutorial = self.tutorial_scene(ctx);
         const SIDES: f32 = 28.0;
         let bar = |id: &'static str, height: f32| {
             egui::Panel::top(id)
@@ -3575,7 +3588,7 @@ impl eframe::App for JoystickGobloonApp {
                     .fill(ctx.global_style().visuals.panel_fill)
                     .inner_margin(egui::Margin::symmetric(SIDES as i8, 0)),
             );
-        status_bar.show(root, |ui| {
+        let status_bar = status_bar.show(root, |ui| {
             cockpit::bar(ui, whole(ui), true);
             cockpit::bar_screws(ui, whole(ui));
             ui.horizontal_centered(|ui| {
@@ -3687,6 +3700,7 @@ impl eframe::App for JoystickGobloonApp {
                 ui.label(RichText::new(&self.status).size(12.0).weak());
             });
         });
+        crate::tutorial::mark(root, "@status", status_bar.response.rect);
         if let Some(clicked) = self.cloak_click {
             let wait = ctx.options(|o| o.input_options.max_double_click_delay);
             let left = clicked + wait - ctx.input(|i| i.time);
@@ -3709,7 +3723,10 @@ impl eframe::App for JoystickGobloonApp {
         if self.page != Page::Settings {
             self.voice_panel.hide();
         }
-        crate::glossary::update(ctx, &self.i18n);
+        // The card of a tour explains what the pointer may rest on by chance.
+        if self.tutorial.is_none() {
+            crate::glossary::update(ctx, &self.i18n);
+        }
         let mode = self.activation.status().map(|s| s.mode);
         let devices = self.input.devices().into_iter();
         let show = cockpit::Now {
@@ -3730,6 +3747,11 @@ impl eframe::App for JoystickGobloonApp {
             cockpit::page(ui, ui.max_rect().expand(16.0));
             cockpit::mode_banner(ui);
             let ui = &mut cockpit::entering(ui);
+            if let Some(scene) = tutorial
+                && self.tutorial_page(ui, scene)
+            {
+                return;
+            }
             match self.page {
                 Page::Devices => self.devices_page(ui),
                 Page::Gallery => {
@@ -3930,6 +3952,7 @@ impl eframe::App for JoystickGobloonApp {
         }
 
         self.show_welcome(ctx);
+        self.show_tutorial(ctx);
 
         match crate::cheat_sheet::done() {
             None => {}

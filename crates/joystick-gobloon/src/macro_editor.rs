@@ -200,7 +200,7 @@ impl Editor<'_> {
                 || (!releases && is_release_of_shown(steps, i))
         };
         let shown: Vec<usize> = part.clone().filter(|&i| !hidden(i)).collect();
-        ui.horizontal_wrapped(|ui| {
+        let strip = ui.horizontal_wrapped(|ui| {
             for &i in &shown {
                 if step_chip(ui, &steps[i], selected == Some(i), self.i18n).clicked() {
                     pick = Some((selected != Some(i)).then_some(i));
@@ -210,6 +210,7 @@ impl Editor<'_> {
                 pick = Some(Some(at));
             }
         });
+        crate::tutorial::mark(ui, "@strip", strip.response.rect);
         if let Some(place) = shown.iter().position(|&i| Some(i) == selected) {
             let next = self.selected_step(ui, id, steps, &shown, place);
             pick = pick.or(next);
@@ -717,6 +718,7 @@ impl Editor<'_> {
                 ui.close();
             }
         });
+        crate::tutorial::mark(ui, "@add-step", response.rect);
         response.on_hover_text(i18n.tr("macro-add-step"));
         if record && let Some(input) = self.recording {
             crate::macro_recorder::start(ui.ctx(), input.subscribe_timed(), id, at);
@@ -855,6 +857,7 @@ fn ms_field(value: &mut f32, max: f32) -> style::Spin<'_, f32> {
 /// A kind of macro: a big button with its icon over its name.
 fn type_tile(ui: &mut egui::Ui, selected: bool, glyph: &str, name: &str) -> egui::Response {
     let (rect, r) = ui.allocate_exact_size(egui::vec2(116.0, 72.0), egui::Sense::click());
+    crate::tutorial::mark(ui, name, rect);
     r.widget_info(|| {
         egui::WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), selected, name)
     });

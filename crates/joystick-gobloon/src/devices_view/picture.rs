@@ -270,6 +270,7 @@ fn show_cards(
         .fold(photo.y, |bottom, (p, h)| bottom.max(p.1 + h));
 
     let (rect, _) = ui.allocate_exact_size(Vec2::new(width, bottom + line_h), Sense::hover());
+    crate::tutorial::mark(ui, "@picture", rect);
     let photo = Rect::from_min_size(
         Pos2::new(rect.center().x - photo.x / 2.0, rect.top()),
         photo,

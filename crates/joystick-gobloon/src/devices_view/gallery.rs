@@ -137,6 +137,7 @@ impl DevicesView {
         connected: bool,
     ) -> egui::Response {
         let (rect, response) = ui.allocate_exact_size(TILE, Sense::click());
+        crate::tutorial::mark(ui, "@card", rect);
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, name));
         if !ui.is_rect_visible(rect) {
             return response;

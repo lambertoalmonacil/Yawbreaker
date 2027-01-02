@@ -336,7 +336,7 @@ fn passed(now: f64, since: f64, length: f64) -> f32 {
 }
 
 /// Fast at first, then settling.
-fn settle(part: f32) -> f32 {
+pub fn settle(part: f32) -> f32 {
     1.0 - (1.0 - part).powi(3)
 }
 
@@ -674,7 +674,7 @@ fn tag(name: &str) -> String {
 }
 
 /// Four corner marks around `rect`.
-fn brackets(painter: &egui::Painter, rect: Rect, color: Color32) {
+pub fn brackets(painter: &egui::Painter, rect: Rect, color: Color32) {
     let arm = (rect.width().min(rect.height()) * 0.3).min(14.0);
     let stroke = Stroke::new(1.5_f32, color);
     for (corner, x, y) in [
@@ -695,7 +695,7 @@ fn brackets(painter: &egui::Painter, rect: Rect, color: Color32) {
 /// The app's logo inside the compass ring: its arrow turns around the stick (yaw) and, longer than
 /// in the logo, breaks out of the ring. `turn` = how much of its turn around the stick, as a
 /// profile starts, it has done; it breaks the ring at the end.
-fn emblem(
+pub fn emblem(
     painter: &egui::Painter,
     center: Pos2,
     radius: f32,
@@ -1076,6 +1076,7 @@ pub fn menu(
         response.widget_info(|| {
             egui::WidgetInfo::selected(egui::Role::Button, true, entry.selected, &entry.label)
         });
+        crate::tutorial::mark(ui, &entry.label, rect);
         let lit = entry.selected || response.hovered() || response.has_focus();
         let color = if entry.selected {
             accent(ui)
@@ -1198,6 +1199,7 @@ impl<'a> ToolbarItem<'a> {
             Sense::hover()
         };
         let (rect, response) = ui.allocate_exact_size(size, sense);
+        crate::tutorial::mark(ui, self.label, rect);
         response.widget_info(|| {
             let name = if self.label.is_empty() {
                 self.tooltip
@@ -1322,6 +1324,9 @@ pub fn switch<'a>(on: &'a mut bool, text: impl Into<egui::WidgetText>) -> impl e
         if response.clicked() {
             *on = !*on;
             response.mark_changed();
+        }
+        if let Some(galley) = &galley {
+            crate::tutorial::mark(ui, galley.text(), rect);
         }
         let checked = *on;
         response.widget_info(|| {

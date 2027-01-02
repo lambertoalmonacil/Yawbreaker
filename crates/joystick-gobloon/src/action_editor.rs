@@ -928,7 +928,7 @@ impl Editor<'_> {
             .fill(ui.visuals().faint_bg_color)
             .corner_radius(style::RADIUS)
             .inner_margin(8);
-        frame.show(ui, |ui| {
+        let card = frame.show(ui, |ui| {
             ui.horizontal(|ui| {
                 let kind = kind_name(self.i18n, &action.kind);
                 ui.label(RichText::new(kind_icon(&action.kind)).size(style::ICON_SIZE))
@@ -1013,6 +1013,7 @@ impl Editor<'_> {
             });
             self.card_body(ui, action, depth);
         });
+        crate::tutorial::mark(ui, &kind_name(self.i18n, &action.kind), card.response.rect);
         ui.add_space(4.0);
     }
 

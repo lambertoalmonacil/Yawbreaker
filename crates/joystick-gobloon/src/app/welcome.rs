@@ -174,10 +174,11 @@ impl JoystickGobloonApp {
                 {
                     p.dirty = true;
                 }
+                self.start_tour(crate::tutorial::general());
             }
             Do::Look => {
-                self.page = Page::Viewer;
                 self.do_for_welcome(Do::Close);
+                self.start_tour(crate::tutorial::general());
             }
             Do::Close => {
                 // Not by itself again: the settings are there from now on.

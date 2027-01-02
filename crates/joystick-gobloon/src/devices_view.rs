@@ -365,6 +365,11 @@ impl DevicesView {
         self.scroll_to = Some((guid.to_string(), key));
     }
 
+    /// Shows an input from outside the page (the tours' sample).
+    pub fn select(&mut self, guid: &str, input_type: &str, id: u32) {
+        self.show_input(guid, (type_kind(input_type), id));
+    }
+
     /// The mode the page shows; before it was shown, the profile's startup or first mode.
     pub fn mode(&self, profile: &Profile) -> String {
         self.mode
@@ -649,7 +654,7 @@ impl DevicesView {
                     }
                 }
                 let tabs_layout = Layout::left_to_right(Align::Center).with_main_wrap(true);
-                ui.with_layout(tabs_layout, |ui| {
+                let strip = ui.with_layout(tabs_layout, |ui| {
                     for t in &tabs {
                         let selected = self.selected.as_deref() == Some(t.guid);
                         let (glyph, hint) = match (t.live, t.alias) {
@@ -747,6 +752,7 @@ impl DevicesView {
                         }
                     }
                 });
+                crate::tutorial::mark(ui, "@tabs", strip.response.rect);
             });
             // Debug builds: JOYSTICK_GOBLOON_INFO=1 opens the first device's info at start (screenshots).
             if cfg!(debug_assertions)
@@ -913,6 +919,9 @@ impl DevicesView {
             let Some(key) = selected else {
                 return;
             };
+            let mut top = ui.max_rect();
+            top.set_height(top.height().min(260.0));
+            crate::tutorial::mark(ui, "@actions", top);
             style::section(ui, &i18n.tr("section-actions"));
             let bound = rows.get(&key).copied().unwrap_or(Bound::None);
             let label = labels.get(&key).map(String::as_str);
@@ -971,6 +980,7 @@ impl DevicesView {
                 .min_size(280.0)
                 .frame(style::column(ui))
                 .show(ui, |ui| {
+                    crate::tutorial::mark(ui, "@inputs", ui.max_rect());
                     style::section(ui, &i18n.tr("section-inputs"));
                     self.list_tools(ui, i18n, profile, ops, tab, rows.is_empty());
                     egui::ScrollArea::vertical()

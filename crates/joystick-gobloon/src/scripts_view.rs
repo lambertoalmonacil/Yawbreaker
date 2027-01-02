@@ -408,7 +408,9 @@ impl ScriptsView {
             let editor = style::CodeEditor::new(&mut edited, ("script-code", &id))
                 .desired_rows(14)
                 .error_line(error_line);
-            if ui.add(editor).changed() {
+            let shown = ui.add(editor);
+            crate::tutorial::mark(ui, "@code", shown.rect);
+            if shown.changed() {
                 ops.push(Op::SetScriptSource {
                     id: id.clone(),
                     source: ScriptSource::Code(edited),

@@ -212,10 +212,10 @@ impl Editor<'_> {
             });
         });
 
-        ui.label(RichText::new(self.i18n.tr("edit-deadzone")).weak());
+        let title = ui.label(RichText::new(self.i18n.tr("edit-deadzone")).weak());
         let dz = deadzone.map(|d| d as f32);
         let [mut low, mut center_low, mut center_high, mut high] = dz;
-        ui.horizontal(|ui| {
+        let fields = ui.horizontal(|ui| {
             let slider = ((size - 140.0) / 2.0).max(60.0);
             let field = |ui: &mut egui::Ui, v: &mut f32, range: std::ops::RangeInclusive<f32>| {
                 ui.add(style::Spin::new(v).range(range).step(0.005).decimals(4));
@@ -228,6 +228,8 @@ impl Editor<'_> {
             range_slider(ui, slider, &mut center_high, &mut high, 0.0, 1.0);
             field(ui, &mut high, center_high..=1.0);
         });
+        let both = title.rect.union(fields.response.rect);
+        crate::tutorial::mark(ui, "@deadzone", both);
         let new = [low, center_low, center_high, high].map(f64::from);
         self.set_deadzone(&id, dz.map(f64::from), new);
     }
@@ -320,6 +322,7 @@ fn chart(
         ..
     } = edit;
     let (rect, response) = ui.allocate_exact_size(Vec2::splat(size), Sense::click_and_drag());
+    crate::tutorial::mark(ui, "@curve", rect);
     let response = response.on_hover_text(help);
     let half = size / 2.0;
     let to_screen =
