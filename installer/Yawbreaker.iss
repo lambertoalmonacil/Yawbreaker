@@ -286,7 +286,8 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopico
 
 [Registry]
 ; Yawbreaker writes this value itself ("Start with Windows"); only remove it on uninstall.
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Yawbreaker"; Flags: uninsdeletevalue
+; The last entry of the installation: the drivers follow it.
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Yawbreaker"; Flags: uninsdeletevalue; AfterInstall: InstallDrivers
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
@@ -398,10 +399,9 @@ begin
     RestartNeeded := True;
 end;
 
-procedure CurStepChanged(CurStep: TSetupStep);
+{ Before ssPostInstall: Setup asks NeedRestart once, just before that step. }
+procedure InstallDrivers();
 begin
-  if CurStep <> ssPostInstall then
-    Exit;
   if WizardIsComponentSelected('hidhide') then
     InstallNefarius('HidHide', '{#HidHideSetup}');
   if WizardIsComponentSelected('vjoy') then
