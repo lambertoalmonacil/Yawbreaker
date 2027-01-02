@@ -37,19 +37,39 @@ if ('HidHide' -in $wanted) {
 }
 
 '-- The app starts'
-$run = Start-Process $exe -PassThru; Start-Sleep 8
-Check 'the app stays open' (-not $run.HasExited)
-Get-ChildItem "$env:APPDATA\Yawbreaker\logs\*.log" -ErrorAction SilentlyContinue | Get-Content | Select-Object -First 15
-if (-not $run.HasExited) { $run.Kill(); $run.WaitForExit() }
+# These machines have no graphics card, so no window can open: the log tells that the app began,
+# and that nothing but the missing OpenGL stopped it.
+function Logs { @(Get-ChildItem "$env:APPDATA\Yawbreaker\logs\*.log" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime) }
+function Started([string]$What, [int]$Before) {
+  for ($i = 0; $i -lt 20 -and (Logs).Count -le $Before; $i++) { Start-Sleep 1 }
+  Start-Sleep 4
+  $logs = Logs
+  $text = if ($logs.Count -gt $Before) { Get-Content $logs[-1].FullName } else { @() }
+  Check $What ([bool]($text -match 'Yawbreaker .* started'))
+  $other = @($text -match ' ERROR |panic' | Where-Object { $_ -notmatch 'OpenGL' })
+  Check '  no error but the missing graphics card' ($other.Count -eq 0); $other
+  Get-Process Yawbreaker -ErrorAction SilentlyContinue | Stop-Process -Force
+}
+$before = (Logs).Count
+Start-Process $exe
+Started 'the app starts' $before
+if ('vjoy' -in $wanted) {
+  '-- vJoy set up by the app (its elevated part)'
+  $c = Start-Process $exe "--vjoy-config --result `"$pwd\vjoy.txt`" 1 -f -a X Y Z Rx Ry Rz Sl0 Sl1 -b 32 -p 1" -PassThru -Wait
+  "      exit $($c.ExitCode) $(Get-Content vjoy.txt -ErrorAction SilentlyContinue)"
+  Check 'vJoy takes the new setup' ($c.ExitCode -eq 0)
+  Start-Sleep 3
+  $info = .\vjoy_info.exe --sweep 1 2>&1; $info
+  Check 'the driver has it' ([bool]($info -match 'matches the registry: yes'))
+  Check 'the virtual joystick moves' ([bool]($info -match 'sweep done'))
+}
 
 Setup again "/TYPE=$Type"
 Check 'a second time no driver is installed' (-not (Select-String 'installer exit code' again.log))
+$before = (Logs).Count
 Setup update '/UPDATE=1'
 Check 'an update installs no driver' (-not (Select-String 'installer exit code' update.log))
-Start-Sleep 4
-$open = @(Get-Process Yawbreaker -ErrorAction SilentlyContinue)
-Check 'an update opens the app again' ($open.Count -ge 1)
-$open | Stop-Process -Force; Start-Sleep 2
+Started 'an update opens the app again' $before
 
 $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 if (-not (Test-Path $run)) { New-Item $run -Force | Out-Null }

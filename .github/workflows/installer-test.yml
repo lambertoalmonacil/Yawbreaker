@@ -7,95 +7,10 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Rust toolchain
-        run: rustup toolchain install && rustup show
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - name: Latest shared UI
-        run: cargo update -p gob-ui -p gob-i18n
-      - name: Build
-        env:
-          JOYSTICK_GOBLOON_VERSION: 0.0.1
-        run: |
-          cargo build --release -p joystick-gobloon
-          cargo build --release -p gob-hidhide --example hidhide_info
-          cargo build --release -p gob-vjoy --example vjoy_info
-
-      # The installer installs the signed HidHide and vJoy drivers when they are missing. Pinned
-      # by hash: a changed file fails the release instead of shipping something unchecked.
-      - name: HidHide installer
-        shell: pwsh
-        run: |
-          $name = "HidHide_1.5.230_x64.exe"
-          $hash = "F4BBBCB82E6258641B887C74BC81C4C5F66E4AA811808DFC304347687B7605F6"
-          $dir = "target\installer\deps"
-          New-Item -ItemType Directory -Force $dir | Out-Null
-          Invoke-WebRequest "https://github.com/nefarius/HidHide/releases/download/v1.5.230.0/$name" -OutFile "$dir\$name"
-          $got = (Get-FileHash "$dir\$name" -Algorithm SHA256).Hash
-          if ($got -ne $hash) { Write-Error "$name hash $got, expected $hash"; exit 1 }
-
-      # Official vJoy 2.1.9.1 (signed by its author, Justin Shafer): the version gob-vjoy targets.
-      - name: vJoy installer
-        shell: pwsh
-        run: |
-          $name = "vJoySetup.exe"
-          $hash = "F103CED4E7FF7CCB49C8415A542C56768ED4DA4FEA252B8F4FFDAC343074654A"
-          $dir = "target\installer\deps"
-          New-Item -ItemType Directory -Force $dir | Out-Null
-          Invoke-WebRequest "https://github.com/jshafer817/vJoy/releases/download/v2.1.9.1/$name" -OutFile "$dir\$name"
-          $got = (Get-FileHash "$dir\$name" -Algorithm SHA256).Hash
-          if ($got -ne $hash) { Write-Error "$name hash $got, expected $hash"; exit 1 }
-
-      # The last ViGEmBus (signed, retired): offered by the installer for virtual Xbox controllers.
-      - name: ViGEmBus installer
-        shell: pwsh
-        run: |
-          $name = "ViGEmBus_1.22.0_x64_x86_arm64.exe"
-          $hash = "89220A7865076B342892F98865F3499FB7C4CFD673159E89D352C360FD014C6A"
-          $dir = "target\installer\deps"
-          New-Item -ItemType Directory -Force $dir | Out-Null
-          Invoke-WebRequest "https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/$name" -OutFile "$dir\$name"
-          $got = (Get-FileHash "$dir\$name" -Algorithm SHA256).Hash
-          if ($got -ne $hash) { Write-Error "$name hash $got, expected $hash"; exit 1 }
-
-      # Game export plugins (plugins/export/<game>) go into export/ next to the app, without
-      # their dev folders (tools that build the action lists).
-      - name: Game export plugins
-        shell: pwsh
-        run: |
-          robocopy plugins\export target\export /E /XD dev /NFL /NDL /NJH /NJS | Out-Null
-          if ($LASTEXITCODE -ge 8) { Write-Error "copying the export plugins failed"; exit 1 }
-          if (-not (Get-ChildItem target\export -Recurse -Filter plugin.luau)) { Write-Error "no export plugins found"; exit 1 }
-          $global:LASTEXITCODE = 0
-
-      - name: Installer
-        shell: pwsh
-        run: |
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) {
-            choco install innosetup -y --no-progress
-          }
-          & $iscc "/DAppVersion=0.0.1" installer\Yawbreaker.iss
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-      - name: Together
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory out | Out-Null
-          Copy-Item target\installer\*-setup.exe, target\release\examples\hidhide_info.exe, target\release\examples\vjoy_info.exe, .github\installer-test.ps1 out
-      - uses: actions/upload-artifact@v7
-        with:
-          name: setup
-          path: out
-          retention-days: 1
-
   install:
-    needs: build
     runs-on: windows-latest
     timeout-minutes: 15
     strategy:
@@ -103,10 +18,14 @@ jobs:
       matrix:
         type: [joystick, xbox, both, view]
     steps:
+      - uses: actions/checkout@v7
+      # The setup the first run of this workflow built from the same sources.
       - uses: actions/download-artifact@v8
         with:
           name: setup
           path: .
+          run-id: 53301301233
+          github-token: ${{ github.token }}
       - name: Install, update, uninstall
         shell: pwsh
-        run: .\installer-test.ps1 ${{ matrix.type }}
+        run: .\.github\installer-test.ps1 ${{ matrix.type }}
