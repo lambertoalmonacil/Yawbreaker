@@ -1997,3 +1997,13 @@ tour-startup-text = 프로그램을 열 때 할 일입니다. Windows와 함께 
 tour-voice-text = 말로 명령하세요. 켜고, 언어 모델을 내려받고, 마이크를 고르면 됩니다. 목소리는 이 컴퓨터를 벗어나지 않습니다.
 tour-tts-text = Yawbreaker가 현재 모드 등을 말로 알려 줄 수도 있습니다. 여기서 목소리를 고르세요.
 tour-update-text = 새 버전이 있는지 확인합니다. 묻지 않고 설치하는 일은 없습니다.
+
+# Ace Combat 8's stuck throttle (stuck_throttle.rs), in the game check
+check-throttle = Ace Combat 8: 스로틀이 50 %에 멈춰 있을 수 있습니다. 게임 파일에서 다음 컨트롤러에는 스로틀이 없는데, 이것이 내 스로틀을 방해합니다: { $about }
+check-throttle-busy = Ace Combat 8: 다음 컨트롤러 때문에 스로틀이 50 %에 멈춰 있을 수 있습니다: { $about }. 게임을 닫고 다시 확인하면 고칠 수 있습니다.
+check-throttle-done = Ace Combat 8: 스로틀 수정이 적용되어 있습니다. 변경됨: { $about }
+check-throttle-error = Ace Combat 8: 조작 파일을 읽거나 바꾸지 못했습니다: { $about }
+check-fix-throttle = 스로틀 고치기
+check-fix-throttle-what = 게임의 FlightStick.ini 파일에서 컨트롤러마다 그 줄만 비우고 옆에 사본을 둡니다. 여기에서 되돌릴 수 있습니다.
+check-fix-throttle-undo = 수정 되돌리기
+check-fix-throttle-undo-what = 그 줄들을 원래대로 돌려놓습니다. 다른 것은 바뀌지 않습니다.

@@ -1997,3 +1997,13 @@ tour-startup-text = 打开程序时做什么：随 Windows 启动、打开上次
 tour-voice-text = 用说话来下命令。打开它，下载你的语言模型并选择麦克风。你的声音不会离开这台电脑。
 tour-tts-text = Yawbreaker 也能对你说话，例如告诉你当前的模式。在这里选择声音。
 tour-update-text = 检查是否有新版本。绝不会不经询问就安装。
+
+# Ace Combat 8's stuck throttle (stuck_throttle.rs), in the game check
+check-throttle = Ace Combat 8：油门可能卡在 50 %。在游戏的文件里，这些控制器没有自己的油门，会干扰你的油门：{ $about }
+check-throttle-busy = Ace Combat 8：由于这些控制器，油门可能卡在 50 %：{ $about }。请关闭游戏并重新检查以修复。
+check-throttle-done = Ace Combat 8：油门修复已生效。已更改：{ $about }
+check-throttle-error = Ace Combat 8：无法读取或更改其控制文件：{ $about }
+check-fix-throttle = 修复油门
+check-fix-throttle-what = 只清空游戏 FlightStick.ini 文件中每个控制器的那一行，并在旁边保留副本。可以在这里撤销。
+check-fix-throttle-undo = 撤销修复
+check-fix-throttle-undo-what = 把这些行恢复原样，其他内容不变。

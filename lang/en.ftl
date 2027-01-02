@@ -2016,3 +2016,13 @@ tour-startup-text = What happens when the program opens: start with Windows, ope
 tour-voice-text = Give orders by speaking. Turn it on, download the model for your language and choose the microphone. Your voice never leaves this computer.
 tour-tts-text = Yawbreaker can also talk to you, for example to say which mode you are in. Choose the voice here.
 tour-update-text = Checks for a new version. It is never installed without asking you.
+
+# Ace Combat 8's stuck throttle (stuck_throttle.rs), in the game check
+check-throttle = Ace Combat 8: the throttle may stay stuck at 50 %. In the game's file, these controllers have no throttle of their own, and that gets in the way of yours: { $about }
+check-throttle-busy = Ace Combat 8: the throttle may stay stuck at 50 % because of these controllers: { $about }. Close the game and press “Check again” to fix it.
+check-throttle-done = Ace Combat 8: the throttle fix is in place. Changed: { $about }
+check-throttle-error = Ace Combat 8: its controls file could not be read or changed: { $about }
+check-fix-throttle = Fix the throttle
+check-fix-throttle-what = Empties only that line of each one, in the game's FlightStick.ini, and keeps a copy beside it. You can undo it here.
+check-fix-throttle-undo = Undo the fix
+check-fix-throttle-undo-what = Puts those lines back as they were. Nothing else changes.

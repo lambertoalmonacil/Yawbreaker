@@ -2016,3 +2016,13 @@ tour-startup-text = Was beim Öffnen passiert: mit Windows starten, das letzte P
 tour-voice-text = Gib Befehle per Sprache. Schalte es ein, lade das Modell deiner Sprache und wähle das Mikrofon. Deine Stimme verlässt diesen Computer nie.
 tour-tts-text = Yawbreaker kann auch mit dir sprechen, etwa um den aktuellen Modus zu nennen. Hier wählst du die Stimme.
 tour-update-text = Sucht nach einer neuen Version. Ohne Nachfrage wird nie etwas installiert.
+
+# Ace Combat 8's stuck throttle (stuck_throttle.rs), in the game check
+check-throttle = Ace Combat 8: Der Schubregler kann bei 50 % hängen bleiben. In der Datei des Spiels haben diese Controller keinen eigenen Schub, und das stört deinen: { $about }
+check-throttle-busy = Ace Combat 8: Der Schubregler kann wegen dieser Controller bei 50 % hängen bleiben: { $about }. Schließe das Spiel und prüfe erneut, um es zu beheben.
+check-throttle-done = Ace Combat 8: Die Schub-Korrektur ist aktiv. Geändert: { $about }
+check-throttle-error = Ace Combat 8: Die Steuerungsdatei konnte nicht gelesen oder geändert werden: { $about }
+check-fix-throttle = Schub reparieren
+check-fix-throttle-what = Leert nur diese eine Zeile je Controller in der Datei FlightStick.ini des Spiels und legt eine Kopie daneben. Hier lässt es sich rückgängig machen.
+check-fix-throttle-undo = Korrektur rückgängig machen
+check-fix-throttle-undo-what = Stellt diese Zeilen wieder her. Sonst ändert sich nichts.

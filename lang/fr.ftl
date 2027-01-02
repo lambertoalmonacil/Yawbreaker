@@ -2016,3 +2016,13 @@ tour-startup-text = Ce qui se passe à l'ouverture : démarrer avec Windows, ouv
 tour-voice-text = Donne des ordres en parlant. Active-le, télécharge le modèle de ta langue et choisis le micro. Ta voix ne quitte jamais cet ordinateur.
 tour-tts-text = Yawbreaker peut aussi te parler, par exemple pour dire dans quel mode tu es. Choisis la voix ici.
 tour-update-text = Cherche une nouvelle version. Rien n'est jamais installé sans te demander.
+
+# Ace Combat 8's stuck throttle (stuck_throttle.rs), in the game check
+check-throttle = Ace Combat 8 : la manette des gaz peut rester bloquée à 50 %. Dans le fichier du jeu, ces contrôleurs n'ont pas de gaz à eux, et cela gêne la tienne : { $about }
+check-throttle-busy = Ace Combat 8 : la manette des gaz peut rester bloquée à 50 % à cause de ces contrôleurs : { $about }. Ferme le jeu et vérifie à nouveau pour corriger.
+check-throttle-done = Ace Combat 8 : la correction des gaz est en place. Modifié : { $about }
+check-throttle-error = Ace Combat 8 : impossible de lire ou de modifier son fichier de commandes : { $about }
+check-fix-throttle = Corriger les gaz
+check-fix-throttle-what = Vide seulement cette ligne pour chacun, dans le fichier FlightStick.ini du jeu, et garde une copie à côté. Tu peux l'annuler ici.
+check-fix-throttle-undo = Annuler la correction
+check-fix-throttle-undo-what = Remet ces lignes comme avant. Rien d'autre ne change.

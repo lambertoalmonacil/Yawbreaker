@@ -12,6 +12,7 @@ use gob_hide::{Backend, same_path};
 use gob_i18n::I18n;
 use gob_input::DeviceInfo;
 
+use crate::stuck_throttle::{self, State as Throttle};
 use crate::style::{self, icon};
 
 /// Our virtual joysticks' vendor id in the device hiding's list.
@@ -54,11 +55,13 @@ pub fn types_keys(profile: &Profile) -> bool {
 }
 
 /// What had to be read from the system.
-#[derive(Default)]
 struct Found {
     hiding: Hiding,
     /// The game runs as administrator and this program does not.
     above: bool,
+    /// Ace Combat 8's throttle entries, and whether that game runs.
+    throttle: Result<Throttle, String>,
+    throttle_busy: bool,
 }
 
 #[derive(Default)]
@@ -95,6 +98,9 @@ pub enum Fix {
     Hide,
     /// Shows every hidden controller the game should see.
     Show,
+    /// Empties the entries that hold Ace Combat 8's throttle.
+    Throttle,
+    ThrottleUndo,
 }
 
 impl Fix {
@@ -111,6 +117,8 @@ impl Fix {
             Self::BlockGame => "check-fix-block",
             Self::Hide => "check-fix-hide",
             Self::Show => "check-fix-show",
+            Self::Throttle => "check-fix-throttle",
+            Self::ThrottleUndo => "check-fix-throttle-undo",
         }
     }
 }
@@ -142,6 +150,24 @@ fn findings(known: &Known, found: &Found, game: bool) -> Vec<Finding> {
             fix,
         });
     };
+    let busy = found.throttle_busy;
+    let when_closed = |fix| (!busy).then_some(fix);
+    match &found.throttle {
+        Ok(Throttle::Fine) => {}
+        Ok(Throttle::Stuck(names)) => {
+            let text = if busy {
+                "check-throttle-busy"
+            } else {
+                "check-throttle"
+            };
+            add(text, names.join(", "), true, when_closed(Fix::Throttle));
+        }
+        Ok(Throttle::Repaired(names)) => {
+            let fix = when_closed(Fix::ThrottleUndo);
+            add("check-throttle-done", names.join(", "), false, fix);
+        }
+        Err(e) => add("check-throttle-error", e.clone(), false, None),
+    }
     // Hidden from this program too: then it does not know which ones are connected.
     let mut blind = false;
     let (mut hidden_used, mut sees_game) = (false, false);
@@ -325,6 +351,29 @@ fn apply(
     }
 }
 
+/// Does `fix` if it is about Ace Combat 8's throttle and tells how that stands, and whether the
+/// game runs; blocking. Another game chosen: nothing.
+fn throttle(fix: Option<Fix>, game: Option<&Path>) -> (Result<Throttle, String>, bool) {
+    let file = stuck_throttle::file();
+    let Some(file) = file.filter(|_| game.is_none_or(stuck_throttle::is_game)) else {
+        return (Ok(Throttle::Fine), false);
+    };
+    let busy = stuck_throttle::game_runs();
+    let done = match fix {
+        Some(Fix::Throttle) if !busy => stuck_throttle::repair(&file),
+        Some(Fix::ThrottleUndo) if !busy => stuck_throttle::undo(&file),
+        _ => Ok(()),
+    };
+    let state = done.and_then(|()| stuck_throttle::read(&file));
+    (
+        state.map_err(|e| {
+            log::error!("{}: {e}", file.display());
+            e.to_string()
+        }),
+        busy,
+    )
+}
+
 /// The open window.
 pub struct GameCheck {
     game: Option<PathBuf>,
@@ -370,6 +419,7 @@ impl GameCheck {
         let spawned = std::thread::Builder::new()
             .name("game-check".into())
             .spawn(move || {
+                let (throttle, throttle_busy) = throttle(fix, game.as_deref());
                 let hiding = match gob_hide::load() {
                     Err(_) => Hiding::Missing,
                     Ok(hh) => {
@@ -393,7 +443,12 @@ impl GameCheck {
                             .iter()
                             .any(|p| same_path(&p.path, &game) && elevated(p.pid) == Some(true))
                 });
-                let _ = tx.send(Found { hiding, above });
+                let _ = tx.send(Found {
+                    hiding,
+                    above,
+                    throttle,
+                    throttle_busy,
+                });
                 ctx.request_repaint();
             });
         if let Err(e) = spawned {
@@ -454,12 +509,20 @@ impl GameCheck {
         if modal.should_close() {
             *open = false;
         }
-        let hiding = matches!(
+        let own = matches!(
             wanted,
-            Some(Fix::AllowSelf | Fix::AllowGame | Fix::BlockGame | Fix::Hide | Fix::Show)
+            Some(
+                Fix::AllowSelf
+                    | Fix::AllowGame
+                    | Fix::BlockGame
+                    | Fix::Hide
+                    | Fix::Show
+                    | Fix::Throttle
+                    | Fix::ThrottleUndo
+            )
         );
-        if (again || hiding) && self.reading.is_none() {
-            self.look(ctx, known, wanted.filter(|_| hiding));
+        if (again || own) && self.reading.is_none() {
+            self.look(ctx, known, wanted.filter(|_| own));
         }
         // The window's own state shows what it did; hiding is read again by the app too.
         wanted
@@ -496,7 +559,8 @@ impl GameCheck {
 /// The findings with their fixes; the one clicked.
 fn list(ui: &mut egui::Ui, i18n: &I18n, findings: &[Finding]) -> Option<Fix> {
     let mut clicked = None;
-    if findings.is_empty() {
+    // What was repaired is no news.
+    if findings.iter().all(|f| f.text == "check-throttle-done") {
         ui.horizontal_wrapped(|ui| {
             let good = RichText::new(icon::CHECK_CIRCLE).size(style::ICON_SIZE);
             ui.label(good.color(style::accent(ui)));
@@ -559,6 +623,8 @@ mod tests {
                 virtuals: vec![("vJoy".into(), false)],
             },
             above: false,
+            throttle: Ok(Throttle::Fine),
+            throttle_busy: false,
         };
         (known, found)
     }
@@ -630,6 +696,22 @@ mod tests {
             &|_, f| f.hiding = read(true, true, false, true, false, true),
             &[("check-hidden", Some(Fix::Show))],
         );
+        let stuck = || Ok(Throttle::Stuck(vec!["vJoy".into()]));
+        case(
+            &|_, f| f.throttle = stuck(),
+            &[("check-throttle", Some(Fix::Throttle))],
+        );
+        case(
+            &|_, f| {
+                f.throttle = stuck();
+                f.throttle_busy = true;
+            },
+            &[("check-throttle-busy", None)],
+        );
+        case(
+            &|_, f| f.throttle = Ok(Throttle::Repaired(vec!["vJoy".into()])),
+            &[("check-throttle-done", Some(Fix::ThrottleUndo))],
+        );
         // Hidden from this program too: the controllers missing are no news then.
         case(
             &|k, f| {
@@ -660,6 +742,8 @@ mod tests {
             Fix::BlockGame,
             Fix::Hide,
             Fix::Show,
+            Fix::Throttle,
+            Fix::ThrottleUndo,
         ] {
             for key in [fix.key().to_string(), format!("{}-what", fix.key())] {
                 assert_ne!(i18n.tr(&key), key);
@@ -680,6 +764,10 @@ mod tests {
             "check-game-sees",
             "check-double",
             "check-admin",
+            "check-throttle",
+            "check-throttle-busy",
+            "check-throttle-done",
+            "check-throttle-error",
         ] {
             assert_ne!(i18n.tr(key), key);
         }
